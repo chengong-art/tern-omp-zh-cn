@@ -1,0 +1,46 @@
+{
+  "built_at": "2026-11-29T13:52:00Z",
+  "target_version": "19.3.0",
+  "upstream_base": {
+    "package": "@oh-my-pi/pi-coding-agent@19.3.0",
+    "tarball_sha256": "02e6eb382038904b1c3722f609c8beb1104decd04b219c7f0e8c1aa8c5c3db45",
+    "entry": "dist/cli.js (plaintext bun bundle)"
+  },
+  "dictionary": {
+    "source": "chengong-art/tern-omp-zh-cn release omp-19.2.1-zh-cn asset zh-CN-src.json",
+    "sha256": "231a7fb3f70d8430fea7f13ad3e5c86996eb73f87cc68607d02116d234fb2c76",
+    "note": "repo omp-src/zh-CN-src.json is older (others sha 122afb99...); it still works but covers ~9.9k strings instead of ~16.6k"
+  },
+  "supplemental": "omp-bundle/supplemental-19.3.0.json (77 hand-authored help lines added/changed in 19.3.0)",
+  "patches": {
+    "assets_static_imports": 5,
+    "zh_literals_applied": 21280,
+    "zh_unique_strings": 16557
+  },
+  "artifacts": {
+    "binary": "omp-zh-darwin-arm64",
+    "binary_sha256": "56c71685cbd893516a89317bed5df1b3d9c111dbf9f0a6073456e3a015685bee",
+    "binary_size": 116598386,
+    "native_addon": "pi_natives.darwin-arm64.node",
+    "native_addon_sha256": "131c8fd8c1673104a7120dc18418f97389ef8dc9941c117016e6b5b502a75c59",
+    "native_addon_source": "@oh-my-pi/pi-natives-darwin-arm64@19.3.0 (npm)"
+  },
+  "toolchain": {
+    "bun": "1.4.4",
+    "typescript": "5.9.3",
+    "host": "macOS 27.0.0 arm64 / A7M4 workstation"
+  },
+  "verification": {
+    "version": "omp/19.3.0",
+    "smoke_test": "ok",
+    "help_cjk_line_ratio": "239/263 = 91% (19.2.1 shipped zh baseline: 72%)",
+    "pty_tui_cjk_groups": 21,
+    "safety_audit": "0 CJK inside regex literals or RegExp() ctors; 14 comparison operands identical to the shipped 19.2.1 zh build"
+  },
+  "install": {
+    "path": "~/.omp/omp-zh/19.3.0/omp-zh-darwin-arm64",
+    "symlink": "/opt/homebrew/bin/omp (atomic os.replace)",
+    "rollback": "~/.omp/omp-zh/19.2.1/omp-zh-darwin-arm64"
+  },
+  "pitfall": "overwriting an existing ad-hoc-signed binary in place makes macOS SIGKILL it (rc=137, AMFI signature cache). Delete the target first, then cp; same-bytes copy to a new path runs fine."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "omp-bundle-zh",
+  "private": true,
+  "type": "module",
+  "description": "Bundle-level zh-CN localization for omp: patch the npm dist bundle and compile a standalone binary",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
