@@ -47,10 +47,10 @@ bun <repo>/omp-bundle/patch-zh.mjs dist/cli.js <dict.json> \
 
 词表取哪一份：
 
-- 优先用**最新官方汉化 release 附带的** `zh-CN-src.json`：
+- 用 `../omp-src/zh-CN-src.json`（当前已与 19.2.1 release 词表逐字节一致，`sha256 231a7fb3…`）。
+- 若它落后于最新 release（19.2.1 之前曾停在 19.1.1，两者仅 11k/18k 条重合，覆盖率会从 16.6k 掉到 9.9k 条
+  唯一字符串），改用 release 资产：
   `gh release download <最新 tag> -R chengong-art/tern-omp-zh-cn --pattern zh-CN-src.json`
-- 仓库里的 `../omp-src/zh-CN-src.json` 可能落后于 release（曾出现仓库停在 19.1.1、release 已是 19.2.1，
-  两者仅有 11k/18k 条重合）。用旧词表不报错，但覆盖率明显下降。
 
 ## 原生 addon（必做，否则启动即失败）
 
@@ -78,6 +78,12 @@ bun <repo>/omp-bundle/patch-zh.mjs dist/cli.js <dict.json> \
 6. **不要就地覆盖已存在的二进制**：bun 产物是 ad-hoc 签名（`flags=0x20002(adhoc,linker-signed)`），
    用 `cp` 覆盖一个已存在的文件后执行会直接 `rc=137`（SIGKILL，无任何输出）。先 `rm` 再 `cp`（新 inode）即可；
    同样的字节拷到别的路径也能跑，说明不是签名坏了而是 AMFI 对旧 inode 的缓存判定。
+
+## 可复现性
+
+`bun build --compile` **不是逐字节可复现的**：同一输入连编两次，产物有 33 字节不同（内嵌的 outfile 名 +
+Mach-O 末尾的 ad-hoc 签名哈希）。所以复现判据是「大小 + `--version`/`--smoke-test`/help 中文占比/PTY 词条」，
+不是 sha256；`receipts/<ver>.json` 里的 sha256 只标识**那一次**的产物，用于回滚与传播核对。
 
 ## 验收
 

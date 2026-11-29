@@ -42,5 +42,6 @@
     "symlink": "/opt/homebrew/bin/omp (atomic os.replace)",
     "rollback": "~/.omp/omp-zh/19.2.1/omp-zh-darwin-arm64"
   },
-  "pitfall": "overwriting an existing ad-hoc-signed binary in place makes macOS SIGKILL it (rc=137, AMFI signature cache). Delete the target first, then cp; same-bytes copy to a new path runs fine."
+  "pitfall": "overwriting an existing ad-hoc-signed binary in place makes macOS SIGKILL it (rc=137, AMFI signature cache). Delete the target first, then cp; same-bytes copy to a new path runs fine.",
+  "reproducibility": "not byte-identical: two consecutive builds of the same input differ in 33 bytes (embedded outfile name + ad-hoc signature hash). Verify by size (116598386), --version, --smoke-test, help CJK ratio and PTY groups instead of sha256."
 }
