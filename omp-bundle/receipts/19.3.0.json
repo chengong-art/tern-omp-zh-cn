@@ -15,12 +15,13 @@
   "patches": {
     "assets_static_imports": 5,
     "zh_literals_applied": 21280,
-    "zh_unique_strings": 16557
+    "zh_unique_strings": 16557,
+    "runtime_requires": "patch-runtime-requires.mjs: 1 site ty(\"@babel/parser\") -> globalThis.__OMP_BABEL_PARSER__||ty(...), plus static anchor import (cli*.js.zh.anchor.js)"
   },
   "artifacts": {
     "binary": "omp-zh-darwin-arm64",
-    "binary_sha256": "56c71685cbd893516a89317bed5df1b3d9c111dbf9f0a6073456e3a015685bee",
-    "binary_size": 116598386,
+    "binary_sha256": "ac224c7164649f318693dc8f5c8a8ad9654f758784e6f3a96795a46c14a5a999",
+    "binary_size": 116581874,
     "native_addon": "pi_natives.darwin-arm64.node",
     "native_addon_sha256": "131c8fd8c1673104a7120dc18418f97389ef8dc9941c117016e6b5b502a75c59",
     "native_addon_source": "@oh-my-pi/pi-natives-darwin-arm64@19.3.0 (npm)"
@@ -35,6 +36,7 @@
     "smoke_test": "ok",
     "help_cjk_line_ratio": "239/263 = 91% (19.2.1 shipped zh baseline: 72%)",
     "pty_tui_cjk_groups": 21,
+    "extension_load": "ext-load-probe.py 18s startup capture: before 4/4 user .ts extensions failed with Cannot find module '@babel/parser' (3 occurrences); after 0 failure lines / 0 missing modules. Positive control: a valid TS extension with a top-level throw surfaces EXT_EXEC_PROBE (parse+execute), a syntax-broken one surfaces 解析扩展源码以重写依赖失败 (parser reached, input rejected).",
     "safety_audit": "0 CJK inside regex literals or RegExp() ctors; 14 comparison operands identical to the shipped 19.2.1 zh build"
   },
   "install": {
@@ -43,5 +45,5 @@
     "rollback": "~/.omp/omp-zh/19.2.1/omp-zh-darwin-arm64"
   },
   "pitfall": "overwriting an existing ad-hoc-signed binary in place makes macOS SIGKILL it (rc=137, AMFI signature cache). Delete the target first, then cp; same-bytes copy to a new path runs fine.",
-  "reproducibility": "not byte-identical: two consecutive builds of the same input differ in 33 bytes (embedded outfile name + ad-hoc signature hash). Verify by size (116598386), --version, --smoke-test, help CJK ratio and PTY groups instead of sha256."
+  "reproducibility": "not byte-identical: two consecutive builds of the same input differ in 33 bytes (embedded outfile name + ad-hoc signature hash). Verify by size (116581874), --version, --smoke-test, help CJK ratio and PTY groups instead of sha256."
 }

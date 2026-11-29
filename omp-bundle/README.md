@@ -41,7 +41,10 @@ bun <repo>/omp-bundle/patch-assets.mjs dist/cli.js
 bun <repo>/omp-bundle/patch-zh.mjs dist/cli.js <dict.json> \
     <repo>/omp-bundle/supplemental-$VER.json "$WORK/zh-report.json"
 
-# 4. 编译
+# 3.5 嵌入 @babel/parser（否则用户 TS 扩展全部「Cannot find module」加载失败）
+bun <repo>/omp-bundle/patch-runtime-requires.mjs dist/cli.js.zh.js
+
+# 4. 编译（build.sh 自动优先选 cli*.rr.js 入口）
 <repo>/omp-bundle/build.sh dist "$WORK/omp-zh-darwin-arm64"
 ```
 
@@ -78,6 +81,16 @@ bun <repo>/omp-bundle/patch-zh.mjs dist/cli.js <dict.json> \
 6. **不要就地覆盖已存在的二进制**：bun 产物是 ad-hoc 签名（`flags=0x20002(adhoc,linker-signed)`），
    用 `cp` 覆盖一个已存在的文件后执行会直接 `rc=137`（SIGKILL，无任何输出）。先 `rm` 再 `cp`（新 inode）即可；
    同样的字节拷到别的路径也能跑，说明不是签名坏了而是 AMFI 对旧 inode 的缓存判定。
+7. **`import.meta.require(...)` 在编译产物里永远失败**（19.3.0 用户扩展全挂的根因）。
+   实测三种形态（最小编译探针）：字面量 `import("@babel/parser")` → 嵌入并可用；
+   `import.meta.require("@babel/parser")`（压缩后 `ty`）→ `Cannot find module`，require stack 只有 `/$bunfs/root/<bin>`。
+   扩展加载器走同步路径 `function MEf(e,t){let{parse:n}=ty("@babel/parser"),…}`，所以每个 `.ts` 扩展都加载失败。
+   修法两件套（`patch-runtime-requires.mjs`）：① 初始化器改成 `globalThis.__OMP_BABEL_PARSER__||ty("@babel/parser")`；
+   ② 在被改 bundle 的**第一条 import 位置**插 `import "./<cli>.anchor.js";`，anchor 静态 import `@babel/parser` 并挂到
+   `globalThis`。**不要另建 wrapper 入口模块**：Bun 的 `import.meta.main` 随入口变 false，而 cli 尾部是
+   `qKt=import.meta.main||process.env.PI_COMPILED==="true"`——wrapper 会让整个 CLI 静默不执行（`--version` 无输出、rc=0）。
+8. **`external` 清单里的包在编译产物里同样不可用**：上游 `build.mjs` 把 `@huggingface/transformers`、`fastembed`、
+   `onnxruntime-node` 列为 external，本流水线只编 `dist/cli.js`，这些包不在 `node_modules`，用到时才炸（暂未触发）。
 
 ## 可复现性
 
@@ -93,6 +106,7 @@ BIN=~/.omp/omp-zh/$VER/omp-zh-darwin-arm64
 "$BIN" --smoke-test     # smoke-test: ok
 python3 <repo>/omp-bundle/pty-zh-probe.py "$BIN" 30     # 中文 TUI（20 组词条）
 NO_COLOR=1 "$BIN" --help | grep -c '[一-龥]'            # 中文行占比（19.3.0 实测 91%）
+python3 <repo>/omp-bundle/ext-load-probe.py "$BIN" 18   # 扩展加载失败必须为 0（19.3.0 修前 4 个 .ts 全挂）
 bun <repo>/omp-bundle/audit-safety.mjs <patched-cli.js> # 不得有 CJK 落进 regex / 比较运算异常位点
 ```
 
@@ -112,7 +126,9 @@ with tempfile.TemporaryDirectory(prefix=".omp-cutover-", dir=link.parent) as d:
 | --- | --- |
 | `patch-assets.mjs` | 把 `resolve(import.meta.dir, …)` 的资源加载改成静态 `with { type: "file" }` 导入 |
 | `patch-zh.mjs` | 词表 AST 精确替换（`patch-zh.mjs <cli.js> <dict> [supplemental] [report]`） |
+| `patch-runtime-requires.mjs` | 把 `ty("@babel/parser")`（`import.meta.require`）改为静态嵌入副本 + 生成 `.anchor.js`（`<cli.zh.js> [--check]`） |
 | `supplemental-<ver>.json` | 本版本新增/改动的 help 行手工译文（行级 `en → zh`） |
+| `make-supplemental.mjs` | 由 `help-gap.json` 生成 supplemental（`[help-gap.json] [out.json]`，路径相对 CWD） |
 | `build.sh` | `bun build --compile` 包装 |
 | `census.mjs` | 与旧版 bundle 做字面量差分，统计「共用已译 / 新版未译」 |
 | `extract-help-gap.mjs` | 从 `--help` 输出反查未汉化的字面量 |
