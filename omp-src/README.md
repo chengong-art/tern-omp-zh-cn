@@ -8,7 +8,7 @@
 | --- | --- |
 | 基线 | `@oh-my-pi/pi-coding-agent` **19.2.1**，commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac` |
 | 词表 | `zh-CN-src.json`，**24,262 条** `{en, zh}` 对照，覆盖 2,689 个文件 |
-| 补丁 | `omp-zh-src.patch`，**2,698 个文件**改动，`git apply` 干净应用 |
+| 补丁 | `omp-zh-src.patch`，**2,697 个文件**改动，`git apply` 干净应用 |
 | 测试 | `bun test` 39,631 个测试：失败项经纯净基线对照核实全部为"断言英文原文"类或环境性(基线同样失败)；二进制 `--smoke-test` 通过 |
 
 ## 用法
@@ -37,8 +37,13 @@ bun packages/coding-agent/src/cli.ts   # 中文界面
 | --- | --- |
 | `omp-zh-src.patch` | `git diff` 产物，打在 b55cd1bb 上 |
 | `zh-CN-src.json` | `{文件相对路径: [{en, zh}]}`，全部 24,262 条对照 |
-| `apply-dict.mjs` | 词表回灌工具：`bun apply-dict.mjs <dict.json>`，用于增量更新 |
+| `apply-global.mjs` | 全局内容键回灌：`bun apply-global.mjs <dict.json> [repo]`；含空格/换行的多词条目在任意文件应用，其余条目只在词表原文件内应用（避免误伤机器字面量） |
+| `apply-delta.mjs` | 增量回灌（文件级）：`bun apply-delta.mjs <dict.json> [repo]`；逐文件按 AST 匹配字符串字面量，含模板片段（template part）的精确匹配 |
+| `regen-dict.mjs` | 反向重建词表：按 AST 对齐原版（`git show HEAD`）与补丁后源码树的字符串字面量，输出 `zh-CN-src.json.new` |
+| `apply-dict.mjs` | 词表回灌工具：`bun apply-dict.mjs <dict.json>`，早期（19.1.x 流程）遗留/兼容工具；增量更新请用 `apply-global.mjs` + `apply-delta.mjs` |
 | `validate.py` | 译文表与补丁静态校验，CI 自动运行 |
+
+新增的三个 `.mjs` 脚本（`apply-global.mjs`、`apply-delta.mjs`、`regen-dict.mjs`）内硬编码了绝对路径（typescript 库与 oh-my-pi 仓库路径，形如 `/Users/devin/...`），运行前需把脚本内的 typescript 与 repo 路径改成本机路径。
 
 ## 自动校验
 
