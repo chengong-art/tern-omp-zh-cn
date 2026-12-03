@@ -43,7 +43,7 @@ bun packages/coding-agent/src/cli.ts   # 中文界面
 | `apply-dict.mjs` | 词表回灌工具：`bun apply-dict.mjs <dict.json>`，早期（19.1.x 流程）遗留/兼容工具；增量更新请用 `apply-global.mjs` + `apply-delta.mjs` |
 | `validate.py` | 译文表与补丁静态校验，CI 自动运行 |
 
-新增的三个 `.mjs` 脚本（`apply-global.mjs`、`apply-delta.mjs`、`regen-dict.mjs`）内硬编码了绝对路径（typescript 库与 oh-my-pi 仓库路径，形如 `/Users/devin/...`），运行前需把脚本内的 typescript 与 repo 路径改成本机路径。
+新增的三个 `.mjs` 脚本（`apply-global.mjs`、`apply-delta.mjs`、`regen-dict.mjs`）内硬编码了绝对路径（typescript 库、oh-my-pi 仓库与 `regen-dict.mjs` 的输出路径，形如 `/Users/devin/...`），运行前需把脚本内的 typescript、repo 与 `regen-dict.mjs` 输出路径改成本机路径。
 
 ## 自动校验
 
