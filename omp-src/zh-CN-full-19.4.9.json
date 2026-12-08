@@ -33,18 +33,6 @@
 "zh": "' 在 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "）。"
-},
-{
 "en": ". Do not count this skipped result as completed work or verification. After the ",
 "zh": " 已跳过。不要把此跳过结果算作已完成工作或验证。下一步处理完 "
 },
@@ -379,10 +367,6 @@
 ],
 "packages/agent/src/compaction/anthropic.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Anthropic compaction aborted",
 "zh": "Anthropic 压缩已中止"
 },
@@ -447,10 +431,6 @@
 {
 "en": " tokens truncated…",
 "zh": " 词元…"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Model ",
@@ -687,10 +667,6 @@
 {
 "en": " tokens > ",
 "zh": " 词元 > "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ": ",
@@ -1435,10 +1411,6 @@
 "zh": "）但没有可用的 bearer token。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ".account must be an object",
 "zh": ".account 必须是对象"
 },
@@ -1461,10 +1433,6 @@
 {
 "en": ".reservePct must be between 0 and 100",
 "zh": ".reservePct 必须在 0 到 100 之间"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Auth broker gave no initial snapshot after retrying for ${}s: ${}",
@@ -1751,10 +1719,6 @@
 ],
 "packages/ai/src/auth-broker/server.ts": [
 {
-"en": "(api key)",
-"zh": "（api key）"
-},
-{
 "en": "(no identity)",
 "zh": "（无身份）"
 },
@@ -1975,10 +1939,6 @@
 ],
 "packages/ai/src/auth-broker/wire-schemas.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "not equal to the remote sentinel (",
 "zh": "不等于远端哨兵值（"
 },
@@ -1995,10 +1955,6 @@
 {
 "en": "\", which \"accounts\" does not list",
 "zh": "\"，但 \"accounts\" 未列出该项"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Invalid auth-gateway clients: ",
@@ -2545,10 +2501,6 @@
 "zh": " 限制在其 OAuth 账号池内，但 models.yml 为该服务商配置了 apiKey，而池化 OAuth token 绝不会外发）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "API key probe skipped transient OAuth refresh failure",
 "zh": "API key 探测跳过了暂态的 OAuth 刷新失败"
 },
@@ -2819,10 +2771,6 @@
 {
 "en": " waits for a stalled refresher that may still save its token",
 "zh": " 的 OAuth 刷新正在等待一个卡住的刷新器，它可能仍会保存其令牌"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", type=",
@@ -3161,10 +3109,6 @@
 "zh": " embeddings 响应格式错误："
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "]",
 "zh": "] 处有无效向量"
 }
@@ -3331,14 +3275,6 @@
 "zh": " 未返回图像："
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Factory Gemini image generation stopped with ",
 "zh": "Factory Gemini 图像生成以 "
 },
@@ -3369,10 +3305,6 @@
 "zh": " 图像请求失败（"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Antigravity image credentials must contain token and projectId",
 "zh": "Antigravity 图像凭据必须包含 token 和 projectId"
 },
@@ -3387,10 +3319,6 @@
 "zh": " 图像请求失败（"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Gemini image API returned malformed JSON",
 "zh": "Gemini 图像 API 返回了格式错误的 JSON"
 }
@@ -3402,10 +3330,6 @@
 }
 ],
 "packages/ai/src/images/openai-hosted.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Hosted image carrier API ",
 "zh": "不支持的托管图像载体 API "
@@ -3449,10 +3373,6 @@
 {
 "en": " image request failed (",
 "zh": " 图像请求失败（"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Image API response is missing data",
@@ -3514,10 +3434,6 @@
 }
 ],
 "packages/ai/src/judgment/google-decisions.ts": [
-{
-"en": "\")",
-"zh": "\"）"
-},
 {
 "en": "Gemini Decisions has no box question type (question \"",
 "zh": "Gemini Decisions 没有 box 题型（问题 \""
@@ -3597,20 +3513,12 @@
 "zh": " 返回了格式错误的 judgment 响应"
 },
 {
-"en": "\"",
-"zh": "\"）"
-},
-{
 "en": "\" answer for question \"",
 "zh": "\" 答案（问题 \""
 },
 {
 "en": "\" names image ",
 "zh": "\" 引用了图像 "
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": ", but the request has ",
@@ -3658,10 +3566,6 @@
 }
 ],
 "packages/ai/src/judgment/openai-decisions.ts": [
-{
-"en": "\")",
-"zh": "\"）"
-},
 {
 "en": "OpenAI Decisions has no box question type (question \"",
 "zh": "OpenAI Decisions 没有 box 题型（问题 \""
@@ -3795,14 +3699,6 @@
 {
 "en": "(see attached image)",
 "zh": "（见附图）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "An unknown error occurred",
@@ -4021,14 +3917,6 @@
 {
 "en": "(see attached image)",
 "zh": "（见附图）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": ": ",
@@ -4873,16 +4761,8 @@
 "zh": "' 没有可用凭据。"
 },
 {
-"en": "'.",
-"zh": "'。"
-},
-{
 "en": "(no output)",
 "zh": "（无输出）"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "; expected 1.",
@@ -5263,10 +5143,6 @@
 ],
 "packages/ai/src/providers/connect-error-detail.ts": [
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Connect error ",
 "zh": "Connect 错误 "
 },
@@ -5339,10 +5215,6 @@
 {
 "en": "); start a new session.",
 "zh": "）的历史；请开启新会话。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": \"h2 is not supported\". ",
@@ -5867,16 +5739,8 @@
 "zh": "${} 未从你所在网络区域的节点提供。请选择其他模型。"
 },
 {
-"en": ", ",
-"zh": "），"
-},
-{
 "en": "-token context window in ",
 "zh": " 词元（区域 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Rediscover and select the regional model ",
@@ -5931,14 +5795,6 @@
 {
 "en": " item(s)).",
 "zh": " 项）。"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Binary content provided (",
@@ -6017,16 +5873,8 @@
 "zh": "\" 缺少 requestID（键："
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ", hard ",
 "zh": "，硬上限 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "GitLab Duo Agent stopped making progress (the workflow's visible history did not advance after multiple restarts).",
@@ -6169,10 +6017,6 @@
 ],
 "packages/ai/src/providers/google-auth.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Cannot extract target principal from ",
 "zh": "无法从 "
 },
@@ -6227,15 +6071,7 @@
 ],
 "packages/ai/src/providers/google-gemini-cli.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ") resuming a long generation: ",
-"zh": "）："
-},
-{
-"en": "): ",
 "zh": "）："
 },
 {
@@ -6365,14 +6201,6 @@
 {
 "en": "(see attached image)",
 "zh": "（见附图）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "An unknown error occurred",
@@ -6557,10 +6385,6 @@
 ],
 "packages/ai/src/providers/kiro/stream.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Input is too long.",
 "zh": "输入过长。"
 },
@@ -6675,10 +6499,6 @@
 ],
 "packages/ai/src/providers/native-finish-reason.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Provider returned error (native_finish_reason: ",
 "zh": "服务商返回错误（native_finish_reason："
 },
@@ -6747,14 +6567,6 @@
 {
 "en": "(see attached image)",
 "zh": "（见附图）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Attached image from computer tool result:",
@@ -7261,10 +7073,6 @@
 "zh": "（见附图）"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": ": expected a string",
 "zh": "：应为字符串"
 },
@@ -7531,10 +7339,6 @@
 {
 "en": " within response ",
 "zh": " 内回退至 "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "; last progress: ",
@@ -7875,14 +7679,6 @@
 {
 "en": " API key validation failed (",
 "zh": " API key 校验失败（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 }
 ],
 "packages/ai/src/registry/build.ts": [
@@ -8323,10 +8119,6 @@
 ],
 "packages/ai/src/registry/oauth/coreweave.ts": [
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "CoreWeave Serverless Inference requires OpenAI-Project. Set COREWEAVE_PROJECT=<team>/<project> before running /login coreweave. To persist it, ",
 "zh": "CoreWeave Serverless Inference 需要 OpenAI-Project。运行 /login coreweave 前设置 COREWEAVE_PROJECT=<team>/<project>。要持久化，"
 },
@@ -8401,10 +8193,6 @@
 "zh": "\"（支持："
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": "). Run `devin auth login`, then retry.",
 "zh": "）。运行 `devin auth login` 后重试。"
 },
@@ -8428,10 +8216,6 @@
 }
 ],
 "packages/ai/src/registry/oauth/factory-droid.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Factory identity check failed (",
 "zh": "Factory 身份检查失败（"
@@ -8809,10 +8593,6 @@
 ],
 "packages/ai/src/registry/oauth/openai-codex.ts": [
 {
-"en": ")…",
-"zh": "）…"
-},
-{
 "en": "Device authorization cancelled",
 "zh": "设备授权已取消"
 },
@@ -8888,14 +8668,6 @@
 }
 ],
 "packages/ai/src/registry/oauth/perplexity.ts": [
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Authenticator code is required",
 "zh": "需要认证器码"
@@ -9023,10 +8795,6 @@
 "zh": " 失败（"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Enter your Snowflake account identifier or URL",
 "zh": "输入你的 Snowflake 账户标识或 URL"
 },
@@ -9052,14 +8820,6 @@
 }
 ],
 "packages/ai/src/registry/oauth/xai-oauth.ts": [
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ": ",
-"zh": "："
-},
 {
 "en": "Invalid xAI ",
 "zh": "无效 xAI "
@@ -9093,14 +8853,6 @@
 {
 "en": " API key validation failed (",
 "zh": " API key 校验失败（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Copy your API key from the Xiaomi MiMo console",
@@ -9221,10 +8973,6 @@
 {
 "en": " rerank response is malformed: ",
 "zh": " rerank 响应格式错误："
-},
-{
-"en": "): ",
-"zh": "）："
 }
 ],
 "packages/ai/src/speech/index.ts": [
@@ -9247,10 +8995,6 @@
 {
 "en": " speech API failed (",
 "zh": " speech API 失败（"
-},
-{
-"en": "): ",
-"zh": "）："
 }
 ],
 "packages/ai/src/speech/xai-tts.ts": [
@@ -9337,10 +9081,6 @@
 {
 "en": " transcription response is malformed: ",
 "zh": " transcription 响应格式错误："
-},
-{
-"en": "): ",
-"zh": "）："
 }
 ],
 "packages/ai/src/usage/alibaba-token-plan.ts": [
@@ -9374,10 +9114,6 @@
 }
 ],
 "packages/ai/src/usage/claude.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "5 Hour",
 "zh": "5 小时"
@@ -9588,10 +9324,6 @@
 }
 ],
 "packages/ai/src/usage/google-antigravity.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "5 Hour",
 "zh": "5 小时"
@@ -9901,10 +9633,6 @@
 "zh": " 继续，然后"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Visit ",
 "zh": "。请访问 "
 },
@@ -9957,10 +9685,6 @@
 {
 "en": " status code (no body)",
 "zh": " 状态码（无响应体）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "OpenAI stream response has no body (status ",
@@ -10315,10 +10039,6 @@
 {
 "en": " video response is malformed: ",
 "zh": " 视频响应格式错误："
-},
-{
-"en": "): ",
-"zh": "）："
 }
 ],
 "packages/ai/test/abort-source-tracker.test.ts": [
@@ -10425,10 +10145,6 @@
 ],
 "packages/ai/test/anthropic-stream-envelope.test.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "An unknown error occurred",
 "zh": "发生未知错误"
 },
@@ -10510,10 +10226,6 @@
 }
 ],
 "packages/ai/test/auth-storage-antigravity-selection.test.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Usage (",
 "zh": "用量（"
@@ -11362,10 +11074,6 @@
 }
 ],
 "packages/ai/test/openai-completions-error-finish-reason.test.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Provider returned error (native_finish_reason: ",
 "zh": "服务商返回错误（native_finish_reason："
@@ -12727,10 +12435,6 @@
 "zh": " 字节（完整 "
 },
 {
-"en": ")\n",
-"zh": "）\n"
-},
-{
 "en": "edit prompt: ",
 "zh": "编辑提示词："
 },
@@ -12825,10 +12529,6 @@
 "zh": " 为端上模型；--tiny 需要在线标题模型。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "The tiny role does not resolve to an available model.",
 "zh": "tiny 角色未解析到可用模型。"
 },
@@ -12842,10 +12542,6 @@
 }
 ],
 "packages/coding-agent/scripts/bundle-dist.ts": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": ") in ",
 "zh": "），耗时 "
@@ -12885,10 +12581,6 @@
 {
 "en": " is taken",
 "zh": " 已被占用"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": Commands method ",
@@ -13053,10 +12745,6 @@
 "zh": " 的捆绑 Pi 包清单（解析为 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Bundled Pi package manifest not found for ",
 "zh": "未找到 "
 }
@@ -13145,10 +12833,6 @@
 {
 "en": " dropped — ",
 "zh": " 已丢弃——"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ") — file skipped",
@@ -13527,10 +13211,6 @@
 "zh": "）；请用更长的前缀。"
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": ", newest first:",
 "zh": "（最新在前）："
 },
@@ -13735,14 +13415,6 @@
 "zh": "）——非 job 支撑\n"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
 "en": "/kill`",
 "zh": "/kill` 清理"
 },
@@ -13869,10 +13541,6 @@
 {
 "en": " ",
 "zh": " 项 "
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " and ",
@@ -14019,24 +13687,12 @@
 "zh": " 的 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ") but also the highest ",
 "zh": "），但 "
 },
 {
 "en": ", none ",
 "zh": "，无一 "
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "; worst: ",
@@ -14226,10 +13882,6 @@
 }
 ],
 "packages/coding-agent/src/auto-graph/planner.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "column ",
 "zh": "列 "
@@ -14453,10 +14105,6 @@
 ],
 "packages/coding-agent/src/autoresearch/index.ts": [
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Autoresearch enabled—describe what to optimize in your next message.",
 "zh": "autoresearch 已启用——请在下一条消息中说明要优化什么。"
 },
@@ -14519,10 +14167,6 @@
 {
 "en": "` before resuming.",
 "zh": "`。"
-},
-{
-"en": "`.",
-"zh": "`。"
 }
 ],
 "packages/coding-agent/src/autoresearch/results-data.ts": [
@@ -14555,10 +14199,6 @@
 ],
 "packages/coding-agent/src/autoresearch/tools/init-experiment.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (segment ",
 "zh": "（段 "
 },
@@ -14583,24 +14223,12 @@
 "zh": " 个待处理运行"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
-"en": ", ",
-"zh": "，"
-},
-{
 "en": ".",
 "zh": " 提交 harness 搭建。"
 },
 {
 "en": ". Recording baseline at current HEAD; discard may not preserve uncommitted harness files.",
 "zh": "。在当前 HEAD 记录基线；discard 可能不会保留未提交的 harness 文件。"
-},
-{
-"en": ": ",
-"zh": "）："
 },
 {
 "en": "Abandoned ",
@@ -14701,10 +14329,6 @@
 "zh": "\n\n结果："
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " differs from parsed primary ",
 "zh": " 与解析出的主指标 "
 },
@@ -14717,14 +14341,6 @@
 "zh": " 次运行"
 },
 {
-"en": "%)",
-"zh": "%）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
 "en": "). Autoresearch mode is now off.",
 "zh": "）。autoresearch 模式现在关闭。"
 },
@@ -14735,10 +14351,6 @@
 {
 "en": ". Pass `justification` next time or `flag_runs` this entry on a future log_experiment if it was a mistake.",
 "zh": "。下次传 `justification`，或如果是个失误，在以后的 log_experiment 用 `flag_runs` 标记此条。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "ASI: ",
@@ -16733,10 +16345,6 @@
 "zh": "- 无。"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Checker discovery failed: ",
 "zh": "checker 发现失败："
 },
@@ -16757,10 +16365,6 @@
 {
 "en": " with exit code ",
 "zh": "，退出代码 "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "cargo clippy (",
@@ -16839,16 +16443,8 @@
 "zh": "\" 发现 checker..."
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "- ... ",
 "zh": "- …还有 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ": skipped (",
@@ -16989,10 +16585,6 @@
 ],
 "packages/coding-agent/src/cli.ts": [
 {
-"en": "\n",
-"zh": "）\n"
-},
-{
 "en": " (found v",
 "zh": "（当前为 v"
 },
@@ -17081,10 +16673,6 @@
 ],
 "packages/coding-agent/src/cli/anonymize-cli.ts": [
 {
-"en": "\n",
-"zh": "）\n"
-},
-{
 "en": " in ",
 "zh": "（位于 "
 },
@@ -17147,14 +16735,6 @@
 "zh": "--no-tools 不能与 --extension、-e、--hook 或 --trusted-extension 同时使用"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Error: ",
 "zh": "错误："
 },
@@ -17197,20 +16777,12 @@
 "zh": "' 的已知 OAuth 回调端口。请直接在 broker 主机上使用 device-code 流程。"
 },
 {
-"en": "(api key)",
-"zh": "（api key）"
-},
-{
 "en": "(no identity)",
 "zh": "（无身份）"
 },
 {
 "en": ".\n",
 "zh": " 中没有可导入的凭据。\n"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Auth broker returned no snapshot",
@@ -17343,10 +16915,6 @@
 "zh": "\n收到 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (chmod 0600)\n",
 "zh": "（chmod 0600）\n"
 },
@@ -17415,24 +16983,12 @@
 "zh": " 上游 broker："
 },
 {
-"en": "(api key)",
-"zh": "（api key）"
-},
-{
 "en": "(no identity on credential)",
 "zh": "（凭据上无身份）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ", shutting down...\n",
 "zh": "，正在关闭...\n"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Auth broker returned no initial snapshot",
@@ -17593,14 +17149,6 @@
 "zh": "\"）的 token："
 },
 {
-"en": "(",
-"zh": "（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
 "en": ": provider \"",
 "zh": "：服务商 \""
 },
@@ -17670,10 +17218,6 @@
 }
 ],
 "packages/coding-agent/src/cli/bench-runtime.ts": [
-{
-"en": ":\n",
-"zh": "：\n"
-},
 {
 "en": "Could not resolve ",
 "zh": "无法解析 "
@@ -18329,14 +17873,6 @@
 ],
 "packages/coding-agent/src/cli/file-processor.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Error: Could not read file ",
 "zh": "错误：无法读取文件 "
 },
@@ -18411,16 +17947,8 @@
 "zh": " · 最强优先"
 },
 {
-"en": " · τ ",
-"zh": "）· τ "
-},
-{
 "en": "\" in ",
 "zh": "\"（在 "
-},
-{
-"en": ") · ",
-"zh": "）· "
 },
 {
 "en": ": all ",
@@ -18463,10 +17991,6 @@
 {
 "en": "--goal requires a non-empty objective.",
 "zh": "--goal 需要一个非空的目标。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Expected a positive USD amount, e.g. 0.50.",
@@ -19487,10 +19011,6 @@
 "zh": "，共 "
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": ": failed to restore reused blob: ",
 "zh": "：恢复复用 blob 失败："
 },
@@ -19717,10 +19237,6 @@
 "zh": "，上限："
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Arguments:",
 "zh": "参数："
 },
@@ -19797,10 +19313,6 @@
 {
 "en": "(all entries)",
 "zh": "（全部条目）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "; ",
@@ -19905,10 +19417,6 @@
 "zh": "# 搜索与工具"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Built-in Tools (names accepted by --tools):",
 "zh": "内置工具（--tools 接受的名字）："
 },
@@ -19926,10 +19434,6 @@
 }
 ],
 "packages/coding-agent/src/cli/images-cli.ts": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": " active (",
 "zh": " 个活跃（"
@@ -19997,18 +19501,6 @@
 {
 "en": " selected, ",
 "zh": "，删除 "
-},
-{
-"en": ", ",
-"zh": "，"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "; corroborated=",
@@ -20213,14 +19705,6 @@
 "zh": "\" 的模型"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Failed to load extension: ",
 "zh": "扩展加载失败："
 },
@@ -20259,10 +19743,6 @@
 "zh": "\"（来自 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "); expected http(s)",
 "zh": "）；应为 http(s)"
 },
@@ -20277,20 +19757,12 @@
 {
 "en": "Unsupported npm registry protocol \"",
 "zh": "不支持的 npm registry 协议 \""
-},
-{
-"en": "} (",
-"zh": "}（"
 }
 ],
 "packages/coding-agent/src/cli/oauth-terminal.ts": [
 {
 "en": "\nOpen this URL in your browser:\n",
 "zh": "\n请在浏览器中打开此 URL：\n"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Enter number (1-",
@@ -20369,10 +19841,6 @@
 {
 "en": "  No settings defined",
 "zh": "  未定义设置"
-},
-{
-"en": " (",
-"zh": "，"
 },
 {
 "en": " - Plugin lifecycle management\n\n",
@@ -20489,10 +19957,6 @@
 {
 "en": "(not set)",
 "zh": "（未设置）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ") to ",
@@ -20711,10 +20175,6 @@
 "zh": "\"。拒绝创建 "
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Supported shells: bash, zsh, fish, PowerShell.",
 "zh": "。支持的 shell：bash、zsh、fish、PowerShell。"
 },
@@ -20803,10 +20263,6 @@
 {
 "en": " writes)",
 "zh": " 次写入）"
-},
-{
-"en": ", ",
-"zh": "，"
 },
 {
 "en": "No models available in the bundled catalog",
@@ -21071,10 +20527,6 @@
 "zh": "  最后使用 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (versions are immutable; bump with `omp skill version patch`)",
 "zh": "（版本不可变；用 `omp skill version patch` 升级）"
 },
@@ -21105,22 +20557,6 @@
 {
 "en": " unpacked, ",
 "zh": " 已解包，"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ")\n",
-"zh": "）\n"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "GitHub Actions OIDC token request failed (",
@@ -21307,10 +20743,6 @@
 "zh": "\" 加入 "
 },
 {
-"en": "):\n",
-"zh": "）：\n"
-},
-{
 "en": "Add one with: omp ssh add <name> --host <address>\n",
 "zh": "添加方式：omp ssh add <name> --host <address>\n"
 },
@@ -21369,24 +20801,12 @@
 {
 "en": "Valid actions: add, remove, list\n",
 "zh": "有效操作：add、remove、list\n"
-},
-{
-"en": "port:",
-"zh": "port："
 }
 ],
 "packages/coding-agent/src/cli/startup-cwd.ts": [
 {
 "en": " On macOS, grant omp Files & Folders or Full Disk Access permission for the target directory.",
 "zh": " 在 macOS 上，请授予 omp 对目标目录的「文件与文件夹」或「完全磁盘访问」权限。"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Cannot change working directory to ",
@@ -21445,16 +20865,8 @@
 "zh": " 到 "
 },
 {
-"en": ", ",
-"zh": "、"
-},
-{
 "en": ", all",
 "zh": "、all"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Expected one of: ",
@@ -21497,10 +20909,6 @@
 {
 "en": "  skipped: binary=",
 "zh": "  已跳过：二进制="
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " (evaluated ",
@@ -21565,10 +20973,6 @@
 {
 "en": "' (not in the source-file extension set); pass --source tool --tool edit to evaluate tool-scoped rules",
 "zh": "' 推断 --source 为 text（不在源码扩展名集合内）；要评估 tool 作用域规则请传 --source tool --tool edit"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "/",
@@ -21687,10 +21091,6 @@
 {
 "en": "\nWarning: ",
 "zh": "\n警告："
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " (downgrade from ",
@@ -21835,10 +21235,6 @@
 {
 "en": "); installing the standalone binary at ",
 "zh": "）；将在 "
-},
-{
-"en": ")…",
-"zh": "）…"
 },
 {
 "en": ", expected ",
@@ -22231,10 +21627,6 @@
 "zh": " — 无用量数据"
 },
 {
-"en": "\"",
-"zh": "\"）"
-},
-{
 "en": "\".\n",
 "zh": "\" 的缓存用量报告失效。\n"
 },
@@ -22253,14 +21645,6 @@
 {
 "en": "(retry in ",
 "zh": "（重试于 "
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Run `omp` and use /login to add accounts.\n",
@@ -22551,10 +21935,6 @@
 "zh": "' 已存在"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "HEAD is now at ",
 "zh": "HEAD 现在位于 "
 },
@@ -22681,10 +22061,6 @@
 "zh": "（只读）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "), reconnecting…",
 "zh": "），正在重连…"
 },
@@ -22785,10 +22161,6 @@
 {
 "en": ", guest sent v",
 "zh": "，访客发送 v"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": advisor transcripts are read-only",
@@ -22945,10 +22317,6 @@
 "zh": " 以重同步并检查待处理命令是否已执行，然后再重试"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "; rejoin to resync",
 "zh": "；请重新加入以重同步"
 },
@@ -23029,10 +22397,6 @@
 {
 "en": " omitted for collab session: too large to replicate]",
 "zh": "：过大无法复制]"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": "Host entry omitted: too large to replicate (",
@@ -23421,14 +22785,6 @@
 {
 "en": "# Write every stored credential to a file (keep it secret)\n  omp auth export > credentials.json",
 "zh": "# 把每一项已存储的凭据写入文件（请妥善保密）\n  omp auth export > credentials.json"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ".\n",
-"zh": "）。\n"
 },
 {
 "en": ": API key credential has no key.",
@@ -24021,10 +23377,6 @@
 {
 "en": " error",
 "zh": " 个错误"
-},
-{
-"en": ":\n",
-"zh": "：\n"
 },
 {
 "en": "Agent directory to maintain",
@@ -24891,10 +24243,6 @@
 "zh": "\" 合成。运行 `omp setup speech` 安装它。\n"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Local TTS model key",
 "zh": "本地 TTS 模型键"
 },
@@ -25465,16 +24813,8 @@
 "zh": "# 列出 Anthropic OAuth 账号\n  omp token anthropic --list"
 },
 {
-"en": ").\n",
-"zh": "）。\n"
-},
-{
 "en": "--account/--list select among OAuth accounts; this provider has none stored.\n",
 "zh": "--account/--list 用于在 OAuth 账户中选择；此 provider 未存储任何账户。\n"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Configured providers: ",
@@ -25897,10 +25237,6 @@
 "zh": " 个文件暂存。没有更改丢失。"
 },
 {
-"en": ":\n",
-"zh": "：\n"
-},
-{
 "en": "Agent error: ",
 "zh": "Agent 错误："
 },
@@ -25998,10 +25334,6 @@
 }
 ],
 "packages/coding-agent/src/commit/agentic/tools/analyze-file.ts": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": " lines): ",
 "zh": " 行）："
@@ -26136,10 +25468,6 @@
 }
 ],
 "packages/coding-agent/src/commit/agentic/tools/split-commit.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": ": ",
 "zh": " 中重复列出："
@@ -26351,10 +25679,6 @@
 ],
 "packages/coding-agent/src/commit/conventional/map-reduce.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " files)…",
 "zh": " 个文件）…"
 },
@@ -26369,10 +25693,6 @@
 {
 "en": "(Large commit with ",
 "zh": "（大提交，共 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Binary file changed.",
@@ -26529,10 +25849,6 @@
 {
 "en": "(none - unclear component)",
 "zh": "（无——组件不明确）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "high confidence",
@@ -26789,10 +26105,6 @@
 "zh": " 步断裂（"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "attribution chain broken at step ",
 "zh": "归因链在第 "
 },
@@ -26829,10 +26141,6 @@
 {
 "en": "  … ",
 "zh": "  … 另有 "
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " (still running: ",
@@ -26927,32 +26235,8 @@
 "zh": "（尚无提交）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
 "en": ", running",
 "zh": "，运行中"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": "/.",
-"zh": "/。"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "; left out: ",
@@ -27117,10 +26401,6 @@
 "zh": " 处新增"
 },
 {
-"en": "(+), ",
-"zh": "(+)，"
-},
-{
 "en": "No JSON payload found in response",
 "zh": "响应中找不到 JSON 负载"
 }
@@ -27177,18 +26457,6 @@
 {
 "en": "% smaller)",
 "zh": "%）"
-},
-{
-"en": "%)",
-"zh": "%）"
-},
-{
-"en": ", ",
-"zh": "，"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Approved ",
@@ -27329,10 +26597,6 @@
 "zh": "\" 的 API key"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ": expected a list of OAuth identity keys such as \"email:you@example.com|org:<org-id>\".",
 "zh": "：应为 OAuth 身份键列表，如 \"email:you@example.com|org:<org-id>\"。"
 },
@@ -27371,10 +26635,6 @@
 "zh": " 到词元数或百分比的映射，实际为 "
 },
 {
-"en": "\": ",
-"zh": "\"："
-},
-{
 "en": "\": percentage must be in (0, 100]",
 "zh": "\"：百分比必须在 (0, 100] 内"
 },
@@ -27385,10 +26645,6 @@
 {
 "en": ", got ",
 "zh": "，实际为 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ": expected ",
@@ -27473,10 +26729,6 @@
 {
 "en": ", got ",
 "zh": " 之间的整数，实际为 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Max frames per second must be a whole number from ",
@@ -27825,10 +27077,6 @@
 "zh": " 中仍定义了同名预设，其优先级更高"
 },
 {
-"en": "\" (",
-"zh": "\"（"
-},
-{
 "en": "\" is malformed: ",
 "zh": "\" 格式错误："
 },
@@ -27847,14 +27095,6 @@
 {
 "en": "\": use a letter, then letters, digits, - or _",
 "zh": "\"：以字母开头，其后用字母、数字、- 或 _"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Invalid preset name \"",
@@ -27971,10 +27211,6 @@
 ],
 "packages/coding-agent/src/config/model-resolver.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " Did you mean ",
 "zh": " 你是指 "
 },
@@ -28007,20 +27243,12 @@
 "zh": "\" 未找到。运行 \"omp models\" 查看可用模型。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "\". Run \"omp models\" to see available providers/models.",
 "zh": "\"。运行 \"omp models\" 查看可用服务商/模型。"
 },
 {
 "en": "\". Using default instead.",
 "zh": "\" 无效。改用默认值。"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": "?",
@@ -28203,16 +27431,8 @@
 "zh": "）——已忽略"
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": ", model ",
 "zh": "，模型 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ": \"api\" is required when discovery is enabled at provider level.",
@@ -28277,10 +27497,6 @@
 "zh": " 之一，实际为 "
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Motion mode must be one of ",
 "zh": "Motion 模式必须为 "
 }
@@ -28297,10 +27513,6 @@
 {
 "en": "\" is registered twice",
 "zh": "\" 被注册了两次"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ". Use true/false, yes/no, on/off, or 1/0",
@@ -28352,10 +27564,6 @@
 }
 ],
 "packages/coding-agent/src/config/service-tier.ts": [
-{
-"en": ".",
-"zh": "。"
-},
 {
 "en": ". Expected one of: ",
 "zh": "。应为以下之一："
@@ -28521,10 +27729,6 @@
 "zh": " 设置期间覆盖此设置。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Unknown setting: ",
 "zh": "未知设置："
 }
@@ -28557,10 +27761,6 @@
 {
 "en": " is not one for ",
 "zh": " 不是目录（"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ": ",
@@ -28671,10 +27871,6 @@
 {
 "en": ", got ",
 "zh": " 的整数毫秒，实际为 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Spinner interval must be ",
@@ -29497,14 +28693,6 @@
 "zh": " 写入在 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Adapter process exited before TCP port ",
 "zh": "适配器进程在 TCP 端口 "
 },
@@ -30191,10 +29379,6 @@
 "zh": "\" 的值必须是字符串"
 },
 {
-"en": "\": ",
-"zh": "\"："
-},
-{
 "en": "\"allowed-tools\" must be a string",
 "zh": "\"allowed-tools\" 必须是字符串"
 },
@@ -30291,10 +29475,6 @@
 "zh": "\"url\" 必须是非空字符串"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Skipping MCP server \"",
 "zh": "跳过 MCP 服务器 \""
 },
@@ -30388,10 +29568,6 @@
 }
 ],
 "packages/coding-agent/src/discovery/agent-plugins.ts": [
-{
-"en": "\": ",
-"zh": "\"："
-},
 {
 "en": "\": SKILL.md resolves outside the plugin root",
 "zh": "\"：SKILL.md 解析到了插件根目录之外"
@@ -30835,14 +30011,6 @@
 ],
 "packages/coding-agent/src/discovery/skillshare.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Failed to read skill file: ",
 "zh": "读取 skill 文件失败："
 },
@@ -30949,10 +30117,6 @@
 {
 "en": " bytes, received ",
 "zh": " 字节，收到 "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ": SHA-256 mismatch (",
@@ -31129,10 +30293,6 @@
 {
 "en": " matches:\n",
 "zh": " 个匹配：\n"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": "). Current lines near that location:\n",
@@ -31639,10 +30799,6 @@
 ],
 "packages/coding-agent/src/eval/js/error-text.ts": [
 {
-"en": "    (",
-"zh": "    （"
-},
-{
 "en": " hidden",
 "zh": "已隐藏"
 },
@@ -31659,10 +30815,6 @@
 {
 "en": " seconds",
 "zh": " 秒后超时"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": "Any existing retained JS worker was not restarted; earlier variables, if any, remain available.",
@@ -31697,14 +30849,6 @@
 {
 "en": " has not been provisioned and eval.autoProvision is disabled. ",
 "zh": " 尚未供给且 eval.autoProvision 已禁用。"
-},
-{
-"en": "). ",
-"zh": "）。"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": ". Current declared dependencies: ",
@@ -32711,10 +31855,6 @@
 "zh": "\n**正文：** "
 },
 {
-"en": "\n**URL:** ",
-"zh": "\n**URL：** "
-},
-{
 "en": "EXA_API_KEY required for Websets tools",
 "zh": "Websets 工具需要 EXA_API_KEY"
 },
@@ -33171,16 +32311,8 @@
 "zh": " 处）不在 diff 中。"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": ", found ",
 "zh": "，实际 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": line ",
@@ -33220,10 +32352,6 @@
 }
 ],
 "packages/coding-agent/src/extensibility/custom-commands/bundled/annotate/direct-source.ts": [
-{
-"en": "\": ",
-"zh": "\"："
-},
 {
 "en": "\": it is not a regular file.",
 "zh": "\"：它不是普通文件。"
@@ -33499,10 +32627,6 @@
 {
 "en": " matching \"",
 "zh": " 匹配 \""
-},
-{
-"en": "\"",
-"zh": "\"）"
 },
 {
 "en": "\" in ",
@@ -33851,10 +32975,6 @@
 {
 "en": "\" must implement row() and sideWidth() (see the ComposerShape contract in docs/extensions.md)",
 "zh": "\" 必须实现 row() 和 sideWidth()（见 docs/extensions.md 中的 ComposerShape 契约）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Cannot replace built-in composer shape \"",
@@ -34385,10 +33505,6 @@
 "zh": "\"，omp 已不再提供：其组件 API 已"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Failed to parse extension source for dependency rewriting: ",
 "zh": "解析扩展源码以重写依赖失败："
 },
@@ -34451,10 +33567,6 @@
 {
 "en": " - No omp/pi manifest (not an omp plugin)",
 "zh": " —— 无 omp/pi manifest（不是 omp 插件）"
-},
-{
-"en": " --force`)",
-"zh": " --force`）"
 },
 {
 "en": " but could not determine package name from plugins/package.json",
@@ -34645,28 +33757,12 @@
 "zh": "\" 缺失或无效："
 },
 {
-"en": "\")",
-"zh": "\"）"
-},
-{
 "en": "' (local) or 'owner/repo' (GitHub)?",
 "zh": "'（本地）还是 'owner/repo'（GitHub）？"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". ",
 "zh": " 处未找到 marketplace catalog。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": HTTP ",
@@ -34811,10 +33907,6 @@
 "zh": "\" 是经 URL 添加的。"
 },
 {
-"en": "\". ",
-"zh": "\"。"
-},
-{
 "en": "\". Expected \"name@marketplace\".",
 "zh": "\"。应为 \"name@marketplace\"。"
 },
@@ -34913,10 +34005,6 @@
 {
 "en": "\" resolves outside marketplace root (\"",
 "zh": "\" 解析到了插件市场根目录之外（\""
-},
-{
-"en": "\")",
-"zh": "\"）"
 },
 {
 "en": "\": marketplaceClonePath is required",
@@ -35277,10 +34365,6 @@
 {
 "en": " seconds",
 "zh": " 秒"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Goal achieved. Report final budget usage to the user: ",
@@ -35737,10 +34821,6 @@
 "zh": "\" 无凭据。请运行 `omp` 并使用 /login，或设置 provider API key。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "provider returned no text (stop reason: ",
 "zh": "provider 未返回文本（stop 原因："
 },
@@ -35750,10 +34830,6 @@
 }
 ],
 "packages/coding-agent/src/internal-urls/agent-protocol.ts": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": " (effort: ",
 "zh": "（effort："
@@ -35801,10 +34877,6 @@
 {
 "en": "\". Use a permitted task agent kind, optionally with :effort.",
 "zh": "\"。请使用允许的任务智能体类型，可带 :effort。"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "); read agent://",
@@ -35933,10 +35005,6 @@
 "zh": "。请使用列出的附件 URI，或在无可用时先附加图片。"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Could not resolve image attachment '",
 "zh": "无法解析图片附件 '"
 }
@@ -35961,10 +35029,6 @@
 {
 "en": " requires a calling session.",
 "zh": " 需要调用方会话。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Changing settings requires user approval, but this session has no interactive UI. Ask the user to change the setting themselves.",
@@ -36089,20 +35153,12 @@
 "zh": " 解析到缺失的分片（解析器 bug）。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ". Use ",
 "zh": " 项。用 "
 },
 {
 "en": "/diff to list available indices.",
 "zh": "/diff 列出可用索引。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ":// URL: empty or unsafe path segment",
@@ -36143,10 +35199,6 @@
 "zh": "' 没有文档主题。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Available: ",
 "zh": "'。可用："
 },
@@ -36179,10 +35231,6 @@
 {
 "en": "# Current branch — full history",
 "zh": "# 当前分支——完整历史"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", or kind:level pairs like user:full,call:brief; got \"",
@@ -36323,10 +35371,6 @@
 "zh": "（无标题）"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": ".",
 "zh": " 之一。"
 },
@@ -36345,10 +35389,6 @@
 {
 "en": ":// list state '",
 "zh": ":// 列表状态 '"
-},
-{
-"en": "://, ",
-"zh": "://、"
 },
 {
 "en": "://<host>/<owner>/<repo> or ",
@@ -36581,14 +35621,6 @@
 "zh": " 已作为任务 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". List them with proc://",
 "zh": "。用 proc://"
 },
@@ -36691,10 +35723,6 @@
 "zh": "。用 `read "
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "://\nSupported: ",
 "zh": "://\n支持："
 },
@@ -36785,10 +35813,6 @@
 {
 "en": "## Validation summary",
 "zh": "## 验证摘要"
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "No expanded evidence recorded.",
@@ -37017,10 +36041,6 @@
 "zh": " 个对等方。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ": failed — ",
 "zh": "：失败——"
 },
@@ -37201,10 +36221,6 @@
 "zh": "\"；没有规则有 (?P<"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ".digits: expected an integer 0–4",
 "zh": ".digits：应为 0–4 的整数"
 },
@@ -37251,10 +36267,6 @@
 {
 "en": ".total: expected a positive number",
 "zh": ".total：应为正数"
-},
-{
-"en": ": \"",
-"zh": "：\""
 },
 {
 "en": ": agg \"",
@@ -37333,10 +36345,6 @@
 "zh": ">…) 组或 count \""
 },
 {
-"en": "] (",
-"zh": "]（"
-},
-{
 "en": "]: matches `",
 "zh": "]：匹配 `"
 },
@@ -37397,10 +36405,6 @@
 {
 "en": " timed out recently",
 "zh": " 近期超时"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ": the judge role has no native backend",
@@ -37667,14 +36671,6 @@
 "zh": " sideband 返回了意外的二进制帧。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Codex live signaling failed (",
 "zh": "Codex 实时信令失败（"
 },
@@ -37743,14 +36739,6 @@
 {
 "en": " timed out after ",
 "zh": " 在 "
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Failed to initialize LSP server ",
@@ -38121,18 +37109,6 @@
 "zh": "\" 的代码操作。可用操作："
 },
 {
-"en": "\":\n",
-"zh": "\"：\n"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "):\n",
-"zh": "）：\n"
-},
-{
 "en": ", so semantic references would not be updated. No files were moved.",
 "zh": " 上 workspace/willRenameFiles 失败，语义引用将不会更新。没有文件被移动。"
 },
@@ -38489,10 +37465,6 @@
 "zh": "，不是常规文件或目录。"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "CREATE: ",
 "zh": "创建："
 },
@@ -38633,10 +37605,6 @@
 "zh": "  日志："
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " Session",
 "zh": " 会话"
 },
@@ -38705,10 +37673,6 @@
 "zh": "\"。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "). Move (re-root) it into the current directory? [Y/n] ",
 "zh": "）。是否将其移动（re-root）到当前目录？[Y/n] "
 },
@@ -38727,10 +37691,6 @@
 {
 "en": "--api-key requires exactly one enabled provider in the launch scope",
 "zh": "--api-key 要求启动范围内恰好启用一个服务商"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Started a new session without the saved history.",
@@ -39035,10 +37995,6 @@
 "zh": " 服务器需要 \"url\" 字段"
 },
 {
-"en": "\": ",
-"zh": "\"："
-},
-{
 "en": "\": both \"command\" and \"url\" are set - server should be either stdio (command) OR http/sse (url), not both",
 "zh": "\"：\"command\" 与 \"url\" 都设置了——服务器应为 stdio（command）或 http/sse（url）之一，不能兼有"
 },
@@ -39064,10 +38020,6 @@
 }
 ],
 "packages/coding-agent/src/mcp/errors.ts": [
-{
-"en": ": ",
-"zh": "："
-},
 {
 "en": "Address the server-reported MCP error before retrying.",
 "zh": "先处理服务器报告的 MCP 错误再重试。"
@@ -39277,10 +38229,6 @@
 ],
 "packages/coding-agent/src/mcp/host/http-upstream.ts": [
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "HTTP SSE listener resume failed",
 "zh": "HTTP SSE 监听器恢复失败"
 },
@@ -39396,10 +38344,6 @@
 }
 ],
 "packages/coding-agent/src/mcp/host/sse-upstream.ts": [
-{
-"en": ": ",
-"zh": "："
-},
 {
 "en": "Legacy SSE endpoint event not received",
 "zh": "未收到旧式 SSE 端点事件"
@@ -39915,16 +38859,8 @@
 "zh": " 连接失败："
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Failed: ",
 "zh": "。失败："
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Connected to MCP ",
@@ -39989,14 +38925,6 @@
 {
 "en": " _(context: ",
 "zh": " _（上下文："
-},
-{
-"en": ")_",
-"zh": "）_"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Empty lesson; nothing stored.",
@@ -40463,10 +39391,6 @@
 "zh": " 不在本会话的作用域内。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Mnemopi banks live on the parent session's thread; use the parent state.",
 "zh": "Mnemopi bank 挂在父会话的线程上；请用父级状态。"
 },
@@ -40551,10 +39475,6 @@
 {
 "en": ", not ",
 "zh": " 加载，而非 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Its tools are unavailable ",
@@ -41461,20 +40381,12 @@
 "zh": "\"${}\" 不存在。是否创建？"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "\": parent directory does not exist",
 "zh": "\"：父目录不存在"
 },
 {
 "en": "(/usage reset to spend)",
 "zh": "（/usage 重置为花费）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "); this session continues here.",
@@ -41489,16 +40401,8 @@
 "zh": "-- 无限制"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". See logs for details.",
 "zh": " 打开 fork。详情见日志。"
-},
-{
-"en": ":",
-"zh": "："
 },
 {
 "en": ": ",
@@ -41721,10 +40625,6 @@
 "zh": "正在 ${} 上创建工作树…"
 },
 {
-"en": "Credits:",
-"zh": "Credits："
-},
-{
 "en": "Custom share failed: ${}",
 "zh": "自定义分享失败：${}"
 },
@@ -41879,10 +40779,6 @@
 {
 "en": "Hindsight backend is not active for this session.",
 "zh": "Hindsight 后端在此会话未激活。"
-},
-{
-"en": "ID:",
-"zh": "ID："
 },
 {
 "en": "In-memory",
@@ -42597,10 +41493,6 @@
 {
 "en": "${} usage limit reached${}",
 "zh": "${} 已达到用量上限${}"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ". Progress may be stale until todo succeeds.",
@@ -43533,10 +42425,6 @@
 "zh": "\" 的重新授权"
 },
 {
-"en": "\" (",
-"zh": "\"（"
-},
-{
 "en": "\" already finished",
 "zh": "\" 的 MCP 测试已结束"
 },
@@ -43623,10 +42511,6 @@
 {
 "en": "(mcp.notifications setting)",
 "zh": "（mcp.notifications 设置）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "+ Added server \"",
@@ -44325,16 +43209,8 @@
 "zh": "- ... 另 "
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Use a narrow scope such as ",
 "zh": "。用如 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "; the question was never asked.",
@@ -44455,10 +43331,6 @@
 ],
 "packages/coding-agent/src/modes/controllers/selector-controller.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " Current auth comes from ",
 "zh": " 当前 auth 来自 "
 },
@@ -44575,10 +43447,6 @@
 "zh": "）花掉 1 个已存 reset…"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Current auth comes from ",
 "zh": " 没有已存 OAuth 账户。当前 auth 来自 "
 },
@@ -44593,10 +43461,6 @@
 {
 "en": ". Use /login to add one.",
 "zh": " 没有已存 OAuth 账户。用 /login 添加。"
-},
-{
-"en": ":",
-"zh": "："
 },
 {
 "en": ": ",
@@ -45387,32 +44251,12 @@
 "zh": " 个任务。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
-"en": "\".\n",
-"zh": "\"。\n"
-},
-{
 "en": "\". Use /todo to list current tasks.",
 "zh": "\"。用 /todo 列出当前任务。"
 },
 {
 "en": "# Todos\n- [ ] (replace this with your tasks)\n",
 "zh": "# 待办\n- [ ] （在此替换为你的任务）\n"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ":\n  ",
-"zh": "：\n  "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Appended to ",
@@ -45687,20 +44531,8 @@
 "zh": "（hook 命令）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "), and restoring the previous workspace failed: ",
 "zh": "），且恢复之前的工作区也失败："
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". It will retry lazily on write.",
@@ -45713,10 +44545,6 @@
 {
 "en": "/btw branch cancelled",
 "zh": "/btw 分支已取消"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": its post-checkout hook is still running.",
@@ -46899,10 +45727,6 @@
 "zh": " 在 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ". Loop mode disabled.",
 "zh": "。循环模式已禁用。"
 },
@@ -46963,10 +45787,6 @@
 {
 "en": "${} needs a shell command. Quote it when it contains spaces: /loop ${} 'bun test'.",
 "zh": "${} 需要一个 shell 命令。含空格时请加引号：/loop ${} 'bun test'。"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": "Loop count must be a positive integer.",
@@ -47085,10 +45905,6 @@
 {
 "en": ", which ",
 "zh": "（由 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". The session transcript is not durable; unsaved entries are lost.",
@@ -51119,10 +49935,6 @@
 ],
 "packages/coding-agent/src/modes/view-model/overlays/tree-entry-labels.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "[service tier: ",
 "zh": "[服务档："
 },
@@ -51355,10 +50167,6 @@
 ],
 "packages/coding-agent/src/ovnfs/daemon.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " speaks admin protocol ",
 "zh": " 使用 admin 协议 "
 },
@@ -51451,10 +50259,6 @@
 ],
 "packages/coding-agent/src/predict/client.ts": [
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "text-predict unavailable",
 "zh": "text-predict 不可用"
 },
@@ -51489,14 +50293,6 @@
 {
 "en": " train / ",
 "zh": " 训练 / "
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Abort",
@@ -51667,10 +50463,6 @@
 {
 "en": "(no rounds gated yet)",
 "zh": "（尚无被门控的轮次）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "). A stale approval means its files or plan changed after the user approved them; re-run approve() for each stage.",
@@ -52387,14 +51179,6 @@
 ],
 "packages/coding-agent/src/security/coordinator.ts": [
 {
-"en": ".",
-"zh": "。"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Error: ",
 "zh": "错误："
 },
@@ -52839,10 +51623,6 @@
 "zh": "\" 当前未激活。"
 },
 {
-"en": "\": ",
-"zh": "\"："
-},
-{
 "en": "${}\n\n[Output truncated. Showing first ${} characters.]",
 "zh": "${}\n\n[输出已截断。显示前 ${} 个字符。]"
 },
@@ -52883,20 +51663,12 @@
 "zh": "%。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "); will retry later.",
 "zh": "）；稍后重试。"
 },
 {
 "en": "-byte limit.",
 "zh": " 字节限制。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ".\n\n",
@@ -52913,10 +51685,6 @@
 {
 "en": "5h session-only reset",
 "zh": "仅会话的 5h 重置"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": a saved reset expires in ",
@@ -54093,10 +52861,6 @@
 "zh": "（或取消设置 OMP_AUTH_BROKER_URL / OMP_AUTH_BROKER_TOKEN）。"
 },
 {
-"en": "). ",
-"zh": "）。"
-},
-{
 "en": "Account policy change not applied; keeping the previous policy",
 "zh": "未应用账户策略变更；保留原有策略"
 },
@@ -54245,10 +53009,6 @@
 "zh": "%，预期节省 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ", ",
 "zh": "，续行概率 "
 },
@@ -54371,10 +53131,6 @@
 {
 "en": " session with ClaudeSessionStore",
 "zh": " 会话"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Cannot load ",
@@ -54512,10 +53268,6 @@
 }
 ],
 "packages/coding-agent/src/session/context-settings.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "1 hour",
 "zh": "1 小时"
@@ -55447,10 +54199,6 @@
 ],
 "packages/coding-agent/src/session/history-storage.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "HistoryStorage FTS query failed",
 "zh": "HistoryStorage FTS 查询失败"
 },
@@ -55581,10 +54329,6 @@
 "zh": "（无输出）"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Images attached to ",
 "zh": "图片已附加到 "
 },
@@ -55657,10 +54401,6 @@
 {
 "en": "-token base",
 "zh": " 词元基准"
-},
-{
-"en": "; >",
-"zh": "；>"
 },
 {
 "en": "Must be below the ",
@@ -55835,20 +54575,12 @@
 "zh": " 就绪——待办列表出现后将在首次 edit/write 时切换。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": ", waiting for the first edit/write.",
 "zh": " 布防，等待首次 edit/write。"
 },
 {
 "en": ".",
 "zh": " 实施。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "; escalate would plan on ",
@@ -56065,10 +54797,6 @@
 "zh": " 数据无法解码（"
 },
 {
-"en": ")]",
-"zh": "）]"
-},
-{
 "en": "[image omitted: provider image limit]",
 "zh": "[图片已省略：provider 图片上限]"
 },
@@ -56113,10 +54841,6 @@
 {
 "en": " more account",
 "zh": " 个账号"
-},
-{
-"en": ")",
-"zh": "）"
 }
 ],
 "packages/coding-agent/src/session/reset-fence.ts": [
@@ -56179,10 +54903,6 @@
 {
 "en": "% reserve",
 "zh": "% 预留线"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Request failed: ",
@@ -56325,30 +55045,6 @@
 {
 "en": "\": no model matched \"",
 "zh": "\"：没有模型匹配 \""
-},
-{
-"en": "%)",
-"zh": "%）"
-},
-{
-"en": "). ",
-"zh": "）。"
-},
-{
-"en": "):",
-"zh": "）："
-},
-{
-"en": ", $",
-"zh": "，$"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": ": ",
@@ -56521,10 +55217,6 @@
 ],
 "packages/coding-agent/src/session/session-dump-format.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (captured ",
 "zh": "（捕获于 "
 },
@@ -56571,14 +55263,6 @@
 {
 "en": "(not selected)",
 "zh": "（未选择）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "):",
-"zh": "）："
 },
 {
 "en": ", request in flight",
@@ -56971,20 +55655,12 @@
 "zh": "${}；尝试下一个首选的压缩方法。"
 },
 {
-"en": "%)",
-"zh": "%）"
-},
-{
 "en": "%); trying the next preferred compaction method.",
 "zh": "%）；尝试下一个首选压缩方法。"
 },
 {
 "en": "'s provider strips image input",
 "zh": " 的服务商会剥离图片输入"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "); trying the next preferred method",
@@ -57549,10 +56225,6 @@
 ],
 "packages/coding-agent/src/session/session-manager.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " not found",
 "zh": " 未找到"
 },
@@ -57911,20 +56583,8 @@
 "zh": " 不是本用户拥有的私有目录"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
 "en": ", found ",
 "zh": "，实际 "
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": ": ",
@@ -58043,10 +56703,6 @@
 "zh": "\" 与现有工具冲突"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Failed to emit ACP approval event",
 "zh": "发出 ACP 审批事件失败"
 },
@@ -58143,10 +56799,6 @@
 {
 "en": " reads version ",
 "zh": " 可读版本 "
-},
-{
-"en": "\".",
-"zh": "\"。"
 },
 {
 "en": "${} is not a file: ${}",
@@ -58455,14 +57107,6 @@
 {
 "en": "${} unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
 "zh": "${} 未设置时在消耗前询问，且绝不会在没有提示的情况下消耗；yes 直接消耗不再询问；no 从不消耗。"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "1 minute",
@@ -59989,10 +58633,6 @@
 "zh": "（得到 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ". ",
 "zh": " 推断适配器。"
 },
@@ -60029,10 +58669,6 @@
 {
 "en": ").",
 "zh": " 次）。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Interrupted ",
@@ -60270,10 +58906,6 @@
 }
 ],
 "packages/coding-agent/src/session/ttsr-coordinator.ts": [
-{
-"en": ": ",
-"zh": "："
-},
 {
 "en": "TTSR interrupt on another tool call",
 "zh": "TTSR 中断了另一个工具调用"
@@ -60595,10 +59227,6 @@
 "zh": "- 合计："
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "; last consolidated: ",
 "zh": "；上次整合："
 },
@@ -60699,10 +59327,6 @@
 "zh": "，或将 "
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "cannot reach skill registry ",
 "zh": "无法连接 skill 注册表 "
 },
@@ -60771,10 +59395,6 @@
 {
 "en": "\": expected @scope/name[@version|range|tag]",
 "zh": "\"：应为 @scope/name[@version|range|tag]"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "); nothing was installed",
@@ -60857,14 +59477,6 @@
 {
 "en": "\" has invalid version \"",
 "zh": "\" 的版本 \""
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ": \"",
-"zh": "：\""
 },
 {
 "en": ": invalid JSON (",
@@ -61051,10 +59663,6 @@
 "zh": " 字段"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "-byte field",
 "zh": " 字节字段"
 },
@@ -61177,10 +59785,6 @@
 {
 "en": "${} collab link ${}${}",
 "zh": "${} collab 链接 ${}${}"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", but applying it failed: ",
@@ -61693,10 +60297,6 @@
 "zh": " 后恢复——代理已重新运行。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Force next turn to use a specific tool",
 "zh": "强制下一轮使用指定工具"
 },
@@ -61797,18 +60397,6 @@
 {
 "en": "\". Use elide, images, or thinking.",
 "zh": "\"。使用 elide、images 或 thinking。"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "; process remains at source while session is at ",
@@ -62639,10 +61227,6 @@
 "zh": "\n可用："
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (session override; default from the skillful setting).",
 "zh": "（本会话覆盖；默认来自 skillful 设置）。"
 },
@@ -62691,14 +61275,6 @@
 "zh": "当前模型不支持 ${} 模式。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
 "en": "); accepts fuzzy ids, provider/id, @role, :level",
 "zh": "）；接受模糊 id、provider/id、@role、:level"
 },
@@ -62715,10 +61291,6 @@
 "zh": "，takeover="
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Use ACP `session/setModel` for picker-driven selection or list available models with /model.",
 "zh": "。用 ACP `session/setModel` 做选择器驱动的选择，或用 /model 列出可用模型。"
 },
@@ -62729,10 +61301,6 @@
 {
 "en": "/ratchet needs the ${} tool active.",
 "zh": "/ratchet 需要 ${} 工具处于激活状态。"
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "Adjust the token budget",
@@ -63523,10 +62091,6 @@
 ],
 "packages/coding-agent/src/slash-commands/builtin-session.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " account matches \"",
 "zh": "\" 的 "
 },
@@ -63587,24 +62151,8 @@
 "zh": " 账号。"
 },
 {
-"en": "% (",
-"zh": "%（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
 "en": ", but failed to delete ",
 "zh": "，但删除 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Current auth comes from ",
@@ -64501,10 +63049,6 @@
 "zh": "%）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Auto-compact buf",
 "zh": "Auto-compact 缓冲"
 },
@@ -64681,10 +63225,6 @@
 "zh": " 个工具）。"
 },
 {
-"en": "\" (",
-"zh": "\"（"
-},
-{
 "en": "\" connected (",
 "zh": "\" 已连接（"
 },
@@ -64711,14 +63251,6 @@
 {
 "en": "\"… opening your browser (5 minute timeout).",
 "zh": "\"… 打开浏览器（5 分钟超时）。"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Use /mcp help for available subcommands.",
@@ -64989,16 +63521,8 @@
 "zh": "${}${}：重置选项已变化——未消耗任何额度；请重新打开 /usage reset。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "), so nothing was spent.",
 "zh": "），未消耗任何内容。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ": a reset is already in progress.",
@@ -65165,10 +63689,6 @@
 {
 "en": " to ",
 "zh": " 导出到 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". This consumes cloud scan allowance.",
@@ -65369,16 +63889,8 @@
 "zh": " 配置移除。"
 },
 {
-"en": "\" (",
-"zh": "\"（"
-},
-{
 "en": "\" from ",
 "zh": "\" 从 "
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": ". Use /ssh help for available subcommands.",
@@ -65503,10 +64015,6 @@
 "zh": "${}（会话在后台同步）"
 },
 {
-"en": ". ",
-"zh": "。"
-},
-{
 "en": "Dashboard already running at: ",
 "zh": "Dashboard 已在 "
 },
@@ -65581,16 +64089,8 @@
 "zh": " 个任务（来自 "
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "\". Use /todo to list current tasks.",
 "zh": "\"。用 /todo 列出当前任务。"
-},
-{
-"en": ".",
-"zh": "）。"
 },
 {
 "en": "/todo ${} controls the interactive HUD and is unavailable in this mode.",
@@ -65599,14 +64099,6 @@
 {
 "en": "/todo edit requires the TUI editor; use /todo export then /todo import for non-interactive edits.",
 "zh": "/todo edit 需要 TUI 编辑器；非交互编辑请用 /todo export 再 /todo import。"
-},
-{
-"en": ":\n  ",
-"zh": "：\n  "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Appended to ",
@@ -65783,10 +64275,6 @@
 "zh": "${}\n\n会话花费\n${}"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "- ${}: no limits reported",
 "zh": "- ${}：未报告限额"
 },
@@ -65848,10 +64336,6 @@
 }
 ],
 "packages/coding-agent/src/slash-commands/marketplace-install-parser.ts": [
-{
-"en": "\". ",
-"zh": "\"。"
-},
 {
 "en": "\". Must be \"user\" or \"project\".",
 "zh": "\"。必须是 \"user\" 或 \"project\"。"
@@ -65960,10 +64444,6 @@
 }
 ],
 "packages/coding-agent/src/spotlight/settings.ts": [
-{
-"en": ".",
-"zh": "。"
-},
 {
 "en": ": expected a number from 0 to 1, got ",
 "zh": "：应为 0 到 1 的数字，得到 "
@@ -66077,10 +64557,6 @@
 ],
 "packages/coding-agent/src/spotlight/sink.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "spotlight: session stores no spills (",
 "zh": "spotlight：会话未存储任何 spill（"
 }
@@ -66172,10 +64648,6 @@
 }
 ],
 "packages/coding-agent/src/stream/clip-upload.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "clip server URL must use http or https: ",
 "zh": "clip 服务器 URL 必须使用 http 或 https："
@@ -66291,10 +64763,6 @@
 ],
 "packages/coding-agent/src/stream/server-client.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "channel already has a live host",
 "zh": "频道已有直播主机"
 },
@@ -66337,10 +64805,6 @@
 {
 "en": " characters",
 "zh": " 字符"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", client ",
@@ -66459,14 +64923,6 @@
 {
 "en": " ready",
 "zh": " 就绪"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": ". Check your network connection.",
@@ -66789,10 +65245,6 @@
 "zh": " 启动服务商："
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "No supported ",
 "zh": "没有已配置的支持 "
 },
@@ -66813,10 +65265,6 @@
 {
 "en": " returned invalid JSON.",
 "zh": " 返回了无效 JSON。"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "did not exit successfully",
@@ -66891,10 +65339,6 @@
 "zh": " shell 输入启动要求 shellGrammar: \"posix\" 以确认目标 shell 语法。"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "A terminal launch command contains an invalid argument.",
 "zh": "终端启动命令包含无效参数。"
 },
@@ -66959,10 +65403,6 @@
 {
 "en": " returned an invalid ID.",
 "zh": " 返回了无效 ID。"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": "action ",
@@ -67035,10 +65475,6 @@
 {
 "en": ". Remove the tiny-model side runtime cache at ",
 "zh": "。请删除 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ": cannot open shared object file",
@@ -67279,16 +65715,8 @@
 "zh": "（截断至 header/session_init）。代理未被复活。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ") — agent did not yield when force-stopped",
 "zh": "）——强制停止时代理未让出"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". No answer was produced. ",
@@ -67523,10 +65951,6 @@
 {
 "en": "(no output)",
 "zh": "（无输出）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Provided names must be unique within a call (case-insensitive).",
@@ -67797,10 +66221,6 @@
 "zh": "\"：会话文件 \""
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ". A per-call worker revives only on its exact saved model.",
 "zh": "。逐次调用的 worker 只能按其保存的模型复活。"
 },
@@ -67819,10 +66239,6 @@
 "zh": "（无输出）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "failed (exit ",
 "zh": "失败（退出码 "
 },
@@ -67838,10 +66254,6 @@
 }
 ],
 "packages/coding-agent/src/task/settings.ts": [
-{
-"en": ".",
-"zh": "。"
-},
 {
 "en": "1 hour",
 "zh": "1 小时"
@@ -68441,10 +66853,6 @@
 "zh": "'。允许："
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "; maximum depth is ",
 "zh": " 派出另一个 agent；最大深度为 "
 },
@@ -68673,10 +67081,6 @@
 {
 "en": " of uncommitted content, over the ",
 "zh": " 未提交内容，超出 "
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": "Add a work tree with `git worktree add` and start the session there",
@@ -68911,10 +67315,6 @@
 {
 "en": " was released",
 "zh": " 已释放"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Cannot send ",
@@ -69331,10 +67731,6 @@
 ],
 "packages/coding-agent/src/tiny/local-inference-api.ts": [
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "Local inference cannot run model ",
 "zh": "本地推理无法运行模型 "
 },
@@ -69531,10 +67927,6 @@
 "zh": "  …（另 "
 },
 {
-"en": "  ✓ … (",
-"zh": "  ✓ …（"
-},
-{
 "en": " allowed ",
 "zh": " 个已允许 "
 },
@@ -69549,10 +67941,6 @@
 {
 "en": "\" is blocked by user policy.\n",
 "zh": "\" 被用户策略阻止。\n"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "+ entries",
@@ -69733,10 +68121,6 @@
 {
 "en": " replacements were applied in ",
 "zh": " 处）替换被应用，在 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "AST Edit",
@@ -69973,18 +68357,6 @@
 {
 "en": "(no output, exit code 0)",
 "zh": "（无输出，退出码 0）"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "/ matches arrive as follow-ups]",
@@ -70301,10 +68673,6 @@
 ],
 "packages/coding-agent/src/tools/browser.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " has no pages to adopt.",
 "zh": " 没有可收编的页面。"
 },
@@ -70331,10 +68699,6 @@
 {
 "en": " to reopen it",
 "zh": " 以重新打开"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "). Close it first, or reopen it with the app and headed it was opened with.",
@@ -70836,10 +69200,6 @@
 }
 ],
 "packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts": [
-{
-"en": ". ",
-"zh": "。"
-},
 {
 "en": "Browser selector must be a string; got ",
 "zh": "浏览器 selector 必须是字符串；得到 "
@@ -71978,10 +70338,6 @@
 }
 ],
 "packages/coding-agent/src/tools/browser/launch.ts": [
-{
-"en": ". ",
-"zh": "。"
-},
 {
 "en": "Browser sign-in cannot use Microsoft Edge and Chrome for Testing is unavailable: ",
 "zh": "浏览器登录不能用 Microsoft Edge，且 Chrome for Testing 不可用："
@@ -73265,10 +71621,6 @@
 ],
 "packages/coding-agent/src/tools/browser/selector-wait.ts": [
 {
-"en": ". ",
-"zh": "。"
-},
-{
 "en": "waitForSelector() accepts { timeout?: non-negative number (0/Infinity use the run budget), state?: \"attached\" | \"detached\" | \"visible\" | \"hidden\", visible?: boolean, hidden?: boolean }",
 "zh": "waitForSelector() 接受 { timeout?: 非负数（0/Infinity 表示用运行预算）, state?: \"attached\" | \"detached\" | \"visible\" | \"hidden\", visible?: boolean, hidden?: boolean }"
 },
@@ -73605,10 +71957,6 @@
 "zh": " 的像素增量参数是数字形式 (dx, dy) 或 ({x, y})；收到 "
 },
 {
-"en": ")?",
-"zh": ")？"
-},
-{
 "en": "element.${} is not a function",
 "zh": "element.${} 不是函数"
 },
@@ -73627,24 +71975,12 @@
 "zh": " 方法 \""
 },
 {
-"en": "\". ",
-"zh": "\"。"
-},
-{
 "en": "\". Direct helpers: ",
 "zh": "\"。直接助手："
 },
 {
 "en": "() returns an element handle; call a method on it (tab.id(5).click()) or use tab.run(fn).",
 "zh": "() 返回元素句柄；对它调用方法（tab.id(5).click()）或用 tab.run(fn)。"
-},
-{
-"en": "().",
-"zh": "()。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "; handles via tab.id(n)/tab.ref(id)/tab.frame(selector).",
@@ -73829,10 +72165,6 @@
 "zh": "ms 后标签页 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ")), passing the url and app it was opened with.",
 "zh": ")）打开，并传入原来的 url 和 app。"
 },
@@ -73847,14 +72179,6 @@
 {
 "en": ", any open dialog was dismissed, and any page still loading was stopped.",
 "zh": "，所有打开的对话框已被关闭，仍在加载的页面已停止。"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": ". If the tab is still open, open it again once that frame is gone; if Chrome refused the attach, the relay hides the tab until its URL changes, so navigate it in Chrome first",
@@ -74313,10 +72637,6 @@
 ],
 "packages/coding-agent/src/tools/browser/tab-worker.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " cannot run: this handle was invalidated after ",
 "zh": " 无法运行：此句柄在 "
 },
@@ -74387,14 +72707,6 @@
 {
 "en": "${} is not supported through the omp browser relay: Chrome's extension debugger API gives it no ${} domain. Open the page in omp's own browser (app: \"chromium\") to use it.",
 "zh": "通过 omp 浏览器 relay 不支持 ${}：Chrome 的扩展调试器 API 不提供 ${} 域。请在 omp 自有浏览器中打开该页面（app: \"chromium\"）以使用它。"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ") ",
-"zh": "）"
 },
 {
 "en": "); saved to ",
@@ -75573,20 +73885,8 @@
 "zh": "${} 发送了不是 JSON 对象的帧"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "-byte frame (limit ",
 "zh": " 字节的帧（上限 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Cannot reach the ",
@@ -76157,20 +74457,8 @@
 "zh": " 方法 \""
 },
 {
-"en": "\". ",
-"zh": "\"。"
-},
-{
 "en": "\". Desktop helpers support: ",
 "zh": "\"。desktop 助手支持："
-},
-{
-"en": "().",
-"zh": "()。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Action 'call' requires a non-empty 'chain'.",
@@ -76217,10 +74505,6 @@
 {
 "en": ": unknown option(s): ",
 "zh": "：未知选项："
-},
-{
-"en": "?",
-"zh": "？"
 }
 ],
 "packages/coding-agent/src/tools/computer/supervisor.ts": [
@@ -76497,16 +74781,8 @@
 "zh": "，它打开期间会接管用户键盘"
 },
 {
-"en": ". ",
-"zh": "。"
-},
-{
 "en": ": the user's computer.takeover setting is \"",
 "zh": "：用户的 computer.takeover 设置为 \""
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "; pass a window id or filter to pick one",
@@ -76887,10 +75163,6 @@
 "zh": "'：通配符 'conflict://*' 不接受作用域段。去掉 '/"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "- base = ",
 "zh": "- base（基线）= "
 },
@@ -77059,20 +75331,8 @@
 "zh": "'：必须是 'conflict://<N>'、'conflict://<N>/<scope>' 或 'conflict://*'。"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Currently registered: ",
 "zh": "。当前已登记："
-},
-{
-"en": ":",
-"zh": "："
 },
 {
 "en": "Bulk directive lists conflict #",
@@ -77761,16 +76021,8 @@
 "zh": "（无输出）"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "0 means the ceiling. Configured tools.maxTimeout: ${}s (effective ceiling ${}s).",
 "zh": "0 表示上限。已配置 tools.maxTimeout：${} 秒（实际上限 ${} 秒）。"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Backgrounded early to handle an incoming message; the cell keeps running.",
@@ -77935,16 +76187,8 @@
 "zh": "（空归档目录）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "), but it is too large to inline render.",
 "zh": "），但太大无法内联渲染。"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": ", HTTP ",
@@ -78233,10 +76477,6 @@
 "zh": "${} 不能为空"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Current git HEAD is unavailable. Pass `run` explicitly.",
 "zh": "当前 git HEAD 不可用。显式传 `run`。"
 },
@@ -78369,14 +76609,6 @@
 {
 "en": "' was pushed to a user-owned fork, retry with head=\"",
 "zh": "' 被推送到了用户所有的 fork，请改用 head=\" 重试"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Pass a PR number, URL, or branch name.",
@@ -78873,14 +77105,6 @@
 "zh": "## 评审评论（"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". Pass an issue number or URL.",
 "zh": "。传 issue 编号或 URL。"
 },
@@ -78997,10 +77221,6 @@
 {
 "en": "' is not a file.",
 "zh": "' 不是文件。"
-},
-{
-"en": "': ",
-"zh": "'："
 },
 {
 "en": "': expected 1-indexed start <= end.",
@@ -79957,10 +78177,6 @@
 "zh": " 个部分匹配 —— 结果不完整，请限定到更深目录而非盲目重试"
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Cannot glob ",
 "zh": "无法 glob "
 },
@@ -80107,10 +78323,6 @@
 "zh": " 个。"
 },
 {
-"en": ". ",
-"zh": "。"
-},
-{
 "en": ". Use skip=",
 "zh": " 个。用 skip="
 },
@@ -80145,10 +78357,6 @@
 {
 "en": "Line-range selector requires a single file: ${} is a directory",
 "zh": "行范围选择器需要单个文件：${} 是目录"
-},
-{
-"en": "MB)",
-"zh": "MB）"
 },
 {
 "en": "More than ",
@@ -80375,16 +78583,8 @@
 "zh": "'：它是 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ", not a regular file or directory.",
 "zh": "，不是常规文件或目录。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Cannot load '",
@@ -80559,10 +78759,6 @@
 ],
 "packages/coding-agent/src/tools/jfind/index.ts": [
 {
-"en": " (τ ",
-"zh": "，τ "
-},
-{
 "en": " files (",
 "zh": " 个文件（"
 },
@@ -80629,14 +78825,6 @@
 {
 "en": "${} lines judged, partial",
 "zh": "已判断 ${} 行，部分完成"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ") · ",
-"zh": "）· "
 },
 {
 "en": "), strongest first",
@@ -80797,10 +78985,6 @@
 "zh": "\"，但刷新会话 skill 失败："
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "\": an authored skill of that name already exists, and managed skills cannot override authored ones. Choose a different name.",
 "zh": "\"：同名作者 skill 已存在，受管 skill 不能覆盖作者 skill。换一个名字。"
 },
@@ -80811,10 +78995,6 @@
 {
 "en": "${}. Did not create managed skill \"${}\": an authored skill of that name already exists, and managed skills cannot override authored ones. Choose a different name.",
 "zh": "${}。未创建受管技能 \"${}\"：已存在同名的自建技能，受管技能无法覆盖自建技能。请换个名称。"
-},
-{
-"en": ". ",
-"zh": "。"
 },
 {
 "en": ". Did not create managed skill \"",
@@ -80929,16 +79109,8 @@
 "zh": "\"${}\" 需要同时提供 \"description\" 和 \"body\"。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "\": an authored skill of that name already exists, and managed skills cannot override authored ones. Choose a different name.",
 "zh": "\"：同名作者 skill 已存在，受管 skill 不能覆盖作者 skill。换一个名字。"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": "Cannot create managed skill \"",
@@ -80985,10 +79157,6 @@
 {
 "en": " is a read-only fact",
 "zh": " 是只读事实"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "; it cannot be edited. Read it with memory://",
@@ -81043,10 +79211,6 @@
 {
 "en": " (as of ",
 "zh": "（截至 "
-},
-{
-"en": " UTC):\n\n",
-"zh": " UTC）：\n\n"
 },
 {
 "en": " relevant ",
@@ -81133,18 +79297,6 @@
 "zh": "。"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
-},
-{
-"en": ". ",
-"zh": "。"
-},
-{
 "en": ": ",
 "zh": " 项："
 },
@@ -81193,10 +79345,6 @@
 {
 "en": "\n\nLSP Diagnostics (",
 "zh": "\n\nLSP 诊断（"
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " (partial, ",
@@ -81275,20 +79423,12 @@
 "zh": " 行"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ") elided",
 "zh": "）"
 },
 {
 "en": ") of ",
 "zh": "），共 "
-},
-{
-"en": "):\n",
-"zh": "）：\n"
 },
 {
 "en": "- to continue",
@@ -81397,10 +79537,6 @@
 "zh": "\" 使用内部 scheme \""
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": ":// URLs are not editable files",
 "zh": ":// URL 不是可编辑文件"
 },
@@ -81495,20 +79631,12 @@
 ],
 "packages/coding-agent/src/tools/read-archive.ts": [
 {
-"en": "' (",
-"zh": "'（"
-},
-{
 "en": "' not found inside archive",
 "zh": "' 在归档内未找到"
 },
 {
 "en": "(empty archive directory)",
 "zh": "（空归档目录）"
-},
-{
-"en": ")]",
-"zh": "）]"
 },
 {
 "en": "JSON selectors require a text archive member, not ${}.",
@@ -81865,10 +79993,6 @@
 "zh": "\n\n[显示第 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (frame ",
 "zh": "（第 "
 },
@@ -81965,10 +80089,6 @@
 "zh": "。]"
 },
 {
-"en": "' (",
-"zh": "'（"
-},
-{
 "en": "' not found",
 "zh": "' 未找到"
 },
@@ -81995,10 +80115,6 @@
 {
 "en": "(empty directory)",
 "zh": "（空目录）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "); file not scanned to EOF]",
@@ -82063,10 +80179,6 @@
 {
 "en": ".\n",
 "zh": " 中）无未解决的 git 合并冲突。\n"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": ":1- to read from the start, or ",
@@ -82369,10 +80481,6 @@
 ],
 "packages/coding-agent/src/tools/report-tool-issue.ts": [
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Empty report. ",
 "zh": "空报告。"
 },
@@ -82629,20 +80737,8 @@
 "zh": "此操作需要 ${}"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": ". This consumes cloud scan allowance.",
 "zh": " 启动。这会消耗云扫描配额。"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
-"en": "; ",
-"zh": "；"
 },
 {
 "en": "Cancellation requested for ",
@@ -82745,10 +80841,6 @@
 {
 "en": "' must be an array",
 "zh": "' 必须是数组"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "0 lines",
@@ -84225,10 +82317,6 @@
 "zh": " —— 进行中指针在每次完成时自动推进到最早的未解决任务，所以它可能落后于乱序完成的工作（并没有任务被取消完成）。"
 },
 {
-"en": "\" (",
-"zh": "\"（"
-},
-{
 "en": "\" already exists",
 "zh": "\" 已存在"
 },
@@ -84255,14 +82343,6 @@
 {
 "en": "${} needs a task, items or a phase",
 "zh": "${} 需要 task、items 或 phase"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "):",
-"zh": "）："
 },
 {
 "en": ": unknown status marker \"[",
@@ -84525,10 +82605,6 @@
 "zh": "${}：既未返回 MP3 也未返回 WAV"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": "). The on-device worker may be unavailable or the model download was interrupted.",
 "zh": "）。设备上 worker 可能不可用或模型下载被中断。"
 },
@@ -84605,10 +82681,6 @@
 {
 "en": " turn",
 "zh": " 个回合"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Block until a worker session finishes its turn",
@@ -84709,10 +82781,6 @@
 {
 "en": "`). The turn result will be delivered when it finishes — keep directing other sessions meanwhile. Continue this one with vibe_send `",
 "zh": "`）。回合结束时会送达结果 —— 同时可继续指挥其他会话。用 vibe_send `"
-},
-{
-"en": "`.",
-"zh": "`。"
 },
 {
 "en": "first instruction; the worker starts with no other context",
@@ -84887,10 +82955,6 @@
 "zh": " 个读取工具选择器列表，而非文件系统路径——拒绝创建它。"
 },
 {
-"en": "\" }). ",
-"zh": "\" })。"
-},
-{
 "en": "${}// URL must resolve to a file: ${}",
 "zh": "${}// URL 必须指向文件：${}"
 },
@@ -84931,24 +82995,12 @@
 "zh": "'：内容以 omp 读取截断提示结尾且覆盖少于当前源，会丢弃未看到的内容。重新读取省略的区间并写完整文件，或用 edit 做部分修改。"
 },
 {
-"en": "'.",
-"zh": "'。"
-},
-{
-"en": "': ",
-"zh": "'："
-},
-{
 "en": "': it is a ",
 "zh": "'：它是 "
 },
 {
 "en": ", not a regular file or directory.",
 "zh": "，不是常规文件或目录。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "// URL must resolve to a file: ",
@@ -85191,14 +83243,6 @@
 {
 "en": " was already submitted",
 "zh": " 已提交过"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Put the entire output inside `data`. ",
@@ -86055,10 +84099,6 @@
 ],
 "packages/coding-agent/src/ui/apps/git/app.tsx": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Binary or media file",
 "zh": "二进制或媒体文件"
 },
@@ -86597,10 +84637,6 @@
 {
 "en": " · daemon not running",
 "zh": " · daemon 未运行"
-},
-{
-"en": "?",
-"zh": "？"
 },
 {
 "en": "All scopes",
@@ -87331,10 +85367,6 @@
 "zh": "  ● 未保存"
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " (current)",
 "zh": "（当前）"
 },
@@ -87431,10 +85463,6 @@
 "zh": " · 评审 "
 },
 {
-"en": "\").",
-"zh": "\"）。"
-},
-{
 "en": "${} / click choose catch-up policy · ${} back",
 "zh": "${} / 点击选择追赶策略 · ${} 返回"
 },
@@ -87455,10 +85483,6 @@
 "zh": "${} 使用此模型评审。未设置时使用 ${}。"
 },
 {
-"en": "%)",
-"zh": "%）"
-},
-{
 "en": "'s pending reviews.",
 "zh": " 待审的时间长短。"
 },
@@ -87467,20 +85491,12 @@
 "zh": "（模型默认思考强度）"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": "+ Add advisor",
 "zh": "+ 添加 advisor"
 },
 {
 "en": "-level file.",
 "zh": " 级文件。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Add advisor",
@@ -88527,10 +86543,6 @@
 "zh": " … 更多 · "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " View Content",
 "zh": " 查看内容"
 },
@@ -88585,10 +86597,6 @@
 {
 "en": "${} left before auto-compaction at ${}",
 "zh": "距自动压缩还剩 ${}（阈值 ${}）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "): saves ~",
@@ -88729,10 +86737,6 @@
 "zh": "  已从系统提示 skill 列表中省略"
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " args (",
 "zh": " 个参数（按 "
 },
@@ -88759,10 +86763,6 @@
 {
 "en": "(no arguments)",
 "zh": "（无参数）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Env vars",
@@ -88813,10 +86813,6 @@
 {
 "en": "${} custom tool",
 "zh": "${} 自定义 tool"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Default: ",
@@ -88913,10 +86909,6 @@
 {
 "en": "${}+click to open sign-in page",
 "zh": "${}+点击打开登录页"
-},
-{
-"en": "(",
-"zh": "（"
 },
 {
 "en": "(${} to cancel, ${} to submit)",
@@ -90073,10 +88065,6 @@
 "zh": " 次请求"
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": "Resets ",
 "zh": "重置 "
 },
@@ -90169,14 +88157,6 @@
 {
 "en": "${}: no usage data",
 "zh": "${}：无用量数据"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ").",
-"zh": "）。"
 },
 {
 "en": ": no usage data",
@@ -90607,10 +88587,6 @@
 "zh": "（会话模型）"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "+ New agent…",
 "zh": "+ 新建代理……"
 },
@@ -90828,10 +88804,6 @@
 }
 ],
 "packages/coding-agent/src/ui/overlays/pickers/hook-selector.tsx": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": "No matching options",
 "zh": "无匹配选项"
@@ -91715,10 +89687,6 @@
 {
 "en": " · expires in ${}",
 "zh": " · 在 ${} 后过期"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "1 saved reset",
@@ -92609,14 +90577,6 @@
 "zh": "${} 已登录 ${}"
 },
 {
-"en": ".",
-"zh": "。"
-},
-{
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Choose another provider or press ",
 "zh": "另选服务商或按 "
 },
@@ -92965,10 +90925,6 @@
 "zh": "\n打开 /tree 在分支间移动"
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " tok/s",
 "zh": " 词元/秒"
 },
@@ -93045,10 +91001,6 @@
 ],
 "packages/coding-agent/src/ui/styles/apps/autoresearch/look.ts": [
 {
-"en": " (#",
-"zh": "（#"
-},
-{
 "en": " archived",
 "zh": " 个已归档"
 },
@@ -93115,10 +91067,6 @@
 {
 "en": " | running ",
 "zh": " | 运行中 "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "... ",
@@ -93373,10 +91321,6 @@
 ],
 "packages/coding-agent/src/ui/styles/apps/ps-top/look.ts": [
 {
-"en": " ",
-"zh": "）"
-},
-{
 "en": "   no units",
 "zh": "   没有单元"
 },
@@ -93583,10 +91527,6 @@
 ],
 "packages/coding-agent/src/ui/styles/figures/collab.ts": [
 {
-"en": ".",
-"zh": "。"
-},
-{
 "en": "QR code hidden: ",
 "zh": "二维码已隐藏："
 },
@@ -93621,10 +91561,6 @@
 {
 "en": "  ✎ note",
 "zh": "  ✎ 备注"
-},
-{
-"en": " (",
-"zh": "（"
 },
 {
 "en": " (+",
@@ -93879,10 +91815,6 @@
 "zh": " BTW 历史"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Follow up: ",
 "zh": "追问："
 },
@@ -93983,10 +91915,6 @@
 "zh": "  … 参数（按 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " Enable ",
 "zh": " 启用"
 },
@@ -94033,10 +91961,6 @@
 {
 "en": "(opt-in; project config always loads)",
 "zh": "（需显式启用；项目配置总是加载）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Env vars",
@@ -94327,10 +92251,6 @@
 "zh": "${} 次调用缺少计费帧"
 },
 {
-"en": ").",
-"zh": "）。"
-},
-{
 "en": "Loading usage history…",
 "zh": "正在加载用量历史……"
 },
@@ -94616,10 +92536,6 @@
 }
 ],
 "packages/coding-agent/src/ui/styles/pickers/hook.ts": [
-{
-"en": "  (",
-"zh": "  （"
-},
 {
 "en": "  No matching options",
 "zh": "  无匹配选项"
@@ -94919,10 +92835,6 @@
 {
 "en": "${} save preset · ${} cancel",
 "zh": "${} 保存预设 · ${} 取消"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "+ New fallback…",
@@ -95331,10 +93243,6 @@
 "zh": " 个未跟踪"
 },
 {
-"en": ") (",
-"zh": "）（"
-},
-{
 "en": "Backgrounded: ",
 "zh": "后台运行："
 },
@@ -95375,10 +93283,6 @@
 {
 "en": " more ",
 "zh": " 个"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ": Expand",
@@ -95549,10 +93453,6 @@
 "zh": "（已从 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Read ",
 "zh": "读取 "
 }
@@ -95651,10 +93551,6 @@
 {
 "en": " more recipients",
 "zh": " 更多收件人"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Unknown error",
@@ -95905,10 +93801,6 @@
 {
 "en": "${} more file${} pending…",
 "zh": "另有 ${} 个文件${} 待处理…"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Diff preview omitted: change exceeds the preview limit.",
@@ -96551,10 +94443,6 @@
 "zh": " 轮——结果已送达"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "booting CLI…",
 "zh": "正在启动 CLI……"
 },
@@ -97151,10 +95039,6 @@
 ],
 "packages/coding-agent/src/ui/transcript/messages/notices.tsx": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " Tangent dispatched",
 "zh": " Tangent（支线）已派发"
 },
@@ -97449,10 +95333,6 @@
 "zh": " 后失败（重试："
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "; rollback: ",
 "zh": "；回滚："
 },
@@ -97553,10 +95433,6 @@
 "zh": " µs）"
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": "V8 CPU profile: ",
 "zh": "V8 CPU profile："
 }
@@ -97575,10 +95451,6 @@
 {
 "en": " (offending: ",
 "zh": "（违规："
-},
-{
-"en": ")",
-"zh": "）"
 }
 ],
 "packages/coding-agent/src/utils/file-mentions.ts": [
@@ -97617,10 +95489,6 @@
 {
 "en": "(skipped auto-read: too large, ",
 "zh": "（已跳过自动读取：过大，"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", exceeds ",
@@ -97715,10 +95583,6 @@
 "zh": " 文法"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ": SHA-256 mismatch (",
 "zh": "：SHA-256 不匹配（"
 },
@@ -97753,10 +95617,6 @@
 {
 "en": " image. Convert it to PNG or JPEG (e.g. `sips -s format jpeg -Z 4096` on macOS) and read that file.\n",
 "zh": " 图片。转换成 PNG 或 JPEG（macOS 上如 `sips -s format jpeg -Z 4096`）再读那个文件。\n"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Could not decode ",
@@ -97879,16 +95739,8 @@
 "zh": "），再把 x 乘 "
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": ", displayed at ",
 "zh": "，显示为 "
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": ". Multiply coordinates by ",
@@ -97985,10 +95837,6 @@
 "zh": " 个"
 },
 {
-"en": "):",
-"zh": "）："
-},
-{
 "en": "Parse issues (",
 "zh": "解析问题（"
 },
@@ -98017,10 +95865,6 @@
 {
 "en": " on-CPU samples across ",
 "zh": " 个 on-CPU 样本，跨 "
-},
-{
-"en": " on-CPU)",
-"zh": " on-CPU）"
 },
 {
 "en": " s (",
@@ -98203,10 +96047,6 @@
 ],
 "packages/coding-agent/src/utils/video.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " cannot decode tiled HEIF images such as camera photos; ffmpeg 8.1 or newer can.",
 "zh": " 无法解码相机照片这类分块 HEIF 图片；需要 ffmpeg 8.1 或更高。"
 },
@@ -98221,10 +96061,6 @@
 {
 "en": " — it may be past the end of the video.",
 "zh": " 处无帧——可能已超出视频结尾。"
-},
-{
-"en": "': ",
-"zh": "'："
 },
 {
 "en": "': unexpected ffprobe output.",
@@ -98337,16 +96173,8 @@
 "zh": "\" 不再解析到此父会话。"
 },
 {
-"en": "\".",
-"zh": "\"。"
-},
-{
 "en": "(no output)",
 "zh": "（无输出）"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Bundled agent \"",
@@ -98427,14 +96255,6 @@
 ],
 "packages/coding-agent/src/web/firecrawl.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Firecrawl API error (",
 "zh": "Firecrawl API 错误（"
 },
@@ -98456,14 +96276,6 @@
 }
 ],
 "packages/coding-agent/src/web/kagi.ts": [
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Kagi API error (",
 "zh": "Kagi API 错误（"
@@ -98489,14 +96301,6 @@
 {
 "en": " returned invalid JSON: ",
 "zh": " 返回了无效 JSON："
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Parallel API error (",
@@ -98561,10 +96365,6 @@
 "zh": " · **版本：** "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "**Homepage:** ",
 "zh": "**主页：** "
 },
@@ -98605,10 +96405,6 @@
 {
 "en": "**Published:** ",
 "zh": "**发表：** "
-},
-{
-"en": "**arXiv:** ",
-"zh": "**arXiv：** "
 },
 {
 "en": "---\n\n## Abstract\n\n",
@@ -98687,14 +96483,6 @@
 {
 "en": "# Using an AUR helper (e.g., yay, paru)\n",
 "zh": "# 使用 AUR 助手（如 yay、paru）\n"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
-"en": ")\n\n",
-"zh": "）\n\n"
 },
 {
 "en": "**Keywords:** ",
@@ -98909,10 +96697,6 @@
 ],
 "packages/coding-agent/src/web/scrapers/choosealicense.ts": [
 {
-"en": "**SPDX ID:** ",
-"zh": "**SPDX ID：** "
-},
-{
 "en": "**Source:** https://choosealicense.com",
 "zh": "**来源：** https://choosealicense.com"
 },
@@ -98965,16 +96749,8 @@
 "zh": "\n## 依赖\n\n"
 },
 {
-"en": "**Artifact:** ",
-"zh": "**Artifact：** "
-},
-{
 "en": "**Downloads:** ",
 "zh": "**下载量：** "
-},
-{
-"en": "**Group:** ",
-"zh": "**Group：** "
 },
 {
 "en": "**Homepage:** ",
@@ -99073,18 +96849,6 @@
 "zh": " · **许可证：** "
 },
 {
-"en": " · **MSRV:** ",
-"zh": " · **MSRV：** "
-},
-{
-"en": ") - ",
-"zh": "）- "
-},
-{
-"en": "** (",
-"zh": "**（"
-},
-{
 "en": "**Categories:** ",
 "zh": "**分类：** "
 },
@@ -99127,10 +96891,6 @@
 "zh": "**作者：** "
 },
 {
-"en": "**DOI:** ",
-"zh": "**DOI：** "
-},
-{
 "en": "**Journal:** ",
 "zh": "**期刊：** "
 },
@@ -99161,10 +96921,6 @@
 ],
 "packages/coding-agent/src/web/scrapers/devto.ts": [
 {
-"en": " (@",
-"zh": "（@"
-},
-{
 "en": " min\n",
 "zh": " 分钟\n"
 },
@@ -99181,22 +96937,6 @@
 "zh": "## 近期文章（"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": ")\n",
-"zh": "）\n"
-},
-{
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
-"en": "** (@",
-"zh": "**（@"
-},
-{
 "en": "**Author:** ",
 "zh": "**作者：** "
 },
@@ -99207,10 +96947,6 @@
 {
 "en": "**Published:** ",
 "zh": "**发布：** "
-},
-{
-"en": "**Reactions:** ",
-"zh": "**Reactions：** "
 },
 {
 "en": "**Reading time:** ",
@@ -99241,10 +96977,6 @@
 {
 "en": " copies",
 "zh": " 张"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "**Country**: ",
@@ -99317,10 +97049,6 @@
 "zh": "**标签：** "
 },
 {
-"en": "**Topic ID:** ",
-"zh": "**Topic ID：** "
-},
-{
 "en": "**Views:** ",
 "zh": "**浏览量：** "
 },
@@ -99391,10 +97119,6 @@
 "zh": " · **许可证：** "
 },
 {
-"en": "**Anti-Features:** ",
-"zh": "**Anti-Features：** "
-},
-{
 "en": "**Author:** ",
 "zh": "**作者：** "
 },
@@ -99425,20 +97149,12 @@
 "zh": "\n[…已省略 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " permissions elided…]\n",
 "zh": " 项权限…]\n"
 },
 {
 "en": " reviews)",
 "zh": " 条评价）"
-},
-{
-"en": ")\n\n",
-"zh": "）\n\n"
 },
 {
 "en": "**Author",
@@ -99463,10 +97179,6 @@
 {
 "en": "**Version:** ",
 "zh": "**版本：** "
-},
-{
-"en": ":** ",
-"zh": "：** "
 },
 {
 "en": "Fetched via Firefox Add-ons API",
@@ -99579,18 +97291,6 @@
 "zh": "**事件：** "
 },
 {
-"en": "**Job:** ",
-"zh": "**Job：** "
-},
-{
-"en": "**Run:** #",
-"zh": "**Run：** #"
-},
-{
-"en": "**Runner:** ",
-"zh": "**Runner：** "
-},
-{
 "en": "**Workflow:** ",
 "zh": "**工作流：** "
 },
@@ -99677,10 +97377,6 @@
 "zh": "\n---\n\n## 描述\n\n"
 },
 {
-"en": " (@",
-"zh": "（@"
-},
-{
 "en": " · **Author:** ",
 "zh": " · **作者：** "
 },
@@ -99721,14 +97417,6 @@
 "zh": "## 目录（"
 },
 {
-"en": ")\n",
-"zh": "）\n"
-},
-{
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "**Assignees:** ",
 "zh": "**负责人：** "
 },
@@ -99747,10 +97435,6 @@
 {
 "en": "**Merge Status:** ",
 "zh": "**合并状态：** "
-},
-{
-"en": "**Ref:** ",
-"zh": "**Ref：** "
 },
 {
 "en": "**Stars:** ",
@@ -99805,10 +97489,6 @@
 {
 "en": " imports",
 "zh": " 个导入中的 20 个"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "**License:** ",
@@ -99895,10 +97575,6 @@
 "zh": " 及顶层评论（深度 2）"
 },
 {
-"en": " | ",
-"zh": "）| "
-},
-{
 "en": " | **Comments:** ",
 "zh": " | **评论：** "
 },
@@ -99913,10 +97589,6 @@
 {
 "en": "**Posted by:** ",
 "zh": "**发布者：** "
-},
-{
-"en": "**URL:** ",
-"zh": "**URL：** "
 },
 {
 "en": "---\n\n## Comments\n\n",
@@ -100017,10 +97689,6 @@
 "zh": "## 近期发布\n\n"
 },
 {
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "**Latest:** ",
 "zh": "**最新：** "
 },
@@ -100073,10 +97741,6 @@
 {
 "en": "**Metrics:** ",
 "zh": "**指标：** "
-},
-{
-"en": "**SDK:** ",
-"zh": "**SDK：** "
 },
 {
 "en": "**Size:** ",
@@ -100239,10 +97903,6 @@
 "zh": " 分，"
 },
 {
-"en": "** (",
-"zh": "**（"
-},
-{
 "en": "**Link:** ",
 "zh": "**链接：** "
 },
@@ -100273,10 +97933,6 @@
 "zh": "\n---\n\n## 最近帖子\n\n"
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " boosts · ",
 "zh": " 转发 · "
 },
@@ -100301,14 +97957,6 @@
 "zh": " 🤖 机器人"
 },
 {
-"en": "%, ",
-"zh": "%，"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
 "en": "** boosted:\n\n",
 "zh": "** 转发了：\n\n"
 },
@@ -100331,10 +97979,6 @@
 {
 "en": "**Profile:** ",
 "zh": "**简介：** "
-},
-{
-"en": "> ⚠️ **CW:** ",
-"zh": "> ⚠️ **CW：** "
 },
 {
 "en": "Fetched via Mastodon API (",
@@ -100371,18 +98015,6 @@
 "zh": "（查看 "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "**Artifact ID:** ",
-"zh": "**Artifact ID：** "
-},
-{
-"en": "**Group ID:** ",
-"zh": "**Group ID：** "
-},
-{
 "en": "**Last Updated:** ",
 "zh": "**最后更新：** "
 },
@@ -100404,10 +98036,6 @@
 }
 ],
 "packages/coding-agent/src/web/scrapers/mdn.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Failed to fetch MDN JSON API (status ",
 "zh": "获取 MDN JSON API 失败（状态 "
@@ -100449,10 +98077,6 @@
 {
 "en": "**Homepage:** ",
 "zh": "**主页：** "
-},
-{
-"en": "**Issues:** ",
-"zh": "**Issues：** "
 },
 {
 "en": "**License:** ",
@@ -100627,10 +98251,6 @@
 "zh": "\n[…已省略 "
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " CPEs elided…]\n",
 "zh": " 个 CPE…]\n"
 },
@@ -100657,10 +98277,6 @@
 {
 "en": "## Weaknesses\n\n",
 "zh": "## 弱点\n\n"
-},
-{
-"en": ")\n",
-"zh": "）\n"
 },
 {
 "en": "**Published:** ",
@@ -100714,10 +98330,6 @@
 }
 ],
 "packages/coding-agent/src/web/scrapers/open-vsx.ts": [
-{
-"en": " (",
-"zh": "（"
-},
 {
 "en": " reviews)",
 "zh": " 条评价）"
@@ -100801,10 +98413,6 @@
 "zh": "## 注册代理人\n\n**"
 },
 {
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "Fetched via OpenCorporates API",
 "zh": "通过 OpenCorporates API 获取"
 },
@@ -100863,22 +98471,6 @@
 "zh": "**首次出版：** "
 },
 {
-"en": "**ISBN:** ",
-"zh": "**ISBN：** "
-},
-{
-"en": "**Open Library:** ",
-"zh": "**Open Library：** "
-},
-{
-"en": "**Open Library:** https://openlibrary.org",
-"zh": "**Open Library：** https://openlibrary.org"
-},
-{
-"en": "**Open Library:** https://openlibrary.org/books/",
-"zh": "**Open Library：** https://openlibrary.org/books/"
-},
-{
 "en": "**Pages:** ",
 "zh": "**页数：** "
 },
@@ -100927,10 +98519,6 @@
 {
 "en": "**ORCID Profile:** https://orcid.org/",
 "zh": "**ORCID 主页：** https://orcid.org/"
-},
-{
-"en": "**ORCID:** ",
-"zh": "**ORCID：** "
 },
 {
 "en": "Dates: ",
@@ -101081,10 +98669,6 @@
 "zh": "**下载量：** 共 "
 },
 {
-"en": "**GitHub:** ",
-"zh": "**GitHub：** "
-},
-{
 "en": "**Homepage:** ",
 "zh": "**主页：** "
 },
@@ -101135,10 +98719,6 @@
 "zh": "## 依赖（"
 },
 {
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "**Documentation:** ",
 "zh": "**文档：** "
 },
@@ -101157,10 +98737,6 @@
 {
 "en": "**Repository:** ",
 "zh": "**仓库：** "
-},
-{
-"en": "**SDK:** ",
-"zh": "**SDK：** "
 },
 {
 "en": "Fetched via pub.dev API",
@@ -101193,20 +98769,8 @@
 "zh": "**引用：** "
 },
 {
-"en": "**DOI:** ",
-"zh": "**DOI：** "
-},
-{
 "en": "**Journal:** ",
 "zh": "**期刊：** "
-},
-{
-"en": "**PMCID:** ",
-"zh": "**PMCID：** "
-},
-{
-"en": "**PMID:** ",
-"zh": "**PMID：** "
 },
 {
 "en": "Failed to fetch PubMed summary metadata",
@@ -101283,10 +98847,6 @@
 "zh": "**最新：** "
 },
 {
-"en": "**Python:** ",
-"zh": "**Python：** "
-},
-{
 "en": "**Weekly Downloads:** ",
 "zh": "**每周下载量：** "
 },
@@ -101303,10 +98863,6 @@
 {
 "en": "**Platforms:** ",
 "zh": "**平台：** "
-},
-{
-"en": "**RAWG:** https://rawg.io/games/",
-"zh": "**RAWG：** https://rawg.io/games/"
 },
 {
 "en": "**Rating:** ",
@@ -101326,10 +98882,6 @@
 }
 ],
 "packages/coding-agent/src/web/scrapers/readthedocs.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": ": repository ref does not match documentation version ",
 "zh": " 的原始源码：仓库 ref 与文档版本 "
@@ -101431,10 +98983,6 @@
 "zh": "## 版本状态摘要\n\n"
 },
 {
-"en": "**: ",
-"zh": "**："
-},
-{
 "en": "**Categories:** ",
 "zh": "**分类：** "
 },
@@ -101465,10 +99013,6 @@
 "zh": "## 全文\n\n"
 },
 {
-"en": "**Area:** ",
-"zh": "**Area：** "
-},
-{
 "en": "**Authors:** ",
 "zh": "**作者：** "
 },
@@ -101495,10 +99039,6 @@
 {
 "en": "**Status:** ",
 "zh": "**状态：** "
-},
-{
-"en": "**Stream:** ",
-"zh": "**Stream：** "
 },
 {
 "en": "**Updated by:** ",
@@ -101645,10 +99185,6 @@
 "zh": "**总结果数：** "
 },
 {
-"en": "**URL:** ",
-"zh": "**URL：** "
-},
-{
 "en": "Code snippet from searchcode.com.\n\n",
 "zh": "来自 searchcode.com 的代码片段。\n\n"
 },
@@ -101679,14 +99215,6 @@
 "zh": "## 链接\n\n"
 },
 {
-"en": "**CIK:** ",
-"zh": "**CIK：** "
-},
-{
-"en": "**EIN:** ",
-"zh": "**EIN：** "
-},
-{
 "en": "**Entity Type:** ",
 "zh": "**实体类型：** "
 },
@@ -101695,16 +99223,8 @@
 "zh": "**财年截止：** "
 },
 {
-"en": "**SIC:** ",
-"zh": "**SIC：** "
-},
-{
 "en": "**State of Incorporation:** ",
 "zh": "**注册州：** "
-},
-{
-"en": ":** ",
-"zh": "：** "
 },
 {
 "en": "Fetched via SEC EDGAR API",
@@ -101758,14 +99278,6 @@
 }
 ],
 "packages/coding-agent/src/web/scrapers/snapcraft.ts": [
-{
-"en": " · **Base:** ",
-"zh": " · **Base：** "
-},
-{
-"en": " · **Confinement:** ",
-"zh": " · **Confinement：** "
-},
 {
 "en": "## Channels\n\n",
 "zh": "## 频道\n\n"
@@ -101821,16 +99333,8 @@
 "zh": "**修订：** "
 },
 {
-"en": "**URL:** ",
-"zh": "**URL：** "
-},
-{
 "en": "---\n\n## File\n\n",
 "zh": "---\n\n## 文件\n\n"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Fetched via Sourcegraph GraphQL API",
@@ -101845,10 +99349,6 @@
 {
 "en": "\n## Cross References\n\n",
 "zh": "\n## 交叉引用\n\n"
-},
-{
-"en": "**FSF Libre:** ",
-"zh": "**FSF Libre：** "
 },
 {
 "en": "**License ID:** ",
@@ -101955,10 +99455,6 @@
 "zh": " · **回答：** "
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "**Asked by:** ",
 "zh": "**提问者：** "
 },
@@ -101997,10 +99493,6 @@
 "zh": "## 依赖（"
 },
 {
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "**Downloads:** ",
 "zh": "**下载量：** "
 },
@@ -102030,10 +99522,6 @@
 }
 ],
 "packages/coding-agent/src/web/scrapers/tldr.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Fetched from tldr-pages (",
 "zh": "从 tldr-pages 获取（"
@@ -102249,10 +99737,6 @@
 ],
 "packages/coding-agent/src/web/scrapers/youtube.ts": [
 {
-"en": ")\n\n",
-"zh": "）\n\n"
-},
-{
 "en": "**Channel:** ",
 "zh": "**频道：** "
 },
@@ -102333,14 +99817,6 @@
 {
 "en": " web search is unavailable. Configure its credentials or select the automatic provider chain.",
 "zh": " web 搜索不可用。配置其凭据或选择自动服务商链。"
-},
-{
-"en": "\".",
-"zh": "\"。"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "All web search providers failed: ",
@@ -102431,10 +99907,6 @@
 "zh": "\" 的 Anthropic 凭据。"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Anthropic API error (",
 "zh": "Anthropic API 错误（"
 },
@@ -102447,10 +99919,6 @@
 {
 "en": " characters",
 "zh": " 字符"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Brave API error (",
@@ -102479,10 +99947,6 @@
 {
 "en": "\".",
 "zh": "\" 的 Codex 凭据。"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": ". Configure an API key for provider \"",
@@ -102543,10 +100007,6 @@
 "zh": " 字符"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "DeepSeek credentials not found. Set DEEPSEEK_API_KEY or configure an API key for provider \"deepseek\".",
 "zh": "未找到 DeepSeek 凭据。请设置 DEEPSEEK_API_KEY 或为服务商 \"deepseek\" 配置 API 密钥。"
 },
@@ -102565,10 +100025,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/duckduckgo.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "DuckDuckGo HTML error (",
 "zh": "DuckDuckGo HTML 错误（"
 },
@@ -102578,10 +100034,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/ecosia.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Ecosia HTML error (",
 "zh": "Ecosia HTML 错误（"
@@ -102600,10 +100052,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/exa.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Exa API error (",
 "zh": "Exa API 错误（"
@@ -102647,10 +100095,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/firecrawl.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Firecrawl API error (",
 "zh": "Firecrawl API 错误（"
 },
@@ -102671,10 +100115,6 @@
 {
 "en": "\".",
 "zh": "\" 的 Gemini 凭据。"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": "Gemini API returned an empty grounded response",
@@ -102719,10 +100159,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/google.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Google HTML error (",
 "zh": "Google HTML 错误（"
 },
@@ -102763,14 +100199,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/jina.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Jina API error (",
 "zh": "Jina API 错误（"
 },
@@ -102793,10 +100221,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/keenable.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Keenable credentials could not be resolved. Check your configured API key or credential helper.",
 "zh": "无法解析 Keenable 凭据。检查配置的 API key 或凭据 helper。"
 },
@@ -102815,10 +100239,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/kimi.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Kimi search API error (",
 "zh": "Kimi 搜索 API 错误（"
 },
@@ -102828,10 +100248,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/mojeek.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Mojeek HTML error (",
 "zh": "Mojeek HTML 错误（"
@@ -102850,10 +100266,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/ollama.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Ollama API error (",
 "zh": "Ollama API 错误（"
@@ -102875,10 +100287,6 @@
 {
 "en": "\".",
 "zh": "\" 的 OpenAI API 凭据。"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "OpenAI API billing limit reached (402)",
@@ -102935,10 +100343,6 @@
 "zh": "\" 的 OpenRouter 凭据。"
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "OpenRouter credentials not found for selected provider \"",
 "zh": "未找到所选服务商 \""
 },
@@ -102960,10 +100364,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/parallel.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Failed to parse Parallel MCP response",
 "zh": "解析 Parallel MCP 响应失败"
@@ -102994,10 +100394,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/perplexity.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "No authentication method available.",
 "zh": "没有可用的认证方式。"
@@ -103047,10 +100443,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/searxng.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "SearXNG API error (",
 "zh": "SearXNG API 错误（"
 },
@@ -103095,10 +100487,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/startpage.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Startpage HTML error (",
 "zh": "Startpage HTML 错误（"
 },
@@ -103108,10 +100496,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/synthetic.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "Synthetic API error (",
 "zh": "Synthetic API 错误（"
@@ -103123,10 +100507,6 @@
 ],
 "packages/coding-agent/src/web/search/providers/tavily.ts": [
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Tavily API error (",
 "zh": "Tavily API 错误（"
 },
@@ -103136,10 +100516,6 @@
 }
 ],
 "packages/coding-agent/src/web/search/providers/tinyfish.ts": [
-{
-"en": "): ",
-"zh": "）："
-},
 {
 "en": "TinyFish API error (",
 "zh": "TinyFish API 错误（"
@@ -103187,10 +100563,6 @@
 {
 "en": "\".",
 "zh": "\" 的 xAI 凭据。"
-},
-{
-"en": "): ",
-"zh": "）："
 },
 {
 "en": ". Configure an API key for provider \"xai-oauth\".",
@@ -103414,10 +100786,6 @@
 }
 ],
 "packages/coding-agent/test/acp-builtins.test.ts": [
-{
-"en": ".",
-"zh": "。"
-},
 {
 "en": "Claude Extra Usage",
 "zh": "Claude 额外用量"
@@ -103744,10 +101112,6 @@
 }
 ],
 "packages/coding-agent/test/agent-session-manual-snapcompact-fallback.test.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "snapcompact needs a vision-capable model (",
 "zh": "snapcompact 需要支持视觉的模型（"
@@ -106271,10 +103635,6 @@
 {
 "en": "\".",
 "zh": "\" 的运行中后台任务。"
-},
-{
-"en": ".",
-"zh": "。"
 },
 {
 "en": "Background Jobs",
@@ -109253,10 +106613,6 @@
 ],
 "packages/collab-web/src/lib/socket.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "a host is already connected for this room",
 "zh": "此房间已有宿主连接"
 },
@@ -110243,10 +107599,6 @@
 ],
 "packages/stats/src/client/data/series.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Other (",
 "zh": "其他（"
 }
@@ -110635,10 +107987,6 @@
 {
 "en": "% of these messages are judged; their rates come from regex signals",
 "zh": "%；其比率来自 regex 信号"
-},
-{
-"en": ", ",
-"zh": "，"
 },
 {
 "en": ".",
@@ -112317,10 +109665,6 @@
 "zh": " 个额外轮次（"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Net ",
 "zh": "净 "
 },
@@ -112369,10 +109713,6 @@
 {
 "en": " sessions",
 "zh": " 个会话）"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Bars are each group's share of its own fetch-backs, so shortened and held-out results compare despite their different counts (next to each tool). Same rule as above; nothing after 12 calls counts.",
@@ -112597,10 +109937,6 @@
 "zh": " 个结果，需要 "
 },
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": ": mean heat ",
 "zh": "：平均热度 "
 },
@@ -112705,10 +110041,6 @@
 {
 "en": " · ",
 "zh": " · 裁剪后 "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": ", ",
@@ -113055,14 +110387,6 @@
 {
 "en": " fetched back beyond the baseline",
 "zh": " 次超出基线取回"
-},
-{
-"en": ", ",
-"zh": "，"
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Scored and score-free cuts. Kept = (saved − fetch-back beyond the tool's holdout baseline, apart for results plain capped and shown whole) ÷ saved; fetched back is the share of cuts the agent came back for within 12 calls. Sizes are the tokens a cut saved against plain; step combinations under 10 cuts fold into \"other\". Cells under ",
@@ -113685,10 +111009,6 @@
 "zh": "  总词元数："
 },
 {
-"en": " (",
-"zh": "（"
-},
-{
 "en": " cache rate, ",
 "zh": "，缓存节省 "
 },
@@ -113715,10 +111035,6 @@
 {
 "en": ", ",
 "zh": "，缓存命中率 "
-},
-{
-"en": ": ",
-"zh": "："
 },
 {
 "en": "Dashboard available at: ",
@@ -113749,10 +111065,6 @@
 {
 "en": " (PID ",
 "zh": "（PID "
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Failed to inspect ",
@@ -113959,10 +111271,6 @@
 {
 "en": " table",
 "zh": " 表"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "composite glyph ",
@@ -114785,10 +112093,6 @@
 ],
 "packages/utils/src/acp/schema.ts": [
 {
-"en": ": ",
-"zh": "："
-},
-{
 "en": "Invalid ",
 "zh": "无效的 "
 },
@@ -115303,10 +112607,6 @@
 {
 "en": "' is outside its folder data",
 "zh": "' 超出其 folder 数据"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "CAB header",
@@ -116263,10 +113563,6 @@
 "zh": "' 的 extent"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "ISO SUSP continuation",
 "zh": "ISO SUSP 续接"
 },
@@ -116833,10 +114129,6 @@
 "zh": " vint 过长"
 },
 {
-"en": "'",
-"zh": "'）"
-},
-{
 "en": "' CRC32 mismatch",
 "zh": "' CRC32 不匹配"
 },
@@ -116847,10 +114139,6 @@
 {
 "en": "' size mismatch (",
 "zh": "' 大小不匹配（"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Archive is too large to read safely",
@@ -117183,10 +114471,6 @@
 ],
 "packages/utils/src/ar/rar/rar4-decoder.ts": [
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Invalid RAR4 archive: ",
 "zh": "无效的 RAR4 归档："
 },
@@ -117236,10 +114520,6 @@
 }
 ],
 "packages/utils/src/ar/rar/rar5-decoder.ts": [
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Invalid RAR5 archive: ",
 "zh": "无效的 RAR5 归档："
@@ -117997,10 +115277,6 @@
 "zh": " 流上限"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": "Archive decompresses past the ",
 "zh": "归档解压后超出 "
 },
@@ -118411,10 +115687,6 @@
 "zh": "' 过长，无法写入"
 },
 {
-"en": ")",
-"zh": "）"
-},
-{
 "en": ", got ",
 "zh": "，得到 "
 },
@@ -118713,10 +115985,6 @@
 "zh": "（CON、PRN、AUX、NUL、COM0-9、LPT0-9，或以上带扩展名的名称）。"
 },
 {
-"en": ", ",
-"zh": "，"
-},
-{
 "en": "Invalid OMP profile \"",
 "zh": "无效的 OMP 配置名 \""
 },
@@ -118737,10 +116005,6 @@
 {
 "en": "' (Style ID: ",
 "zh": "'（样式 ID："
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "Could not find image ",
@@ -118933,14 +116197,6 @@
 ],
 "packages/utils/src/incoming-json.ts": [
 {
-"en": " (",
-"zh": "（"
-},
-{
-"en": ")",
-"zh": "）"
-},
-{
 "en": ": expected ",
 "zh": " 处 JSON 拉取无效：应为 "
 },
@@ -119051,10 +116307,6 @@
 {
 "en": " more roots (PI_TIMING=full to show all)",
 "zh": " 个根项（PI_TIMING=full 显示全部）"
-},
-{
-"en": ")",
-"zh": "）"
 },
 {
 "en": "--- Startup timings (hierarchical) ---",
@@ -119217,10 +116469,6 @@
 "zh": " 处以 "
 },
 {
-"en": "): ",
-"zh": "）："
-},
-{
 "en": "Failed to install runtime at ",
 "zh": "在 "
 }
@@ -119232,14 +116480,6 @@
 }
 ],
 "packages/utils/src/sqlite.ts": [
-{
-"en": "\": ",
-"zh": "\"："
-},
-{
-"en": ")",
-"zh": "）"
-},
 {
 "en": "Database \"",
 "zh": "数据库 \""
