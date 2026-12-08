@@ -1,10 +1,12 @@
 // Regenerate zh-CN dictionary by AST-aligning original (HEAD) vs patched working tree.
-import ts from '/Users/devin/omp-i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { execSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-const ROOT = '/Users/devin/oh-my-pi';
+const ROOT = (process.env.OMP_REPO || process.cwd());
 const CJK = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
 
 function collectLits(src, fileName) {

@@ -2,13 +2,15 @@
 // Global content-keyed application of zh-CN dict onto source literals.
 // Multi-word / long / capitalized entries apply in ANY file; short lowercase
 // single-word entries apply only in their original dict files (machine-literal risk).
-import ts from '/Users/devin/omp-i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 import { readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
 
 const dictPath = process.argv[2];
-const repo = process.argv[3] || '/Users/devin/oh-my-pi';
+const repo = process.argv[3] || (process.env.OMP_REPO || process.cwd());
 const dict = JSON.parse(readFileSync(dictPath, 'utf8'));
 
 // build global map: en -> zh (only consistent ens)

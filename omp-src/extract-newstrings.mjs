@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 // AST-extract string literals in 19.4.9 prod files that have NO dict entry anywhere.
-import ts from '/Users/cechen/.omp/work/omp-zh-build/i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 import { readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';

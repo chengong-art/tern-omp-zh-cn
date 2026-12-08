@@ -6,7 +6,7 @@ import ts from 'typescript';
 import { readFileSync, writeFileSync } from 'fs';
 
 const dictPath = process.argv[2];
-const repo = process.argv[3] || '/Users/devin/oh-my-pi';
+const repo = process.argv[3] || (process.env.OMP_REPO || process.cwd());
 const dict = JSON.parse(readFileSync(dictPath, 'utf8'));
 
 const escPlain = (zh, q) => {
@@ -84,4 +84,4 @@ for (const [rel, entries] of Object.entries(dict)) {
   console.log(`${rel}: ${clean.length} applied, ${missed.length} missed`);
 }
 console.log(`TOTAL applied=${totalApplied} missed=${totalMissed.length}`);
-if (totalMissed.length) writeFileSync('/Users/devin/omp-i18n/apply-missed.log', totalMissed.join('\n'));
+if (totalMissed.length) writeFileSync(process.env.APPLY_MISSED_LOG || 'apply-missed.log', totalMissed.join('\n'));

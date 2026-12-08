@@ -1,9 +1,11 @@
 #!/usr/bin/env bun
 // File-scoped application incl. exact template-part matching.
-import ts from '/Users/devin/omp-i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 const dictPath = process.argv[2];
-const repo = process.argv[3] || '/Users/devin/oh-my-pi';
+const repo = process.argv[3] || (process.env.OMP_REPO || process.cwd());
 const dict = JSON.parse(readFileSync(dictPath, 'utf8'));
 const escPlain = (zh, q) => {
   let s = zh.replace(/\\/g, '\\\\');

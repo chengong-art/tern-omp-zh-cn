@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
 
-const repo = process.argv[2] || '/Users/cechen/.omp/work/omp-zh-build/oh-my-pi';
+const repo = process.argv[2] || (process.env.OMP_REPO || process.cwd());
 const escTpl = s => s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 const PH = /\$\{[^}]*\}/g;
 const hasCJK = s => /[一-鿿㐀-䶿]/.test(s);

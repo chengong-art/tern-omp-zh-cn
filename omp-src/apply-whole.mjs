@@ -2,11 +2,13 @@
 // Whole-template replacement: for dict keys that are synthesized whole forms
 // (template parts joined by '${}'), replace the entire template expression,
 // splicing the ORIGINAL expression sources into the zh segments positionally.
-import ts from '/Users/cechen/.omp/work/omp-zh-build/i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 
 const dictPath = process.argv[2];
-const repo = process.argv[3] || '/Users/cechen/.omp/work/omp-zh-build/oh-my-pi';
+const repo = process.argv[3] || (process.env.OMP_REPO || process.cwd());
 const dict = JSON.parse(readFileSync(dictPath, 'utf8'));
 
 const escTpl = s => s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');

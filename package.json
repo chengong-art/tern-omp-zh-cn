@@ -1,0 +1,9 @@
+{
+  "name": "tern-omp-zh-cn",
+  "private": true,
+  "version": "19.4.9",
+  "description": "oh-my-pi zh-CN translation vocabulary and pipeline",
+  "dependencies": {
+    "typescript": "^5.9.0"
+  }
+}

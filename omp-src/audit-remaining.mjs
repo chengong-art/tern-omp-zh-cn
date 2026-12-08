@@ -1,11 +1,13 @@
 #!/usr/bin/env bun
 // Audit: literals in the zh-CN tree still in English that look user-visible.
-import ts from '/Users/cechen/.omp/work/omp-zh-build/i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 import { readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
 
-const repo = '/Users/cechen/.omp/work/omp-zh-build/oh-my-pi';
+const repo = (process.env.OMP_REPO || process.cwd());
 const hasCJK = s => /[一-鿿]/.test(s);
 // user-visible-ish: natural language words (>=2 english words with vowels), no heavy code syntax
 const looksProse = s => {

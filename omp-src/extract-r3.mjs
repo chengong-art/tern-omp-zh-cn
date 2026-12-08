@@ -4,12 +4,14 @@
 // - throw new Error(...) single literals
 // - logger.*/console.* direct literals
 // - any literal >= 40 chars with >= 5 words
-import ts from '/Users/cechen/.omp/work/omp-zh-build/i18n-tool/node_modules/typescript/lib/typescript.js';
+import { createRequire } from 'module';
+const require2 = createRequire(import.meta.url);
+const ts = require2(process.env.TS_LIB || 'typescript');
 import { readFileSync, writeFileSync } from 'fs';
 import { readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
 
-const repo = '/Users/cechen/.omp/work/omp-zh-build/oh-my-pi';
+const repo = (process.env.OMP_REPO || process.cwd());
 const hasCJK = s => /[一-鿿]/.test(s);
 const UIKEYS = new Set(['description','title','label','message','hint','legend','usage','help','summary','tooltip','heading','subtitle','placeholder','emptyText','confirm','warning','note','detail']);
 const isNoiseFile = f => ['/bench','.bench.','scripts/','/test','testing/','gallery','examples/','/fixtures'].some(k => f.includes(k));
