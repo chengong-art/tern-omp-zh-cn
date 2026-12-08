@@ -12549,6 +12549,10 @@
 {
 "en": "Bundled coding-agent CLI to ",
 "zh": "已将 coding-agent CLI 打包至 "
+},
+{
+"en": "Bundled coding-agent CLI to ${} (${}) in ${}ms\n",
+"zh": "已将 coding-agent CLI 打包至 ${}（${}），耗时 ${}ms\n"
 }
 ],
 "packages/coding-agent/scripts/embed-relay-extension.ts": [
