@@ -1,0 +1,18 @@
+{
+ "built_at": "2026-12-10T07:50:00Z",
+ "target_version": "19.4.10",
+ "trigger": "user ran 'omp update'; zh fuse refused; pipeline rebuild per omp-zh-19.4.9 postmortem",
+ "base": "can1357/oh-my-pi v19.4.10 tag ef465a626f142ab7c31f812dae4a510193e31a6c, shallow clone",
+ "translation_dict": "zh-CN-full-19.4.9.json (25864 entries) + 331 new entries translated this build, consolidated into zh-CN-full-19.4.10.json (26195 entries / 23517 unique en keys)",
+ "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
+ "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 14/14 pass after zh assertion fix",
+ "artifacts": {
+  "binary_sha256": "11f823117d098567686cc14a94d9c97b1cdb1c57788edcc5482fe99ae93c1caa",
+  "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
+  "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
+  "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
+ },
+ "verification": "--version omp/19.4.10; --help 178 CJK lines; omp update prints zh fuse refusal; --smoke-test ok; bun test test/cli/update-cli.test.ts 0 fail",
+ "known_gaps": "9 template/fragment strings in auth/sources.ts, shake.ts, antigravity acp (whole-form keys needed); prompt/agent-facing strings intentionally untranslated",
+ "build_tree": "~/.omp/work/omp-zh-build-19.4.10/ (~1.5GB, keep for next bump; rm i18n-tool oh-my-pi if disk needed)"
+}
