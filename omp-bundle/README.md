@@ -1,6 +1,6 @@
 # omp 汉化版「回收版」自建流水线（bundle 级）
 
-当官方汉化仓库**还没发布**某个 omp 版本时（上游已经 19.3.0，`tern-omp-zh-cn` 最新 release 仍是 `omp-19.2.1-zh-cn`），
+当官方汉化仓库**还没发布**某个 omp 版本时（上游已经 19.4.9，`tern-omp-zh-cn` 最新 release 仍是 `omp-19.2.1-zh-cn`），
 用这里的脚本把最新的**明文 npm dist bundle** 就地汉化并编译成单文件二进制，不必 `bun install` 上游 monorepo。
 
 与另外两条路线的分工：
@@ -50,7 +50,7 @@ bun <repo>/omp-bundle/patch-runtime-requires.mjs dist/cli.js.zh.js
 
 词表取哪一份：
 
-- 用 `../omp-src/zh-CN-src.json`（当前已与 19.2.1 release 词表逐字节一致，`sha256 231a7fb3…`）。
+- 用 `../omp-src/zh-CN-src.json`（当前已与 19.2.1 release 词表逐字节一致，`sha256 231a7fb3…`）；面向 19.4.x 汉化优先用 `../omp-src/zh-CN-full-19.4.9.json`（25,864 条的 19.4.9 全量主词表）。
 - 若它落后于最新 release（19.2.1 之前曾停在 19.1.1，两者仅 11k/18k 条重合，覆盖率会从 16.6k 掉到 9.9k 条
   唯一字符串），改用 release 资产：
   `gh release download <最新 tag> -R chengong-art/tern-omp-zh-cn --pattern zh-CN-src.json`
