@@ -7,7 +7,7 @@
 | 项 | 值 |
 | --- | --- |
 | 基线 | `@oh-my-pi/pi-coding-agent` **19.2.1**，commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac` |
-| 词表 | `zh-CN-src.json`，**24,262 条** `{en, zh}` 对照，覆盖 2,689 个文件 |
+| 词表 | `zh-CN-src.json`，**24,262 条** `{en, zh}` 对照，覆盖 2,689 个文件；另有 19.4.9 全量主词表 `zh-CN-full-19.4.9.json`（25,864 条，见下表） |
 | 补丁 | `omp-zh-src.patch`，**2,697 个文件**改动，`git apply` 干净应用 |
 | 测试 | `bun test` 39,631 个测试：失败项经纯净基线对照核实全部为"断言英文原文"类或环境性(基线同样失败)；二进制 `--smoke-test` 通过 |
 
@@ -42,8 +42,19 @@ bun packages/coding-agent/src/cli.ts   # 中文界面
 | `regen-dict.mjs` | 反向重建词表：按 AST 对齐原版（`git show HEAD`）与补丁后源码树的字符串字面量，输出 `zh-CN-src.json.new` |
 | `apply-dict.mjs` | 词表回灌工具：`bun apply-dict.mjs <dict.json>`，早期（19.1.x 流程）遗留/兼容工具；增量更新请用 `apply-global.mjs` + `apply-delta.mjs` |
 | `validate.py` | 译文表与补丁静态校验，CI 自动运行 |
+| `zh-CN-full-19.4.9.json` | omp **19.4.9** 全量主词表，同 `{文件相对路径: [{en, zh}]}` 结构，**25,864 条**对照覆盖 2,028 个文件；面向新版本的回灌/翻译母本 |
+| `apply-whole.mjs` | 整模板替换回灌：`bun apply-whole.mjs <dict.json> [repo]`；针对以 `'${}'` 拼接出的整模板形态键，整体替换模板表达式，并把原表达式源码按位置拼回 zh 片段 |
+| `audit-remaining.mjs` | 漏译审计：扫描汉化后源码树中仍为英文且疑似用户可见的字面量（自然语言词组启发式过滤） |
+| `extract-newstrings.mjs` | 新串提取：`bun extract-newstrings.mjs <repo> <dict.json>`；AST 提取 19.4.9 生产文件中词表完全没有条目的字符串字面量 |
+| `extract-r3.mjs` | 第 3 轮提取：用户可见语义位置的英文字面量——UI 键（`description`/`title`/`label`/`message`/`tooltip` 等）的属性值、`throw new Error(...)` 单字面量、`logger.*`/`console.*` 直接字面量、≥40 字符且 ≥5 词的字面量 |
+| `repair-mixed2.mjs` | 修复半翻译模板（中英文混杂的模板片段）：删纯英文噪声尾巴、按整模板词表逐段重对齐；**含本机硬编码路径，使用前需编辑** |
+| `merge-r2.py` | 合并第 2 轮批量翻译结果 `tr2-results/batch-r2-*.json` 为 `merge-r2-delta.json`，校验占位符数量/顺序并剔除重复冲突 |
+| `merge-results.py` | 合并第 1 轮批量翻译结果 `tr-results/batch-*.json`（对照 `tbatches/batch-*.json` 源批）为 `merge-delta.json`，同类校验 |
+| `scan-corrupt.py` | 扫描翻译结果中的「伪译」条目：译文归一化（全角转 ASCII 等）后与原文相同，即看似翻译实为照搬 |
+| `autofix-test-strings.py` | 自动改写仍断言英文文案的测试用例：解析 `bun test` 输出，优先按断言的栈帧行精确定位；`--apply` 实际写入 |
+| `triage-test-failures.py` | 汉化后 `bun test` 失败分类：A 断言英文而源码已出中文（改测试）/ B 断言中文而源码出英文（协议/结构性，改回英文）/ C 其他行为性失败（需排查） |
 
-新增的三个 `.mjs` 脚本（`apply-global.mjs`、`apply-delta.mjs`、`regen-dict.mjs`）内硬编码了绝对路径（typescript 库、oh-my-pi 仓库与 `regen-dict.mjs` 的输出路径，形如 `/Users/devin/...`），运行前需把脚本内的 typescript、repo 与 `regen-dict.mjs` 输出路径改成本机路径。
+`apply-global.mjs` / `apply-delta.mjs` / `apply-dict.mjs` / `apply-whole.mjs` / `audit-remaining.mjs` / `extract-r3.mjs` 的 typescript 库与 oh-my-pi 仓库路径均可由环境变量/参数控制（typescript 库：`TS_LIB` 环境变量，缺省 `typescript`；仓库：位置参数或 `OMP_REPO`，缺省 cwd），一般无需改动即可运行。仍硬编码本机绝对路径、使用前需手工编辑的只有两处：`regen-dict.mjs` 第 65 行的输出路径（`/Users/devin/repos/tern-omp-zh-cn/omp-src/zh-CN-src.json.new`）与 `repair-mixed2.mjs` 第 6、18 行的 typescript 库与词表路径（`/Users/cechen/.omp/work/omp-zh-build/...`）。
 
 ## 自动校验
 
