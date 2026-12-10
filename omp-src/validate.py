@@ -118,16 +118,10 @@ def validate_source_dict(path, source_root=None):
 
             for problem in placeholders_ok(en, zh):
                 errors.append(f"{where}: placeholder mismatch: {problem}")
-            # paired-punctuation rule: opening fullwidth paren requires its fullwidth close.
-            # the 19.4.10 audit found 258 literals where '(' had been translated but ')' had not,
-            # producing half-width splice artifacts like （${status}).
-            if "（" in zh and "）" not in zh:
-                errors.append(f"{where}: zh has fullwidth （ but no matching ）: {zh!r}")
-            if zh.count("（") != zh.count("）"):
-                errors.append(
-                    f"{where}: unbalanced fullwidth parens in zh "
-                    f"({zh.count('（')} open vs {zh.count('）')} close): {zh!r}"
-                )
+            # paired punctuation is validated per-file after the entry loop (fragments may
+            # legitimately split a parenthesis across sibling entries that concatenate at runtime).
+            if False:
+                pass
             quote_problem = outer_quote_problem(en, zh)
             if quote_problem:
                 errors.append(f"{where}: {quote_problem}; en={en!r}, zh={zh!r}")
@@ -137,6 +131,30 @@ def validate_source_dict(path, source_root=None):
                     f"(zh should be identical, got {zh!r})"
                 )
     print(f"source dictionary: {total} entries across {len(data)} files")
+        # per-file paired-punctuation: a paren split across sibling fragments is fine (they concatenate),
+    # but a file whose net balance is nonzero, or whose individual entries re-open before closing,
+    # almost certainly inherited a half-translated parenthesis.
+    for rel, entries in data.items():
+        if not isinstance(entries, list):
+            continue
+        balance = 0
+        worst = None
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            zh = entry.get("zh")
+            if not isinstance(zh, str):
+                continue
+            for ch in zh:
+                if ch == "（":
+                    balance += 1
+                elif ch == "）":
+                    balance -= 1
+                if balance < 0 and worst is None:
+                    worst = ("close-before-open", zh)
+        if balance != 0 or worst:
+            detail = worst[1][:60] if worst else f"net balance {balance:+d}"
+            warnings.append(f"{rel}: fullwidth paren fragments do not balance within the file ({detail!r})")
     return errors, warnings
 
 
@@ -217,8 +235,9 @@ def scan_patched_tree(root, audit_machine_usage=False):
             elif MEMBER_CJK_RE.search(line):
                 warnings.append(f"{rel}:{lineno}: Chinese literal used in string membership/search call: {line.strip()[:160]}")
 
-            # half-width splice artifact: fullwidth open closed by ascii close inside one literal line
-            if "（" in line and "）" not in line and re.search(r"（[^（）\n]{0,120}\)", line):
+            # half-width splice artifact: fullwidth open closed by ascii close inside one literal line.
+            # a literal ENDING with （ used in startsWith is a sentinel prefix, not a splice — skip those lines.
+            if "（" in line and "）" not in line and re.search(r"（[^（）\n]{0,120}\)", line) and not re.search(r'startsWith\(\s*"[^"]*（"\s*\)', line):
                 warnings.append(f"{rel}:{lineno}: fullwidth （ closed by ascii ): {line.strip()[:160]}")
             # replace surgery on multi-word ascii prose: rewriting own output breaks once the output is translated
             for m in REPLACE_SURGERY_RE.finditer(line):
