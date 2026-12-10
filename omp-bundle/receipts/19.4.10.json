@@ -7,12 +7,13 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 14/14 pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "50e46794475bb4869d43113003366e3e64c5e9899db6af12ffeb855259b19eaf",
+  "binary_sha256": "a8ced764ad31ac63b6c120ce604c6d1a045c74b33c0827514181ff18c46b4cc7",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
  },
  "verification": "--version omp/19.4.10; --help 178 CJK lines; omp update prints zh fuse refusal; --smoke-test ok; bun test test/cli/update-cli.test.ts 0 fail",
  "known_gaps": "none material: lent-login reasons, acp rate-limit, redacted-thinking closed in final build; prompt/agent-facing strings intentionally untranslated",
- "build_tree": "~/.omp/work/omp-zh-build-19.4.10/ (~1.5GB, keep for next bump; rm i18n-tool oh-my-pi if disk needed)"
+ "build_tree": "~/.omp/work/omp-zh-build-19.4.10/ (~1.5GB, keep for next bump; rm i18n-tool oh-my-pi if disk needed)",
+ "font_stack": "chart-svg.ts FONT prepended with CJK-first families (PingFang SC etc.) — upstream stack lacks them, zh chart labels would render as double-images; supersedes legacy omp-bundle/patch-chart-font.mjs (bundle-era)"
 }

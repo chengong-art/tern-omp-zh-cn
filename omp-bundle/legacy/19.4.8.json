@@ -1,0 +1,50 @@
+{
+ "built_at": "2026-12-07T12:40:00Z",
+ "target_version": "19.4.8",
+ "trigger": "user asked 'omp update'; `omp update` (2026-12-07 16:51 local) had already downloaded the ENGLISH upstream 19.4.8 over the localized 19.4.5 binary in ~/.omp/omp-zh/19.4.5/omp-zh-darwin-arm64 (its --help CJK line count went 251 -> 0). Official zh release chengong-art/tern-omp-zh-cn is still stuck at omp-19.2.1-zh-cn, so the localized 19.4.8 had to be self-built.",
+ "base": "npm @oh-my-pi/pi-coding-agent@19.4.8 (dist/cli.js sha256 c9688f29931eb02d4793aca77a2b7c5404ba29eececae215795bab3eb665cbfd; tarball sha512-ptedAr5GYxlKJl+2u90nbai3VI0EbhGPsvaOgC28ltcj7aZ9RQGD07HbhT41sAbJwuULQXBm/9x9+YNYhT10ZQ== recomputed from the downloaded tgz and matched against the registry integrity field)",
+ "translation_dict": "chengong-art/tern-omp-zh-cn omp-19.2.1-zh-cn zh-CN-src.json sha256 231a7fb3f70d8430fea7f13ad3e5c86996eb73f87cc68607d02116d234fb2c76",
+ "supplemental": "152 entries: 148 carried from 19.4.5 + 4 new. New in 19.4.8: the new '--skill=<value>' flag line, and the browser-relay description (upstream reworded it, so the 19.2.1 dictionary string no longer matches the bundle literal). One 19.4.5 entry for the old browser-relay help line was kept so both wordings are covered. Note the browser-relay description is a SINGLE-LINE string literal, so it must be added WITHOUT the two-space help-line prefix to hit the bundle; the prefixed variant covers the help row.",
+ "artifacts": {
+  "binary_sha256": "f11131c1ccaf4d3769ff09212b19b78a3509a5c43f1f8d07205f46380162def7",
+  "binary_size": 118001906,
+  "native_addon_sha256": "ac2c8c89899e81621e432e21d7bc4c217f7b32b7eb1fccc18150a674221bd168",
+  "native_addon_source": "@oh-my-pi/pi-natives-darwin-arm64@19.4.8 npm tarball, sha512-szXZKbeXlxBoJReLzCtat6xnJtR6+NORDlHJFoHRPX65r4z7KIyhPM0GLr6bJamzDDCRtLw/vDdc1KjqL1FRfw== verified against the registry integrity field; gzip -t clean",
+  "install_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (sha256 identical to the build output)",
+  "native_install_path": "~/.omp/natives/19.4.8/pi_natives.darwin-arm64.node"
+ },
+ "toolchain": {
+  "bun": "1.4.4",
+  "typescript": "5.9.3 (omp-bundle repo pin)"
+ },
+ "patches": {
+  "assets": "5 runtime asset loads converted (rules/models/defaults/docs-index/extension)",
+  "zh_dict": {
+   "applied_literals": 20923,
+   "unique_strings": 16358,
+   "skipped_key_position": 9,
+   "skipped_denied": 5
+  },
+  "runtime_requires": "auto-detected import.meta.require alias and export{… as runCli}; wrote stage/cli.js.zh.rr.js (+65 bytes) + stage/cli.js.zh.anchor.js",
+  "chart_font": "2 sites (chart svg stack + prepareSvg default); identifier auto-detected (iEp)"
+ },
+ "verification": {
+  "version": "omp/19.4.8",
+  "help_cjk_lines": "250 of 287 total lines contain CJK; 183/188 prose lines (97.3%)",
+  "help_leftovers": "4, all deliberate and identical in kind to the 19.4.5 baseline: '# Interactive mode' (code comment), 'omp' (code example), 'COPILOT_GITHUB_TOKEN - GitHub Copilot' (proper noun, already in the 19.4.5 supplemental), 'docs/environment-variables.md' (file path)",
+  "pty_probe": "20 CJK groups in the live TUI (打开设置菜单 / 计划模式 / 摘要压缩 / 已连接到 …)",
+  "extension_probe": "failure_lines=0, missing_modules=0 against the INSTALLED entry point /opt/homebrew/bin/omp",
+  "english_help_equivalence": "the 19.4.8 English help rendered from the npm bundle is byte-identical to the upstream binary's --help (diff empty)"
+ },
+ "entry_point": {
+  "switched": ["/opt/homebrew/bin/omp", "~/.local/bin/omp"],
+  "now_point_to": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64",
+  "method": "atomic symlink swap via tempfile in the same directory + os.replace (per omp-zh-bundle-install skill)",
+  "verified": "zsh -lic 'hash -r; whence -p omp; omp --version' -> omp/19.4.8"
+ },
+ "notes": [
+  "Running `omp update` on a localized install silently replaces it with the English upstream binary. The skill omp-zh-local-build says this explicitly; this receipt is the second occurrence.",
+  "The stage/node_modules symlink must be ABSOLUTE. A relative ../pkg/node_modules breaks because build.sh cd's into the stage dir, and bun install --production inside pkg/ actually creates pkg/package/node_modules (the tarball unpacks to pkg/package/).",
+  "bun install --production takes ~60 s and yields 60 packages; only @babel/parser is a compile-time hard requirement (patch-runtime-requires.mjs embeds it via the anchor)."
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "built_at": "2026-12-01T04:10:00Z",
+  "target_version": "19.3.0",
+  "purpose": "Fix doubled/mushy CJK labels under auto-drawn table charts (SVG figures) by making the figure font stack CJK-first.",
+  "upstream_base": {
+    "package": "@oh-my-pi/pi-coding-agent@19.3.0",
+    "tarball_sha256": "02e6eb382038904b1c3722f609c8beb1104decd04b219c7f0e8c1aa8c5c3db45",
+    "entry": "dist/cli.js (plaintext bun bundle)"
+  },
+  "dictionary": {
+    "source": "omp-src/zh-CN-src.json",
+    "sha256": "231a7fb3f70d8430fea7f13ad3e5c86996eb73f87cc68607d02116d234fb2c76",
+    "applied": 21280,
+    "unique_applied": 16557
+  },
+  "patches": {
+    "assets_static_imports": 5,
+    "zh_literals_applied": 21280,
+    "runtime_requires": "1 site + anchor import",
+    "chart_font": "2 sites: jNu (chart SVG font stack) and prepareSvg's default font-family=\"sans-serif\""
+  },
+  "artifact": {
+    "binary": "omp-zh-darwin-arm64",
+    "binary_sha256": "bae8b7bd5792a5eeb09c9c6cea3a27bd3929ffbf5a1f6d9a29324a24519ef083",
+    "binary_size": 116581874,
+    "previous_binary_sha256": "ac224c7164649f318693dc8f5c8a8ad9654f758784e6f3a96795a46c14a5a999",
+    "previous_binary_kept_at": "~/.omp/omp-zh/19.3.0/omp-zh-darwin-arm64.pre-chartfix"
+  },
+  "verification": {
+    "version": "omp/19.3.0",
+    "smoke_test": "ok",
+    "help_cjk_lines": "239 / 277",
+    "extension_load": "ext-load-probe.py 14s: 0 failure lines, 0 missing modules",
+    "orca": "chart image drawn (Orca advertises ORCA_IMAGE_PROTOCOL=kitty). Old build: doubled CJK labels (.scratch/chartfix/orca_old.png); new build: crisp at the same place (.scratch/chartfix/orca_fixed.png)",
+    "tern": "chart figure text crisp (labels 请求总数/第一轮（重试后）/…, values, axis ticks) — screenshot .scratch/chartfix/w4881.png",
+    "terminal_app": "no chart image (no graphics protocol); table only — .scratch/chartfix/term_fixed.png",
+    "method_note": "an `orca terminal read --screen` says nothing about images: it returns the character grid, so image presence must be judged from window pixels (screencapture -l <CGWindowID>)",
+    "raster_before_after": ".scratch/img/chart_r1.png (旧: 中文粗体回退、双影) vs .scratch/img/v_cjkfirst.png (新: 常规字重、清晰)"
+  },
+  "install": {
+    "path": "~/.omp/omp-zh/19.3.0/omp-zh-darwin-arm64",
+    "method": "os.unlink + copy2 (new inode; in-place overwrite makes macOS SIGKILL an ad-hoc signed binary)",
+    "rollback": "cp ~/.omp/omp-zh/19.3.0/omp-zh-darwin-arm64.pre-chartfix → same path（同样先 unlink 再拷）"
+  },
+  "caveat": "running `omp update` downloads the official English binary and drops both the localization and this fix"
+}
