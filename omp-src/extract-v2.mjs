@@ -26,6 +26,9 @@ const isCodey = s => {
 };
 const wordCount = s => (s.replace(/\$\{[^}]*\}/g, '').match(/[A-Za-z][a-z]+/g) || []).length;
 const looksProse = s => /[a-z] [a-z]/i.test(s) && wordCount(s) >= 3;
+// CLI help section titles that carry no lowercase and so slip past looksProse.
+// Add a new one here when a renderer gains a header; shape-based rules over-capture code tokens.
+const CAPS_HEADERS = new Set(['USAGE']);
 
 // collect the full text of a concatenation chain consisting solely of string literals
 function concatText(node, sf) {
@@ -99,9 +102,12 @@ for (const abs of files) {
         }
         // throw context bypasses the identifier-shaped isCodey heuristic: "Anthropic compaction
         // aborted" is three lowercase words (identifier-shaped) yet user-visible error prose.
+        // All-caps short headers ("USAGE") fail looksProse (no lowercase) yet are user-visible
+        // CLI help titles. Shape rules over-capture (POST/GET/SIGKILL/ENOENT), so: allowlist.
+        const isCapsHeader = CAPS_HEADERS.has(t);
         const pass = throwCtx
           ? (t.length >= 6 && /[A-Za-z]{3} [a-z]/.test(t) && !hasCJK(t) && !/^\s*(SELECT|INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|ATTACH|PRAGMA)\b/i.test(t) && !/^[./@]/.test(t.trim()))
-          : (t.length >= 8 && looksProse(t) && !hasCJK(t) && !isCodey(t));
+          : (t.length >= 8 && looksProse(t) && !hasCJK(t) && !isCodey(t)) || (isCapsHeader && !hasCJK(t));
         if (pass) {
           if (!entries.has(t)) { entries.set(t, { en: t, zh: '', kind: 'plain' }); stats.plain++; }
         }

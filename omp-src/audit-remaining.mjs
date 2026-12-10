@@ -9,9 +9,12 @@ import { join, relative } from 'path';
 
 const repo = (process.env.OMP_REPO || process.cwd());
 const hasCJK = s => /[一-鿿]/.test(s);
+// CLI help section titles that carry no lowercase and so slip past word counting.
+const CAPS_HEADERS = new Set(['USAGE']);
 // user-visible-ish: natural language words (>=2 english words with vowels), no heavy code syntax
 const looksProse = s => {
   if (!/[a-zA-Z]/.test(s)) return false;
+  if (CAPS_HEADERS.has(s)) return true; // CLI help titles carry no lowercase words
   const words = s.replace(/\$\{[^}]*\}/g, '').match(/[A-Za-z][a-z]+/g) || [];
   if (words.length < 2) return false;
   return true;
