@@ -1,0 +1,62 @@
+/**
+ * Settings declared by this domain (see `config/registry.ts`). Declaration order is the
+ * settings-panel order; `config/all-settings.ts` registers every domain.
+ */
+import { register } from "../config/registry";
+
+// ────────────────────────────────────────────────────────────────────────
+// Tasks
+// ────────────────────────────────────────────────────────────────────────
+
+// Plan mode
+export const cfgPlanEnabled = register({
+	id: "plan.enabled",
+	type: "boolean",
+	default: true,
+	ui: {
+		tab: "tasks",
+		group: "Modes",
+		label: "Plan Mode",
+		description: "启用计划模式，在执行前进行只读探索与规划",
+	},
+});
+
+export const cfgPlanDefaultOnStartup = register({
+	id: "plan.defaultOnStartup",
+	type: "boolean",
+	default: false,
+	ui: {
+		tab: "tasks",
+		group: "Modes",
+		label: "以计划模式启动",
+		description: "每个新会话开始时自动进入计划模式",
+		condition: "planModeEnabled",
+	},
+});
+
+export const cfgPlanAutosave = register({
+	id: "plan.autosave",
+	type: "boolean",
+	default: false,
+	ui: {
+		tab: "tasks",
+		group: "Modes",
+		label: "Autosave Plans",
+		description: "计划模式结束时自动把已批准的计划存盘",
+		condition: "planModeEnabled",
+	},
+});
+
+export const cfgPlanAutosaveDir = register({
+	id: "plan.autosaveDir",
+	type: "string",
+	default: undefined,
+	ui: {
+		tab: "tasks",
+		group: "Modes",
+		label: "Autosave Directory",
+		description:
+			"自动保存计划的目录。支持 ~、绝对路径与相对 cwd 路径。留空使用 <project>/.omp/plans/。",
+		condition: "planAutosaveEnabled",
+	},
+});

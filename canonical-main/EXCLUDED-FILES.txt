@@ -1,0 +1,1 @@
+canonical-main excludes antigravity-cli/credentials.ts (upstream embeds Google OAuth client credentials; GitHub push protection blocks it; translation content in that file is trivial — fetch upstream + apply dict if needed)

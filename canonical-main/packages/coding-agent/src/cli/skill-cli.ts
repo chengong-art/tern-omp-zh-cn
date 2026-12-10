@@ -1,0 +1,471 @@
+/**
+ * `omp skill <action>` handlers: publish and manage packages on a Skillshare
+ * registry, and dispatch install/update/uninstall/search/info to the installer.
+ */
+import * as path from "node:path";
+import { decodeJwtPayload } from "@oh-my-pi/pi-ai/registry/engine/common";
+import * as vcs from "@oh-my-pi/pi-natives/vcs";
+import { formatBytes, isEnoent, isRecord, VERSION } from "@oh-my-pi/pi-utils";
+import chalk from "@oh-my-pi/pi-utils/chalk";
+import { CliUsageError } from "@oh-my-pi/pi-utils/cli";
+import {
+	SKILL_LIMITS,
+	SKILL_SCOPE_RE,
+	SKILLS_OIDC_AUDIENCE,
+	SKILLS_TOKEN_ENV,
+	type SkillPublishResponse,
+	type SkillReportedProvenance,
+	type SkillSearchSort,
+} from "@oh-my-pi/pi-wire/skillshare";
+import { parseSkillSpec, type SkillSpec, SkillshareClient, SkillshareError } from "../skillshare/client";
+import { installSkills, searchSkills, showSkillInfo, uninstallSkills, updateSkills } from "../skillshare/installer";
+import { bumpVersion, type PackResult, packSkill, SEMVER_RE } from "../skillshare/pack";
+import { StencilCredential } from "../stencil/credential";
+import { handleSkillList } from "./skill-list";
+
+/** A parsed `omp skill` invocation minus the action that selects its handler. */
+interface SkillInvocation {
+	args: string[];
+	cwd: string;
+	flags: {
+		tag?: string;
+		dryRun?: boolean;
+		allowSecrets?: boolean;
+		registry?: string;
+		scope?: string;
+		undo?: boolean;
+		global?: boolean;
+		yes?: boolean;
+		json?: boolean;
+		sort?: SkillSearchSort;
+		package?: string[];
+		expires?: number;
+	};
+}
+
+export interface SkillCommandArgs extends SkillInvocation {
+	action: SkillAction;
+}
+
+export const SKILL_USAGE = `用法：omp skill <action> [...]
+
+安装与发现：
+  install [@scope/name[@range]...] [-g] [--yes]   安装 skill（无参数：按 skills.json 安装）
+  update [name...] [-g] [--yes]                   在其版本范围内更新已装 skill
+  uninstall <name...> [-g]                        移除已装 skill
+  search <query> [--sort relevance|downloads|recent] [--json]
+  info <@scope/name[@version]> [--json]
+  list [dir] [--json]                             列出 dir 中会话可解析的 skill（含警告）
+
+发布与管理：
+  publish [dir] [--scope s] [--tag t] [--dry-run] [--allow-secrets]
+  version <patch|minor|major|x.y.z> [dir]         递增 SKILL.md 中的 metadata.version
+  tag <@scope/name@version> <tag>                 将 dist-tag 指向某版本
+  tag rm <@scope/name> <tag>                      移除 dist-tag
+  yank <@scope/name@version> [--undo]             从范围解析中隐藏某版本
+  deprecate <@scope/name[@range]> <message|--undo>
+  owner add|rm <@scope/name> <username>
+  token create <name> [--package @scope/name]... [--expires days]
+  token ls [--json]
+  token revoke <id>
+  import <file.skill>                             发布 Claude .skill 归档
+
+管理命令接受 --registry <url>（默认：skills.registryUrl）。
+`;
+
+function specOrThrow(raw: string | undefined, usage: string): SkillSpec {
+	const spec = raw === undefined ? null : parseSkillSpec(raw);
+	if (!spec) {
+		throw new CliUsageError(raw === undefined ? usage : `无效的包规格 ${JSON.stringify(raw)}; ${usage}`);
+	}
+	return spec;
+}
+
+function exactVersionOrThrow(spec: SkillSpec, usage: string): string {
+	if (spec.range === undefined || !SEMVER_RE.test(spec.range)) {
+		throw new CliUsageError(`需要精确版本（@scope/name@x.y.z）；${usage}`);
+	}
+	return spec.range;
+}
+
+function formatDate(ms: number | undefined): string {
+	return ms === undefined ? "-" : new Date(ms).toISOString().slice(0, 10);
+}
+
+/** Run `fn` with a registry client for `cmd`, closing it afterwards. */
+async function withClient<T>(
+	cmd: SkillInvocation,
+	fn: (client: SkillshareClient) => Promise<T>,
+	forPublish = false,
+): Promise<T> {
+	const client = await SkillshareClient.create({ registryUrl: cmd.flags.registry, forPublish });
+	try {
+		return await fn(client);
+	} finally {
+		client.close();
+	}
+}
+
+function printPublished(result: SkillPublishResponse): void {
+	const tags = result.tags.length > 0 ? ` (${result.tags.join(", ")})` : "";
+	process.stdout.write(
+		`${chalk.green("+")} @${result.scope}/${result.name}@${result.version}${tags}\n${result.url}\n`,
+	);
+}
+
+function printJson(value: unknown): number {
+	process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
+	return 0;
+}
+
+/**
+ * The publishing scope: `--scope`, else the `preferred_username` claim of the
+ * Stencil access token (decoded without verification; the server decides).
+ * A `SKILLS_TOKEN` carries no username, so it requires `--scope`.
+ */
+async function resolvePublishScope(client: SkillshareClient, flagScope: string | undefined): Promise<string> {
+	if (flagScope !== undefined) {
+		if (!SKILL_SCOPE_RE.test(flagScope)) throw new CliUsageError(`invalid --scope ${JSON.stringify(flagScope)}`);
+		return flagScope;
+	}
+	if (process.env[SKILLS_TOKEN_ENV]?.trim()) {
+		throw new CliUsageError(`--scope is required when publishing with ${SKILLS_TOKEN_ENV}`);
+	}
+	const token = await client.authToken();
+	if (!token) throw new Error(StencilCredential.missingMessage);
+	const username = decodeJwtPayload(token)?.preferred_username;
+	if (typeof username !== "string" || !SKILL_SCOPE_RE.test(username)) {
+		throw new CliUsageError("无法从凭据判断你的 Stencil 用户名；请传 --scope");
+	}
+	return username;
+}
+
+async function reportedProvenance(dir: string): Promise<SkillReportedProvenance> {
+	const provenance: SkillReportedProvenance = { ompVersion: VERSION };
+	try {
+		const repo = vcs.git(dir);
+		if (!repo) return provenance;
+		const remote = await repo.remoteUrl("origin");
+		if (remote) {
+			// Never ship credentials embedded in an https remote.
+			const url = URL.parse(remote);
+			if (url) {
+				url.username = "";
+				url.password = "";
+			}
+			provenance.gitRemote = url?.toString() ?? remote;
+		}
+		const sha = await repo.headSha();
+		if (sha) provenance.gitCommit = sha;
+	} catch {
+		// Unborn HEAD, no origin, or unreadable repo: report only what was resolved.
+	}
+	return provenance;
+}
+
+/** GitHub Actions OIDC token for {@link SKILLS_OIDC_AUDIENCE}; undefined outside Actions (or without `id-token: write`). */
+async function githubOidcToken(): Promise<string | undefined> {
+	const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+	const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+	if (!requestUrl || !requestToken) return undefined;
+	const url = new URL(requestUrl);
+	url.searchParams.set("audience", SKILLS_OIDC_AUDIENCE);
+	const response = await fetch(url, {
+		headers: { Authorization: `Bearer ${requestToken}`, Accept: "application/json" },
+	});
+	if (!response.ok) throw new Error(`GitHub Actions OIDC token 请求失败（${response.status}）`);
+	const payload: unknown = await response.json().catch(() => null);
+	if (isRecord(payload) && typeof payload.value === "string") return payload.value;
+	throw new Error("GitHub Actions OIDC token 响应没有值");
+}
+
+function printPack(pack: PackResult, id: string): void {
+	const out = process.stdout;
+	out.write(`${chalk.bold(`${id}@${pack.version}`)}\n`);
+	const width = Math.max(...pack.files.map(file => formatBytes(file.size).length));
+	let unpacked = 0;
+	for (const file of pack.files) {
+		unpacked += file.size;
+		const size = formatBytes(file.size).padStart(width);
+		out.write(`  ${chalk.dim(size)}  ${file.path}${file.executable ? chalk.yellow(" (executable)") : ""}\n`);
+	}
+	out.write(`${pack.files.length} files, ${formatBytes(unpacked)} unpacked, ${formatBytes(pack.tgz.length)} packed\n`);
+	out.write(`${chalk.dim(`integrity ${pack.integrity}`)}\n`);
+	if (pack.hasScripts) {
+		out.write(`${chalk.yellow("附带脚本：安装时会要求安装者确认")}\n`);
+	}
+}
+
+async function handlePublish(cmd: SkillInvocation): Promise<number> {
+	const { flags } = cmd;
+	const dir = path.resolve(cmd.cwd, cmd.args[0] ?? ".");
+	const pack = await packSkill(dir);
+
+	return withClient(
+		cmd,
+		async client => {
+			// A dry run still previews the pack when the scope cannot be resolved.
+			const scope = await resolvePublishScope(client, flags.scope).catch(error => {
+				if (!flags.dryRun) throw error;
+				return undefined;
+			});
+			printPack(pack, `@${scope ?? "<scope>"}/${pack.name}`);
+
+			if (pack.secrets.length > 0) {
+				const color = flags.allowSecrets ? chalk.yellow : chalk.red;
+				process.stderr.write(`${color("发现疑似密钥：")}\n`);
+				for (const finding of pack.secrets) {
+					process.stderr.write(`  ${finding.path}:${finding.line}  ${finding.kind}\n`);
+				}
+				if (!flags.allowSecrets) {
+					process.stderr.write(
+						"拒绝发布：请删除它们、把文件列入 .skillignore，或传 --allow-secrets\n",
+					);
+					return 1;
+				}
+			}
+
+			if (flags.dryRun) {
+				process.stdout.write(chalk.dim("试运行：未发布任何内容\n"));
+				return 0;
+			}
+			if (scope === undefined) throw new Error("无法解析发布 scope");
+
+			const [provenance, githubOidc] = await Promise.all([reportedProvenance(dir), githubOidcToken()]);
+			try {
+				printPublished(
+					await client.publish(scope, pack.name, pack.version, pack.tgz, {
+						tag: flags.tag,
+						provenance,
+						githubOidc,
+					}),
+				);
+			} catch (error) {
+				if (error instanceof SkillshareError && error.status === 409) {
+					throw new Error(`${error.message}（版本不可变；用 \`omp skill version patch\` 升级）`);
+				}
+				throw error;
+			}
+			return 0;
+		},
+		true,
+	);
+}
+
+async function handleVersion(cmd: SkillInvocation): Promise<number> {
+	const kind = cmd.args[0];
+	if (!kind) throw new CliUsageError("用法：omp skill version <patch|minor|major|x.y.z> [dir]");
+	const version = await bumpVersion(path.resolve(cmd.cwd, cmd.args[1] ?? "."), kind);
+	process.stdout.write(`v${version}\n`);
+	return 0;
+}
+
+async function handleTag(cmd: SkillInvocation): Promise<number> {
+	const [first, second, third] = cmd.args;
+	if (first === "rm" || first === "remove") {
+		const usage = "用法：omp skill tag rm <@scope/name> <tag>";
+		const spec = specOrThrow(second, usage);
+		if (!third) throw new CliUsageError(usage);
+		if (third === "latest") throw new CliUsageError("latest tag 不能移除；请改指其他版本");
+		await withClient(cmd, client => client.removeTag(spec.scope, spec.name, third));
+		process.stdout.write(`- ${third}: @${spec.scope}/${spec.name}\n`);
+		return 0;
+	}
+	const usage = "用法：omp skill tag <@scope/name@version> <tag>";
+	const spec = specOrThrow(first, usage);
+	const version = exactVersionOrThrow(spec, usage);
+	if (!second) throw new CliUsageError(usage);
+	if (SEMVER_RE.test(second) || Bun.semver.satisfies(version, second)) {
+		throw new CliUsageError(`tag ${JSON.stringify(second)} 看起来像版本或范围；tag 必须是名称`);
+	}
+	await withClient(cmd, client => client.setTag(spec.scope, spec.name, second, version));
+	process.stdout.write(`+ ${second}: @${spec.scope}/${spec.name}@${version}\n`);
+	return 0;
+}
+
+async function handleYank(cmd: SkillInvocation): Promise<number> {
+	const usage = "用法：omp skill yank <@scope/name@version> [--undo]";
+	const spec = specOrThrow(cmd.args[0], usage);
+	const version = exactVersionOrThrow(spec, usage);
+	const yanked = !cmd.flags.undo;
+	await withClient(cmd, client => client.yank(spec.scope, spec.name, version, yanked));
+	process.stdout.write(`${yanked ? "yanked" : "restored"} @${spec.scope}/${spec.name}@${version}\n`);
+	return 0;
+}
+
+async function handleDeprecate(cmd: SkillInvocation): Promise<number> {
+	const usage = "用法：omp skill deprecate <@scope/name[@range]> <message|--undo>";
+	const spec = specOrThrow(cmd.args[0], usage);
+	const text = cmd.args.slice(1).join(" ").trim();
+	if (cmd.flags.undo && text) throw new CliUsageError(`请传消息或 --undo，不能两者都传；${usage}`);
+	if (!cmd.flags.undo && !text) throw new CliUsageError(usage);
+	if (text.length > SKILL_LIMITS.deprecationLength) {
+		throw new CliUsageError(`弃用消息超过 ${SKILL_LIMITS.deprecationLength} 字符`);
+	}
+	const message = cmd.flags.undo ? null : text;
+	const { scope, name, range } = spec;
+
+	return withClient(cmd, async client => {
+		const versions =
+			range !== undefined && SEMVER_RE.test(range)
+				? [range]
+				: Object.keys((await client.packument(scope, name)).versions).filter(
+						version => range === undefined || Bun.semver.satisfies(version, range),
+					);
+		if (versions.length === 0) {
+			process.stderr.write(`skill deprecate：@${scope}/${name} 没有匹配 ${range}
+`);
+			return 1;
+		}
+		for (const version of versions) {
+			await client.deprecate(scope, name, version, message);
+			process.stdout.write(`${message === null ? "undeprecated" : "deprecated"} @${scope}/${name}@${version}\n`);
+		}
+		return 0;
+	});
+}
+
+async function handleOwner(cmd: SkillInvocation): Promise<number> {
+	const usage = "用法：omp skill owner add|rm <@scope/name> <username>";
+	const [op, rawSpec, username] = cmd.args;
+	if (op !== "add" && op !== "rm" && op !== "remove") throw new CliUsageError(usage);
+	const spec = specOrThrow(rawSpec, usage);
+	if (spec.range !== undefined) throw new CliUsageError(`owner 作用于整个包；${usage}`);
+	if (username === undefined) throw new CliUsageError(usage);
+	if (!SKILL_SCOPE_RE.test(username)) {
+		throw new CliUsageError(`invalid username ${JSON.stringify(username)}; ${usage}`);
+	}
+	await withClient(cmd, client =>
+		op === "add"
+			? client.addOwner(spec.scope, spec.name, username)
+			: client.removeOwner(spec.scope, spec.name, username),
+	);
+	process.stdout.write(`${op === "add" ? "+" : "-"} ${username}: @${spec.scope}/${spec.name}\n`);
+	return 0;
+}
+
+async function createToken(cmd: SkillInvocation): Promise<number> {
+	const usage = "用法：omp skill token create <name> [--package @scope/name]... [--expires days]";
+	const name = cmd.args.slice(1).join(" ").trim();
+	if (!name) throw new CliUsageError(usage);
+	const packages = (cmd.flags.package ?? []).map(raw => {
+		const spec = specOrThrow(raw, usage);
+		if (spec.range !== undefined) throw new CliUsageError(`--package takes @scope/name without a version`);
+		return `@${spec.scope}/${spec.name}`;
+	});
+	const expires = cmd.flags.expires;
+	if (expires !== undefined && expires <= 0) throw new CliUsageError("--expires must be a positive number of days");
+	const created = await withClient(cmd, client =>
+		client.createToken({
+			name,
+			...(packages.length > 0 && { packages }),
+			...(expires !== undefined && { expiresInDays: expires }),
+		}),
+	);
+	if (cmd.flags.json) return printJson(created);
+	process.stderr.write(`created token ${created.name} (${created.id})\n`);
+	process.stdout.write(`${created.token}\n`);
+	process.stderr.write(
+		chalk.yellow(`请立即保存（例如作为 ${SKILLS_TOKEN_ENV} CI secret）；它无法再次显示
+`),
+	);
+	return 0;
+}
+
+async function listTokens(cmd: SkillInvocation): Promise<number> {
+	const tokens = await withClient(cmd, client => client.listTokens());
+	if (cmd.flags.json) return printJson(tokens);
+	if (tokens.length === 0) process.stdout.write(chalk.dim("no tokens\n"));
+	for (const token of tokens) {
+		const scope = token.packages.length > 0 ? token.packages.join(", ") : "你的所有包";
+		process.stdout.write(
+			`${chalk.bold(token.id)}  ${token.name}  ${chalk.dim(scope)}  创建于 ${formatDate(token.createdAt)}  过期于 ${formatDate(token.expiresAt)}  最后使用 ${formatDate(token.lastUsedAt)}
+`,
+		);
+	}
+	return 0;
+}
+
+async function handleToken(cmd: SkillInvocation): Promise<number> {
+	const op = cmd.args[0];
+	if (op === "create") return createToken(cmd);
+	if (op === "ls" || op === "list") return listTokens(cmd);
+	if (op === "revoke" || op === "rm") {
+		const id = cmd.args[1];
+		if (!id) throw new CliUsageError("用法：omp skill token revoke <id>");
+		await withClient(cmd, client => client.revokeToken(id));
+		process.stdout.write(`revoked ${id}\n`);
+		return 0;
+	}
+	throw new CliUsageError("用法：omp skill token create|ls|revoke");
+}
+
+async function handleImport(cmd: SkillInvocation): Promise<number> {
+	const file = cmd.args[0];
+	if (!file) throw new CliUsageError("用法：omp skill import <file.skill>");
+	const resolved = path.resolve(cmd.cwd, file);
+	let zip: Uint8Array;
+	try {
+		zip = await Bun.file(resolved).bytes();
+	} catch (error) {
+		if (isEnoent(error)) throw new CliUsageError(`找不到文件：${resolved}`);
+		throw error;
+	}
+	printPublished(await withClient(cmd, client => client.importSkill(zip)));
+	return 0;
+}
+
+function requireArg(value: string | undefined, usage: string): string {
+	if (!value) throw new CliUsageError(usage);
+	return value;
+}
+
+const HANDLERS = {
+	publish: handlePublish,
+	version: handleVersion,
+	tag: handleTag,
+	yank: handleYank,
+	deprecate: handleDeprecate,
+	owner: handleOwner,
+	token: handleToken,
+	import: handleImport,
+	install: ({ args, flags, cwd }) =>
+		installSkills({ specs: args, global: flags.global === true, yes: flags.yes === true, cwd }),
+	update: ({ args, flags, cwd }) =>
+		updateSkills({ names: args, global: flags.global === true, yes: flags.yes === true, cwd }),
+	uninstall: async ({ args, flags, cwd }) => {
+		if (args.length === 0) throw new CliUsageError("用法：omp skill uninstall <name...> [-g]");
+		return uninstallSkills({ names: args, global: flags.global === true, cwd });
+	},
+	search: async ({ args, flags }) =>
+		searchSkills({
+			query: requireArg(args.join(" ").trim(), "用法：omp skill search <query>"),
+			sort: flags.sort ?? "relevance",
+			json: flags.json === true,
+		}),
+	info: async ({ args, flags }) =>
+		showSkillInfo({
+			spec: requireArg(args[0], "用法：omp skill info <@scope/name[@version]>"),
+			json: flags.json === true,
+		}),
+	list: ({ args, cwd, flags }) => handleSkillList(args, cwd, flags.json === true),
+} satisfies Record<string, (cmd: SkillInvocation) => Promise<number>>;
+
+export type SkillAction = keyof typeof HANDLERS;
+export const SKILL_ACTIONS = Object.keys(HANDLERS) as SkillAction[];
+
+/**
+ * Run one `omp skill` action and return the process exit code. Usage mistakes
+ * propagate as {@link CliUsageError}; registry and validation failures are
+ * printed as `skill <action>: <message>` and yield 1.
+ */
+export async function runSkillCommand(cmd: SkillCommandArgs): Promise<number> {
+	try {
+		return await HANDLERS[cmd.action](cmd);
+	} catch (error) {
+		if (error instanceof CliUsageError) throw error;
+		const message = error instanceof Error ? error.message : String(error);
+		process.stderr.write(`skill ${cmd.action}: ${message}\n`);
+		return 1;
+	}
+}
