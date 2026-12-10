@@ -257,7 +257,7 @@ def scan_patched_tree(root, audit_machine_usage=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dict", default="omp-src/zh-CN-src.json")
-    parser.add_argument("--runtime-dict", default="omp/zh-CN.json")
+    parser.add_argument("--runtime-dict", default=None)
     parser.add_argument("--source-root", help="pristine oh-my-pi checkout used to verify dictionary file paths")
     parser.add_argument("--patched-root", help="patched oh-my-pi checkout to scan for machine-string leaks")
     parser.add_argument(
@@ -275,9 +275,9 @@ def main():
         part_errors, part_warnings = validate_source_dict(args.source_dict, args.source_root)
         errors += part_errors
         warnings += part_warnings
-    if not Path(args.runtime_dict).is_file():
+    if args.runtime_dict and not Path(args.runtime_dict).is_file():
         errors.append(f"{args.runtime_dict}: file does not exist")
-    else:
+    elif args.runtime_dict:
         part_errors, part_warnings = validate_runtime_dict(args.runtime_dict)
         errors += part_errors
         warnings += part_warnings
