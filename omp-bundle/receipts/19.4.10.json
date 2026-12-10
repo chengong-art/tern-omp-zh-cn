@@ -12,7 +12,7 @@
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
  },
- "verification": "--version omp/19.4.10; --help 178 CJK lines; omp update prints zh fuse refusal; --smoke-test ok; bun test test/cli/update-cli.test.ts 0 fail",
+ "verification": "--version omp/19.4.10; --help 178 CJK lines; omp update prints zh fuse refusal; --smoke-test ok; bun test test/cli/update-cli.test.ts 0 fail; TUI pty-zh-probe: 9 CJK groups live in interactive UI (slash menu descriptions, 更新内容/已更新至/正在连接/已连接到 status lines)",
  "known_gaps": "none material: lent-login reasons, acp rate-limit, redacted-thinking closed in final build; prompt/agent-facing strings intentionally untranslated",
  "build_tree": "~/.omp/work/omp-zh-build-19.4.10/ (~1.5GB, keep for next bump; rm i18n-tool oh-my-pi if disk needed)",
  "font_stack": "chart-svg.ts FONT prepended with CJK-first families (PingFang SC etc.) — upstream stack lacks them, zh chart labels would render as double-images; supersedes legacy omp-bundle/patch-chart-font.mjs (bundle-era)"
