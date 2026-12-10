@@ -7,7 +7,7 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 15/15 (incl. positive fuse test: unset OMP_ZH_ALLOW_UPDATE -> unsupported + zh refusal text) pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "2be73ed4f741eee4ca7dffea6ed902b242fbd7a15d2c0c1a3b5aec3882a0dc07",
+  "binary_sha256": "66a331d427bb7658dad97a14d0ff64c280fdaf7d9d0e6824009ef25da3e3a524",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
@@ -35,6 +35,7 @@
   "replace_surgery": "formatCodexErrorEvent did .replace('response failed','error event') on now-zh text = no-op — semantic surgery broken by translation; root-fixed with kind-aware head rendering",
   "final_sha": "3b39e60954d78c22",
   "round4": "paren completion via nested-template lexer (69 fixes) + plural-suffix elimination (91) + ast-edit zh sentence rewrite + glab/gh external-output restoration + gl-search/task producer alignment; validate.py gained paired-punctuation/half-paren/replace-surgery/reorder-splice rules; lesson: line-wise regex rewriting of nested templates is unsafe, must lex",
-  "round5": "validate.py operational (0 errors on 25083 entries); 1034 ghost entries pruned; sentence-final ascii periods fixed (159 lines); build determinism confirmed (identical sha across rebuilds)"
+  "round5": "validate.py operational (0 errors on 25083 entries); 1034 ghost entries pruned; sentence-final ascii periods fixed (159 lines); build determinism confirmed (identical sha across rebuilds)",
+  "round6": "help text domain closed: command-help whole-string entries (7 manual, fragment entries structurally cannot match long single literals) + section headers localized; full regression green"
  }
 }
