@@ -1,0 +1,13 @@
+omp-zh-cn main-branch upgrade build (v19.4.10+18 commits → origin/main 925afcc8)
+Built: 2026-12-10 from upstream-main + zh-CN dictionary v2 + delta dict
+Binary sha256: 9003433ad97b49d568e519e0d3252d5001c3c5777596467c74e153e656f5890e
+Version: 19.4.10 (upstream main HEAD, inherits --version)
+Layer 1 (shared 19.4.10 translation memory): zh-v2-harvested.json — strict pairing, zero drift
+Layer 2 (upstream-changed-file delta): zh-v2-delta-dict.json — 286 entries, 3 batches subagent-translated, slots validated
+Divergence-debt repayment: 4,283 literals harvested across 111 files (skeleton-verified difflib pairing, positional-order guaranteed by v1 positional splice)
+Manual fixups: sentinel bilingual table (en runtime AbortErrors + zh own errors) — NOTE: 19.4.10 production tree had mixed/incomplete table (real defect fixed by this upgrade)
+Test assertions aligned: error-body-rate-limit, retry-cap/fallback/recovery, settings-registry, update-cli — exact zh forms
+Verification: syntax-check 7,905 files 0 errors; ai tests 45/45+24/24 pass; retry suites 311+ pass, sole failure = media-budget environmental timeout (pre-existing since v19.4.10 baseline)
+Visual: zh CLI usage header + 用法/命令 sections; non-TTY error 交互模式需要终端 rendered in Chinese
+Deploy: ~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64; backup of previous build at ~/.omp/work/omp-zh-backup-19.4.10
+Known gaps: ~950 files hold v1-era divergence debt; repayment covered the 113 worst; remaining debt mostly UI strings in files where v1 corruption made strict pairing impossible. Deferred: full v2 re-translation of those files.

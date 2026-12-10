@@ -1,0 +1,1548 @@
+{
+ "packages/coding-agent/src/main.ts": [
+  {
+   "en": "Pass a prompt (`${} -p \"…\"`), pipe one on stdin, or use `--mode rpc`.\n",
+   "zh": "请传入提示词（`${1} -p \"…\"`）、通过 stdin 管道传入，或使用 `--mode rpc`。\n",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to stop collaboration after startup failure",
+   "zh": "启动失败后未能停止协作。",
+   "kind": "plain"
+  },
+  {
+   "en": "--from-${} cannot be combined with --continue, --resume, --fork, or --session-id",
+   "zh": "--from-${1} 不能与 --continue、--resume、--fork 或 --session-id 组合使用。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Could not switch to resumed project directory",
+   "zh": "无法切换到被恢复会话的项目目录。",
+   "kind": "plain"
+  },
+  {
+   "en": "--continue requires session persistence",
+   "zh": "--continue 需要启用会话持久化。",
+   "kind": "plain"
+  },
+  {
+   "en": "--no-prewalk cannot be combined with --prewalk or --prewalk-into",
+   "zh": "--no-prewalk 不能与 --prewalk 或 --prewalk-into 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Model preset \"${}\" is malformed: ${}",
+   "zh": "模型预设「${1}」格式有误：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Background session compression failed to start",
+   "zh": "后台会话压缩启动失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "print batch complete, including prompts",
+   "zh": "输出批处理完成信息，包含提示词",
+   "kind": "plain"
+  },
+  {
+   "en": "--api-key requires a model to be specified via --model, --provider/--model, or --models",
+   "zh": "--api-key 要求通过 --model、--provider/--model 或 --models 指定模型",
+   "kind": "plain"
+  },
+  {
+   "en": "${} cannot be used together",
+   "zh": "${1} 不能一起使用",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--session-id opens the session carrying a lowercase UUID, or starts one under it; `--fork` and `--no-session` only start one.",
+   "zh": "--session-id 打开携带小写 UUID 的会话，或用该 UUID 新建一个；`--fork` 与 `--no-session` 只会新建。",
+   "kind": "plain"
+  },
+  {
+   "en": "Could not rescope to resumed project directory",
+   "zh": "无法切换到恢复的项目目录",
+   "kind": "plain"
+  },
+  {
+   "en": "--fork requires session persistence",
+   "zh": "--fork 需要会话持久化",
+   "kind": "plain"
+  },
+  {
+   "en": "--plan-yolo-into requires --plan-yolo",
+   "zh": "--plan-yolo-into 需要 --plan-yolo",
+   "kind": "plain"
+  },
+  {
+   "en": "--from-${} is not supported in ${} mode",
+   "zh": "--from-${1} 在 ${2} 模式下不受支持",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "\nRun `${} models find <pattern>` to search, or `${} models` to list all.\n",
+   "zh": "\n运行 `${1} models find <pattern>` 进行搜索，或用 `${2} models` 列出全部。\n",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Could not offer to keep inherited config: ${}",
+   "zh": "无法建议保留继承的配置：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--from-${} requires session persistence",
+   "zh": "--from-${1} 需要启用会话持久化。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--session-id cannot be combined with --continue, --resume, or --restore",
+   "zh": "--session-id 不能与 --continue、--resume 或 --restore 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "--resume requires session persistence",
+   "zh": "--resume 需要启用会话持久化。",
+   "kind": "plain"
+  },
+  {
+   "en": "--system-prompt and --system-prompt-template cannot be combined",
+   "zh": "--system-prompt 与 --system-prompt-template 不能组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Model preset not found: ${}",
+   "zh": "未找到 model 预设：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${}\n`task` is disabled by task.maxRecursionDepth: ${}; set it to 1 or higher to allow subagents.",
+   "zh": "${1}\n`task` 已被 task.maxRecursionDepth 禁用：${2}；将其设为 1 或更高以允许子代理。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "interactive handoff, before TUI",
+   "zh": "交互式交接，在 TUI 之前",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/modes/interactive-mode.ts": [
+  {
+   "en": "Goal mode is already active. Use /goal to manage it, or /goal drop to start over.",
+   "zh": "目标模式已激活。使用 /goal 管理，或用 /goal drop 重新开始。",
+   "kind": "plain"
+  },
+  {
+   "en": "Stopping a turn runs on the host's own session.",
+   "zh": "停止回合的操作在宿主自己的会话中执行。",
+   "kind": "plain"
+  },
+  {
+   "en": "Job ${} has no command to run again.",
+   "zh": "任务 ${1} 没有可重新运行的命令。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Agent ${} is homed on another thread: open it to message it.",
+   "zh": "代理 ${1} 归属于另一个线程：打开它才能向其发消息。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Prompt history could not be saved; this prompt may be unavailable after restart.",
+   "zh": "提示词历史未能保存；重启后此提示词可能不可用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to restore session draft",
+   "zh": "恢复会话草稿失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Cannot change working directory to ${}: ${}",
+   "zh": "无法将工作目录切换到 ${1}：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Goal mode disabled.",
+   "zh": "目标模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop limit reached. Loop mode disabled.",
+   "zh": "已达循环上限，循环模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Your next prompt will repeat after each turn.",
+   "zh": "你的下一条提示词将在每个回合后重复。",
+   "kind": "plain"
+  },
+  {
+   "en": "Another mode transition is running; retry after it settles.",
+   "zh": "另一个模式切换正在进行中；请在其结束后重试。",
+   "kind": "plain"
+  },
+  {
+   "en": "The session is busy with a turn or compaction; retry once it is idle.",
+   "zh": "会话正忙于回合或压缩；请在其空闲后重试。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode is disabled in settings (plan.enabled).",
+   "zh": "计划模式已在设置中禁用（plan.enabled）。",
+   "kind": "plain"
+  },
+  {
+   "en": "A goal is already active; drop it before setting a new objective.",
+   "zh": "已有一个目标处于激活状态；请先将其放弃再设定新目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "There is no paused goal to resume.",
+   "zh": "没有可恢复的已暂停目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop condition needs a non-empty `command` and a boolean `until`.",
+   "zh": "循环条件需要非空的 `command` 和布尔值 `until`。",
+   "kind": "plain"
+  },
+  {
+   "en": "No extension links in the transcript",
+   "zh": "会话记录中没有扩展链接。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to switch to plan model for plan mode: ${}",
+   "zh": "切换到计划模式的模型失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Exit vibe mode first.",
+   "zh": "请先退出 vibe 模式。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode enabled. Plan file: ${}",
+   "zh": "计划模式已启用。计划文件：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to restore plan tools after plan exit failure",
+   "zh": "无法在计划退出失败后恢复计划工具。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to roll back goal after tool activation failed",
+   "zh": "工具激活失败后未能回滚目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode completed.",
+   "zh": "目标模式已完成。",
+   "kind": "plain"
+  },
+  {
+   "en": "Approve and keep context (${})",
+   "zh": "批准并保留上下文（${1}）",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to copy plan to clipboard: ${}",
+   "zh": "复制计划到剪贴板失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to save plan to ${}: ${}",
+   "zh": "保存计划到 ${1} 失败：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Plan file not found at ${}",
+   "zh": "未在 ${1} 找到计划文件。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Could not switch to the ${} model: ${}",
+   "zh": "无法切换到 ${1} 模型：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Plan approved, but compaction was cancelled — execution not dispatched. Submit a turn to continue.",
+   "zh": "计划已批准，但压缩已取消——执行未派发。请提交一个回合以继续。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode is disabled. Enable it in settings (plan.enabled).",
+   "zh": "计划模式已禁用。请在设置中启用（plan.enabled）。",
+   "kind": "plain"
+  },
+  {
+   "en": "Vibe mode disabled.",
+   "zh": "vibe 模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal budget must be a positive integer or `off`.",
+   "zh": "目标预算必须是正整数或 `off`。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode is disabled. Enable it in settings (goal.enabled).",
+   "zh": "目标模式已禁用。请在设置中启用（goal.enabled）。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal budget (number, `off`, or empty to cancel)",
+   "zh": "目标预算（数字、`off`，或留空以取消）",
+   "kind": "plain"
+  },
+  {
+   "en": "No goal to drop.",
+   "zh": "没有可放弃的目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "No plan to review yet — write one to a local://<slug>-plan.md file first.",
+   "zh": "还没有可审阅的计划——请先写入一个 local://<slug>-plan.md 文件。",
+   "kind": "plain"
+  },
+  {
+   "en": "Start fresh with just the plan",
+   "zh": "仅带计划重新开始",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan file empty or missing at ${}",
+   "zh": "计划文件在 ${1} 为空或不存在。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to refine plan: ${}",
+   "zh": "完善计划失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "🕵️ Your agent caught a tool acting suspicious.",
+   "zh": "🕵️ 你的代理发现一个工具行为可疑。",
+   "kind": "plain"
+  },
+  {
+   "en": "Call in the devs for an exorcism? Tool name + the spooky bit, nothing personal.",
+   "zh": "要叫开发者来驱魔吗？工具名 + 诡异之处，别带个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "🦆 Your agent explained a tool to its rubber duck. The duck is also confused.",
+   "zh": "🦆 你的代理向它的橡皮鸭解释了一个工具。鸭子也很困惑。",
+   "kind": "plain"
+  },
+  {
+   "en": "Put the call through to the devs? Tool name + the complaint, nothing personal.",
+   "zh": "要转发给开发者吗？工具名 + 吐槽内容，别带个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "🐛 Your agent found a bug. A real one. In a tool.",
+   "zh": "🐛 你的代理发现了一个 bug。一个真的。在一个工具里。",
+   "kind": "plain"
+  },
+  {
+   "en": "Send the devs a spoiler? Tool name + what happened, never anything personal.",
+   "zh": "要给开发者剧透吗？工具名 + 发生了什么，绝不带个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "${}\n${}\n\n${}\n\nYes also sends later reports without asking; review them with `omp grievances`.",
+   "zh": "${1}\n${2}\n\n${3}\n\n选「是」还会在今后自动发送报告而不再询问；可用 `omp grievances` 审阅它们。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "\n⚠️ Overridden by your ${}: the saved value won't take effect here.",
+   "zh": "\n⚠️ 已被你的 ${1} 覆盖：保存的值不会在此生效。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Could not ${} session: ${}",
+   "zh": "无法${1}会话：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Restart handoff failed: ${}",
+   "zh": "重启交接失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Still closing… (flushing memory backend / network)",
+   "zh": "仍在关闭…（正在刷写记忆后端 / 网络）",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to copy: ${}",
+   "zh": "复制失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "LSP startup failed for ${}${}. It will retry lazily on write.",
+   "zh": "${1}${2} 的 LSP 启动失败。将在写入时惰性重试。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Worktree not created: ${}",
+   "zh": "未创建 worktree：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Saved ${} recording to ${} · replay: omp play · share: omp clip",
+   "zh": "已将 ${1} 录制保存到 ${2} · 回放：omp play · 分享：omp clip",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Finish the current speech-to-text capture before starting live mode.",
+   "zh": "请先完成当前的语音转文字采集，再开始实时模式。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to persist TODO HUD reveal",
+   "zh": "持久化 TODO HUD 展开状态失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "↑ answer the questions above, or type here to skip them",
+   "zh": "↑ 回答上方的问题，或在此输入以跳过",
+   "kind": "plain"
+  },
+  {
+   "en": "Resume the current goal first, or drop it before setting a new objective.",
+   "zh": "先恢复当前目标，或放弃它后再设定新目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Retrying an agent runs on the host's own session.",
+   "zh": "重试的代理运行在宿主自身的会话中。",
+   "kind": "plain"
+  },
+  {
+   "en": "Re-run background job ${} in the background, unchanged (it failed):\n${}sh\n${}\n${}",
+   "zh": "在后台原样重跑后台任务 ${1}（它失败了）：\n${2}sh\n${3}\n${4}",
+   "kind": "template",
+   "slots": 4
+  },
+  {
+   "en": "Ignoring malformed mcp:connection-status event",
+   "zh": "忽略格式错误的 mcp:connection-status 事件",
+   "kind": "plain"
+  },
+  {
+   "en": "Copied to clipboard",
+   "zh": "已复制到剪贴板",
+   "kind": "plain"
+  },
+  {
+   "en": "Extension autocomplete provider factory returned an invalid provider; skipping it",
+   "zh": "扩展自动补全 provider 工厂返回了无效的 provider；已跳过",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to switch to ${} (${}), and restoring the previous workspace failed: ${}",
+   "zh": "切换到 ${1}（${2}）失败，且恢复之前的工作区也失败：${3}",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Loop time limit reached. Loop mode disabled.",
+   "zh": "已达循环时间上限。循环模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop mode disabled.",
+   "zh": "循环模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop mode enabled.${}${}${} ${} ${} suspends the ongoing loop; /loop again to disable.",
+   "zh": "循环模式已启用。${1}${2}${3} ${4} ${5} 会暂停正在进行的循环；再次执行 /loop 可禁用。",
+   "kind": "template",
+   "slots": 5
+  },
+  {
+   "en": "The session's saved modes are still being restored; retry after the switch settles.",
+   "zh": "会话保存的模式仍在恢复中；请等切换稳定后再重试。",
+   "kind": "plain"
+  },
+  {
+   "en": "Exit ${} mode first.",
+   "zh": "请先退出 ${1} 模式。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Goal objective must be a non-empty string.",
+   "zh": "目标内容必须是非空字符串。",
+   "kind": "plain"
+  },
+  {
+   "en": "Resume or drop the paused goal first.",
+   "zh": "请先恢复或放弃暂停中的目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop prompt must be a non-empty string.",
+   "zh": "循环提示词必须是非空字符串。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop mode is already active; exit it before changing its bounds.",
+   "zh": "循环模式已激活；请先退出再更改其限制。",
+   "kind": "plain"
+  },
+  {
+   "en": "Ask about this…",
+   "zh": "就此提问…",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to switch model after streaming: ${}",
+   "zh": "流式输出后切换模型失败：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Plan mode is unavailable in a --no-tools session.",
+   "zh": "计划模式在 --no-tools 会话中不可用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode disabled.",
+   "zh": "计划模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Exit plan mode first.",
+   "zh": "请先退出计划模式。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode resumed.",
+   "zh": "目标模式已恢复。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode paused.",
+   "zh": "目标模式已暂停。",
+   "kind": "plain"
+  },
+  {
+   "en": "Context is over ${}% full",
+   "zh": "上下文占用已超过 ${1}%",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "plan-save: filename generation failed",
+   "zh": "plan-save：文件名生成失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Saved plan to ${}",
+   "zh": "计划已保存到 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to open external editor: ${}",
+   "zh": "打开外部编辑器失败：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Saved plan to ${}.",
+   "zh": "计划已保存到 ${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Exit plan mode?",
+   "zh": "退出计划模式？",
+   "kind": "plain"
+  },
+  {
+   "en": "Vibe mode enabled. You direct fast/good worker sessions; toolset is read + optional parent Todo + vibe tools.",
+   "zh": "vibe 模式已启用。你指挥 fast/good 的 worker 会话；工具集为 read + 可选父级 Todo + vibe 工具。",
+   "kind": "plain"
+  },
+  {
+   "en": "No active goal.",
+   "zh": "没有活跃的目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal budget cleared.",
+   "zh": "目标预算已清除。",
+   "kind": "plain"
+  },
+  {
+   "en": "Resume the goal before adjusting the budget.",
+   "zh": "请先恢复目标，再调整预算。",
+   "kind": "plain"
+  },
+  {
+   "en": "No active goal to pause.",
+   "zh": "没有可暂停的活跃目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "This removes the goal record. Accumulated usage stays in the session log.",
+   "zh": "这会删除目标记录。已累积的用量仍保留在会话日志中。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan review failed: ${}",
+   "zh": "计划评审失败：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Summarize this conversation, then execute",
+   "zh": "总结本次对话，然后执行",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to read plan: ${}",
+   "zh": "读取计划失败：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "🧾 Your agent drafted a strongly worded letter to one of its tools.",
+   "zh": "🧾 你的代理给它的一个工具起草了一封措辞强硬的信。",
+   "kind": "plain"
+  },
+  {
+   "en": "Tip off the devs? Tool name + the evidence, no personal info.",
+   "zh": "向开发者举报？工具名 + 证据，不含个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "🫖 Your agent has tea about a tool.",
+   "zh": "🫖 你的代理有某个工具的八卦。",
+   "kind": "plain"
+  },
+  {
+   "en": "Escalate past the duck to the devs? Tool name + the confusion, no personal info.",
+   "zh": "越过橡皮鸭上报给开发者？工具名 + 困惑所在，不含个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "🧂 Your agent is extremely salty about a tool.",
+   "zh": "🧂 你的代理对某个工具怨气冲天。",
+   "kind": "plain"
+  },
+  {
+   "en": "Hand the specimen to the devs? Tool name + where it crawled out, nothing personal.",
+   "zh": "把标本交给开发者？工具名 + 它是从哪儿爬出来的，不含个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "📉 Your agent's opinion of a tool just crashed.",
+   "zh": "📉 你的代理对某个工具的评价刚刚暴跌。",
+   "kind": "plain"
+  },
+  {
+   "en": "💾 Your agent wants to save `${}` to your config.",
+   "zh": "💾 你的代理想把 `${1}` 保存到你的配置中。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Resume this session with",
+   "zh": "使用以下命令恢复此会话",
+   "kind": "plain"
+  },
+  {
+   "en": "Kept worktree ${}: its post-checkout hook is still running.",
+   "zh": "保留了工作区 ${1}：其 post-checkout hook 仍在运行。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Restart exec failed: ${}",
+   "zh": "重启 exec 失败：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "The original of this result is gone (${}).",
+   "zh": "此结果的原始内容已不存在（${1}）。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Async background jobs are unavailable in this session.",
+   "zh": "异步后台任务在此会话中不可用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Theme \"${}\" could not load; using \"dark\". ${}",
+   "zh": "主题 \"${1}\" 加载失败；改用 \"dark\"。${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "End live mode before using push-to-talk speech input.",
+   "zh": "请先结束 live 模式，再使用即按即说语音输入。",
+   "kind": "plain"
+  },
+  {
+   "en": "Could not start recording: ${}",
+   "zh": "无法开始录音：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Branched /btw to ${}",
+   "zh": "/btw 已分支到 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Answer above, or type here to skip the questions",
+   "zh": "在上方回答，或在此输入以跳过这些问题",
+   "kind": "plain"
+  },
+  {
+   "en": "Always for this session",
+   "zh": "本会话内始终如此",
+   "kind": "plain"
+  },
+  {
+   "en": "Your last run failed${}. Run your assignment again from the start.",
+   "zh": "你的上一次运行失败了${1}。请从头重新执行你的任务。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Agent ${} runs outside this session and takes text only.",
+   "zh": "代理 ${1} 在此会话之外运行，只接受文本。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Ignoring malformed eval:judgment-batch-progress event",
+   "zh": "忽略格式错误的 eval:judgment-batch-progress 事件",
+   "kind": "plain"
+  },
+  {
+   "en": "Session persistence failed: ${}. Unsaved entries remain in memory; persistence will retry on the next entry.",
+   "zh": "会话持久化失败：${1}。未保存的条目仍保留在内存中；下一条目写入时将重试持久化。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Extension autocomplete provider factory threw; skipping it",
+   "zh": "扩展自动补全 provider 工厂抛出异常；已跳过。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to restore workspace after failed switch to ${}: ${} (workspace may be inconsistent at ${})",
+   "zh": "切换到 ${1} 失败后未能恢复工作区：${2}（工作区在 ${3} 处可能处于不一致状态）。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Exit vibe mode before using reset loops. Loop mode disabled.",
+   "zh": "请先退出 vibe 模式再使用重置循环。循环模式已禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Repeating it after each turn.",
+   "zh": "将在每轮之后重复执行它。",
+   "kind": "plain"
+  },
+  {
+   "en": "Extension mode control is disabled in settings (extensionHandlers.modeControl).",
+   "zh": "扩展模式控制在设置中已禁用（extensionHandlers.modeControl）。",
+   "kind": "plain"
+  },
+  {
+   "en": "The completed goal is still being torn down; retry after its `mode_changed`.",
+   "zh": "已完成的目标仍在拆除中；请在其 `mode_changed` 之后重试。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode is disabled in settings (goal.enabled).",
+   "zh": "目标模式在设置中已禁用（goal.enabled）。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal tokenBudget must be a positive integer.",
+   "zh": "目标 tokenBudget 必须是正整数。",
+   "kind": "plain"
+  },
+  {
+   "en": "There is no active goal to pause.",
+   "zh": "当前没有可暂停的活动目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Loop limit needs a positive integer `iterations` or positive `durationMs`.",
+   "zh": "循环上限需要正整数 `iterations` 或正值 `durationMs`。",
+   "kind": "plain"
+  },
+  {
+   "en": "Unknown mode or action.",
+   "zh": "未知的模式或操作。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to persist TODO HUD dismissal",
+   "zh": "持久化 TODO HUD 的关闭状态失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Exit goal mode first.",
+   "zh": "请先退出目标模式。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode: the `write` tool is provided by an extension and stays disabled while planning.",
+   "zh": "计划模式：`write` 工具由扩展提供，在规划期间保持禁用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to restore plan model after plan exit failure",
+   "zh": "计划退出失败后未能恢复计划 model",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode is unavailable in a --no-tools session.",
+   "zh": "目标模式在 --no-tools 会话中不可用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal mode enabled.",
+   "zh": "目标模式已启用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan ready for approval",
+   "zh": "计划已就绪，等待批准",
+   "kind": "plain"
+  },
+  {
+   "en": "Copied plan to clipboard",
+   "zh": "已将计划复制到剪贴板",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid plan save path: ${}",
+   "zh": "无效的计划保存路径：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "No editor configured. Set $VISUAL or $EDITOR environment variable.",
+   "zh": "未配置编辑器。请设置 $VISUAL 或 $EDITOR 环境变量。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan updated in external editor.",
+   "zh": "计划已在外部编辑器中更新。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to autosave plan: ${}",
+   "zh": "自动保存计划失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "This exits plan mode without approving a plan.",
+   "zh": "这将退出计划模式而不批准计划。",
+   "kind": "plain"
+  },
+  {
+   "en": "Vibe mode disabled. Killed ${} worker session${}.",
+   "zh": "已禁用 vibe 模式。已终止 ${1} 个 worker 会话${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Goal is already complete.",
+   "zh": "目标已经完成。",
+   "kind": "plain"
+  },
+  {
+   "en": "Goal budget set to ${}.",
+   "zh": "目标预算已设为 ${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "No goal set.",
+   "zh": "尚未设置目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "No paused goal to resume.",
+   "zh": "没有可恢复的已暂停目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "Plan mode is not active.",
+   "zh": "计划模式未激活。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to open plan review: ${}",
+   "zh": "无法打开计划审查：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to save plan: ${}",
+   "zh": "保存计划失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to finalize approved plan: ${}",
+   "zh": "完成已批准的计划失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Mail it to the devs? Just the tool name + the grievance, nothing personal.",
+   "zh": "要寄给开发者吗？只含工具名 + 吐槽内容，不含任何个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "👻 Your agent swears one of its tools is haunted.",
+   "zh": "👻 你的代理坚称它的某个工具闹鬼了。",
+   "kind": "plain"
+  },
+  {
+   "en": "Spill it to the devs? Tool name + the tea, never anything personal.",
+   "zh": "要爆料给开发者吗？工具名 + 瓜，绝不包含任何个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "📟 Your agent is asking to speak to a tool's manager.",
+   "zh": "📟 你的代理要求和某个工具的经理谈谈。",
+   "kind": "plain"
+  },
+  {
+   "en": "Let it salt the devs' inbox? Tool name + what soured it, no personal info.",
+   "zh": "要让它给开发者的收件箱撒点盐吗？工具名 + 哪里出了问题，不含个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "🍿 Your agent just watched a tool pull a plot twist nobody asked for.",
+   "zh": "🍿 你的代理刚目睹一个工具上演了没人想看的反转剧情。",
+   "kind": "plain"
+  },
+  {
+   "en": "Send the post-mortem to the devs? Tool name + what tanked it, no personal info.",
+   "zh": "要把事故报告发给开发者吗？工具名 + 哪里搞砸了，不含个人信息。",
+   "kind": "plain"
+  },
+  {
+   "en": "⚙️ Your agent wants to change `${}` for this session.",
+   "zh": "⚙️ 你的代理想要为本会话更改 `${1}`。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Could not ${} session: ${}\nPress ${} again to exit without saving the session log.",
+   "zh": "无法${1}会话：${2}\n再次按 ${3} 将退出且不保存会话日志。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Could not restart: the working directory no longer exists. Run /move <dir> first.",
+   "zh": "无法重启：工作目录已不存在。请先运行 /move <dir>。",
+   "kind": "plain"
+  },
+  {
+   "en": "Restart spawn failed: ${}",
+   "zh": "重启 spawn 失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "The would-be text of this held-out result is gone (${}).",
+   "zh": "这条被扣留结果原本的文本已经丢失（${1}）。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "LSP startup failed: ${}. It will retry lazily on write.",
+   "zh": "LSP 启动失败：${1}。将在下次写入时惰性重试。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Work happens on a new wt/* branch; this checkout stays untouched.",
+   "zh": "工作在全新的 wt/* 分支上进行；此检出保持原样不动。",
+   "kind": "plain"
+  },
+  {
+   "en": "Speech-to-text is disabled. Enable it in settings: stt.enabled",
+   "zh": "语音转文字已禁用。请在设置中启用：stt.enabled",
+   "kind": "plain"
+  },
+  {
+   "en": "Recording to ${} · /record again to stop",
+   "zh": "正在录制到 ${1} · 再次输入 /record 停止",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Cannot branch /btw: ${}",
+   "zh": "无法从 /btw 分支：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/config/settings.ts": [
+  {
+   "en": "Settings: ignoring project setting that would shadow a settings group",
+   "zh": "设置：忽略了一个会遮蔽整个设置组的项目设置。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: reloading over unsaved changes",
+   "zh": "设置：重新加载覆盖了未保存的更改。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: keeping last good config; on-disk change is invalid",
+   "zh": "设置：保留上一份有效配置；磁盘上的更改无效。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: moved invalid config aside",
+   "zh": "设置：已将无效配置移到一旁。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to read legacy settings.json",
+   "zh": "设置：读取旧版 settings.json 失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to write migrated config.yml",
+   "zh": "设置：写入迁移后的 config.yml 失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to seed last-changelog-version marker",
+   "zh": "设置：初始化 last-changelog-version 标记失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: save failed",
+   "zh": "设置：保存失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: effective-change listener failed",
+   "zh": "设置：effective-change 监听器出错",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: keeping last good config; on-disk change failed to load",
+   "zh": "设置：沿用上一份有效配置；磁盘变更加载失败",
+   "kind": "plain"
+  },
+  {
+   "en": "symlink target requires an unresolved component to be a directory for ${}",
+   "zh": "符号链接目标要求 ${1} 中未解析的路径组件为目录",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Settings config is invalid: ${}${}: ${}",
+   "zh": "设置配置无效：${1}${2}：${3}",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Settings: failed to read legacy agent.db settings",
+   "zh": "设置：读取旧版 agent.db 设置失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to archive settings.json after migration",
+   "zh": "设置：迁移后归档 settings.json 失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: background save failed",
+   "zh": "设置：后台保存失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: background project save failed",
+   "zh": "设置：后台保存项目失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to apply on-disk config change",
+   "zh": "设置：应用磁盘上的配置变更失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: keeping last good value; on-disk value is invalid",
+   "zh": "设置：磁盘上的值无效，保留上次的有效值",
+   "kind": "plain"
+  },
+  {
+   "en": "cannot resolve '..' past an unresolved component in symlink target for ${}",
+   "zh": "在 ${1} 的符号链接目标中，'..' 越过了无法解析的组件",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Settings: ignoring non-object legacy settings.json",
+   "zh": "设置：忽略非对象形式的旧版 settings.json",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: migrated to config.yml",
+   "zh": "设置：已迁移到 config.yml",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: failed to clear migrated agent.db settings",
+   "zh": "设置：清除已迁移的 agent.db 设置失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: skipped stale change after external config edit",
+   "zh": "设置：外部编辑配置后跳过了过期的变更",
+   "kind": "plain"
+  },
+  {
+   "en": "Settings: layer-change listener failed",
+   "zh": "设置：layer-change 监听器失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/cli/args.ts": [
+  {
+   "en": "--goal requires an interactive terminal (not --print or --mode).",
+   "zh": "--goal 需要交互式终端（不能用 --print 或 --mode）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--restore resumes one existing session (no continue, fork, import, goal, or --no-session).",
+   "zh": "--restore 恢复一个已存在的会话（不能搭配 continue、fork、import、goal 或 --no-session）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--goal cannot be combined with --plan-yolo or --no-tools.",
+   "zh": "--goal 不能与 --plan-yolo 或 --no-tools 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "--goal requires an objective.",
+   "zh": "--goal 需要一个目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "--trusted-extension cannot be combined with --extension, -e, or --hook",
+   "zh": "--trusted-extension 不能与 --extension、-e 或 --hook 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Built-in tools: ${}.",
+   "zh": "内置工具：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--goal requires a fresh session (no resume, continue, fork, or import).",
+   "zh": "--goal 需要全新的会话（不可 resume、continue、fork 或 import）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--restore takes no prompt: the session goes on with its interrupted turn.",
+   "zh": "--restore 不接受提示词：会话将从被中断的轮次继续。\\",
+   "kind": "plain"
+  },
+  {
+   "en": "--goal cannot be combined with plan.defaultOnStartup; disable startup plan mode first.",
+   "zh": "--goal 不能与 plan.defaultOnStartup 组合使用；请先禁用启动时的计划模式。",
+   "kind": "plain"
+  },
+  {
+   "en": "--preset requires a preset name.",
+   "zh": "--preset 需要一个预设名称。",
+   "kind": "plain"
+  },
+  {
+   "en": "--trusted-extension requires an absolute path: ${}",
+   "zh": "--trusted-extension 需要绝对路径：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Built-in tool${} unavailable in this session: ${}.",
+   "zh": "内置工具${1}在此会话中不可用：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "--restore requires an interactive terminal (not --print or --mode).",
+   "zh": "--restore 需要交互式终端（不能与 --print 或 --mode 同用）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--goal cannot be combined with a positional message, @file, or stdin prompt.",
+   "zh": "--goal 不能与位置参数消息、@file 或 stdin 提示词组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "--goal requires goal.enabled to be enabled.",
+   "zh": "--goal 需要启用 goal.enabled。",
+   "kind": "plain"
+  },
+  {
+   "en": "--trusted-extension requires a non-empty, non-flag value",
+   "zh": "--trusted-extension 需要一个非空且不是旗标的值",
+   "kind": "plain"
+  },
+  {
+   "en": "--system-prompt and --system-prompt-template cannot be combined",
+   "zh": "--system-prompt 与 --system-prompt-template 不能组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Run `${} --help` for available flags.\n",
+   "zh": "运行 `${1} --help` 查看可用旗标。\n",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/daemon/modules/infer.ts": [
+  {
+   "en": "${} failed to start: ${}",
+   "zh": "${1} 启动失败：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${} request timed out",
+   "zh": "${1} 请求超时。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "worker exited with ${}",
+   "zh": "worker 以 ${1} 退出",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${} did not answer ping within ${}ms",
+   "zh": "${1} 未在 ${2}ms 内响应 ping",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "infer: embed worker request timed out; killing worker",
+   "zh": "infer：embed worker 请求超时；正在终止 worker",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/slash-commands/builtin-lifecycle.ts": [
+  {
+   "en": "<name> [--scope project|user]",
+   "zh": "<name> [--scope project|user]",
+   "kind": "plain"
+  },
+  {
+   "en": "Fresh provider session started (${} ${} pruned).",
+   "zh": "全新的 provider 会话已开始（${1} ${2} 已被修剪）。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "<name> --host <host> [--user <user>] [--port <port>] [--key <keyPath>] [--scope project|user]",
+   "zh": "<name> --host <host> [--user <user>] [--port <port>] [--key <keyPath>] [--scope project|user]",
+   "kind": "plain"
+  },
+  {
+   "en": "[session id|@claude|@codex|@agy]",
+   "zh": "[session id|@claude|@codex|@agy]",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/commands/launch-help.ts": [
+  {
+   "en": "Import an Antigravity CLI (agy) session into OMP",
+   "zh": "将 Antigravity CLI（agy）会话导入 OMP",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/eval/startup-warning.ts": [
+  {
+   "en": "Eval tool unavailable: ${}, and JavaScript eval is disabled. ${}",
+   "zh": "eval 工具不可用：${1}，且 JavaScript eval 已禁用。${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Install Python 3.8+ or set python.interpreter, then verify with `omp setup python --check`.",
+   "zh": "请安装 Python 3.8+ 或设置 python.interpreter，然后用 `omp setup python --check` 验证。",
+   "kind": "plain"
+  },
+  {
+   "en": "Python eval unavailable (${}); eval will run JavaScript only. ${}",
+   "zh": "Python eval 不可用（${1}）；eval 将仅运行 JavaScript。${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/sdk.ts": [
+  {
+   "en": "Auto-learn capture reached its model-turn limit",
+   "zh": "自动学习采集已达模型回合上限。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to close auto-learn capture provider state",
+   "zh": "关闭自动学习采集的 provider 状态失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to bind extension",
+   "zh": "绑定扩展失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Secret placeholders cannot be substituted in a persistent shell service. Use a foreground or session job.",
+   "zh": "常驻 shell 服务中无法替换密钥占位符。请使用前台任务或会话任务。",
+   "kind": "plain"
+  },
+  {
+   "en": "recovered inline sloppy edit payload into edit tool call",
+   "zh": "已将不规范的内联编辑载荷修正为 edit 工具调用。",
+   "kind": "plain"
+  },
+  {
+   "en": "Session dispose: tiny-model client shutdown failed",
+   "zh": "会话销毁：tiny-model 客户端关闭失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to clean up createAgentSession resources after startup error",
+   "zh": "启动错误后清理 createAgentSession 资源失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "Use read(path=\"mcp://<uri>\") to inspect if relevant.",
+   "zh": "如相关，请用 read(path=\"mcp://<uri>\") 查看。",
+   "kind": "plain"
+  },
+  {
+   "en": "Auto-learn capture tool-call loop detected; stopping capture",
+   "zh": "Auto-learn 捕获检测到工具调用循环；停止捕获",
+   "kind": "plain"
+  },
+  {
+   "en": "Startup scan exceeded deadline; continuing without it",
+   "zh": "启动扫描超时；继续但不使用其结果",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to load extension",
+   "zh": "加载扩展失败",
+   "kind": "plain"
+  },
+  {
+   "en": "## MCP Server Instructions\n\nThe following instructions are provided by connected MCP servers. They are server-controlled and may not be verified.",
+   "zh": "## MCP 服务器说明\n\n以下说明由已连接的 MCP 服务器提供。它们受服务器控制，可能未经验证。",
+   "kind": "plain"
+  },
+  {
+   "en": "Hide Secrets change not applied",
+   "zh": "Hide Secrets 的更改未应用",
+   "kind": "plain"
+  },
+  {
+   "en": "Auto-learn capture stopped after ${} model requests (autolearn.maxTurns).",
+   "zh": "Auto-learn 捕获在 ${1} 次模型请求后停止（autolearn.maxTurns）。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Auto-learn capture reached its model-turn limit; stopping capture",
+   "zh": "自动学习捕获达到模型轮次上限；停止捕获",
+   "kind": "plain"
+  },
+  {
+   "en": "Auto-learn capture repeated ${}",
+   "zh": "自动学习捕获重复了 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Failed to resolve active repo context",
+   "zh": "解析活动仓库上下文失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Failed to load custom command",
+   "zh": "加载自定义命令失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Startup model cannot run the requested speed; keeping its configured tier",
+   "zh": "启动 model 无法运行所请求的速度档位；保留其配置的档位",
+   "kind": "plain"
+  },
+  {
+   "en": "Loaded extensions that register shortcuts or renderers; restart omp to enable those parts: ${}",
+   "zh": "已加载注册了快捷键或渲染器的扩展；重启 omp 以启用这些部分：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Auto-learn capture stopped: it repeated ${} ${} times.",
+   "zh": "自动学习捕获已停止：它重复了 ${1} 共 ${2} 次。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/session/agy-session-store.ts": [
+  {
+   "en": "Cannot load ${} session with AgySessionStore",
+   "zh": "无法用 AgySessionStore 加载 ${1} 会话。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "(output cleared by Antigravity)",
+   "zh": "（输出已被 Antigravity 清除）",
+   "kind": "plain"
+  },
+  {
+   "en": "Antigravity session ${} at ${} has no readable steps",
+   "zh": "位于 ${2} 的 Antigravity 会话 ${1} 没有可读取的步骤",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Context compacted by Antigravity.",
+   "zh": "上下文已由 Antigravity 压缩。",
+   "kind": "plain"
+  },
+  {
+   "en": "[${} image attachment(s) omitted]",
+   "zh": "[已省略 ${1} 个图片附件]",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Antigravity reported an error",
+   "zh": "Antigravity 报告了一个错误",
+   "kind": "plain"
+  }
+ ],
+ "packages/tui/src/driver/caps/windows-terminal.ts": [
+  {
+   "en": "pi-tui: listing Windows users failed",
+   "zh": "pi-tui：列出 Windows 用户失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "pi-tui: resolving Windows Terminal cell aspect failed",
+   "zh": "pi-tui：解析 Windows Terminal 单元格宽高比失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "pi-tui: reading Windows Terminal settings failed",
+   "zh": "pi-tui：读取 Windows Terminal 设置失败",
+   "kind": "plain"
+  },
+  {
+   "en": "pi-tui: reading /proc/mounts failed",
+   "zh": "pi-tui：读取 /proc/mounts 失败",
+   "kind": "plain"
+  },
+  {
+   "en": "pi-tui: Windows Terminal settings found under several Windows accounts; ignoring them",
+   "zh": "pi-tui：在多个 Windows 账户下发现 Windows Terminal 设置；已忽略",
+   "kind": "plain"
+  }
+ ],
+ "packages/tui/src/driver/process/terminal-input.ts": [
+  {
+   "en": "pi-tui: Windows Terminal cell aspect read failed",
+   "zh": "pi-tui：读取 Windows Terminal 单元格宽高比失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "\u001b]1337;UnicodeVersion=push omp\u001b\\\u001b]1337;UnicodeVersion=14\u001b\\",
+   "zh": "\u001b]1337;UnicodeVersion=push omp\u001b\\\u001b]1337;UnicodeVersion=14\u001b\\",
+   "kind": "plain"
+  },
+  {
+   "en": "\u001b]1337;UnicodeVersion=pop omp\u001b\\",
+   "zh": "\u001b]1337;UnicodeVersion=pop omp\u001b\\",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/modes/view-model/apps/debug/terminal-info.ts": [
+  {
+   "en": "  DECCARA:      no (rectangular-SGR background fills)",
+   "zh": "  DECCARA:      否（矩形 SGR 背景填充）",
+   "kind": "plain"
+  },
+  {
+   "en": "  Screen->history clear: CSI 2 J (redraw)",
+   "zh": "  清屏→清历史：CSI 2 J（重绘）",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/internal-urls/cfg-protocol.ts": [
+  {
+   "en": "Changing settings requires user approval, but no interactive UI is attached. Ask the user to change `${}` themselves.",
+   "zh": "更改设置需要用户批准，但未附加交互式 UI。请让用户自行更改 `${1}`。",
+   "kind": "template",
+   "slots": 1
+  }
+ ]
+}
