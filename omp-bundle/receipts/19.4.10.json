@@ -7,7 +7,7 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 15/15 (incl. positive fuse test: unset OMP_ZH_ALLOW_UPDATE -> unsupported + zh refusal text) pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "650e038a31263630bc4c4e75de6120ff5b97be6b9718aad1d93108920332736d",
+  "binary_sha256": "3b39e60954d78c22f871bd2a589ac498c1b95f5ee2367fdeeaa895f71bab0fa6",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
@@ -29,6 +29,10 @@
   ],
   "test_files": "auto-graph/shake test files reverted to pristine (test input DATA must not be translated); shake.test assertions updated to actual zh output per pipeline ruling",
   "verification": "161 tests across chart+shake+update files 0 fail; binary rebuilt sha256 650e038a31263630",
-  "known_cosmetic": "312 same-en-divergent-zh pairs across files (wording inconsistencies like 变更/更改); harmless for display text but dangerous for machine-compared sentinel strings — audit by pairing producers/consumers, not by uniformity"
+  "known_cosmetic": "312 same-en-divergent-zh pairs across files (wording inconsistencies like 变更/更改); harmless for display text but dangerous for machine-compared sentinel strings — audit by pairing producers/consumers, not by uniformity",
+  "settings_groups": "ui.group producers vs TAB_GROUPS diverged (en/zh mix): 43 'Display' settings orphaned etc. Fixed by translating ALL TAB_GROUPS entries + 275 producer substitutions to one canonical zh mapping; verified zero orphans/zero unproduced",
+  "paren_splices": "258 half-width-paren splice artifacts （...ascii-close) across 190 files — mechanical positional translation of '(' but not ')'; fixed with paren-stack literal rewriter",
+  "replace_surgery": "formatCodexErrorEvent did .replace('response failed','error event') on now-zh text = no-op — semantic surgery broken by translation; root-fixed with kind-aware head rendering",
+  "final_sha": "3b39e60954d78c22"
  }
 }
