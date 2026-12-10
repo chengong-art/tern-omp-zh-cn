@@ -7,7 +7,7 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 15/15 (incl. positive fuse test: unset OMP_ZH_ALLOW_UPDATE -> unsupported + zh refusal text) pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "8321d3c98afc3331f5794a5aecb618ec66e474be1f574dcb2bf3d39bee1866be",
+  "binary_sha256": "e1e261bc48f090c2042de0afeae4c4418b33079eec201280e5937cbda6b8c33c",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
@@ -39,6 +39,7 @@
   "round6": "help text domain closed: command-help whole-string entries (7 manual, fragment entries structurally cannot match long single literals) + section headers localized; full regression green",
   "round7": "description-field sweep: 32 manual translations across keybindings/settings/commands — extraction gap for newly-added 19.4.10 strings (incremental extraction missed files not in diff baseline); zero untranslated descriptions remain in cli src",
   "final": "binary restored after cwd-misstep during deploy (rm before cp from wrong directory); reinstall procedure corrected: never cd away from repo root before cp; regression 73/73 green",
-  "round8": "ERROR CLASSIFIER bilingual pairing: retryable flags.ts patterns (TIMEOUT/ENVELOPE/STREAM_DROP/STREAM_PARSE/DIAGNOSTIC) extended with zh phrases because own translated error text must stay classifiable; caught real regression (first-event-timeout retry silently dead) via agent-session-retry-fallback tests; regex-splice corruption caught+fixed (STREAM_DROP empty alternation); isOpaqueStatusBody placeholder exemption restores documented invariant (fixes 3 baseline-red corrosion tests); error-body-rate-limit 24/24, anthropic-retry 22/22, retry suites 337/338 (1 env-red media-budget baseline)"
+  "round8": "ERROR CLASSIFIER bilingual pairing: retryable flags.ts patterns (TIMEOUT/ENVELOPE/STREAM_DROP/STREAM_PARSE/DIAGNOSTIC) extended with zh phrases because own translated error text must stay classifiable; caught real regression (first-event-timeout retry silently dead) via agent-session-retry-fallback tests; regex-splice corruption caught+fixed (STREAM_DROP empty alternation); isOpaqueStatusBody placeholder exemption restores documented invariant (fixes 3 baseline-red corrosion tests); error-body-rate-limit 24/24, anthropic-retry 22/22, retry suites 337/338 (1 env-red media-budget baseline)",
+  "round9": "thrown-prose sweep: 20 thrown error messages translated incl browser-relay extension worker (extension.generated.json is gitignored build artifact, regenerates zh at build — verified); zh-stalled classifier pairing verified true; user-message untranslated count now 0"
  }
 }
