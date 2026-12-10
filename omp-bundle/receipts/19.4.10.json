@@ -7,7 +7,7 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 14/14 pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "e7a149d3e42b4d5ab0fa70805c6031749a3f6fb0d6cfb2096486ebcd430533ba",
+  "binary_sha256": "22a6c7c6c292d3667ca3b1f9013b32294cc178d92cd5e245289f5fa41d4f86a8",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
