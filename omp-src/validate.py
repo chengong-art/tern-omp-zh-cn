@@ -3,7 +3,7 @@
 
 The rules here encode failures that are easy to miss in a large en→zh table:
 positional placeholders, accidental extra quotes, escaped template interpolation,
-and lowercase identifier literals that are commonly used as enum/action/wire values.
+lowercase identifier literals that are commonly used as enum/action/wire values, paired-punctuation balance, half-width splice artifacts, replace surgeries on english prose, and connective splices.
 """
 import argparse
 import json
@@ -28,6 +28,7 @@ CJK_COMPARE_RE = re.compile(CJK_STRING + r"\s*(?:===|!==|==|!=)")
 CASE_CJK_RE = re.compile(r"\bcase\s+" + CJK_STRING + r"\s*:")
 MEMBER_CJK_RE = re.compile(r"\.(?:includes|indexOf|startsWith|endsWith)\(\s*" + CJK_STRING)
 NESTED_LOCALE_RE = re.compile(r"([\"'])(['\"])[a-z]{2}-[A-Z]{2}\2\1")
+REPLACE_SURGERY_RE = re.compile(r"\.replace(?:All)?\(\s*[\"']\s*([A-Za-z][A-Za-z ,.;'\\-]* [A-Za-z ,.;'\\-]+)[\"']")
 TS_SUFFIXES = {".ts", ".tsx", ".js", ".mjs", ".cjs"}
 
 
@@ -117,6 +118,16 @@ def validate_source_dict(path, source_root=None):
 
             for problem in placeholders_ok(en, zh):
                 errors.append(f"{where}: placeholder mismatch: {problem}")
+            # paired-punctuation rule: opening fullwidth paren requires its fullwidth close.
+            # the 19.4.10 audit found 258 literals where '(' had been translated but ')' had not,
+            # producing half-width splice artifacts like （${status}).
+            if "（" in zh and "）" not in zh:
+                errors.append(f"{where}: zh has fullwidth （ but no matching ）: {zh!r}")
+            if zh.count("（") != zh.count("）"):
+                errors.append(
+                    f"{where}: unbalanced fullwidth parens in zh "
+                    f"({zh.count('（')} open vs {zh.count('）')} close): {zh!r}"
+                )
             quote_problem = outer_quote_problem(en, zh)
             if quote_problem:
                 errors.append(f"{where}: {quote_problem}; en={en!r}, zh={zh!r}")
@@ -205,6 +216,21 @@ def scan_patched_tree(root, audit_machine_usage=False):
                 warnings.append(f"{rel}:{lineno}: Chinese literal used as switch case: {line.strip()[:160]}")
             elif MEMBER_CJK_RE.search(line):
                 warnings.append(f"{rel}:{lineno}: Chinese literal used in string membership/search call: {line.strip()[:160]}")
+
+            # half-width splice artifact: fullwidth open closed by ascii close inside one literal line
+            if "（" in line and "）" not in line and re.search(r"（[^（）\n]{0,120}\)", line):
+                warnings.append(f"{rel}:{lineno}: fullwidth （ closed by ascii ): {line.strip()[:160]}")
+            # replace surgery on multi-word ascii prose: rewriting own output breaks once the output is translated
+            for m in REPLACE_SURGERY_RE.finditer(line):
+                warnings.append(
+                    f"{rel}:{lineno}: .replace() on multi-word ascii prose breaks when the producer is translated: "
+                    f"{m.group(1)!r} in {line.strip()[:120]}"
+                )
+            # connective splice: CJK connective glued inside a latin phrase (e.g. '357 of 447' -> '357（447')
+            # splice signature: interpolation followed by CJK then closing paren then latin digit/number —
+            # the "357（447" pattern where english connectives were positionally translated into reorder-dependent prose
+            if re.search(r"\}（[\u4e00-\u9fff]+）?\s*[0-9]|\$\{[^}]*\}（[^（）]{0,30}[a-z]+\s+[0-9]", line):
+                warnings.append(f"{rel}:{lineno}: possible reorder-splice artifact: {line.strip()[:160]}")
     print(f"patched tree: scanned {scanned} source files")
     return errors, warnings
 
