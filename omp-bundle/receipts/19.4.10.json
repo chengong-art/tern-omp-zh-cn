@@ -7,7 +7,7 @@
  "apply": "whole=2274, delta applied=22204+336, global=2289+68; AST parse check 2662+97 files 0 errors; validate.py 0 errors 0 warnings (after fixing two template-part entries that dropped ' instead' and mis-stripped substitution-boundary quotes)",
  "fuse": "runUpdateCommand OMP_ZH_ALLOW_UPDATE guard re-injected; update-cli.test.ts 15/15 (incl. positive fuse test: unset OMP_ZH_ALLOW_UPDATE -> unsupported + zh refusal text) pass after zh assertion fix",
  "artifacts": {
-  "binary_sha256": "b2ab9520933acd736ce975846845a5cbe0739ea47c0c285768c39c3c3da50788",
+  "binary_sha256": "c578d4cfbe40fe07aa8d15394103d492cbe50340d2052a453b62e88abed4c7fe",
   "binary_path": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64 (dir name is historical, does not roll with version)",
   "backup_previous": "~/.omp/omp-zh/19.4.8/omp-zh-darwin-arm64.zh-19.4.9.keep sha256 48b450276e96634ac4dce676abbc0f975ff8e285e9c0d493e622666e6b64fa99",
   "natives": "pi-natives-darwin-arm64@19.4.10 npm tarball embedded into packages/natives/native/"
@@ -37,6 +37,7 @@
   "round4": "paren completion via nested-template lexer (69 fixes) + plural-suffix elimination (91) + ast-edit zh sentence rewrite + glab/gh external-output restoration + gl-search/task producer alignment; validate.py gained paired-punctuation/half-paren/replace-surgery/reorder-splice rules; lesson: line-wise regex rewriting of nested templates is unsafe, must lex",
   "round5": "validate.py operational (0 errors on 25083 entries); 1034 ghost entries pruned; sentence-final ascii periods fixed (159 lines); build determinism confirmed (identical sha across rebuilds)",
   "round6": "help text domain closed: command-help whole-string entries (7 manual, fragment entries structurally cannot match long single literals) + section headers localized; full regression green",
-  "round7": "description-field sweep: 32 manual translations across keybindings/settings/commands — extraction gap for newly-added 19.4.10 strings (incremental extraction missed files not in diff baseline); zero untranslated descriptions remain in cli src"
+  "round7": "description-field sweep: 32 manual translations across keybindings/settings/commands — extraction gap for newly-added 19.4.10 strings (incremental extraction missed files not in diff baseline); zero untranslated descriptions remain in cli src",
+  "final": "binary restored after cwd-misstep during deploy (rm before cp from wrong directory); reinstall procedure corrected: never cd away from repo root before cp; regression 73/73 green"
  }
 }
