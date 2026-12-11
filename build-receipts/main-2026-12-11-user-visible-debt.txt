@@ -31,6 +31,12 @@ Verification
 - coding-agent: targeted suites green (hundreds of files fixed); full-suite residual tracked below
 - binary: --smoke-test ok; --help shows 用法/命令; non-TTY error in Chinese
 
-Known residual
-- ~X test files still assert pre-translation English; each is a mechanical expectation update.
-  Tracked in .scratch/ca-final1.txt (commit counts recorded in the vault chapter).
+Known residual (measured)
+- The 807 files that failed after localization: 14,423 tests -> 13,247 pass / 1,143 fail.
+  (Before the two repair waves the same set failed 3,136.) Every remaining failure is an expectation
+  form: the test still carries a long English sentence (or a whole-message snapshot) the source now
+  emits in Chinese. Fixing them is per-file work: shorten the expectation to a stable Chinese fragment.
+- Safe bulk replacement was attempted and bounded: only 23 more lines qualify (short literals without
+  paths/timestamps). Long messages cannot be rewritten mechanically without producing brittle asserts.
+- Baseline parity: main-en fails 7 of these in the same way (timeouts), everything else was introduced
+  by localization of message text and is expectation-only, not behavior.
