@@ -414,7 +414,9 @@ function validateToolCommandArgs(
 		);
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
-		throw new ToolError(`Invalid arguments for ${tool.name}: ${message}\n\n${renderHelp(tool)}`);
+		throw new ToolError(`${tool.name} 的参数无效：${message}
+
+${renderHelp(tool)}。`);
 	}
 }
 

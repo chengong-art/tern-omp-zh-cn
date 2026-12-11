@@ -939,7 +939,7 @@ async function confirmFieldValue(
 	if (result.value === "matched" && !exceptionDetails) return;
 	if (result.value === "mismatch") throw new ToolError(`${label}：该字段未保留所请求的值`);
 	throw new ToolError(
-		`${label}：无法校验该值${result.value === "replaced" ? "; the input changed or was removed" : ""}`,
+		`${label}：无法校验该值${result.value === "replaced" ? "；输入已更改或已被移除" : ""}`,
 	);
 }
 
@@ -1095,7 +1095,7 @@ async function focusTextEntryTarget(
 	} else if (state.refusal === "detached") {
 		throw new ElementDetachedError(label);
 	} else if (state.refusal) {
-		throw new ToolError(`Cannot ${action} a ${state.refusal} element`);
+		throw new ToolError(`无法对 ${state.refusal} 元素执行 ${action}。`);
 	}
 	return { selection: state.selection, customHost: state.customHost ?? false };
 }
@@ -1483,7 +1483,7 @@ async function fillFocusedTarget(
 				// The input was already sent and cannot be recalled, so the editor may hold its result.
 				if (signal?.aborted) {
 					throw new TypingInterruptedError(
-						`the ${value ? "替换文本" : "deletion"} was already sent and may have reached the editor`,
+						`${value ? "替换文本" : "deletion"} 已发送，可能已到达编辑器。`,
 						{ cause: signal.reason },
 					);
 				}

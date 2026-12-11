@@ -246,7 +246,7 @@ export function parseAnswer(id: string, question: Question, reply: string): Answ
 		}
 		case "noul": {
 			const verdict = parseNoulReply(reply);
-			if (verdict === undefined) throw new JudgmentParseError(id, reply, "no yes/no in reply");
+			if (verdict === undefined) throw new JudgmentParseError(id, reply, "回复中没有 yes/no");
 			return { type: "noul", noul: verdict ? 1 : 0 };
 		}
 		case "score": {

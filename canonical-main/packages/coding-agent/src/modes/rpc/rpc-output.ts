@@ -269,7 +269,7 @@ export class RpcOutputWriter {
 		try {
 			this.#removeSpools();
 		} catch (error) {
-			logger.warn("RPC output spool cleanup failed", { error: String(error) });
+			logger.warn("RPC 输出暂存清理失败", { error: String(error) });
 		}
 	};
 

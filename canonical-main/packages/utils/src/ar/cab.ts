@@ -378,6 +378,6 @@ export const readCab: FormatReader = async (source, options) => {
 		return await readCabArchive(source, options);
 	} catch (error) {
 		if (error instanceof ArchiveError) throw error;
-		throw new ArchiveError(`Invalid CAB archive: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ArchiveError(`无效的 CAB 归档：${error instanceof Error ? error.message : String(error)}`);
 	}
 };

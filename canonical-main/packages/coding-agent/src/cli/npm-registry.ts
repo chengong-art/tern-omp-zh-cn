@@ -202,7 +202,7 @@ async function readGlobalBunfig(env: Env, homeDir: string): Promise<BunfigRegist
 		try {
 			parsed = Bun.TOML.parse(text);
 		} catch (err) {
-			throw new Error(`Failed to parse ${file}: ${err instanceof Error ? err.message : String(err)}`);
+			throw new Error(`解析 ${file} 失败：${err instanceof Error ? err.message : String(err)}`);
 		}
 		const install = isRecord(parsed) && isRecord(parsed.install) ? parsed.install : undefined;
 		const scopes = new Map<string, RegistryEntry>();

@@ -127,7 +127,7 @@ export function ollamaCloudModelManagerOptions(
 				defaultDelayMs: OLLAMA_RETRY_DELAYS_MS,
 			});
 			if (!response.ok) {
-				throw new Error(`HTTP ${response.status} from ${baseUrl}/api/tags`);
+				throw new Error(`从 ${baseUrl}/api/tags 收到 HTTP ${response.status}。`);
 			}
 			const payload = (await response.json()) as { models?: OllamaTagEntry[] };
 			const entries = payload.models ?? [];

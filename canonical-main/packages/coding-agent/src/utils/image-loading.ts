@@ -90,7 +90,7 @@ async function memoizedStbImageNormalization(
 				return { data: resized.data, mimeType: resized.mimeType };
 			})
 			.catch(error => {
-				logger.warn("Dropping undecodable WebP for an STB-backed model", { error: String(error) });
+				logger.warn("为 STB 后端模型丢弃无法解码的 WebP", { error: String(error) });
 				return null;
 			})
 			.then(payload => {

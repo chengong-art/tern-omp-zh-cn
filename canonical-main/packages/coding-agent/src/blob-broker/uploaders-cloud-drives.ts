@@ -88,7 +88,7 @@ interface PushbulletPush {
 
 function requiredText(value: unknown, label: string): string {
 	if (typeof value !== "string" || value.length === 0) {
-		throw new Error(`${label} was missing from the destination response`);
+		throw new Error(`目标响应中缺少 ${label}`);
 	}
 	return value;
 }

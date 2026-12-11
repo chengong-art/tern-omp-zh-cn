@@ -176,7 +176,7 @@ function filterAdvisorTools(tools: string[] | undefined, sourcePath: string): st
 	// Normalize legacy aliases (search→grep, find→glob) and dedupe before validating.
 	const filtered = normalizeToolNames(tools).filter(name => {
 		if (KNOWN_TOOL_NAMES.has(name)) return true;
-		logger.warn("Advisor config: dropping unknown tool", { path: sourcePath, tool: name });
+		logger.warn("顾问配置：丢弃未知工具。", { path: sourcePath, tool: name });
 		return false;
 	});
 	return filtered.length > 0 ? filtered : undefined;
@@ -199,7 +199,7 @@ export async function discoverAdvisorConfigs(cwd: string, agentDir?: string): Pr
 	const warnings: string[] = [];
 	const warn = (message: string, context?: Record<string, unknown>): void => {
 		warnings.push(message);
-		logger.warn("Advisor config", { ...context, error: message });
+		logger.warn("Advisor 配置", { ...context, error: message });
 	};
 
 	for (const item of items) {
@@ -305,27 +305,27 @@ export async function loadWatchdogConfigFile(filePath: string): Promise<Watchdog
 		text = await Bun.file(filePath).text();
 	} catch (err) {
 		if (!isEnoent(err))
-			logger.warn("Advisor config: failed to read for edit", { path: filePath, error: String(err) });
+			logger.warn("顾问配置：读取以进行编辑失败。", { path: filePath, error: String(err) });
 		return { advisors: [] };
 	}
 	let parsed: unknown;
 	try {
 		parsed = YAML.parse(text);
 	} catch (err) {
-		logger.warn("Advisor config: failed to parse for edit", { path: filePath, error: String(err) });
+		logger.warn("顾问配置：解析以进行编辑失败。", { path: filePath, error: String(err) });
 		return { advisors: [], warnings: [`${filePath}：YAML 解析失败（${String(err)}）`] };
 	}
 	if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
 		// Parity with discovery: a non-mapping document is reported, not silently blanked.
 		const message = `${filePath}：应为 YAML 映射——文件已跳过`;
-		logger.warn("Advisor config", { path: filePath, error: message });
+		logger.warn("Advisor 配置", { path: filePath, error: message });
 		return { advisors: [], warnings: [message] };
 	}
 	const { instructions, entries, sharedMaxNotesPerUpdate, warnings } = parseWatchdogDoc(
 		parsed as Record<string, unknown>,
 		filePath,
 	);
-	for (const message of warnings) logger.warn("Advisor config", { path: filePath, error: message });
+	for (const message of warnings) logger.warn("Advisor 配置", { path: filePath, error: message });
 	const advisors = entries.map(a => {
 		const advisor: AdvisorConfig = { name: a.name };
 		if (a.model?.trim()) advisor.model = a.model;

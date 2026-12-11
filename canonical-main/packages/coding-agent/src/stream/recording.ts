@@ -96,7 +96,7 @@ export async function latestRecording(): Promise<string | null> {
  */
 export function parseRecording(text: string): Recording {
 	const { values, error } = Bun.JSONL.parseChunk(text);
-	if (error) throw new Error(`malformed recording: ${error.message}`);
+	if (error) throw new Error(`录制格式错误：${error.message}。`);
 	const [header, ...lines] = values;
 	if (!isRecordingHeader(header)) throw new Error("不是 omp 录制（缺少 ompcast 头）");
 	if (header.ompcast !== RECORDING_VERSION) throw new Error(`不支持的录制版本 ${header.ompcast}`);

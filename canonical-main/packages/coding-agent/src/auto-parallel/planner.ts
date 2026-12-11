@@ -115,7 +115,7 @@ function roleOf(answers: Readonly<Record<string, Answer>>, item: number): ItemRo
 	const id = `role_${item + 1}`;
 	const answer: Answer | undefined = answers[id];
 	if (answer?.type !== "choice" || !isRole(answer.choice)) {
-		throw new Error(`auto-parallel: the judge returned a malformed answer to ${id}`);
+		throw new Error(`auto-parallel：裁判对 ${id} 返回了格式错误的答案。`);
 	}
 	return answer.choice;
 }
@@ -124,7 +124,7 @@ function coupledOf(answers: Readonly<Record<string, Answer>>, a: number, b: numb
 	const id = `coupled_${a + 1}_${b + 1}`;
 	const answer: Answer | undefined = answers[id];
 	if (answer?.type !== "noul" || !(answer.noul >= 0 && answer.noul <= 1)) {
-		throw new Error(`auto-parallel: the judge returned a malformed answer to ${id}`);
+		throw new Error(`auto-parallel：裁判对 ${id} 返回了格式错误的答案。`);
 	}
 	return answer.noul;
 }

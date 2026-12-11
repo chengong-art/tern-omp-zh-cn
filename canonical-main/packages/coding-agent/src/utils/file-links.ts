@@ -45,14 +45,14 @@ export function applyFileLinkSetting(
 	if (!config.scheme) return;
 	const scheme = config.scheme.toLowerCase();
 	if (!FILE_LINK_SCHEME.test(scheme)) {
-		logger.warn("Invalid PI_LINK_SCHEME; using ordinary file links", {
+		logger.warn("PI_LINK_SCHEME 无效；改用普通文件链接", {
 			scheme: config.scheme,
 		});
 		return;
 	}
 	const host = config.host || os.hostname();
 	if (!FILE_LINK_HOST.test(host)) {
-		logger.warn("Invalid PI_LINK_HOST; using ordinary file links", { host });
+		logger.warn("PI_LINK_HOST 无效；改用普通文件链接", { host });
 		return;
 	}
 	fileLinkTarget = { scheme, host };

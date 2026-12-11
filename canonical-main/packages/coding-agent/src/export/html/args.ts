@@ -17,6 +17,6 @@ export function parseExportArgs(args: string): { outputPath?: string; useUserThe
 	const parts = parseCommandArgs(args);
 	const useUserThemes = parts.includes("--themes");
 	const paths = parts.filter(part => part !== "--themes");
-	if (paths.length > 1) throw new Error("Usage: /export [--themes] [path]");
+	if (paths.length > 1) throw new Error("用法：/export [--themes] [path]");
 	return { outputPath: paths[0], useUserThemes };
 }

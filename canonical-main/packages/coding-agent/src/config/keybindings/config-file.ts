@@ -143,7 +143,7 @@ function readRawConfig(filePath: string): unknown {
 		throw new Error(`不支持的快捷键配置扩展名：${filePath}`);
 	} catch (error) {
 		if (isEnoent(error)) return null;
-		logger.warn("Failed to parse keybindings config", { path: filePath, error: String(error) });
+		logger.warn("解析键位绑定配置失败", { path: filePath, error: String(error) });
 		return null;
 	}
 }
@@ -154,7 +154,7 @@ function writeConfig(filePath: string, config: KeybindingsConfig): boolean {
 		logger.debug("Migrated keybindings config", { path: filePath });
 		return true;
 	} catch (error) {
-		logger.warn("Failed to write migrated keybindings config", { path: filePath, error: String(error) });
+		logger.warn("写入迁移后的键位绑定配置失败", { path: filePath, error: String(error) });
 		return false;
 	}
 }

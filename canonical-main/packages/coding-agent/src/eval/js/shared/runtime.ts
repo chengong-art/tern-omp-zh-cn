@@ -496,7 +496,7 @@ export class JsRuntime {
 	#activeHooks(action: string): RuntimeHooks | undefined {
 		const hooks = this.#als.getStore()?.hooks;
 		if (!hooks) {
-			logger.warn("js runtime helper called outside an active run", { action });
+			logger.warn("js 运行时辅助函数在无活动运行时被调用", { action });
 		}
 		return hooks;
 	}
@@ -602,7 +602,7 @@ export class JsRuntime {
 			__omp_set_final_expr__: (value: unknown) => {
 				const context = this.#als.getStore();
 				if (!context) {
-					logger.warn("js runtime final expression set outside an active run");
+					logger.warn("js 运行时最终表达式在无活动运行时被设置");
 					return;
 				}
 				context.finalExpressionSet = true;

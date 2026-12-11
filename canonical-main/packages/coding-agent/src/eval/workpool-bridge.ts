@@ -59,14 +59,14 @@ function optionalTools(args: Record<string, unknown>): string[] | undefined {
 function optionalBoolean(args: Record<string, unknown>, key: string): boolean | undefined {
 	const value = args[key];
 	if (value === undefined) return undefined;
-	if (typeof value !== "boolean") throw new ToolError(`workpool ${key} must be a boolean`);
+	if (typeof value !== "boolean") throw new ToolError(`workpool ${key} 必须是布尔值。`);
 	return value;
 }
 
 function getPool(options: EvalWorkpoolBridgeOptions, name: string) {
 	const ownerId = options.session.getAgentId?.() ?? MAIN_AGENT_ID;
 	const pool = WorkPoolRegistry.global().get(ownerId, name);
-	if (!pool) throw new ToolError(`unknown workpool "${name}"`);
+	if (!pool) throw new ToolError(`未知 workpool「${name}」。`);
 	return pool;
 }
 

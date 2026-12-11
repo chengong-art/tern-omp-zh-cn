@@ -269,7 +269,7 @@ export class ThemeController {
 			const theme = await loadTheme(name, this.options);
 			if (request === this.#request) this.#apply(name, theme, cause);
 		} catch (error) {
-			logger.warn("Theme reload failed", { name, error: errorMessage(error) });
+			logger.warn("主题重载失败", { name, error: errorMessage(error) });
 			if (request !== this.#request || !this.#auto) return;
 			const fallback = await loadTheme(FALLBACK_THEME, this.options);
 			if (request === this.#request)

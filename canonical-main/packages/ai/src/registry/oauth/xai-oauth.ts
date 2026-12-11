@@ -92,7 +92,7 @@ async function xaiOAuthDiscovery(
 		});
 	} catch (error) {
 		throw new AIError.OAuthError(
-			`xAI OIDC discovery failed: ${error instanceof Error ? error.message : String(error)}`,
+			`xAI OIDC 发现失败：${error instanceof Error ? error.message : String(error)}。`,
 			{
 				kind: "discovery",
 				provider: "xai",

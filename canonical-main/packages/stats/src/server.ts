@@ -154,7 +154,7 @@ const ensureClientBuild = async () => {
 	if (buildResult.exitCode !== 0) {
 		const output = buildResult.text().trim();
 		const details = output ? `\n${output}` : "";
-		throw new Error(`Failed to build stats client (exit ${buildResult.exitCode})${details}`);
+		throw new Error(`构建统计客户端失败（退出码 ${buildResult.exitCode}）${details}。`);
 	}
 };
 
@@ -558,7 +558,7 @@ function createDashboardServer(port: number, hostname: string): Server<undefined
 					headers,
 				});
 			} catch (error) {
-				logger.error("Stats dashboard request failed", { path, error: String(error) });
+				logger.error("统计仪表板请求失败。", { path, error: String(error) });
 				return Response.json(
 					{ error: error instanceof Error ? error.message : "Unknown error" },
 					{ status: 500, headers: dashboardHeaders },
@@ -698,7 +698,7 @@ export async function startServer(
 		const server = bindDashboardServer(port, hostname);
 		if (server) return register(server);
 	}
-	logger.warn("Stats dashboard port is held by another process; serving on an ephemeral port", { hostname, port });
+	logger.warn("统计仪表板端口被另一个进程占用；改用临时端口提供服务。", { hostname, port });
 	return register(createDashboardServer(0, hostname));
 }
 

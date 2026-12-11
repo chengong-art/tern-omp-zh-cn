@@ -237,7 +237,7 @@ async function executeTabCall(runTab: InProcessRunTab, parsed: ParsedTabCall, si
 	if (parsed.kind === "presence") return (await invokeMethod(runTab, parsed.step, "tab")) !== null;
 	const handle = await invokeMethod(runTab, parsed.handle, "tab");
 	const handleLabel = `tab.${parsed.handle.method}()`;
-	if (!handle || typeof handle !== "object") throw new TypeError(`${handleLabel} did not return a handle`);
+	if (!handle || typeof handle !== "object") throw new TypeError(`${handleLabel} 未返回句柄`);
 	const args = materializeTabCallArgs(parsed.step, !parsed.isFrame);
 	return await invokeMethod(bindRunFacade(handle, signal), parsed.step, handleLabel, args);
 }
@@ -315,7 +315,7 @@ export async function runInProcessTab(tab: InProcessRunTab, opts: RunInProcessOp
 		if (hasFloatingFailure || postmortem.isExpectedCleanupError(reason)) return;
 		const message = describeThrown(reason);
 		if (!runActive) {
-			logger.warn("Unhandled rejection after browser run ended", { runId, error: message });
+			logger.warn("浏览器运行结束后出现未处理拒绝", { runId, error: message });
 			return;
 		}
 		hasFloatingFailure = true;

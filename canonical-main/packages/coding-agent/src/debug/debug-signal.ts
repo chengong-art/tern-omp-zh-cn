@@ -63,7 +63,7 @@ let running: string | undefined;
  */
 export async function handleDebugSignal(options: DebugSignalOptions = {}): Promise<DebugResult | undefined> {
 	if (running) {
-		logger.info("Ignoring SIGUSR2: a debug action is already running", { action: running });
+		logger.info("忽略 SIGUSR2：已有调试操作在运行", { action: running });
 		return undefined;
 	}
 	const pid = options.pid ?? process.pid;
@@ -81,17 +81,17 @@ export async function handleDebugSignal(options: DebugSignalOptions = {}): Promi
 		const runner = (options.runners ?? DEBUG_ACTION_RUNNERS)[request.action];
 		const output = await runner(request, options.reportsDir ?? getReportsDir());
 		result = { ok: true, action: request.action, ...output, ...(id === undefined ? {} : { id }) };
-		logger.info("Debug action finished", { action: request.action, path: output.path });
+		logger.info("调试操作已完成", { action: request.action, path: output.path });
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		result = { ok: false, action, error: message, ...(id === undefined ? {} : { id }) };
-		logger.warn("Debug action failed", { action, err: error });
+		logger.warn("调试操作失败", { action, err: error });
 	}
 	try {
 		await fs.mkdir(path.dirname(requestFile), { recursive: true });
 		await writeFileAtomically(debugDonePath(pid, options.dir), `${JSON.stringify(result, null, 2)}\n`);
 	} catch (error) {
-		logger.error("Failed to write debug action result", { err: error });
+		logger.error("写入调试操作结果失败", { err: error });
 	} finally {
 		running = undefined;
 	}

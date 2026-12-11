@@ -60,7 +60,7 @@ async function readSkillFile(dir: string): Promise<string> {
 	try {
 		return await Bun.file(path.join(dir, SKILL_FILE)).text();
 	} catch (error) {
-		if (isEnoent(error)) throw new Error(`no ${SKILL_FILE} in ${dir}`);
+		if (isEnoent(error)) throw new Error(`在 ${dir} 中没有 ${SKILL_FILE}。`);
 		throw error;
 	}
 }
@@ -70,7 +70,7 @@ function parseSkillFrontmatter(text: string, source: string): Record<string, unk
 		return parseFrontmatter(text, { source, level: "fatal", repair: false, rawKeys: true }).frontmatter;
 	} catch (error) {
 		throw new Error(
-			`${SKILL_FILE}: malformed YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
+			`${SKILL_FILE}：YAML frontmatter 格式错误：${error instanceof Error ? error.message : String(error)}。`,
 		);
 	}
 }
@@ -96,7 +96,7 @@ function validateRegistryFrontmatter(frontmatter: Record<string, unknown>): Regi
 	}
 	const description = frontmatter.description as string;
 	if (description.length > SKILL_LIMITS.descriptionLength) {
-		throw new Error(`${SKILL_FILE}: "description" exceeds ${SKILL_LIMITS.descriptionLength} characters`);
+		throw new Error(`${SKILL_FILE}："description" 超过 ${SKILL_LIMITS.descriptionLength} 个字符。`);
 	}
 
 	const metadata = (frontmatter.metadata ?? {}) as Record<string, string>;
@@ -123,7 +123,7 @@ function validateRegistryFrontmatter(frontmatter: Record<string, unknown>): Regi
 		for (const keyword of keywords) {
 			if (keyword.length > SKILL_LIMITS.keywordLength) {
 				throw new Error(
-					`${SKILL_FILE}: keyword ${JSON.stringify(keyword)} exceeds ${SKILL_LIMITS.keywordLength} characters`,
+					`${SKILL_FILE}：关键字 ${JSON.stringify(keyword)} 超过 ${SKILL_LIMITS.keywordLength} 个字符。`,
 				);
 			}
 		}
@@ -436,7 +436,7 @@ export async function bumpVersion(dir: string, kind: "patch" | "minor" | "major"
 		lines.push({ start: pos, text: lineText, next });
 		pos = next;
 	}
-	if (closeStart === -1) throw new Error(`${SKILL_FILE}: unterminated YAML frontmatter`);
+	if (closeStart === -1) throw new Error(`${SKILL_FILE}：YAML frontmatter 未闭合。`);
 
 	const frontmatter = parseSkillFrontmatter(text, skillPath);
 	const metadata = frontmatter.metadata;

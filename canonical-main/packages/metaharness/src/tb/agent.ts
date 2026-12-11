@@ -15,7 +15,7 @@ function shellQuote(value: string): string {
 async function run(command: string[], cwd?: string): Promise<void> {
 	const process = Bun.spawn(command, { cwd, stdout: "inherit", stderr: "inherit" });
 	const exitCode = await process.exited;
-	if (exitCode !== 0) throw new Error(`${command.join(" ")} exited with code ${exitCode}`);
+	if (exitCode !== 0) throw new Error(`${command.join(" ")} 以代码 ${exitCode} 退出`);
 }
 /**
  * Refresh cross-target `pi_natives.linux-<arch>*.node` files in
@@ -33,7 +33,7 @@ async function refreshCrossNatives(arches: GuestArch[], version: string): Promis
 		if (process.platform === "linux" && process.arch === arch) continue;
 		const pkg = `pi-natives-linux-${arch}`;
 		const response = await fetch(`https://registry.npmjs.org/@oh-my-pi/${pkg}/-/${pkg}-${version}.tgz`);
-		if (!response.ok) throw new Error(`Fetching @oh-my-pi/${pkg}@${version} failed: HTTP ${response.status}`);
+		if (!response.ok) throw new Error(`获取 @oh-my-pi/${pkg}@${version} 失败：HTTP ${response.status}`);
 		const archive = new Bun.Archive(await response.arrayBuffer());
 		let extracted = 0;
 		for (const [entry, file] of await archive.files()) {
@@ -42,7 +42,7 @@ async function refreshCrossNatives(arches: GuestArch[], version: string): Promis
 			await Bun.write(path.join(NATIVES_DIR, name), file);
 			extracted++;
 		}
-		if (extracted === 0) throw new Error(`@oh-my-pi/${pkg}@${version} tarball contained no .node files`);
+		if (extracted === 0) throw new Error(`@oh-my-pi/${pkg}@${version} 的 tarball 不含任何 .node 文件`);
 	}
 }
 
@@ -54,7 +54,7 @@ export async function prepareAgentBinaries(opts: {
 }): Promise<AgentBinaries> {
 	const manifest = (await Bun.file(path.join(CODING_AGENT_DIR, "package.json")).json()) as { version?: unknown };
 	if (typeof manifest.version !== "string" || manifest.version.length === 0) {
-		throw new Error("packages/coding-agent/package.json has no valid version");
+		throw new Error("packages/coding-agent/package.json 没有有效版本号");
 	}
 
 	const arches = [...new Set(opts.arches)];
@@ -75,7 +75,7 @@ export async function prepareAgentBinaries(opts: {
 		for (const arch of missing) {
 			const source = path.join(CODING_AGENT_DIR, "binaries", `omp-linux-${arch}`);
 			const destination = cached[arch]!;
-			if (!(await Bun.file(source).exists())) throw new Error(`Binary build did not produce ${source}`);
+			if (!(await Bun.file(source).exists())) throw new Error(`二进制构建未产出 ${source}`);
 			await Bun.write(destination, Bun.file(source));
 			await fs.chmod(destination, 0o755);
 		}
@@ -89,16 +89,16 @@ export async function prepareAgentBinaries(opts: {
 /** Upload the omp binary into one running trial VM; returns its guest path. */
 export async function installAgent(vm: TrialVm, binaries: AgentBinaries): Promise<string> {
 	const binary = binaries[vm.arch];
-	if (!binary) throw new Error(`No omp binary available for guest architecture ${vm.arch}`);
+	if (!binary) throw new Error(`没有适用于客户机架构 ${vm.arch} 的 omp 二进制`);
 
 	const entrypoint = "/opt/omp/omp";
 	const mkdir = await vm.exec("mkdir -p /opt/omp");
-	if (mkdir.exitCode !== 0) throw new Error(`Could not create /opt/omp: ${mkdir.stderr.trim()}`);
+	if (mkdir.exitCode !== 0) throw new Error(`无法创建 /opt/omp：${mkdir.stderr.trim()}`);
 	await vm.copyTo(binary, entrypoint);
 	const chmod = await vm.exec(`chmod 755 ${shellQuote(entrypoint)}`);
-	if (chmod.exitCode !== 0) throw new Error(`Could not make omp executable: ${chmod.stderr.trim()}`);
+	if (chmod.exitCode !== 0) throw new Error(`无法赋予 omp 可执行权限：${chmod.stderr.trim()}`);
 	const warmup = await vm.exec(`${shellQuote(entrypoint)} --version`);
-	if (warmup.exitCode !== 0) throw new Error(`omp --version failed: ${warmup.stderr.trim()}`);
+	if (warmup.exitCode !== 0) throw new Error(`omp --version 失败：${warmup.stderr.trim()}`);
 	return entrypoint;
 }
 
@@ -138,5 +138,5 @@ ${benchSettingsYaml()}`;
 	const writeConfig = await vm.exec(
 		`mkdir -p "$HOME/.omp/agent"\ncat > "$HOME/.omp/agent/models.yml" <<'OMP_MODELS_EOF'\n${modelsYaml}OMP_MODELS_EOF\ncat > "$HOME/.omp/agent/config.yml" <<'OMP_CONFIG_EOF'\n${configYaml}OMP_CONFIG_EOF`,
 	);
-	if (writeConfig.exitCode !== 0) throw new Error(`Could not install omp configuration: ${writeConfig.stderr.trim()}`);
+	if (writeConfig.exitCode !== 0) throw new Error(`无法安装 omp 配置：${writeConfig.stderr.trim()}`);
 }

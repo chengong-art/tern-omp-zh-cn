@@ -885,7 +885,7 @@ export async function recoverOrphanedBackups(sessionDir: string, storage: Sessio
 		if (storage.existsSync(primaryPath)) continue;
 		try {
 			await storage.rename(backup, primaryPath);
-			logger.warn("Recovered orphaned session backup", {
+			logger.warn("已恢复孤立的会话备份", {
 				sessionFile: primaryPath,
 				backupPath: backup,
 			});

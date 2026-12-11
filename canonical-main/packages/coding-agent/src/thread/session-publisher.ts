@@ -280,7 +280,7 @@ export class SessionPublisher {
 			if (changed) this.#bridge.remote.notify("patch", this.#key, patch);
 			if (this.#watched) this.#publishView();
 		} catch (error) {
-			logger.warn("SessionPublisher failed to publish state", { key: this.#key, error: String(error) });
+			logger.warn("SessionPublisher 未能发布状态", { key: this.#key, error: String(error) });
 		}
 	}
 
@@ -401,7 +401,7 @@ export class SessionPublisher {
 			// Main may have missed a tok/s update or a stream patch: send both in full with the next event.
 			this.#rateRevision = -1;
 			this.#streamBase = undefined;
-			logger.warn("SessionPublisher failed to forward an event", {
+			logger.warn("SessionPublisher 未能转发事件", {
 				key: this.#key,
 				type: event.type,
 				error: String(error),

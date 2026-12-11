@@ -117,7 +117,7 @@ class HostConnection {
 	}
 
 	#goneError(): HostGoneError {
-		return new HostGoneError(`${unitLabel(this.#key)} ${this.#key} closed; see \`omp ps logs ${this.#unitId}\``);
+		return new HostGoneError(`${unitLabel(this.#key)} ${this.#key} 已关闭；参见 \`omp ps logs ${this.#unitId}\``);
 	}
 
 	#onLine(line: string): void {
@@ -125,7 +125,7 @@ class HostConnection {
 		try {
 			response = parseHostResponse(line);
 		} catch (error) {
-			logger.warn(`${unitLabel(this.#key)} sent a malformed response`, {
+			logger.warn(`${unitLabel(this.#key)} 发送了格式有误的响应`, {
 				key: this.#key,
 				error: errorMessage(error),
 			});
@@ -348,7 +348,7 @@ async function openDatabase(
 		const db = await attachOpen();
 		if (db) return db;
 	}
-	throw new ToolError(`${unitLabel(key)} ${key} exited right after starting; see \`omp ps\``);
+	throw new ToolError(`${unitLabel(key)} ${key} 启动后立即退出；参见 \`omp ps\``);
 }
 
 /** Options for {@link acquireDatabase}. */
@@ -396,7 +396,7 @@ export async function acquireDatabase(
 		const status = installStatus(backend);
 		if (status !== undefined) {
 			throw new ToolError(
-				`${label} is still being installed (${status}); it continues in the background. Retry later.`,
+				`${label} 仍在安装（${status}）；它会在后台继续。请稍后重试。`,
 			);
 		}
 		const unit = await openingUnit(key);
@@ -404,7 +404,7 @@ export async function acquireDatabase(
 		const where = unit ? ` in unit \`${unit.id}\`` : "";
 		const stop = unit ? `, or stop it with \`omp ps stop ${unit.id}\`` : "";
 		throw new ToolError(
-			`${label} is still analyzing ${databaseRef(loc)} (opening${age}); the analysis continues${where}. Retry later${stop}`,
+			`${label} 仍在分析 ${databaseRef(loc)}（正在打开${age}）；分析继续${where}。请稍后重试${stop}`,
 		);
 	}
 }
@@ -463,7 +463,7 @@ export async function releaseDatabases(): Promise<void> {
 			try {
 				await Promise.race([db.flush(), wait.promise]);
 			} catch (error) {
-				logger.warn(`${unitLabel(db.name)} flush on release failed`, { key: db.name, error: errorMessage(error) });
+				logger.warn(`${unitLabel(db.name)} 在释放时刷写失败`, { key: db.name, error: errorMessage(error) });
 			} finally {
 				clearTimeout(timer);
 				db.disconnect();

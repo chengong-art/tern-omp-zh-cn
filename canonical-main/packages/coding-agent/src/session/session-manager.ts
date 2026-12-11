@@ -1391,7 +1391,7 @@ export class SessionManager {
 		try {
 			observer(value);
 		} catch (callbackError) {
-			logger.warn("Session persistence observer failed", {
+			logger.warn("会话持久化观察器失败", {
 				error: toError(callbackError).message,
 			});
 		}
@@ -1522,7 +1522,7 @@ export class SessionManager {
 		this.#index.setLeaf(leaf);
 		this.#expectedDiskSize = diskSize;
 		if (adopted > 0)
-			logger.warn("Kept session entries another writer added", { sessionFile: this.#sessionFile, adopted });
+			logger.warn("保留了另一个写入者添加的会话条目", { sessionFile: this.#sessionFile, adopted });
 	}
 
 	/**
@@ -2450,7 +2450,7 @@ export class SessionManager {
 			try {
 				callback(entry);
 			} catch (err) {
-				logger.warn("collab entry hook failed", { error: String(err) });
+				logger.warn("协作入口钩子失败", { error: String(err) });
 			}
 		}
 	}
@@ -5508,7 +5508,7 @@ export class SessionManager {
 				const looksLikeMovedProject =
 					candidateForMove && hasPositiveMovedProjectEvidence(breadcrumb.cwdIdentity, resolvedCwd);
 				if (looksLikeMovedProject) {
-					logger.warn("Re-rooting moved session", { from: breadcrumbCwd, to: resolvedCwd });
+					logger.warn("重新定根移动了会话", { from: breadcrumbCwd, to: resolvedCwd });
 					// Anchor at the gone breadcrumb cwd so the moveTo below relocates the
 					// session: open() now falls back to the launch cwd for a missing
 					// recorded cwd, which would no-op moveTo when it equals `cwd`.

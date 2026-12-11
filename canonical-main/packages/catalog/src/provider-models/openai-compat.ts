@@ -2518,7 +2518,7 @@ export function openrouterModelManagerOptions(config?: ProviderConfig): ModelMan
 			]);
 			for (const { label, endpoint, models } of listings) {
 				if (models === null) {
-					logger.warn(`OpenRouter ${label} model discovery unavailable; preserving other model discovery`, {
+					logger.warn(`OpenRouter ${label} 模型发现不可用；保留其他模型发现`, {
 						endpoint,
 					});
 				}
@@ -2758,7 +2758,7 @@ export function kimiCodeModelManagerOptions(
 	// The managed `/coding/v1` base URL is rule-owned (`base-url` in `providers/<id>.kdl`).
 	const baseUrl = config?.baseUrl ?? providerBaseUrl(provider);
 	if (!baseUrl) {
-		throw new Error(`provider \`${provider}\` declares no managed base URL (\`base-url\` in providers/<id>.kdl)`);
+		throw new Error(`服务商 \`${provider}\` 未声明托管的 base URL（providers/<id>.kdl 中的 \`base-url\`）。`);
 	}
 	const apiKey = config?.apiKey;
 	return createOpenAICompatibleModelManagerOptions({
@@ -3741,7 +3741,7 @@ const LITELLM_COST_FIELDS = [
 function warnLiteLLMMetadataFallback(managementBaseUrl: string, failure: LiteLLMRichEndpointFailure): void {
 	if (warnedLiteLLMMetadataBases.has(managementBaseUrl)) return;
 	warnedLiteLLMMetadataBases.add(managementBaseUrl);
-	logger.warn("LiteLLM rich model metadata unavailable; falling back to /v1/models", {
+	logger.warn("LiteLLM 的富模型元数据不可用；回退到 /v1/models", {
 		endpoint: `${managementBaseUrl}${failure.endpoint}`,
 		status: failure.status ?? "unavailable",
 		reason: failure.reason,
@@ -4382,7 +4382,7 @@ export function litellmModelManagerOptions(config?: ProviderConfig): ModelManage
 				fetch: config?.fetch,
 			});
 			if (scopedModels === null) {
-				logger.warn("LiteLLM /v1/models unavailable; cannot determine the authorized model roster", { baseUrl });
+				logger.warn("LiteLLM /v1/models 不可用；无法确定授权模型清单", { baseUrl });
 				return null;
 			}
 			if (scopedModels.length === 0) return [];
@@ -4635,7 +4635,7 @@ function createCopilotLongContextVariant(
 	} catch (error) {
 		// Rows the rule tree cannot place are skipped instead of failing every live row, so the base promotes nowhere.
 		if (!(error instanceof AmbiguousOverlapError || error instanceof AmbiguousIdentityError)) throw error;
-		logger.warn("Copilot discovery skipped a long-context tier the rules cannot place", {
+		logger.warn("Copilot 发现跳过了一个规则无法归类的长上下文档位", {
 			model: variant.id,
 			error: error.message,
 		});
@@ -5108,7 +5108,7 @@ function resolveZaiApi(modelId: string): { api: ZaiApi; baseUrl: string } {
 		case "openai-completions":
 			return { api, baseUrl: ZAI_OPENAI_BASE_URL };
 		default:
-			throw new Error(`Unsupported Z.AI API route: ${api}`);
+			throw new Error(`不支持的 Z.AI API 路由：${api}。`);
 	}
 }
 

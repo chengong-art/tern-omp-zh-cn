@@ -73,7 +73,7 @@ export async function importDpopKey(stored: DpopPrivateJwk): Promise<DpopKey> {
 export async function generateDpopKey(): Promise<{ key: DpopKey; privateJwk: DpopPrivateJwk }> {
 	const pair = await crypto.subtle.generateKey(ALGORITHM, true, ["sign", "verify"]);
 	const privateJwk = parseDpopPrivateJwk(await crypto.subtle.exportKey("jwk", pair.privateKey));
-	if (!privateJwk) throw new Error("WebCrypto exported an unexpected P-256 JWK");
+	if (!privateJwk) throw new Error("WebCrypto 导出了意外的 P-256 JWK");
 	return { key: await importDpopKey(privateJwk), privateJwk };
 }
 

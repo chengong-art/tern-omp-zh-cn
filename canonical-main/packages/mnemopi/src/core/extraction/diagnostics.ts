@@ -89,7 +89,7 @@ export class ExtractionDiagnostics {
 	private validateTier(tier: string): asserts tier is ExtractionTier {
 		if (!isTier(tier)) {
 			throw new Error(
-				`unknown extraction tier ${JSON.stringify(tier)}; valid tiers: ${EXTRACTION_TIERS.join(", ")}`,
+				`未知的提取层级 ${JSON.stringify(tier)}；有效层级：${EXTRACTION_TIERS.join(", ")}。`,
 			);
 		}
 	}

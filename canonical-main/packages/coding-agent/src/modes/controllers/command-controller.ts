@@ -424,7 +424,7 @@ export class CommandController {
 			this.ctx.showStatus(`会话已导出到：${filePath}`);
 			this.openInBrowser(filePath);
 		} catch (error: unknown) {
-			this.ctx.showError(`Failed to export session: ${error instanceof Error ? error.message : "未知错误"}`);
+			this.ctx.showError(`导出会话失败：${error instanceof Error ? error.message : "未知错误"}`);
 		}
 	}
 	async handleTraceCommand(): Promise<void> {
@@ -442,7 +442,7 @@ export class CommandController {
 			this.openInBrowser(url);
 			this.ctx.showStatus(`Trace: ${url}`);
 		} catch (error: unknown) {
-			this.ctx.showError(`Failed to open trace: ${error instanceof Error ? error.message : "未知错误"}`);
+			this.ctx.showError(`打开 trace 失败：${error instanceof Error ? error.message : "未知错误"}`);
 		}
 	}
 
@@ -471,7 +471,7 @@ export class CommandController {
 			if (sidecarError) statusParts.push(`LLM 请求 JSON 不可用：${sidecarError}`);
 			this.ctx.showStatus(statusParts.join("\n"));
 		} catch (error: unknown) {
-			this.ctx.showError(`Failed to copy session: ${error instanceof Error ? error.message : "未知错误"}`);
+			this.ctx.showError(`复制会话失败：${error instanceof Error ? error.message : "未知错误"}`);
 		}
 	}
 
@@ -494,7 +494,7 @@ export class CommandController {
 			this.ctx.showStatus([...formatDumpArchiveReport(archive), "归档路径已复制到剪贴板"].join("\n"));
 		} catch (error: unknown) {
 			this.ctx.showError(
-				`Failed to write session dump: ${error instanceof Error ? error.message : "未知错误"}`,
+				`写入会话转储失败：${error instanceof Error ? error.message : "未知错误"}`,
 			);
 		}
 	}
@@ -514,7 +514,7 @@ export class CommandController {
 			this.ctx.showStatus("Advisor 历史已复制到剪贴板");
 		} catch (error: unknown) {
 			this.ctx.showError(
-				`Failed to copy advisor history: ${error instanceof Error ? error.message : "未知错误"}`,
+				`复制顾问历史失败：${error instanceof Error ? error.message : "未知错误"}`,
 			);
 		}
 	}
@@ -540,7 +540,7 @@ export class CommandController {
 			this.ctx.showStatus(`Debug transcript written to:\n${tmpPath}`);
 		} catch (error: unknown) {
 			this.ctx.showError(
-				`Failed to write debug transcript: ${error instanceof Error ? error.message : "未知错误"}`,
+				`写入调试记录失败：${error instanceof Error ? error.message : "未知错误"}`,
 			);
 		}
 	}
@@ -617,7 +617,7 @@ export class CommandController {
 		} catch (error: unknown) {
 			if (!loader.signal.aborted) {
 				restoreEditor();
-				this.ctx.showError(`Failed to share session: ${error instanceof Error ? error.message : "未知错误"}`);
+				this.ctx.showError(`分享会话失败：${error instanceof Error ? error.message : "未知错误"}`);
 			}
 		}
 	}
@@ -2063,7 +2063,7 @@ export class CommandController {
 				if (shouldPersistCwd) return await this.#applyBashResultCwd(result);
 			} catch (error) {
 				this.ctx.showError(
-					`Bash command completed, but OMP failed to update its working directory: ${
+					`Bash 命令已完成，但 OMP failed to update its working directory: ${
 						error instanceof Error ? error.message : "未知错误"
 					}`,
 				);
@@ -2148,7 +2148,7 @@ export class CommandController {
 			});
 		} catch (error) {
 			run.setComplete(undefined, false);
-			this.ctx.showError(`Python execution failed: ${error instanceof Error ? error.message : "未知错误"}`);
+			this.ctx.showError(`Python 执行失败：${error instanceof Error ? error.message : "未知错误"}`);
 		}
 
 		if (this.ctx.pythonRun === run) this.ctx.pythonRun = undefined;
@@ -2871,7 +2871,7 @@ export function renderUsageReports(
 			const availability =
 				resets.redeemableCount === resets.bankedCount ? "" : ` · ${resets.redeemableCount} 当前可用`;
 			resetAccountLines.push(
-				`    • ${label}: ${resets.bankedCount} saved reset${resets.bankedCount === 1 ? "" : "s"}${availability}${isActive ? " (active)" : ""}`,
+				`    • ${label}：${resets.bankedCount} 个已存重置${availability}${isActive ? "（活跃）" : ""}`,
 			);
 			if (resets.soonestExpiry) {
 				const expiryMs = Date.parse(resets.soonestExpiry);

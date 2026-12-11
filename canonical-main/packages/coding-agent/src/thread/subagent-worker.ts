@@ -169,7 +169,7 @@ export class SubagentWorker implements WorkerPeer {
 			else if (isSubagentWorkerLog(data)) receiveWorkerLog(this.threadId, data);
 			else if (typeof data === "object" && data !== null && Reflect.get(data, "type") === "subagent-worker-ready")
 				this.#handshake.resolve();
-			else logger.warn("Subagent worker sent an unknown message", { threadId: this.threadId });
+			else logger.warn("子代理工作进程发送了未知消息", { threadId: this.threadId });
 		});
 		this.link = new RpcLink(
 			{
@@ -280,13 +280,13 @@ export class SubagentWorker implements WorkerPeer {
 					await this.#options.warmUp(this);
 				} catch (error) {
 					if (this.#exitReason !== undefined) throw error;
-					logger.warn("Subagent worker warm-up failed", { threadId: this.threadId, err: error });
+					logger.warn("子代理工作进程预热失败", { threadId: this.threadId, err: error });
 				}
 			}
 		} catch (error) {
 			const reason = `start failed: ${error instanceof Error ? error.message : String(error)}`;
 			this.#die(reason);
-			throw new Error(`Subagent worker ${this.threadId} ${reason}`, { cause: error });
+			throw new Error(`子代理工作进程 ${this.threadId} ${reason}`, { cause: error });
 		} finally {
 			clearTimeout(timer);
 		}
@@ -307,7 +307,7 @@ export class SubagentWorker implements WorkerPeer {
 		try {
 			this.#options.onLoadChange?.(this);
 		} catch (error) {
-			logger.error("Subagent worker load listener failed", { threadId: this.threadId, err: error });
+			logger.error("子代理工作进程加载监听器失败", { threadId: this.threadId, err: error });
 		}
 	}
 
@@ -322,7 +322,7 @@ export class SubagentWorker implements WorkerPeer {
 			try {
 				service.onWorkerExit?.(this, reason);
 			} catch (error) {
-				logger.error("Thread service onWorkerExit failed", {
+				logger.error("线程服务 onWorkerExit 失败", {
 					service: service.name,
 					threadId: this.threadId,
 					err: error,
@@ -332,7 +332,7 @@ export class SubagentWorker implements WorkerPeer {
 		try {
 			this.#options.onExit?.(this, reason);
 		} catch (error) {
-			logger.error("Subagent worker exit listener failed", { threadId: this.threadId, err: error });
+			logger.error("子代理工作进程退出监听器失败", { threadId: this.threadId, err: error });
 		}
 	}
 }
@@ -557,7 +557,7 @@ export class SubagentWorkerPool {
 			try {
 				listener(worker, reason);
 			} catch (error) {
-				logger.error("Subagent worker pool exit listener failed", { threadId: worker.threadId, err: error });
+				logger.error("子代理工作进程池退出监听器失败", { threadId: worker.threadId, err: error });
 			}
 		}
 	}

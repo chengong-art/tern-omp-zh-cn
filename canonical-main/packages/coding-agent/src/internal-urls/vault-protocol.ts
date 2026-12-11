@@ -152,7 +152,7 @@ function decodeVaultPath(url: InternalUrl): {
 	try {
 		decoded = decodeURIComponent(rawPathname.slice(1).replaceAll("\\", "/"));
 	} catch {
-		throw new Error(`Invalid URL encoding in vault:// path: ${url.href}`);
+		throw new Error(`vault:// 路径中的 URL 编码无效：${url.href}。`);
 	}
 
 	validateRelativePath(decoded, "vault");
@@ -186,12 +186,12 @@ function isVaultOp(rawOp: string): rawOp is VaultOp {
 function parseVaultOp(rawOp: string, hasFilePath: boolean): FileOp | VaultOp {
 	if (hasFilePath) {
 		if (!isFileOp(rawOp)) {
-			throw new Error(`Unsupported vault:// file op: ${rawOp}`);
+			throw new Error(`不支持的 vault:// 文件操作：${rawOp}。`);
 		}
 		return rawOp;
 	}
 	if (!isVaultOp(rawOp)) {
-		throw new Error(`Unsupported vault:// vault op: ${rawOp}`);
+		throw new Error(`不支持的 vault:// 库操作：${rawOp}。`);
 	}
 	return rawOp;
 }
@@ -331,7 +331,7 @@ export class VaultDisabledError extends Error {
 function missingBinaryError(): Error {
 	return new Error(
 		"未找到 Obsidian CLI 二进制。已检查 PATH 中的 'obsidian' 以及 " +
-			`${DARWIN_OBSIDIAN_BINARY}. Install Obsidian from https://obsidian.md or add its CLI binary to PATH.`,
+			`${DARWIN_OBSIDIAN_BINARY}。请从 https://obsidian.md 安装 Obsidian，或将其 CLI 可执行文件加入 PATH。`,
 	);
 }
 
@@ -355,7 +355,7 @@ function assertCliSuccess(opLabel: string, result: ObsidianSpawnResult): void {
 	const stderr = result.stderr.trim();
 	const stdout = result.stdout.trim();
 	const detail = reportedError || stderr || stdout || `obsidian exited with code ${result.exitCode}`;
-	throw new Error(`vault://${opLabel} failed: ${detail}`);
+	throw new Error(`vault://${opLabel} 操作失败：${detail}。`);
 }
 
 function parseVaultDirectory(stdout: string): Map<string, string> {
@@ -433,7 +433,7 @@ function paramString(params: VaultParams, name: string): string | undefined {
 function requireParam(params: VaultParams, name: string, op: string): string {
 	const value = paramString(params, name);
 	if (value) return value;
-	throw new Error(`vault://${op} requires '${name}' query parameter`);
+	throw new Error(`vault://${op} 需要查询参数「${name}」。`);
 }
 
 function validateQueryPath(params: VaultParams, name: string): string | undefined {
@@ -659,7 +659,7 @@ export class VaultProtocolHandler implements ProtocolHandler {
 			parsed.kind === "fs-dir" ||
 			(realTargetPath !== undefined && (await fs.promises.stat(realTargetPath)).isDirectory())
 		) {
-			throw new Error(`vault:// URL must resolve to a file: ${parsed.url}`);
+			throw new Error(`vault:// URL 必须解析到文件：${parsed.url}。`);
 		}
 		if (realTargetPath !== undefined) return realTargetPath;
 		await ensureCreatableWithinRoot(targetPath, root, "vault", parsed.url);
@@ -688,20 +688,21 @@ export class VaultProtocolHandler implements ProtocolHandler {
 			assertCliSuccess("vault info path", result);
 			const activePath = parseActiveVaultPath(result.stdout);
 			if (!activePath) {
-				throw new Error("vault:// active vault path was empty");
+				throw new Error("vault:// 当前活动库的路径为空。");
 			}
 			cachedActiveVaultPath = path.resolve(activePath);
 			return cachedActiveVaultPath;
 		}
 
 		if (!ref.vault) {
-			throw new Error("vault:// URL requires a vault name or '_' for the active vault");
+			throw new Error("vault:// URL 需要库名称，或用 \"_\" 表示当前活动库。");
 		}
 		const vaults = await this.#loadVaultDirectory(context);
 		const root = vaults.get(ref.vault);
 		if (!root) {
 			const available = Array.from(vaults.keys()).sort().join(", ") || "none";
-			throw new Error(`Unknown Obsidian vault: ${ref.vault}\nAvailable: ${available}`);
+			throw new Error(`未知的 Obsidian 库：${ref.vault}
+可用库：${available}`);
 		}
 		return path.resolve(root);
 	}
@@ -782,7 +783,7 @@ export class VaultProtocolHandler implements ProtocolHandler {
 		ensureWithinRoot(realTargetPath, root, "vault", parsed.url);
 		const stat = await fs.promises.stat(realTargetPath);
 		if (!stat.isDirectory()) {
-			throw new Error(`vault:// URL must resolve to a directory: ${parsed.url}`);
+			throw new Error(`vault:// URL 必须解析到目录：${parsed.url}。`);
 		}
 		const entries = await fs.promises.readdir(realTargetPath, { withFileTypes: true });
 		entries.sort((a, b) => a.name.localeCompare(b.name));
@@ -813,14 +814,14 @@ export class VaultProtocolHandler implements ProtocolHandler {
 		const { root, targetPath } = await this.#resolveFsTarget(parsed, context);
 		const realTargetPath = await containedRealPath(targetPath, root, "vault", parsed.url);
 		if (realTargetPath === undefined) {
-			throw new Error(`Vault file not found: ${parsed.url}`);
+			throw new Error(`库文件不存在：${parsed.url}。`);
 		}
 		const stat = await fs.promises.stat(realTargetPath);
 		if (stat.isDirectory()) {
 			return this.#listDir(parsed, context);
 		}
 		if (!stat.isFile()) {
-			throw new Error(`vault:// URL must resolve to a file or directory: ${parsed.url}`);
+			throw new Error(`vault:// URL 必须解析到文件或目录：${parsed.url}。`);
 		}
 
 		const content = await Bun.file(realTargetPath).text();

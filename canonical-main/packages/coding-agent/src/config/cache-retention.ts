@@ -19,7 +19,7 @@ export function validateAgentCacheRetentionOverrides(value: unknown): Record<str
 	if (value === undefined || value === null) return overrides;
 	if (typeof value !== "object" || Array.isArray(value)) {
 		throw new Error(
-			`Invalid task.agentCacheRetentionOverrides: expected a map of agent name to cache retention, got ${Array.isArray(value) ? "an array" : `a ${typeof value}`}.`,
+			`无效的 task.agentCacheRetentionOverrides：应为代理名到缓存保留期的映射，实际为 ${Array.isArray(value) ? "an array" : `a ${typeof value}`}。`,
 		);
 	}
 	for (const [agentName, setting] of Object.entries(value)) {

@@ -114,7 +114,7 @@ async function readTokenFile(): Promise<string | null> {
 		return trimmed.length > 0 ? trimmed : null;
 	} catch (err) {
 		if (isEnoent(err)) return null;
-		logger.warn("auth-broker token file unreadable", { error: String(err) });
+		logger.warn("auth-broker 词元文件不可读", { error: String(err) });
 		return null;
 	}
 }
@@ -272,7 +272,7 @@ async function readConfigYaml(agentDir: string): Promise<PersistedAuthSettings> 
 		try {
 			parsed = YAML.parse(raw);
 		} catch (error) {
-			throw new AIError.ConfigurationError(`${configPath} contains invalid YAML: ${String(error)}`);
+			throw new AIError.ConfigurationError(`${configPath} 含无效 YAML：${String(error)}`);
 		}
 		// An empty or comment-only file parses to null: no settings, not a malformed config.
 		if (parsed === null || parsed === undefined) return {};

@@ -62,7 +62,7 @@ function validateThresholdMap(
 	const thresholds: Record<string, CompactionThresholdPair> = {};
 	for (const [key, entry] of Object.entries(value)) {
 		const keyError = options.checkKey?.(key);
-		if (keyError) throw new Error(`Invalid ${settingId} key "${key}": ${keyError}.`);
+		if (keyError) throw new Error(`${settingId} 的键「${key}」无效：${keyError}。`);
 		if (entry === null) continue;
 		const threshold = parseThresholdEntry(entry, options.allowFixed);
 		if (!threshold) {
@@ -70,7 +70,7 @@ function validateThresholdMap(
 			const forms = options.allowFixed
 				? `正整数词元数（如 90000）、固定触发值（如 "f90000"）或 (0, 100] 内的百分比（如 "80%"）`
 				: `正整数词元数（如 90000）或 (0, 100] 内的百分比（如 "80%"）`;
-			throw new Error(`Invalid ${settingId}.${key}: expected ${forms}, got ${received}.`);
+			throw new Error(`${settingId}.${key} 无效：应为 ${forms}，收到 ${received}。`);
 		}
 		thresholds[key] = threshold;
 	}

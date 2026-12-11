@@ -109,7 +109,7 @@ export class PptxConverter implements Converter {
 						const ext = imagePath.split(".").pop() || "png";
 						const filepath = path.join(streamInfo.imageDir, `slide${i + 1}_${imageCount}.${ext}`);
 						const buf = await zip.readBytes(imagePath);
-						if (!buf) throw new Error(`Missing image ${imagePath}`);
+						if (!buf) throw new Error(`缺少图片 ${imagePath}`);
 						await Bun.write(filepath, buf);
 						slideLines.push(`![${name}](${filepath})`);
 						continue;

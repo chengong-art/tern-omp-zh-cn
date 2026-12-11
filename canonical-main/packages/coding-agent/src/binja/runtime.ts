@@ -49,14 +49,14 @@ export function resolveBinjaRuntime(session: ToolSession): Promise<WorkerRuntime
 				if (result === "license") {
 					// The licence belongs to the install and user folder, not the interpreter: no other candidate can pass.
 					throw new DisasmUnavailableError(
-						`Binary Ninja unavailable: the install at ${installDir} refused its license (${runtime.pythonPath}). Headless use needs a license that permits it, in license.dat in the Binary Ninja user folder ($BN_USER_DIRECTORY when set).`,
+						`Binary Ninja 不可用：${installDir} 处的安装拒绝了其许可证（${runtime.pythonPath}）。无头使用需要允许该用途的许可证，位于 Binary Ninja 用户文件夹中的 license.dat（若设置了 $BN_USER_DIRECTORY 则在该目录）。`,
 					);
 				}
 				return result === "ok" ? runtime : undefined;
 			},
 			tried =>
 				new DisasmUnavailableError(
-					`Binary Ninja unavailable: no Python interpreter can import binaryninja from ${pythonDir} (tried: ${tried}). Set binja.python to a Python 3 interpreter supported by this Binary Ninja release.`,
+					`Binary Ninja 不可用：没有 Python 解释器能从 ${pythonDir} 导入 binaryninja（已尝试：${tried}）。请将 binja.python 设为该 Binary Ninja 版本支持的 Python 3 解释器。`,
 				),
 		),
 	);

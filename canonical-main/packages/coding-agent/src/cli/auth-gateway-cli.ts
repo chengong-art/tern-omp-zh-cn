@@ -204,12 +204,12 @@ export function createAuthGatewayClientsReloader(
 			if (text === applied) return;
 			setClients(parseAuthGatewayClients(text));
 			applied = text;
-			logger.info("auth-gateway clients reloaded", { path: filePath });
+			logger.info("auth-gateway 客户端已重新加载。", { path: filePath });
 		} catch (error) {
 			if (applied === undefined) return;
 			applied = undefined;
 			setClients([]);
-			logger.error("auth-gateway clients file rejected; refusing every client token until it is fixed", {
+			logger.error("auth-gateway 客户端文件被拒绝；在修复前将拒绝所有客户端词元。", {
 				path: filePath,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -473,7 +473,7 @@ async function runServe(flags: AuthGatewayCommandArgs["flags"]): Promise<void> {
 	// its own.
 	const catalogRefresh = setInterval(() => {
 		void rebuildCatalog().catch(error => {
-			logger.warn("auth-gateway catalog refresh failed", {
+			logger.warn("auth-gateway 目录刷新失败。", {
 				error: error instanceof Error ? error.message : String(error),
 			});
 		});
@@ -491,7 +491,7 @@ async function runServe(flags: AuthGatewayCommandArgs["flags"]): Promise<void> {
 			try {
 				if (await storage.credentials.poll()) await rebuildCatalog(true);
 			} catch (error) {
-				logger.warn("auth-gateway credential sync failed", {
+				logger.warn("auth-gateway 凭据同步失败。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			}

@@ -909,7 +909,7 @@ async function buildDiscoveredModelSpecs<TApi extends Api>(values: unknown): Pro
 			model = buildModel(item);
 		} catch (error) {
 			failures.push(error);
-			logger.warn("model discovery skipped a model that failed to build", {
+			logger.warn("模型发现跳过了一个构建失败的模型", {
 				provider: item.provider,
 				model: item.id,
 				error: error instanceof Error ? error.message : String(error),

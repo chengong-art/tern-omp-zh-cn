@@ -44,7 +44,7 @@ async function coordinatorFor(runtime: SlashCommandRuntime): Promise<SecurityCoo
 
 function requireToken(tokens: readonly string[], index: number, flag: string): string {
 	const value = tokens[index];
-	if (!value || value.startsWith("--")) throw new Error(`${flag} requires a value`);
+	if (!value || value.startsWith("--")) throw new Error(`${flag} 需要一个值`);
 	return value;
 }
 
@@ -152,7 +152,7 @@ async function importResults(runtime: SlashCommandRuntime, rest: string): Promis
 async function exportResults(runtime: SlashCommandRuntime, rest: string): Promise<undefined> {
 	const tokens = parseCommandArgs(rest);
 	const scanId = tokens[0];
-	if (!scanId) throw new Error("export requires <scan-id> --output <path> [--format bundle|sarif|report]");
+	if (!scanId) throw new Error("export 需要 <scan-id> --output <path> [--format bundle|sarif|report]");
 	let outputPath: string | undefined;
 	let format: "bundle" | "sarif" | "report" = "bundle";
 	for (let index = 1; index < tokens.length; index++) {
@@ -220,7 +220,7 @@ function parseCloudOptions(rest: string, subcommand: string): CloudCliOptions {
 					break;
 				}
 				const days = Number(value);
-				if (!Number.isSafeInteger(days) || days < 1) throw new Error(`Invalid lookback: ${value}`);
+				if (!Number.isSafeInteger(days) || days < 1) throw new Error(`无效的回溯范围：${value}`);
 				options.lookbackDays = days;
 				break;
 			}
@@ -314,9 +314,9 @@ async function updateDisposition(runtime: SlashCommandRuntime, rest: string): Pr
 	if (!scanId || !findingId || !status) {
 		throw new Error("disposition 需要 <scan-id> <finding-id> <status> [rationale]");
 	}
-	if (!DISPOSITIONS.has(status as SecurityDispositionStatus)) throw new Error(`Unknown disposition: ${status}`);
+	if (!DISPOSITIONS.has(status as SecurityDispositionStatus)) throw new Error(`未知处置：${status}`);
 	const rationale = rationaleParts.join(" ").trim();
-	if (status !== "open" && !rationale) throw new Error(`${status} requires a rationale`);
+	if (status !== "open" && !rationale) throw new Error(`${status} 需要理由说明`);
 	const store = await SecurityStore.openForCwd(runtime.cwd);
 	const finding = await store.updateDisposition(scanId, findingId, {
 		status: status as SecurityDispositionStatus,

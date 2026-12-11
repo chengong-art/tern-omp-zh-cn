@@ -141,7 +141,7 @@ export class AutoLearnController {
 		this.#captureInFlight = true;
 		void this.#capture(AUTOLEARN_NUDGE_AUTOCONTINUE)
 			.catch(err => {
-				logger.warn("auto-learn capture failed", { err });
+				logger.warn("自动学习采集失败", { err });
 			})
 			.finally(() => {
 				this.#captureInFlight = false;

@@ -1040,7 +1040,7 @@ export async function loadSkillPrompt(
 		// new version that dropped the skill, or renamed it and moved its file, leaves nothing to read,
 		// even when another plugin's same-named skill took the bare name.
 		const current = await findRediscoveredSkill(skill, host);
-		if (!current) throw new Error(`Unknown skill: ${skill.name}`);
+		if (!current) throw new Error(`未知技能：${skill.name}`);
 		skill = current;
 	}
 	try {

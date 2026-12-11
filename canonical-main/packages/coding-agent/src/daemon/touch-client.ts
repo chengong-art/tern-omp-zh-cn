@@ -48,13 +48,13 @@ function getLink(sock: string): OwnerLink {
 	async function connect(): Promise<TouchOwner> {
 		const startup = await daemonClient("startup-only");
 		try {
-			if (shared !== link) throw new Error("Touch endpoint changed during startup");
+			if (shared !== link) throw new Error("启动期间 Touch 端点发生变化");
 			link.startup = startup;
 			const token = (await Bun.file(tokenPath).text()).trim();
 			const owner = await TouchOwner.connect(sock, token);
 			if (shared !== link) {
 				owner.close();
-				throw new Error("Touch endpoint changed during authentication");
+				throw new Error("认证期间 Touch 端点发生变化");
 			}
 			link.owner = owner;
 			return owner;

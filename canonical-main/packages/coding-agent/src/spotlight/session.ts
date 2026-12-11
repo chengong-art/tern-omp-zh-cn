@@ -150,7 +150,7 @@ export class SpotlightExperiment implements SpotlightSession {
 		try {
 			this.#sessionManager.appendCustomEntry(type, data);
 		} catch (error) {
-			logger.warn("spotlight: journal entry failed", { type, error: String(error) });
+			logger.warn("spotlight：日志条目失败", { type, error: String(error) });
 		}
 	}
 

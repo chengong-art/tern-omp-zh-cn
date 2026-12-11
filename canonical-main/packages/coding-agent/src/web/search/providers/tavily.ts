@@ -118,7 +118,7 @@ async function callTavilySearch(apiKey: string, params: TavilySearchParams): Pro
 				// Keep raw text fallback.
 			}
 		}
-		throw new SearchProviderError("tavily", `Tavily API error (${response.status}): ${message}`, response.status);
+		throw new SearchProviderError("tavily", `Tavily API 错误（${response.status}）：${message}。`, response.status);
 	}
 
 	const payload: unknown = await response.json();

@@ -312,7 +312,7 @@ function assertKnownSettingPaths(layer: RawSettings, prefix = ""): void {
 		const id = prefix ? `${prefix}.${key}` : key;
 		if (lookupSetting(id)) continue;
 		const value = layer[key];
-		if (!isRecord(value)) throw new Error(`Unknown setting "${id}"`);
+		if (!isRecord(value)) throw new Error(`未知设置「${id}」。`);
 		assertKnownSettingPaths(value, id);
 	}
 }
@@ -2860,7 +2860,7 @@ export class Settings {
 				return result.settings;
 			case "invalid":
 				throw new Error(
-					`设置配置无效：${filePath}${result.backupPath ? ` (moved to ${result.backupPath})` : ""}：${String(result.error)}`,
+					`设置配置无效：${filePath}${result.backupPath ? `（已移至 ${result.backupPath}）` : ""}：${String(result.error)}`,
 				);
 			case "unreadable":
 				throw new Error(`读取设置配置 ${filePath}: ${String(result.error)}`);
@@ -2934,7 +2934,7 @@ export class Settings {
 			if (options.rejectNewWarnings && newWarnings.length > 0) {
 				rejectedWarnings = newWarnings;
 			} else {
-				for (const warning of newWarnings) logger.warn(`Settings: ${warning}`);
+				for (const warning of newWarnings) logger.warn(`设置：${warning}`);
 				warningsSeen = new Set(projectWarnings);
 				projectItems = (result.items as SettingsCapabilityItem[]).filter(item => item.level === "project");
 			}

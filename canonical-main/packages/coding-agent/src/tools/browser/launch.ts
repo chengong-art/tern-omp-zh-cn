@@ -345,7 +345,7 @@ export async function targetIdForTarget(target: Target, options?: { allowEmpty?:
 	try {
 		const info = (await session.send("Target.getTargetInfo")) as { targetInfo?: { targetId?: string } };
 		if (info.targetInfo?.targetId) return info.targetInfo.targetId;
-		throw new ToolError("Target id unavailable from CDP target info");
+		throw new ToolError("无法从 CDP 目标信息中获取目标 id。");
 	} finally {
 		await session.detach().catch(() => undefined);
 	}

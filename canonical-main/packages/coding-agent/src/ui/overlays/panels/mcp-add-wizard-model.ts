@@ -1153,7 +1153,7 @@ export class MCPAddWizardModel {
 			if (cancelled) tip = "重试会重新打开浏览器。";
 			else if (display.includes("timeout") || display.includes("timed out"))
 				tip = "下次请更快完成授权。";
-			else if (display.includes("OAuth URL 无效")) tip = "检查 OAuth URL 是否正确。";
+			else if (display.includes("无效的 OAuth URL")) tip = "检查 OAuth URL 是否正确。";
 			else if (display.includes("ECONNREFUSED")) tip = "确认 OAuth 服务器可访问。";
 			this.#failure = { cancelled, message: errorText(error), display, tip };
 			this.selected = 0;

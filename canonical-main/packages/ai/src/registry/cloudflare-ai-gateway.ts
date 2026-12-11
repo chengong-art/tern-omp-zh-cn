@@ -90,7 +90,7 @@ export const cloudflareAiGatewayTransport: ProviderTransport = {
 		let baseUrl = model.baseUrl;
 		if (baseUrl.startsWith(CLOUDFLARE_AI_GATEWAY_BASE_URL)) {
 			if (!accountId) throw new AIError.ConfigurationError("需要 Cloudflare 账号 ID");
-			if (!gatewayId) throw new AIError.ConfigurationError("Cloudflare AI Gateway ID is required");
+			if (!gatewayId) throw new AIError.ConfigurationError("需要 Cloudflare AI Gateway ID。");
 			baseUrl = baseUrl.replace("<account>", accountId).replace("<gateway>", gatewayId);
 		}
 

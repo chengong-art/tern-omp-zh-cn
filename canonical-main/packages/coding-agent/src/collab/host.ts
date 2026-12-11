@@ -681,7 +681,7 @@ export class CollabHost {
 		const publishing = publishCollabHost(this.#registrySource(), { instanceId: this.#instanceId }).then(
 			publication => publication,
 			err => {
-				logger.warn("Collab host registry publication failed", { error: String(err) });
+				logger.warn("协作主机注册表发布失败", { error: String(err) });
 				this.#ctx.showStatus("Collab 主机发现不可用（omp collab list 不会显示此会话）", {
 					dim: true,
 				});
@@ -698,7 +698,7 @@ export class CollabHost {
 			if (publication) {
 				await publication
 					.close()
-					.catch(err => logger.warn("Collab host registry withdrawal failed", { error: String(err) }));
+					.catch(err => logger.warn("协作主机注册表撤销失败", { error: String(err) }));
 			}
 			if (this.#stopping) throw new CollabHostStoppedError("collab 主机在启动期间停止");
 			throw new Error("relay 连接在启动期间关闭");
@@ -724,7 +724,7 @@ export class CollabHost {
 		// Leave the public slot at once: `/collab` must not re-print, and `/join`
 		// must not see as hosting, a room that already refuses frames.
 		if (this.#ctx.collabHost === this) this.#ctx.collabHost = undefined;
-		this.#abortStart?.(new CollabHostStoppedError(`collab host stopped: ${reason}`));
+		this.#abortStart?.(new CollabHostStoppedError(`协作主机已停止：${reason}`));
 		const socket = this.#socket;
 		if (socket) {
 			// Revocation drops queued application data; only the goodbye may drain.
@@ -756,7 +756,7 @@ export class CollabHost {
 			// awaiting it lets a successor room reuse the same instance endpoint.
 			await publication
 				.close()
-				.catch(err => logger.warn("Collab host registry withdrawal failed", { error: String(err) }));
+				.catch(err => logger.warn("协作主机注册表撤销失败", { error: String(err) }));
 		}
 		this.#ctx.sessionManager.onEntryAppended = undefined;
 		this.#unsubscribe?.();
@@ -789,7 +789,7 @@ export class CollabHost {
 		this.#pendingPublication = null;
 		const late = pending ? await pending : null;
 		if (late) {
-			await late.close().catch(err => logger.warn("Collab host registry withdrawal failed", { error: String(err) }));
+			await late.close().catch(err => logger.warn("协作主机注册表撤销失败", { error: String(err) }));
 		}
 	}
 
@@ -1137,7 +1137,7 @@ export class CollabHost {
 			}
 			json.push(text);
 		}
-		if (stripImages) logger.info("collab welcome exceeded size threshold; stripped images", { stripped });
+		if (stripImages) logger.info("协作欢迎消息超出大小阈值；已剥离图片", { stripped });
 		return { json, bytes };
 	}
 
@@ -1242,7 +1242,7 @@ export class CollabHost {
 			}
 			if (hadWritable && pending.recipients.size === 0) pending.settle({ kind: "unavailable" });
 		} catch (error) {
-			logger.warn("Collab UI response could not await session transition", { error: String(error) });
+			logger.warn("协作 UI 响应无法等待会话切换", { error: String(error) });
 			pending.settle({ kind: "unavailable" });
 		} finally {
 			pending.responsePending = false;
@@ -1278,7 +1278,7 @@ export class CollabHost {
 				if (dispatched === false) return this.#notifyPromptDropped(fromPeer);
 			})
 			.catch(err => {
-				logger.warn("collab guest prompt failed", { error: String(err) });
+				logger.warn("协作访客提示词失败", { error: String(err) });
 				this.#send({ t: "error", message: `prompt failed: ${String(err)}` }, fromPeer);
 			});
 	}
@@ -1313,7 +1313,7 @@ export class CollabHost {
 				if (!this.#guestTrafficAllowed()) return;
 				this.#ctx.session.emitNotice("info", `${name} interrupted`, "collab");
 			})
-			.catch(err => logger.warn("collab guest abort failed", { error: String(err) }));
+			.catch(err => logger.warn("协作访客中止失败", { error: String(err) }));
 	}
 
 	/** A guest's `.`/`c`: continue the agent as the host's own continue shortcut would. */
@@ -1346,7 +1346,7 @@ export class CollabHost {
 				this.#ctx.updatePendingMessagesDisplay();
 				session.emitNotice("info", `${name} interrupted`, "collab");
 			})
-			.catch(err => logger.warn("collab guest interrupt failed", { error: String(err) }));
+			.catch(err => logger.warn("协作访客中断失败", { error: String(err) }));
 	}
 
 	/**
@@ -1528,7 +1528,7 @@ export class CollabHost {
 			return;
 		}
 		const fail = (err: unknown) => {
-			logger.warn("collab agent-cmd failed", { cmd, agentId, error: String(err) });
+			logger.warn("协作 agent-cmd 失败", { cmd, agentId, error: String(err) });
 			this.#send({ t: "error", message: `agent ${agentId}: ${String(err)}` }, fromPeer);
 		};
 		switch (cmd) {

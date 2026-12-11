@@ -215,7 +215,7 @@ export async function ensurePersistedRoster(
 	try {
 		root = await resolveRootSessionFile(registry, sessionFileHint, storage);
 	} catch (error) {
-		logger.warn("Persisted agent roster root resolution failed; using in-memory peers", {
+		logger.warn("持久化代理花名册根路径解析失败；改用内存中的对等方", {
 			error: rosterScanError(error),
 		});
 		return undefined;
@@ -293,7 +293,7 @@ export async function ensurePersistedRoster(
 			} else if (current) {
 				current.settled = true;
 			}
-			logger.warn("Persisted agent roster scan failed; using in-memory peers", {
+			logger.warn("持久化代理花名册扫描失败；改用内存中的对等方", {
 				rootSessionFile: root,
 				error: rosterScanError(error),
 			});

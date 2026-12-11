@@ -990,7 +990,7 @@ export function startAuthBroker(opts: AuthBrokerServerOptions): AuthBrokerServer
 					} catch (error) {
 						const message = error instanceof Error ? error.message : String(error);
 						logger.warn("auth-broker 刷新失败", { id, peer, error: message });
-						const status = message.includes("没有该 id 的凭据") ? 404 : 500;
+						const status = message.includes("没有 id=") ? 404 : 500;
 						return json(status, { error: message });
 					}
 				}
@@ -1061,7 +1061,7 @@ export function startAuthBroker(opts: AuthBrokerServerOptions): AuthBrokerServer
 					} catch (error) {
 						const message = error instanceof Error ? error.message : String(error);
 						logger.warn("auth-broker 凭据块插入更新失败", { id, peer, error: message });
-						const status = message.includes("没有该 id 的凭据") ? 404 : 500;
+						const status = message.includes("没有 id=") ? 404 : 500;
 						return json(status, { error: message });
 					}
 				}
@@ -1099,7 +1099,7 @@ export function startAuthBroker(opts: AuthBrokerServerOptions): AuthBrokerServer
 					} catch (error) {
 						const message = error instanceof Error ? error.message : String(error);
 						logger.warn("auth-broker 凭据块删除失败", { id, peer, error: message });
-						const status = message.includes("没有该 id 的凭据") ? 404 : 500;
+						const status = message.includes("没有 id=") ? 404 : 500;
 						return json(status, { error: message });
 					}
 				}

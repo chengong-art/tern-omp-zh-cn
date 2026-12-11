@@ -232,7 +232,7 @@ export async function callRemoteLlm(
 				},
 			});
 			if (res.status === 401) {
-				throw new ProviderHttpError("mnemopi remote LLM request unauthorized (401)", 401, { headers: res.headers });
+				throw new ProviderHttpError("mnemopi 远程 LLM 请求未获授权（401）。", 401, { headers: res.headers });
 			}
 			return res;
 		});

@@ -886,7 +886,7 @@ export const cfgFindTimeoutMs = register({
 		if (raw === undefined || raw === null) return;
 		if (typeof raw !== "number" || !Number.isInteger(raw) || raw < FIND_TIMEOUT_MIN_MS || raw > FIND_TIMEOUT_MAX_MS) {
 			throw new Error(
-				`Invalid find.timeoutMs: expected an integer from ${FIND_TIMEOUT_MIN_MS} to ${FIND_TIMEOUT_MAX_MS} milliseconds, got ${Bun.inspect(raw)}.`,
+				`find.timeoutMs 无效：应为 ${FIND_TIMEOUT_MIN_MS} 到 ${FIND_TIMEOUT_MAX_MS} 毫秒的整数，收到 ${Bun.inspect(raw)}。`,
 			);
 		}
 	},

@@ -487,7 +487,7 @@ export async function startService(
 		const state = described
 			? `${params.name} is ${described.unit.state}${pid === undefined ? "" : ` (pid ${pid})`}; read proc://${params.name}`
 			: "守护进程也没有应答状态请求";
-		throw new ToolError(`Service start request timed out; ${state}.`);
+		throw new ToolError(`服务启动请求超时；${state}。`);
 	});
 	const launched = opened.unit;
 	track(session, launched);

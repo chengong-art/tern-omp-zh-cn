@@ -13,5 +13,5 @@ export function embed(
 	options: EmbeddingOptions,
 ): Promise<EmbeddingResult> {
 	if (model.api === "openai-embeddings") return embedOpenAI(model, request, options);
-	throw new AIError.ConfigurationError(`Unsupported embeddings API: ${model.api}`);
+	throw new AIError.ConfigurationError(`不支持的 embeddings API：${model.api}`);
 }

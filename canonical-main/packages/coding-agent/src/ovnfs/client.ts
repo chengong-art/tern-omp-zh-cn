@@ -110,7 +110,7 @@ class Connection {
 		if (signal?.aborted) return Promise.reject(signal.reason);
 		if (this.#closed) return Promise.reject(this.#closed);
 		if (!this.#ops?.has(op)) {
-			return Promise.reject(new Error(`ovnfs at ${this.#socket} does not serve ${op}`));
+			return Promise.reject(new Error(`${this.#socket} 处的 ovnfs 不提供 ${op}`));
 		}
 		const id = this.#next++;
 		const { promise, resolve, reject } = Promise.withResolvers<unknown>();
@@ -194,7 +194,7 @@ class Connection {
 		if (!this.#ops) {
 			const welcome = message.welcome;
 			if (!isRecord(welcome) || welcome.version !== PROTOCOL_VERSION || !Array.isArray(welcome.ops)) {
-				this.#close(new Error(`ovnfs at ${this.#socket} does not speak admin protocol ${PROTOCOL_VERSION}`));
+				this.#close(new Error(`${this.#socket} 处的 ovnfs 不讲管理协议 ${PROTOCOL_VERSION}`));
 				return;
 			}
 			this.#ops = new Set(welcome.ops.filter(op => typeof op === "string"));

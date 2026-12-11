@@ -532,7 +532,7 @@ export async function runCli(argv: string[]): Promise<void> {
 			const requested = normalizeProfileName(extracted.profile);
 			if (owner !== undefined && requested !== owner) {
 				throw new Error(
-					`${extracted.resume} belongs to profile "${owner}"; pass --profile ${owner} or drop --profile ${extracted.profile}`,
+					`${extracted.resume} 属于 profile「${owner}」；请传入 --profile ${owner} 或去掉 --profile ${extracted.profile}`,
 				);
 			}
 			setProfile(extracted.profile);
@@ -558,7 +558,7 @@ export async function runCli(argv: string[]): Promise<void> {
 			const { installProfileAlias, resolveProfileAliasCommandFromProcess } = await import("./cli/profile-alias");
 			const profile = extracted.profile ?? getActiveProfile();
 			if (!profile) {
-				throw new Error("--alias requires --profile <name> or OMP_PROFILE");
+				throw new Error("--alias 需要 --profile <name> 或 OMP_PROFILE");
 			}
 			const result = await installProfileAlias({
 				profile,
@@ -566,7 +566,7 @@ export async function runCli(argv: string[]): Promise<void> {
 				command: resolveProfileAliasCommandFromProcess(),
 			});
 			process.stdout.write(
-				`已创建 ${result.aliasName}（配置 ${result.profile}，位于 ${result.configPath}）n` +
+				`已创建 ${result.aliasName}（配置 ${result.profile}，位于 ${result.configPath}）\n` +
 					`请重启 shell 或运行：${result.reloadedWith}
 ` +
 					`然后使用：${result.aliasName} update、${result.aliasName} --version 或 ${result.aliasName}

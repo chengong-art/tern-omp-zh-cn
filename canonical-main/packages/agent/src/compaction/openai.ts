@@ -350,7 +350,7 @@ export function assertRemoteCompactionInputFits(trimmed: TrimRemoteCompactionInp
 	throw attach(
 		new Error(
 			`远程压缩输入超出 ${model.provider}/${model.id}: ` +
-				`estimated ${trimmed.estimatedTokensAfter} tokens > ${model.contextWindow}`,
+				`估算 ${trimmed.estimatedTokensAfter} 个词元 > ${model.contextWindow}。`,
 		),
 		create(Flag.ContextOverflow),
 	);
@@ -1074,7 +1074,7 @@ export async function requestOpenAiRemoteCompaction(
 
 	if (!response.ok) {
 		const cause = await captureOpenAIHttpError(response);
-		logger.warn("OpenAI remote compaction failed", {
+		logger.warn("OpenAI 远程压缩失败。", {
 			endpoint,
 			status: response.status,
 			statusText: response.statusText,
@@ -1189,7 +1189,7 @@ export async function requestRemoteCompaction(
 
 	if (!response.ok) {
 		const errorText = await response.text().catch(() => "");
-		logger.warn("Remote compaction failed", {
+		logger.warn("远程压缩失败", {
 			endpoint,
 			status: response.status,
 			statusText: response.statusText,

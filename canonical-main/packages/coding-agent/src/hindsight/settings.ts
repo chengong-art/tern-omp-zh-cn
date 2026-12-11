@@ -321,7 +321,7 @@ export const cfgHindsightMentalModelMaxTokens = register({
 	validate: raw => {
 		if (raw === undefined || raw === null || isMentalModelMaxTokens(raw)) return;
 		throw new Error(
-			`Invalid hindsight.mentalModelMaxTokens: expected an integer from ${MENTAL_MODEL_MAX_TOKENS_MIN} to ${MENTAL_MODEL_MAX_TOKENS_MAX}, got ${Bun.inspect(raw)}.`,
+			`hindsight.mentalModelMaxTokens 无效：应为 ${MENTAL_MODEL_MAX_TOKENS_MIN} 到 ${MENTAL_MODEL_MAX_TOKENS_MAX} 之间的整数，得到 ${Bun.inspect(raw)}。`,
 		);
 	},
 });

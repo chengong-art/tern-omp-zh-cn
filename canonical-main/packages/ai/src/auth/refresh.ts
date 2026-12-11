@@ -851,7 +851,7 @@ export class OAuthRefresher {
 				refresh: tokenFingerprint(merged.refresh),
 				expires: merged.expires,
 			};
-			logger.info("OAuth token exchange succeeded", fingerprints);
+			logger.info("OAuth 词元交换成功。", fingerprints);
 			if (leaseRenewalError) {
 				logger.warn("OAuth 刷新在保存交换得到的词元前丢失了租约", fingerprints);
 				// The provider already consumed the old refresh token. The fenced save

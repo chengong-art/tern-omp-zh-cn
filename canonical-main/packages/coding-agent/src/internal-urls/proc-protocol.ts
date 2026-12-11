@@ -64,7 +64,7 @@ function target(url: InternalUrl): ProcTarget {
 	const id = url.rawHost;
 	if (id.includes("/") || id === "." || id === "..") throw new Error(`进程 id 无效：${id}`);
 	if (streams) {
-		if (!id) throw new Error("proc://<id>/streams needs a job id, e.g. proc://cargo-build/streams");
+		if (!id) throw new Error("proc://<id>/streams 需要任务 id，例如 proc://cargo-build/streams。");
 		return { id, action: "streams", stream: streams[1] === undefined ? undefined : Number(streams[1]) };
 	}
 	return { id, action: path === "/mode" ? "mode" : path === "/kill" ? "kill" : "stdin" };
@@ -215,9 +215,9 @@ async function streamsJob(session: ToolSession, id: string, signal: AbortSignal 
 				  (await listServicesTolerant(session, signal)).services.some(service => service.key === id)
 				? "a service"
 				: undefined;
-		if (kind) throw new Error(`${id} is ${kind}; it has no streams. Read proc://${id} for its output.`);
+		if (kind) throw new Error(`${id} 是 ${kind}；它没有流。请读取 proc://${id} 获取其输出。`);
 		const evicted = session.asyncJobManager?.getEvictedJob(id, { ownerId: session.getAgentId?.() ?? undefined });
-		throw new Error(evicted ? `No streams kept: ${describeEvictedJob(evicted)}` : `找不到后台任务：${id}`);
+		throw new Error(evicted ? `没有保留的流：${describeEvictedJob(evicted)}。` : `找不到后台任务：${id}`);
 	}
 	return job;
 }
@@ -227,7 +227,7 @@ function pipeStreams(job: AsyncJob): PipeStreams {
 	const streams = job.process?.streams;
 	if (!streams)
 		throw new Error(
-			`proc://${job.id} has no streams: only bash jobs record their \`|\` stages and redirected files. Read proc://${job.id} for its output.`,
+			`proc://${job.id} 没有流：只有 bash 任务会记录其 \`|\` 管道阶段和重定向文件。请读取 proc://${job.id} 获取其输出。`,
 		);
 	return streams;
 }
@@ -324,7 +324,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 	 */
 	async locate(url: InternalUrl, context?: ResolveContext, options?: LocateOptions): Promise<string | null> {
 		const session = context?.session;
-		if (!session) throw new Error("proc:// requires a tool session");
+		if (!session) throw new Error("proc:// 需要工具会话。");
 		const { id, action } = target(url);
 		if (!id || action !== "stdin" || !cfgLaunchEnabled.get(session.settings)) return null;
 		if (ownerJobs(session).some(job => job.id === id)) return null;
@@ -336,7 +336,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 
 	async readDirectory(url: InternalUrl, context?: ResolveContext): Promise<ShellFsDirEntry[]> {
 		const session = context?.session;
-		if (!session) throw new Error("proc:// requires a tool session");
+		if (!session) throw new Error("proc:// 需要工具会话。");
 		const procTarget = target(url);
 		const { id } = procTarget;
 		if (procTarget.action === "streams" && procTarget.stream === undefined) {
@@ -348,7 +348,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 			} else streams = pipeStreams(job).list();
 			return streams.map(info => ({ name: String(info.id), fileType: ShellFsFileType.File }));
 		}
-		if (id || procTarget.action !== "stdin") throw new Error(`Not a directory: ${url.rawHref ?? url.href}`);
+		if (id || procTarget.action !== "stdin") throw new Error(`不是目录：${url.rawHref ?? url.href}。`);
 
 		const names = new Map<string, "job" | "other">();
 		for (const job of ownerJobs(session)) names.set(job.id, "job");
@@ -368,7 +368,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 
 	async resolve(url: InternalUrl, context?: ResolveContext): Promise<InternalResource> {
 		const session = context?.session;
-		if (!session) throw new Error("proc:// requires a tool session");
+		if (!session) throw new Error("proc:// 需要工具会话。");
 		const procTarget = target(url);
 		const { id } = procTarget;
 		if (procTarget.action === "streams") return streamsResource(url, session, id, procTarget.stream, context);
@@ -407,7 +407,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 		}
 		const service = services.find(item => item.key === id);
 		const job = jobs.find(item => item.id === id) ?? (service ? undefined : runningJobOfAgent(jobs, id));
-		if (job && service) throw new Error(`proc://${id} is ambiguous: both job ${id} and service ${id} exist.`);
+		if (job && service) throw new Error(`proc://${id} 存在歧义：任务 ${id} 和服务 ${id} 同时存在。`);
 		if (service) {
 			const header = `${serviceStatus(service)}\nready=${service.readyAt !== undefined || service.state === "ready" || service.state === "running"} mode=${serviceMode(service)}${service.exitCode === undefined ? "" : ` exit=${service.exitCode}`}`;
 			const sourcePath = serviceUnitLogPath(service);
@@ -461,9 +461,9 @@ export class ProcProtocolHandler implements ProtocolHandler {
 
 	async write(url: InternalUrl, content: string, context?: WriteContext): Promise<InternalWriteResult> {
 		const session = context?.session;
-		if (!session) throw new Error("proc:// requires a tool session");
+		if (!session) throw new Error("proc:// 需要工具会话。");
 		const { id, action } = target(url);
-		if (action === "streams") throw new Error(`proc://${id}/streams is read-only`);
+		if (action === "streams") throw new Error(`proc://${id}/streams 是只读的。`);
 		if (!id)
 			throw new Error(
 				"write 需要 proc://<service>（stdin）、proc://<id>/kill 或 proc://<service>/mode；stdin 与 mode 仅限服务。",
@@ -497,7 +497,7 @@ export class ProcProtocolHandler implements ProtocolHandler {
 		// A service named like an agent wins over that agent's suffixed turn job.
 		const job = exactJob ?? (service ? undefined : agentJob);
 		if ((job || agent) && service)
-			throw new Error(`proc://${id} is ambiguous: both job ${id} and service ${id} exist.`);
+			throw new Error(`proc://${id} 存在歧义：任务 ${id} 和服务 ${id} 同时存在。`);
 		if ((job || agent) && !service && action !== "kill")
 			throw new Error(
 				`${id} 是进程内 ${job ? "job" : "agent"}；stdin 与 persist/session/detached 模式仅限服务。需要 stdin 或生命周期控制时，把长驻工作作为命名服务启动。要取消，${killCall(id)}。`,

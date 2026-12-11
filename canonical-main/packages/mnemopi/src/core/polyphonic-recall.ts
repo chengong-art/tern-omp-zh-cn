@@ -746,7 +746,7 @@ export function getPolyphonicEngine(beam: BeamMemoryState): PolyphonicRecallEngi
 			backfilledEngines.add(engine);
 		} catch (error) {
 			// Backfill only enriches the fact voice; recall proceeds with what is consolidated.
-			logger.warn("mnemopi: consolidated fact backfill failed; retrying on next polyphonic recall", {
+			logger.warn("mnemopi：整合事实回填失败；将在下次多声部召回时重试", {
 				error: String(error),
 			});
 		}

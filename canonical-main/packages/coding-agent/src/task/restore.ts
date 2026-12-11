@@ -104,7 +104,7 @@ export async function restoreSession(session: AgentSession, options: RestoreOpti
 		revivals = await findRevivals(session);
 		for (const revival of revivals) await startRevival(session, manager, revival, revivals, options);
 	}
-	if (revivals.length > 0) logger.info("Restored interrupted subagents", { ids: revivals.map(r => r.id) });
+	if (revivals.length > 0) logger.info("已恢复被中断的子代理", { ids: revivals.map(r => r.id) });
 	const turn = await session.restoreInterruptedTurn(continuingOf(MAIN_AGENT_ID, revivals));
 	return { turn, subagents: revivals.map(revival => revival.id) };
 }
@@ -145,7 +145,7 @@ async function findRevivals(session: AgentSession): Promise<Revival[]> {
 	await ensurePersistedRoster(registry, sessionFile, storage);
 	const subSessions = await collectSubSessions(sessionFile, {
 		storage,
-		onUnreadable: key => logger.warn("Subagent transcript unreadable; not restored", { key }),
+		onUnreadable: key => logger.warn("子代理记录不可读；未恢复。", { key }),
 	});
 	// Parents first: a child's result is delivered to its parent's session.
 	const keys = Object.keys(subSessions).sort((a, b) => a.split("/").length - b.split("/").length);

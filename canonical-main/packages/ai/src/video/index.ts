@@ -18,17 +18,17 @@ export function submitVideo(
 	options: VideoOptions,
 ): Promise<VideoJob> {
 	if (model.api === "openrouter-video") return submitOpenRouterVideo(model, request, options);
-	throw new AIError.ConfigurationError(`Unsupported video API: ${model.api}`);
+	throw new AIError.ConfigurationError(`不支持视频 API：${model.api}。`);
 }
 
 /** Poll an asynchronous video generation job through the model's transport. */
 export function pollVideo(model: Model<Api>, jobId: string, options: VideoOptions): Promise<VideoJob> {
 	if (model.api === "openrouter-video") return pollOpenRouterVideo(model, jobId, options);
-	throw new AIError.ConfigurationError(`Unsupported video API: ${model.api}`);
+	throw new AIError.ConfigurationError(`不支持视频 API：${model.api}。`);
 }
 
 /** Stream generated video content through the model's transport. */
 export function downloadVideo(model: Model<Api>, jobId: string, options: VideoOptions): Promise<VideoContent> {
 	if (model.api === "openrouter-video") return downloadOpenRouterVideo(model, jobId, options);
-	throw new AIError.ConfigurationError(`Unsupported video API: ${model.api}`);
+	throw new AIError.ConfigurationError(`不支持视频 API：${model.api}。`);
 }

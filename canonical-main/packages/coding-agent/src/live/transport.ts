@@ -371,7 +371,7 @@ export class LiveTransport {
 				if (!target || !preservesPost || target.origin !== origin || redirects >= MAX_ENDPOINT_REDIRECTS) {
 					throw new LiveSignalingError(
 						response.status,
-						`Live endpoint signaling was redirected (${response.status}) to ${location ?? "nowhere"}; ` +
+						`实时端点信令被重定向（${response.status}）到 ${location ?? "nowhere"}；` +
 							"只跟随同源的 307/308 重定向",
 					);
 				}
@@ -383,7 +383,7 @@ export class LiveTransport {
 				const detail = boundedErrorBody(answer, response.statusText);
 				throw new LiveSignalingError(
 					response.status,
-					`Live endpoint signaling failed (${response.status}): ${detail}`,
+					`实时端点信令失败（${response.status}）：${detail}。`,
 				);
 			}
 			if (!answer.trim()) {

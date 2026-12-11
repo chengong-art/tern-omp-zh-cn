@@ -242,7 +242,7 @@ async function connectWithOAuth(
 		if (!analyzeAuthError(failure, url).requiresAuth) throw error;
 		const target = session.hasUI && session.authStorage ? await oauthTarget(session, manager, name, config) : null;
 		if (!target || !session.authStorage) {
-			throw new Error(`${failure.message}; pass --token/--header, or authorize it with /mcp add or /mcp reauth`);
+			throw new Error(`${failure.message}；请传入 --token/--header，或用 /mcp add 或 /mcp reauth 完成授权。`);
 		}
 		let page: Promise<TernPage | null> | undefined;
 		try {
@@ -340,7 +340,7 @@ export async function runMcpCommand(
 	signal: AbortSignal | undefined,
 ): Promise<ShellCommandResult> {
 	const manager = session.mcpManager;
-	if (!manager) throw new Error("MCP is not available in this session");
+	if (!manager) throw new Error("当前会话中 MCP 不可用。");
 	const [action, ...rest] = argv;
 	switch (action) {
 		case "mount": {
@@ -370,7 +370,7 @@ export async function runMcpCommand(
 			if (!name || rest.length !== 1) return usage(`mcp ${action} takes a server name`);
 			if (action === "status") {
 				const detail = manager.describeServer(name);
-				if (!detail) throw new Error(`unknown MCP server "${name}"`);
+				if (!detail) throw new Error(`未知的 MCP 服务器「${name}」。`);
 				return ok(statusText(detail));
 			}
 			if (action === "unmount") {

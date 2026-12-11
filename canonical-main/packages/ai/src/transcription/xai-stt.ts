@@ -33,10 +33,10 @@ export async function transcribeXai(
 	request: TranscriptionRequest,
 	options: TranscriptionOptions,
 ): Promise<TranscriptionResult> {
-	if (request.prompt !== undefined) throw new AIError.ValidationError("xai-stt does not support prompt");
-	if (request.temperature !== undefined) throw new AIError.ValidationError("xai-stt does not support temperature");
+	if (request.prompt !== undefined) throw new AIError.ValidationError("xai-stt 不支持 prompt。");
+	if (request.temperature !== undefined) throw new AIError.ValidationError("xai-stt 不支持 temperature。");
 	if (request.timestampGranularities?.includes("segment")) {
-		throw new AIError.ValidationError("xai-stt does not support segment timestamps");
+		throw new AIError.ValidationError("xai-stt 不支持分段时戳。");
 	}
 
 	// xAI ignores option fields that follow `file`, so `file` goes last.
@@ -86,7 +86,7 @@ export async function transcribeXai(
 
 function malformed(model: Model<Api>, detail: string): AIError.ProviderResponseError {
 	return new AIError.ProviderResponseError(
-		`${model.provider}/${model.id} transcription response is malformed: ${detail}`,
+		`${model.provider}/${model.id} 转写响应格式错误：${detail}`,
 		{ provider: model.provider, kind: "envelope" },
 	);
 }

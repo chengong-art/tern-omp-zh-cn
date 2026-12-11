@@ -85,6 +85,6 @@ export class IdleTimeout {
 		}
 		this.#settled = true;
 		this.#timer = undefined;
-		this.#controller.abort(new DOMException(`Idle for ${Math.round(this.#idleMs / 1000)}s`, "TimeoutError"));
+		this.#controller.abort(new DOMException(`已空闲 ${Math.round(this.#idleMs / 1000)}s。`, "TimeoutError"));
 	}
 }

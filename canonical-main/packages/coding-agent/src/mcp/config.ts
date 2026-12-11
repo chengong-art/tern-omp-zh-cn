@@ -164,7 +164,7 @@ export async function loadAllMCPConfigs(cwd: string, options?: LoadMCPConfigsOpt
 		}
 		userConfig = config as MCPConfigFile;
 	} catch (error) {
-		logger.warn("Ignoring unreadable user MCP config for server lists", { path: userPath, error: String(error) });
+		logger.warn("忽略无法读取的用户 MCP 配置（用于服务器列表）。", { path: userPath, error: String(error) });
 		userConfig = { mcpServers: {} };
 	}
 	const overrideLists = mcpServerOverrideLists(userConfig);

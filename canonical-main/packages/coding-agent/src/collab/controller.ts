@@ -297,7 +297,7 @@ export class CollabController {
 
 	#reportFailure(err: unknown): void {
 		if (this.#shutdown || err instanceof CollabHostStoppedError) return;
-		logger.warn("Collab auto-start failed", { error: String(err) });
+		logger.warn("协作自动启动失败。", { error: String(err) });
 		const message = sanitizeDisplayLine(err instanceof Error ? err.message : String(err));
 		this.#ctx.showStatus(truncateToWidth(`Collab auto-start failed: ${message}`, TRUNCATE_LENGTHS.LINE), {
 			dim: true,

@@ -32,7 +32,7 @@ let scheduled: NodeJS.Timeout | undefined;
 let running: Promise<void> | undefined;
 
 function noUnits(): never {
-	throw new Error("the perf module serves calls only");
+	throw new Error("perf 模块仅提供调用服务。");
 }
 
 /** Drain every known directory; a run already in progress absorbs the request. */

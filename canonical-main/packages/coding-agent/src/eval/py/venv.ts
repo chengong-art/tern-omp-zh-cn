@@ -43,7 +43,7 @@ async function systemPython(options: ManagedVenvOptions): Promise<string> {
 		const check = await $`${python} -c ${probe} ${min} ${below}`.quiet().nothrow();
 		if (check.exitCode === 0) return python;
 	}
-	throw new Error(`${options.label} needs \`uv\` or Python ${min}–<${below} on PATH`);
+	throw new Error(`${options.label} 需要在 PATH 中有 \`uv\` 或 Python ${min}–<${below}。`);
 }
 
 /**
@@ -79,7 +79,7 @@ export async function ensureManagedVenv(
 				.quiet()
 				.nothrow();
 			if (create.exitCode !== 0)
-				throw new Error(`${label} venv failed (exit ${create.exitCode}): ${create.stderr.toString().trim()}`);
+				throw new Error(`${label} venv 创建失败（退出码 ${create.exitCode}）：${create.stderr.toString().trim()}。`);
 			const pip = await (
 				uv
 					? $`${uv} pip install --quiet --python ${python} ${install}`
@@ -88,7 +88,7 @@ export async function ensureManagedVenv(
 				.quiet()
 				.nothrow();
 			if (pip.exitCode !== 0)
-				throw new Error(`${label} pip install failed (exit ${pip.exitCode}): ${pip.stderr.toString().trim()}`);
+				throw new Error(`${label} pip 安装失败（退出码 ${pip.exitCode}）：${pip.stderr.toString().trim()}。`);
 			await Bun.write(markerPath, `${key}\n`);
 			return python;
 		},

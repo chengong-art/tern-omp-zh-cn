@@ -606,7 +606,7 @@ export function closeAllAutoresearchStorages(): void {
 		try {
 			storage.close();
 		} catch (err) {
-			logger.warn("Failed to close autoresearch storage", {
+			logger.warn("关闭 autoresearch 存储失败", {
 				error: err instanceof Error ? err.message : String(err),
 				path: storage.dbPath,
 			});

@@ -156,7 +156,7 @@ function findClose(source: string, start: number, closer: "}}" | "%}"): number {
 		else if (char === "{") depth++;
 		else if (char === "}" && depth > 0) depth--;
 	}
-	throw new TemplateError("Unclosed tag", source, start - 2);
+	throw new TemplateError("标签未闭合。", source, start - 2);
 }
 
 function lex(source: string): Token[] {
@@ -184,7 +184,7 @@ function lex(source: string): Token[] {
 		pushText(trimLeft ? text.trimEnd() : text);
 		const at = open + (trimLeft ? 3 : 2);
 		const close = kind === "#" ? source.indexOf("#}", at) : findClose(source, at, kind === "{" ? "}}" : "%}");
-		if (close < 0) throw new TemplateError("Unclosed comment", source, open);
+		if (close < 0) throw new TemplateError("注释未闭合。", source, open);
 		trimNext = source[close - 1] === "-" && close > at;
 		const code = source.slice(at, trimNext ? close - 1 : close);
 		cursor = close + 2;
@@ -193,7 +193,7 @@ function lex(source: string): Token[] {
 		else if (code.trim() === "raw") {
 			RAW_END.lastIndex = cursor;
 			const end = RAW_END.exec(source);
-			if (!end) throw new TemplateError("Unclosed raw block", source, open);
+			if (!end) throw new TemplateError("原始块未闭合。", source, open);
 			tokens.push({ kind: "comment" });
 			const raw = source.slice(cursor, end.index);
 			pushText(end[0].startsWith("{%-") ? raw.trimEnd() : raw);
@@ -232,7 +232,7 @@ class TagParser {
 				if (!NON_BLANK.test(rest)) break;
 				const at = base + index + (rest.length - rest.trimStart().length);
 				throw new TemplateError(
-					LEGACY_TAG.test(code) ? LEGACY_HINT : `Unexpected character ${JSON.stringify(source[at])}`,
+					LEGACY_TAG.test(code) ? LEGACY_HINT : `意外的字符 ${JSON.stringify(source[at])}`,
 					source,
 					at,
 				);
@@ -469,7 +469,7 @@ function parse(source: string): Node[] {
 	let target = root;
 	const close = (tag: OpenTag["tag"], at: number): void => {
 		const open = stack.pop();
-		if (open?.tag !== tag) throw new TemplateError(`Unexpected \`end${tag}\``, source, at);
+		if (open?.tag !== tag) throw new TemplateError(`意外的 \`end${tag}\``, source, at);
 		target = open.parent;
 	};
 	for (const token of lex(source)) {
@@ -863,25 +863,25 @@ export function isTruthy(value: unknown): boolean {
 }
 
 registerFilter("join", (value, separator = ", ") => {
-	if (!Array.isArray(value)) throw new TypeError("join expects an array");
+	if (!Array.isArray(value)) throw new TypeError("join 需要数组");
 	return value.join(String(separator));
 });
 registerFilter("length", value => {
 	if (value == null) return 0;
 	if (typeof value === "string" || Array.isArray(value)) return value.length;
 	if (value instanceof Set || value instanceof Map) return value.size;
-	throw new TypeError("length expects a string or collection");
+	throw new TypeError("length 需要字符串或集合");
 });
 registerFilter("default", (value, fallback) => (isTruthy(value) ? value : fallback));
 registerFilter("tojson", value => {
-	if (value === undefined) throw new TypeError("tojson got undefined");
+	if (value === undefined) throw new TypeError("tojson 收到 undefined。");
 	return JSON.stringify(value);
 });
 registerFilter("plural", (count, one, many) => `${count} ${count === 1 ? one : many}`);
 registerFilter("wrap", (value, prefix = "", suffix = "") => (isTruthy(value) ? `${prefix}${value}${suffix}` : ""));
 registerFilter("trim", value => (value == null ? "" : String(value).trim()));
 registerFilter("verbatim", value => {
-	if (typeof value !== "string") throw new TypeError("verbatim expects text");
+	if (typeof value !== "string") throw new TypeError("verbatim 需要文本。");
 	return new Verbatim(value);
 });
 /** Choose a backtick run that cannot appear in the payload. */
@@ -897,7 +897,7 @@ export function markdownFenceFor(value: string): string {
 
 registerFilter("fence", (value, language = "") => {
 	if (typeof value !== "string" || typeof language !== "string" || !/^[\w+-]*$/.test(language)) {
-		throw new TypeError("fence expects text and a language identifier");
+		throw new TypeError("fence 需要文本和语言标识符");
 	}
 	const marker = markdownFenceFor(value);
 	return `${marker}${language}\n${value}\n${marker}`;
@@ -910,7 +910,7 @@ registerFilter("tagged", (value, label, nonce = Bun.randomUUIDv7().slice(-12)) =
 		!/^[a-z][a-z0-9-]*$/.test(label) ||
 		!/^[a-z0-9-]+$/.test(nonce)
 	) {
-		throw new TypeError("tagged expects text, a tag name and an optional nonce");
+		throw new TypeError("tagged 需要文本、标签名和可选 nonce");
 	}
 	let tag = `${label}-${nonce}`;
 	while (value.includes(`</${tag}>`)) tag += "-x";
@@ -978,7 +978,7 @@ function evaluate(expr: Expr, scope: Scope, context: RenderContext): unknown {
 			const object = evaluate(expr.object, scope, context);
 			if (expr.name === "length" && (Array.isArray(object) || typeof object === "string")) {
 				throw new TemplateError(
-					"Use `| length` (or test the value itself) instead of `.length`",
+					"请用 `| length`（或直接测试该值本身）代替 `.length`",
 					context.source,
 					expr.at,
 				);
@@ -1023,13 +1023,13 @@ function evaluate(expr: Expr, scope: Scope, context: RenderContext): unknown {
 
 function applyFilter(name: string, input: unknown, args: unknown[], at: number, context: RenderContext): unknown {
 	const filter = filters.get(name);
-	if (!filter) throw new TemplateError(`Unknown filter \`${name}\``, context.source, at);
+	if (!filter) throw new TemplateError(`未知过滤器 \`${name}\``, context.source, at);
 	try {
 		return filter(input, ...args);
 	} catch (error) {
 		if (error instanceof TemplateError) throw error;
 		throw new TemplateError(
-			`Filter \`${name}\` failed: ${error instanceof Error ? error.message : error}`,
+			`过滤器 \`${name}\` 失败：${error instanceof Error ? error.message : error}`,
 			context.source,
 			at,
 		);
@@ -1038,7 +1038,7 @@ function applyFilter(name: string, input: unknown, args: unknown[], at: number, 
 
 function number(value: unknown, expr: Expr, context: RenderContext): number {
 	if (typeof value === "number") return value;
-	throw new TemplateError(`Expected a number, got ${describe(value)}`, context.source, expr.at);
+	throw new TemplateError(`期望数字，得到 ${describe(value)}`, context.source, expr.at);
 }
 
 function describe(value: unknown): string {
@@ -1094,7 +1094,7 @@ function stringify(value: unknown, at: { at: number; code?: string }, context: R
 		throw new TemplateError(`${subject} is ${value === null ? "null" : "undefined"}`, context.source, at.at);
 	}
 	throw new TemplateError(
-		`${subject} is ${describe(value)}; output it through a filter such as \`join\` or \`tojson\``,
+		`${subject} 是 ${describe(value)}；请通过 \`join\` 或 \`tojson\` 等过滤器输出`,
 		context.source,
 		at.at,
 	);
@@ -1106,13 +1106,13 @@ function iterate(node: Node & { t: "for" }, scope: Scope, context: RenderContext
 	const pairs = node.targets.length === 2;
 	if (iterable == null) {
 		if (context.lenient) return [];
-		throw new TemplateError(`Cannot iterate ${describe(iterable)}`, context.source, node.at);
+		throw new TemplateError(`无法迭代 ${describe(iterable)}`, context.source, node.at);
 	}
 	if (Array.isArray(iterable)) return iterable;
 	if (iterable instanceof Set) return [...iterable];
 	if (iterable instanceof Map) return pairs ? [...iterable] : [...iterable.values()];
 	if (typeof iterable === "object") return pairs ? Object.entries(iterable) : Object.values(iterable);
-	throw new TemplateError(`Cannot iterate ${describe(iterable)}`, context.source, node.at);
+	throw new TemplateError(`无法迭代 ${describe(iterable)}`, context.source, node.at);
 }
 
 /** Render `nodes` into a string of their own, as `{% set x %}…{% endset %}` and filter blocks need. */
@@ -1123,12 +1123,12 @@ function capture(nodes: Node[], scope: Scope, context: RenderContext): string {
 }
 
 function place(placement: Placement, writer: Writer, context: RenderContext): void {
-	if (!writer.atLineStart) throw new Error("A populated prompt anchor must occupy its own line");
+	if (!writer.atLineStart) throw new Error("有内容的提示词锚点必须独占一行");
 	if (
 		placement.level !== undefined &&
 		(!Number.isInteger(placement.level) || placement.level < 1 || placement.level > 6)
 	) {
-		throw new RangeError("Heading level must be between 1 and 6");
+		throw new RangeError("标题级别必须在 1 到 6 之间");
 	}
 	if (typeof placement.part === "string") writer.placeText(placement.part);
 	else writer.place(placement.part.layout(context.tracked), placement.level ?? placement.part.level, context.marks);
@@ -1156,7 +1156,7 @@ function renderNodes(nodes: Node[], scope: Scope, writer: Writer, context: Rende
 				const value = evaluate(node.expr, scope, context);
 				if (value instanceof Fragment) {
 					if (node.indent !== "" || !writer.atLineStart) {
-						throw new TemplateError("A fragment must occupy its own unindented line", context.source, node.at);
+						throw new TemplateError("片段必须独占一行且不缩进", context.source, node.at);
 					}
 					place({ part: value }, writer, context);
 				} else if (value instanceof Verbatim) {
@@ -1181,7 +1181,7 @@ function renderNodes(nodes: Node[], scope: Scope, writer: Writer, context: Rende
 				const bind = (item: unknown, vars: Record<string, unknown>): void => {
 					if (node.targets.length === 1) vars[node.targets[0]] = item;
 					else if (Array.isArray(item)) [vars[node.targets[0]], vars[node.targets[1]]] = item;
-					else throw new TemplateError("Cannot unpack a loop item into two names", context.source, node.at);
+					else throw new TemplateError("无法把循环项解包成两个名称", context.source, node.at);
 				};
 				const { filter } = node;
 				if (filter) {
@@ -1205,7 +1205,7 @@ function renderNodes(nodes: Node[], scope: Scope, writer: Writer, context: Rende
 							const value = evaluate(node.separator, scope, context);
 							if (typeof value !== "string")
 								throw new TemplateError(
-									`Loop separator must be a string, got ${describe(value)}`,
+									`循环分隔符必须是字符串，得到 ${describe(value)}`,
 									context.source,
 									node.separator.at,
 								);
@@ -1525,7 +1525,7 @@ export class PromptDocument<Blocks extends string = string> {
 
 	/** Select a declared anchor; a misspelled name is an error. */
 	block(name: Blocks): PromptAnchor {
-		if (!this.template.blocks.has(name)) throw new Error(`Unknown prompt block: ${name}`);
+		if (!this.template.blocks.has(name)) throw new Error(`未知的提示词块：${name}`);
 		let slot = this.#slots.get(name);
 		if (!slot) {
 			slot = { before: [], after: [] };
@@ -1546,9 +1546,9 @@ export class PromptDocument<Blocks extends string = string> {
 }
 
 registerFilter("level", (value, level) => {
-	if (!(value instanceof Fragment)) throw new TypeError("level expects a fragment");
+	if (!(value instanceof Fragment)) throw new TypeError("level 需要片段");
 	if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 6) {
-		throw new TypeError("heading level must be between 1 and 6");
+		throw new TypeError("标题级别必须在 1 到 6 之间");
 	}
 	return new Fragment(value.template, value.context, value.options, level);
 });

@@ -59,7 +59,7 @@ export function unscopeMCPManager(manager: MCPManagerApi): {
 }
 
 function outOfScope(name: string): Error {
-	return new Error(`MCP server "${name}" is not available to this agent`);
+	return new Error(`MCP 服务器「${name}」对此代理不可用。`);
 }
 
 class ServerScopedMCPManager implements MCPManagerApi {

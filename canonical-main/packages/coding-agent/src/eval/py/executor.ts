@@ -421,7 +421,7 @@ async function ensureToolBridge(options: PythonExecutorOptions): Promise<void> {
 	try {
 		options.bridge = await ensurePyToolBridge();
 	} catch (err) {
-		logger.warn("Failed to start Python tool bridge", {
+		logger.warn("启动 Python 工具桥失败", {
 			error: err instanceof Error ? err.message : String(err),
 		});
 	}

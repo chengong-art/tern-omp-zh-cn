@@ -222,7 +222,8 @@ function notFoundError(outputId: string, candidates: Iterable<string>): Error {
 	const unique = [...new Set(candidates)].filter(id => id !== outputId);
 	const suggestions = fuzzyFilter(unique, outputId, id => id).slice(0, MAX_ID_SUGGESTIONS);
 	const hint = suggestions.length > 0 ? `你是否想找：${suggestions.join(", ")}` : "用 history:// 列出代理";
-	return new Error(`Not found: ${outputId}\n${hint}`);
+	return new Error(`未找到：${outputId}
+${hint}`);
 }
 
 /** One accepted `yield` call recovered from an agent's transcript. */
@@ -386,7 +387,7 @@ export class AgentProtocolHandler implements ProtocolHandler {
 	 */
 	async locate(url: InternalUrl, context?: ResolveContext): Promise<string | null> {
 		const outputId = url.rawHost || url.hostname;
-		if (!outputId) throw new Error("agent:// URL requires an output ID: agent://<id>");
+		if (!outputId) throw new Error("agent:// URL 需要一个输出 ID：agent://<id>。");
 		if (outputId === "all" || hasPathExtraction(url)) return null;
 		if (crossInstanceEnabled(context) && (outputId === "peers" || /^\d+$/.test(outputId))) return null;
 		const { dirs, root, storage } = await this.#outputScope(context);
@@ -400,7 +401,7 @@ export class AgentProtocolHandler implements ProtocolHandler {
 
 	async write(url: InternalUrl, content: string, context?: WriteContext): Promise<InternalWriteResult> {
 		const session = context?.session;
-		if (!session) throw new Error("agent:// messaging requires a tool session");
+		if (!session) throw new Error("agent:// 消息传递需要工具会话。");
 		const registry = session.agentRegistry;
 		const senderId = session.getAgentId?.();
 		if (!registry || !senderId || session.enableIrc === false) {
@@ -412,7 +413,7 @@ export class AgentProtocolHandler implements ProtocolHandler {
 				? (pid.address.id ?? MAIN_AGENT_ID)
 				: formatPeerAddress(pid.address)
 			: url.rawHost || url.hostname;
-		if (!named) throw new Error("agent:// URL requires a recipient: agent://<id>");
+		if (!named) throw new Error("agent:// URL 需要收件方：agent://<id>。");
 		const segments = pid?.segments ?? url.pathname.split("/").filter(Boolean).map(decodeSegment);
 		const [field] = segments;
 		const remote = pid !== undefined && !pid.local;
@@ -446,12 +447,12 @@ export class AgentProtocolHandler implements ProtocolHandler {
 			throw new Error("本会话不可用对等消息。");
 		}
 		if (pid ? segments.length > 0 : hasPathExtraction(url)) {
-			throw new Error("agent:// message target cannot have a JSON-path suffix.");
+			throw new Error("agent:// 消息目标不能带 JSON 路径后缀。");
 		}
 		const to = remote ? named : resolveRecipient(registry, senderId, named);
 		const progress = url.searchParams.has("progress");
-		if (progress && to === "all") throw new Error("agent://all broadcasts cannot be ?progress updates.");
-		if (!content.trim()) throw new Error("agent:// messages require non-empty content.");
+		if (progress && to === "all") throw new Error("agent://all 广播不能是 ?progress 更新。");
+		if (!content.trim()) throw new Error("agent:// 消息的内容不能为空。");
 		// A spawn waiting for a slot (or still opening its session) has a job but
 		// no live session yet: hold the message for its run to take on start. An
 		// agent run elsewhere never gets one; its bus receiver takes the message.
@@ -487,9 +488,9 @@ export class AgentProtocolHandler implements ProtocolHandler {
 
 	async resolve(url: InternalUrl, context?: ResolveContext): Promise<InternalResource> {
 		const outputId = url.rawHost || url.hostname;
-		if (outputId === "all") throw new Error("agent://all is write-only; use it to broadcast a message.");
+		if (outputId === "all") throw new Error("agent://all 是只写的；用它来广播消息。");
 		if (!outputId) {
-			throw new Error("agent:// URL requires an output ID: agent://<id>");
+			throw new Error("agent:// URL 需要一个输出 ID：agent://<id>。");
 		}
 		const crossInstance = crossInstanceEnabled(context);
 		if (crossInstance && outputId === "peers") return this.#resolvePeers(url);
@@ -546,11 +547,11 @@ export class AgentProtocolHandler implements ProtocolHandler {
 	async #resolvePeer(url: InternalUrl, target: PidTarget): Promise<InternalResource> {
 		const { pid, id } = target.address;
 		const peer = agentMesh()?.peer(pid);
-		if (!peer) throw new Error(`No live omp instance with pid ${pid}. List them with agent://peers?all`);
+		if (!peer) throw new Error(`没有 pid 为 ${pid} 的活动 omp 实例。可用 agent://peers?all 列出它们。`);
 		const sessionFile = peer.sessionFile;
-		if (!sessionFile) throw new Error(`Instance ${pid} has no session file; its agents cannot be read.`);
+		if (!sessionFile) throw new Error(`实例 ${pid} 没有会话文件；无法读取其代理。`);
 		if (!id) {
-			if (target.segments.length > 0) throw new Error(`agent://${pid} is a main agent; it has no JSON output.`);
+			if (target.segments.length > 0) throw new Error(`agent://${pid} 是主代理；它没有 JSON 输出。`);
 			return this.#resolveProgress(
 				url,
 				{ id: String(pid), status: peer.status, session: null, sessionFile },

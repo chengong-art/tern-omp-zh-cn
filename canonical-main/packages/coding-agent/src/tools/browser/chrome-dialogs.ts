@@ -93,7 +93,7 @@ export async function answerChromeDialog(
 		} else {
 			const buttons = dialog.buttons.map(label => JSON.stringify(label)).join(", ");
 			throw new ToolError(
-				`Browser popup ${id} (${dialog.kind}${dialog.title ? `, ${JSON.stringify(dialog.title)}` : ""}) has no ${JSON.stringify(button)} button; its buttons: ${buttons || "none"}. Pass "Escape" to dismiss it.`,
+				`浏览器弹窗 ${id}（${dialog.kind}${dialog.title ? `, ${JSON.stringify(dialog.title)}` : ""}）没有 ${JSON.stringify(button)} 按钮；其按钮：${buttons || "none"}。传入 "Escape" 将其关闭。`,
 			);
 		}
 		return { id, pressed, closed: await closes(sources, id) };

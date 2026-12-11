@@ -40,10 +40,10 @@ export function splitInternalUrlSegments(url: InternalUrl, scheme: string): stri
 		try {
 			decoded = decodeURIComponent(seg);
 		} catch {
-			throw new Error(`Invalid ${scheme}:// URL: empty or unsafe path segment`);
+			throw new Error(`${scheme}:// URL 无效：路径段为空或不安全。`);
 		}
 		if (decoded === "" || decoded === "." || decoded === "..") {
-			throw new Error(`Invalid ${scheme}:// URL: empty or unsafe path segment`);
+			throw new Error(`${scheme}:// URL 无效：路径段为空或不安全。`);
 		}
 		parts.push(seg);
 	}
@@ -96,12 +96,12 @@ export function renderDiffFamilyResource(
 		const idx = index ?? 0;
 		if (idx < 1 || idx > files.length) {
 			throw new Error(
-				`${baseUrl}/diff/${idx} is out of range; ${labels.noun} has ${fileCount}. Use ${baseUrl}/diff to list available indices.`,
+				`${baseUrl}/diff/${idx} 超出范围；${labels.noun} 共有 ${fileCount} 个。可用 ${baseUrl}/diff 列出可用索引。`,
 			);
 		}
 		const file = files[idx - 1];
 		if (!file) {
-			throw new Error(`${baseUrl}/diff/${idx} resolved to a missing slice (parser bug).`);
+			throw new Error(`${baseUrl}/diff/${idx} 解析到了缺失的切片（解析器缺陷）。`);
 		}
 		const content = lookup.payload.unified.slice(file.startOffset, file.endOffset);
 		return {

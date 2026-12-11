@@ -452,7 +452,7 @@ export async function smokeTestJsEvalWorker(): Promise<void> {
 			probe.stderr.includes(BUN_STUB_MESSAGE);
 		if (!realBun && !stub) {
 			throw new Error(
-				`JS eval worker smoke: \`bun --version\` in the kernel reached neither bun nor the bun stub: ${JSON.stringify(probe)}`,
+				`JS eval worker 冒烟测试：内核中的 \`bun --version\` 既未到达 bun 也未到达 bun 桩：${JSON.stringify(probe)}。`,
 			);
 		}
 	} finally {
@@ -646,11 +646,11 @@ async function acquireSession(
 				await failed.terminate().catch(() => undefined);
 				if (failed.mode === "worker") {
 					throw new Error(
-						`Failed to initialize isolated JS eval worker: ${error instanceof Error ? error.message : String(error)}`,
+						`初始化隔离的 JS eval worker 失败：${error instanceof Error ? error.message : String(error)}。`,
 						{ cause: error },
 					);
 				}
-				logger.warn("JS eval subprocess init failed; retrying with a Bun Worker", {
+				logger.warn("JS eval 子进程初始化失败；改用 Bun Worker 重试。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 				session.worker = workerFactories.spawnWorker();
@@ -712,7 +712,7 @@ async function initWorker(session: JsSession, snapshot: SessionSnapshot, timeout
 		// worker that will never reply. The cell's error says what died and what it was doing.
 		const during = [...session.pending.values()].map(describeRunningCalls).find(calls => calls !== undefined);
 		const crashed = new ToolError(
-			`JS worker crashed${during ? ` while ${during} ran` : ""}: ${error.message}; earlier state gone`,
+			`JS worker 崩溃${during ? `（当时正在运行 ${during}）` : ""}：${error.message}；先前的状态已丢失。`,
 			{ cause: error },
 		);
 		void killSessionFor(session, crashed, { force: true });
@@ -993,7 +993,7 @@ function spawnJsWorker(sessionId?: string): JsEvalWorkerHandle {
 	} catch (error) {
 		// A worker thread remains isolated and can interrupt synchronous user code
 		// via terminate(), so it is the only safe recovery from subprocess spawn.
-		logger.warn("JS eval subprocess spawn failed; falling back to a Bun Worker", {
+		logger.warn("JS eval 子进程启动失败；回退到 Bun Worker。", {
 			error: error instanceof Error ? error.message : String(error),
 		});
 	}
@@ -1026,7 +1026,7 @@ function spawnBunWorker(): JsEvalWorkerHandle {
 		return wrapBunWorker(worker, channel.port1);
 	} catch (error) {
 		throw new Error(
-			`Failed to start isolated JS eval worker: ${error instanceof Error ? error.message : String(error)}`,
+			`启动隔离的 JS eval worker 失败：${error instanceof Error ? error.message : String(error)}。`,
 			{ cause: error },
 		);
 	}
@@ -1120,7 +1120,7 @@ function wrapBunWorker(worker: Worker, outbox: MessagePort): JsEvalWorkerHandle 
 		onError(handler) {
 			return listenWorkerErrors(worker, handler, {
 				event: errorFromWorkerEvent,
-				messageError: data => new ToolError(`JS eval worker message error: ${String(data)}`),
+				messageError: data => new ToolError(`JS eval worker 消息错误：${String(data)}。`),
 				exit: () => new Error("JS eval worker 已退出"),
 			});
 		},

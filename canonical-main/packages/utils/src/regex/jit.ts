@@ -211,7 +211,7 @@ export class Kernel {
 		const rows = layout === NARROW && this.#layout === undefined ? this.#plan.map(clip) : this.#plan;
 		const module = new WebAssembly.Module(emit(this.#mode, rows, layout));
 		const run: unknown = new WebAssembly.Instance(module, { m: { m: memory } }).exports.k;
-		if (!isRun(run)) throw new TypeError("Wasm kernel does not export k");
+		if (!isRun(run)) throw new TypeError("Wasm 内核未导出 k");
 		this.#runs[layout] = run;
 		return run;
 	}

@@ -329,7 +329,7 @@ async function runJq(
 		}
 		const stderr = boundJqStderr(sanitizeText(await readStderr(stderrPath)));
 		if (!stopped && (result.exitCode !== 0 || callbackError)) {
-			throw new ToolError(`Failed to execute JSON query: ${stderr || `jq 退出，代码 ${result.exitCode}`}`);
+			throw new ToolError(`执行 JSON 查询失败：${stderr || `jq 退出，代码 ${result.exitCode}`}。`);
 		}
 		return { output, stopped, stderr };
 	} finally {

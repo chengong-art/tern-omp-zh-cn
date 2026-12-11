@@ -36,6 +36,6 @@ export async function resolveAvailableWorktreePath(
 		}
 	}
 	throw new Error(
-		`could not find an unused worktree path under ${basePath} (tried ${WORKTREE_PATH_MAX_SUFFIX} suffixes)`,
+		`无法在 ${basePath} 下找到未使用的工作区路径（已尝试 ${WORKTREE_PATH_MAX_SUFFIX} 个后缀）。`,
 	);
 }

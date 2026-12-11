@@ -481,7 +481,7 @@ function throwPerplexityStreamError(message: AssistantMessage): never {
 	const details = message.errorMessage ?? "Perplexity API stream failed";
 	const classified = classifyProviderHttpError("perplexity", status, details);
 	if (classified) throw classified;
-	throw new SearchProviderError("perplexity", `Perplexity API error (${status}): ${details}`, status);
+	throw new SearchProviderError("perplexity", `Perplexity API 错误（${status}）：${details}`, status);
 }
 
 /** Call the Perplexity API-key endpoint through the shared OpenAI streaming providers. */

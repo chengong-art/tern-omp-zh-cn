@@ -875,7 +875,7 @@ export class EditTool implements AgentTool<TInput>, FileTouchingTool {
 				});
 				if (repaired) getEditStore(this.session).invalidate(snapshot.path);
 			} catch (error) {
-				logger.warn("Edit auto-repair failed", {
+				logger.warn("编辑自动修复失败", {
 					path: snapshot.path,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1192,7 +1192,7 @@ ${repaired.diff}
 		signal?: AbortSignal,
 	): Promise<EditWriteResponse> {
 		const remote = InternalUrlRouter.instance().remoteEdit(fetched.url);
-		if (!remote) throw new ToolError(`${fetched.url} is no longer editable`, { path: request.path });
+		if (!remote) throw new ToolError(`${fetched.url} 已不可编辑。`, { path: request.path });
 		if (request.op !== "update" || request.content === undefined) {
 			throw new ToolError(updateOnlyRefusal(remote.scheme, request.op, fetched.url), { path: request.path });
 		}
@@ -1205,7 +1205,7 @@ ${repaired.diff}
 			);
 		} catch (error) {
 			if (error instanceof RemoteEditConflictError) {
-				throw new ToolError(`${error.message} Re-read ${fetched.url} and retry the edit.`, { path: request.path });
+				throw new ToolError(`${error.message} 请重新读取 ${fetched.url} 后重试编辑。`, { path: request.path });
 			}
 			throw error;
 		}
@@ -1219,7 +1219,7 @@ ${repaired.diff}
 		if (fetched) return this.#writeRemote(fetched, request, signal);
 		const unfetched = remoteMirrorUrl(request.path);
 		if (unfetched !== undefined) {
-			throw new ToolError(`${unfetched} was not fetched for this edit; re-read it and retry the edit.`, {
+			throw new ToolError(`${unfetched} 未针对本次编辑读取；请重新读取后重试编辑。`, {
 				path: request.path,
 			});
 		}

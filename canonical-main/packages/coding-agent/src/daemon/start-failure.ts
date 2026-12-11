@@ -115,6 +115,6 @@ export function describeStartFailure(failure: DaemonStartFailure): string {
 export function startBackoffError(failure: DaemonStartFailure): Error {
 	const retryAt = new Date(startRetryAt(failure)).toISOString();
 	return new Error(
-		`${describeStartFailure(failure)} Next start attempt after ${retryAt}; remove ${daemonStartFailurePath()} to retry now.`,
+		`${describeStartFailure(failure)} 下次启动尝试将在 ${retryAt} 之后；删除 ${daemonStartFailurePath()} 可立即重试。`,
 	);
 }

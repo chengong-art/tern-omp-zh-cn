@@ -117,7 +117,7 @@ export function getSecretPlaceholderKeySync(keyDir?: string): string {
 				// Fall through to the ephemeral key.
 			}
 		}
-		logger.warn("Could not persist secret placeholder key, using a process-ephemeral key", {
+		logger.warn("无法持久化密钥占位符的键，改用进程内临时键。", {
 			path: keyPath,
 			error: String(err),
 		});
@@ -289,7 +289,7 @@ async function loadSecretsFile(filePath: string): Promise<SecretEntry[]> {
 		const text = await Bun.file(filePath).text();
 		const raw = YAML.parse(text);
 		if (!Array.isArray(raw)) {
-			logger.warn("secrets.yml must be a YAML array", { path: filePath });
+			logger.warn("secrets.yml 必须是 YAML 数组。", { path: filePath });
 			return [];
 		}
 		const entries: SecretEntry[] = [];
@@ -309,7 +309,7 @@ async function loadSecretsFile(filePath: string): Promise<SecretEntry[]> {
 		return entries;
 	} catch (err) {
 		if (isEnoent(err)) return [];
-		logger.warn("Failed to load secrets.yml", { path: filePath, error: String(err) });
+		logger.warn("加载 secrets.yml 失败。", { path: filePath, error: String(err) });
 		return [];
 	}
 }
@@ -324,11 +324,11 @@ async function loadSecretsFile(filePath: string): Promise<SecretEntry[]> {
 function loadFriendlyName(entry: RawSecretEntry, filePath: string, index: number): string | undefined {
 	if (entry.friendlyName === undefined) return undefined;
 	if (typeof entry.friendlyName !== "string") {
-		logger.warn(`secrets.yml[${index}]: friendlyName must be a string`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：friendlyName 必须是字符串。`, { path: filePath });
 		return undefined;
 	}
 	if (sanitizeSecretFriendlyName(entry.friendlyName) === undefined) {
-		logger.warn(`secrets.yml[${index}]: friendlyName must contain at least one letter or digit`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：friendlyName 必须至少包含一个字母或数字。`, { path: filePath });
 		return undefined;
 	}
 	return entry.friendlyName;
@@ -336,28 +336,28 @@ function loadFriendlyName(entry: RawSecretEntry, filePath: string, index: number
 
 function validateEntry(entry: unknown, filePath: string, index: number): entry is RawSecretEntry {
 	if (entry === null || typeof entry !== "object") {
-		logger.warn(`secrets.yml[${index}]: entry must be an object`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：条目必须是对象。`, { path: filePath });
 		return false;
 	}
 	const e = entry as Record<string, unknown>;
 	if (e.type !== "plain" && e.type !== "regex") {
-		logger.warn(`secrets.yml[${index}]: type must be "plain" or "regex"`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：type 必须是 "plain" 或 "regex"。`, { path: filePath });
 		return false;
 	}
 	if (typeof e.content !== "string" || e.content.length === 0) {
-		logger.warn(`secrets.yml[${index}]: content must be a non-empty string`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：content 必须是非空字符串。`, { path: filePath });
 		return false;
 	}
 	if (e.mode !== undefined && e.mode !== "obfuscate" && e.mode !== "replace") {
-		logger.warn(`secrets.yml[${index}]: mode must be "obfuscate" or "replace"`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：mode 必须是 "obfuscate" 或 "replace"。`, { path: filePath });
 		return false;
 	}
 	if (e.replacement !== undefined && typeof e.replacement !== "string") {
-		logger.warn(`secrets.yml[${index}]: replacement must be a string`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：replacement 必须是字符串。`, { path: filePath });
 		return false;
 	}
 	if (e.flags !== undefined && typeof e.flags !== "string") {
-		logger.warn(`secrets.yml[${index}]: flags must be a string`, { path: filePath });
+		logger.warn(`secrets.yml[${index}]：flags 必须是字符串。`, { path: filePath });
 		return false;
 	}
 	if (e.type === "regex") {
@@ -365,7 +365,7 @@ function validateEntry(entry: unknown, filePath: string, index: number): entry i
 		try {
 			regex = compileSecretRegex(e.content as string, e.flags as string | undefined);
 		} catch (error) {
-			logger.warn(`secrets.yml[${index}]: invalid regex pattern`, {
+			logger.warn(`secrets.yml[${index}]：正则表达式模式无效。`, {
 				path: filePath,
 				pattern: e.content,
 				error: String(error),
@@ -375,7 +375,7 @@ function validateEntry(entry: unknown, filePath: string, index: number): entry i
 		const mode = (e.mode as "obfuscate" | "replace" | undefined) ?? "obfuscate";
 		if (mode === "replace" && e.replacement === undefined && regexHasUnresolvableShortMatchFallback(regex)) {
 			logger.warn(
-				`secrets.yml[${index}]: regex matches every 1-2 character candidate with no custom replacement, so a match can never be redacted distinctly from itself`,
+				`secrets.yml[${index}]：该正则匹配所有 1-2 字符候选且没有自定义替换，因此命中内容无法被单独脱敏。`,
 				{ path: filePath, pattern: e.content },
 			);
 			return false;

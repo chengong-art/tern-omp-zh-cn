@@ -52,7 +52,7 @@ export async function gatewayProviderIds(gatewayUrl: string, token: string): Pro
 		const detail = error instanceof Error ? error.message : String(error);
 		throw new Error(`无法访问认证网关 ${url}: ${detail}. Check --gateway-url.`);
 	}
-	if (!response.ok) throw new Error(`auth gateway ${url} answered HTTP ${response.status}`);
+	if (!response.ok) throw new Error(`auth gateway ${url} 应答了 HTTP ${response.status}`);
 	const body: unknown = await response.json();
 	const ids = new Set<string>();
 	for (const entry of isRecord(body) && Array.isArray(body.data) ? body.data : []) {

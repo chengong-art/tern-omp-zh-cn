@@ -231,7 +231,7 @@ async function transcriptsCaughtUp(): Promise<boolean> {
 	try {
 		return (await syncTranscripts(wait)).outcome !== "busy";
 	} catch (error) {
-		if (!wait.aborted) logger.warn("Transcript index sync failed", { error: String(error) });
+		if (!wait.aborted) logger.warn("会话记录索引同步失败", { error: String(error) });
 		return false;
 	}
 }

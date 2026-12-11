@@ -141,7 +141,7 @@ export function selectSlice(slices: MachOSlice[], arch?: string): MachOSlice {
 	if (arch !== undefined) {
 		const named = slices.find(slice => slice.arch === arch);
 		if (named) return named;
-		throw new ToolError(`no ${arch} slice; available: ${slices.map(slice => slice.arch).join(", ")}`);
+		throw new ToolError(`没有 ${arch} 切片；可用：${slices.map(slice => slice.arch).join(", ")}。`);
 	}
 	const host = HOST_CPU_TYPES[process.arch];
 	return slices.find(slice => slice.cpuType === host) ?? slices[0];
@@ -256,7 +256,7 @@ export async function locateDatabase(
 	const isDatabase = backend.isDatabasePath(absPath);
 	const slices = isDatabase ? null : await readFatSlices(absPath);
 	if (options.arch !== undefined && !slices) {
-		throw new ToolError(`${shortenPath(absPath)} is not a universal binary; drop ${SLICE_SEPARATOR}${options.arch}`);
+		throw new ToolError(`${shortenPath(absPath)} 不是通用二进制文件；请去掉 ${SLICE_SEPARATOR}${options.arch}。`);
 	}
 
 	if (isDatabase) {
@@ -303,7 +303,7 @@ export async function prepareStoreDir(backend: DisasmBackend, loc: DatabaseLocat
 		const stem = path.basename(loc.openPath, path.extname(loc.openPath));
 		if (await Bun.file(path.join(loc.dir, `${stem}${backend.unpackedExt}`)).exists()) {
 			throw new ToolError(
-				`${shortenPath(loc.openPath)} appears open in ${backend.label} (unpacked ${backend.unpackedExt} present); close it in ${backend.label} first`,
+				`${shortenPath(loc.openPath)} 似乎已在 ${backend.label} 中打开（存在解包的 ${backend.unpackedExt}）；请先在 ${backend.label} 中关闭它。`,
 			);
 		}
 		return;
@@ -318,7 +318,7 @@ export async function prepareStoreDir(backend: DisasmBackend, loc: DatabaseLocat
 			const { arch, offset, size } = loc.fat.slice;
 			const source = Bun.file(loc.sourcePath);
 			if (offset + size > source.size) {
-				throw new ToolError(`${shortenPath(loc.sourcePath)}: ${arch} slice extends past end of file`);
+				throw new ToolError(`${shortenPath(loc.sourcePath)}：${arch} 切片超出文件末尾。`);
 			}
 			// Materialize the bytes: `Bun.write` of a sliced BunFile copies the whole source file.
 			await Bun.write(staged, await source.slice(offset, offset + size).bytes());

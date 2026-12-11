@@ -45,12 +45,12 @@ export function resolveImageQuestionModel(session: ToolSession): ResolvedImageQu
 		const active = session.getActiveModel?.();
 		if (!active) {
 			throw new ToolError(
-				"Image questions are limited to the active model (images.questionRouting=active), and it could not be resolved.",
+				"图片问题被限定在当前模型（images.questionRouting=active），但无法解析出该模型。",
 			);
 		}
 		if (!sendsImageInputOnWire(active)) {
 			throw new ToolError(
-				`Active model ${active.provider}/${active.id} does not support image input, and images.questionRouting=active keeps image questions on the active model.`,
+				`当前模型 ${active.provider}/${active.id} 不支持图像输入，而 images.questionRouting=active 会将图片问题保留在当前模型上。`,
 			);
 		}
 		return { model: active, selectedPattern: activeModelPattern };

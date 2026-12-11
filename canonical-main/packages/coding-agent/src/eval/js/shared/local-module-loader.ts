@@ -395,13 +395,14 @@ function resolveBareSpecifierWithinProject(source: string, baseDir: string): str
 		// Bun caches node_modules listings per process: a package installed after this worker
 		// first looked there stays invisible to it until the worker restarts.
 		throw new Error(
-			`${error instanceof Error ? error.message : String(error)}\n${installed} exists on disk but was installed after this JS worker first resolved packages there; rerun the cell with reset: true to load it.`,
+			`${error instanceof Error ? error.message : String(error)}
+${installed} 已存在于磁盘，但安装时间晚于此 JS worker 首次在该处解析包；请用 reset: true 重新运行该单元格以加载它。`,
 			{ cause: error },
 		);
 	}
 	if (!path.isAbsolute(resolved)) {
 		throw new Error(
-			`Refusing non-file resolution ${JSON.stringify(resolved)} for bare package ${JSON.stringify(source)} from ${baseDir}`,
+			`拒绝为来自 ${baseDir} 的裸包 ${JSON.stringify(source)} 使用非文件解析 ${JSON.stringify(resolved)}。`,
 		);
 	}
 	const segments = source.split("/");
@@ -418,7 +419,7 @@ function resolveBareSpecifierWithinProject(source: string, baseDir: string): str
 		ancestor = parent;
 	}
 	throw new Error(
-		`Refusing package ${JSON.stringify(source)} resolved outside the importing project's ancestry: ${resolved}`,
+		`包 ${JSON.stringify(source)} 解析到了导入项目的祖先范围之外：${resolved}。`,
 	);
 }
 
@@ -445,7 +446,9 @@ function packageFallbackError(projectError: unknown, fallbackError: unknown, pac
 	const projectMessage = projectError instanceof Error ? projectError.message : String(projectError);
 	const fallbackMessage = fallbackError instanceof Error ? fallbackError.message : String(fallbackError);
 	return new Error(
-		`${projectMessage}\nJS package environment fallback ${packageRoot} also failed: ${fallbackMessage}\n` +
+		`${projectMessage}
+JS 包环境回退 ${packageRoot} 也失败了：${fallbackMessage}
+` +
 			"用 %bun add 安装缺失依赖（仅在需要修改项目时选 %environment project）。",
 		{ cause: projectError },
 	);

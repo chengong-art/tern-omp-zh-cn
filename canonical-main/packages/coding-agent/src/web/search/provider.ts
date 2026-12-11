@@ -98,7 +98,7 @@ export function isRegisteredSearchEngine(id: string): id is SearchEngineId {
 
 /** Resolve a pure search engine after validating its catalog model id. */
 export function getSearchProvider(id: string): Promise<SearchProvider> {
-	if (!isRegisteredSearchEngine(id)) return Promise.reject(new Error(`Unknown search provider: ${id}`));
+	if (!isRegisteredSearchEngine(id)) return Promise.reject(new Error(`未知的搜索服务商：${id}。`));
 	return loadProvider(id, PROVIDER_LOADERS[id]);
 }
 

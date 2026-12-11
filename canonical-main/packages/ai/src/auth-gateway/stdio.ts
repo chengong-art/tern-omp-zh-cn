@@ -74,7 +74,7 @@ export async function serveAuthGatewayStdio(opts: AuthGatewayStdioOptions): Prom
 			.then(
 				response => send({ id: request.id, ...response }),
 				(error: unknown) => {
-					logger.error("auth-gateway stdio request failed", { error: String(error) });
+					logger.error("auth-gateway stdio 请求失败。", { error: String(error) });
 					send({
 						id: request.id,
 						status: 500,

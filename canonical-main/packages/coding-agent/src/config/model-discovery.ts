@@ -107,7 +107,7 @@ async function withTimeoutSignal<T>(timeoutMs: number, fn: (signal: AbortSignal)
 	const controller = new AbortController();
 	const timeout = Promise.withResolvers<never>();
 	const timer = setTimeout(() => {
-		const error = new DOMException("The operation timed out.", "TimeoutError");
+		const error = new DOMException("操作超时。", "TimeoutError");
 		controller.abort(error);
 		timeout.reject(error);
 	}, timeoutMs);
@@ -295,7 +295,7 @@ async function fetchLocalDiscoveryJson(
 
 function requireLocalRoster(payload: unknown, key: "data" | "models", url: string): unknown[] {
 	if (!isRecord(payload) || !Array.isArray(payload[key])) {
-		throw new Error(`Invalid model list from ${url}: expected a ${key} array`);
+		throw new Error(`来自 ${url} 的模型列表无效：应为 ${key} 数组。`);
 	}
 	return payload[key];
 }
@@ -859,7 +859,7 @@ async function discoverLlamaCppModelsAt(
 	const rows = requireLocalRoster(payload, "data", modelsUrl);
 	const models = parseLlamaCppModelList(rows);
 	if (rows.length > 0 && models.length === 0) {
-		throw new Error(`Invalid model list from ${modelsUrl}: no model IDs`);
+		throw new Error(`来自 ${modelsUrl} 的模型列表无效：没有模型 ID。`);
 	}
 	const discovered: Model<Api>[] = [];
 	for (const item of models) {

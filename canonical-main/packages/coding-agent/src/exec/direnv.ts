@@ -46,7 +46,7 @@ export interface DirenvExportDiff {
 /** Parse the Rust builtin's `direnv export json` output into set/unset halves. */
 function parseDirenvExport(jsonText: string): DirenvExportDiff {
 	const data: unknown = JSON.parse(jsonText);
-	if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid direnv export");
+	if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("无效的 direnv 导出。");
 	const set: Record<string, string> = Object.create(null);
 	const unset: string[] = [];
 	const record = data as Record<string, unknown>;
@@ -55,7 +55,7 @@ function parseDirenvExport(jsonText: string): DirenvExportDiff {
 		const value = record[name];
 		if (typeof value === "string") set[name] = value;
 		else if (value === null) unset.push(name);
-		else throw new Error("Invalid direnv export value");
+		else throw new Error("无效的 direnv 导出值。");
 	}
 	return { set, unset };
 }
@@ -297,7 +297,7 @@ export async function loadDirenvEnv(
 		return signal.aborted ? null : diff;
 	} catch (err) {
 		if (!signal?.aborted)
-			logger.warn("embedded direnv load failed", { cwd, error: err instanceof Error ? err.message : String(err) });
+			logger.warn("内嵌 direnv 加载失败", { cwd, error: err instanceof Error ? err.message : String(err) });
 		return null;
 	}
 }

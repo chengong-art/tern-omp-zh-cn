@@ -62,7 +62,7 @@ async function getJson(
 		if (!response.ok) {
 			if (response.status === 401) {
 				throw new ProviderHttpError(
-					`Command Code usage endpoint returned ${response.status} ${response.statusText}`.trim(),
+					`Command Code 用量端点返回 ${response.status} ${response.statusText}`.trim(),
 					response.status,
 				);
 			}

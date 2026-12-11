@@ -14,7 +14,7 @@ async function readMaskedSecret(): Promise<string> {
 	const wasRaw = input.isRaw;
 	const { promise, resolve, reject } = Promise.withResolvers<string>();
 	let value = "";
-	const cancel = () => reject(new CliUsageError("Secret entry cancelled."));
+	const cancel = () => reject(new CliUsageError("密钥条目已取消。"));
 	const onKeypress = (text: string | undefined, key: Key) => {
 		if (key.name === "return" || key.name === "enter") {
 			resolve(value);
@@ -79,7 +79,7 @@ export default class Secrets extends Command {
 
 		const id = args.name === undefined ? undefined : normalizeSecretId(args.name);
 		const newId = args.newName === undefined ? undefined : normalizeSecretId(args.newName);
-		if ((action !== "list" && !id) || (renaming && !newId)) throw new CliUsageError("Invalid secret name.");
+		if ((action !== "list" && !id) || (renaming && !newId)) throw new CliUsageError("密钥名称无效。");
 
 		let value: string | undefined;
 		if (adding) {
@@ -87,7 +87,7 @@ export default class Secrets extends Command {
 				throw new CliUsageError("请使用终端进行隐藏输入，或用 --stdin 通过管道传入值。");
 			}
 			value = flags.stdin ? await Bun.stdin.text() : await readMaskedSecret();
-			if (value.length === 0) throw new CliUsageError("A secret value cannot be empty.");
+			if (value.length === 0) throw new CliUsageError("密钥值不能为空。");
 			if (isUnsafeSecretName(args.name!, value)) {
 				throw new CliUsageError("该名称看起来像密钥值。请换个名称。");
 			}

@@ -1393,7 +1393,7 @@ export class CredentialSelector {
 			// Keep credentials for transient errors (network, 5xx) and block temporarily
 			const isDefinitiveFailure = AIError.isDefinitiveOAuthFailure(error);
 
-			logger.warn("OAuth token refresh failed", {
+			logger.warn("OAuth 词元刷新失败", {
 				provider,
 				index: selection.index,
 				error: errorMsg,

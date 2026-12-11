@@ -125,11 +125,11 @@ function printJson(value: unknown): number {
  */
 async function resolvePublishScope(client: SkillshareClient, flagScope: string | undefined): Promise<string> {
 	if (flagScope !== undefined) {
-		if (!SKILL_SCOPE_RE.test(flagScope)) throw new CliUsageError(`invalid --scope ${JSON.stringify(flagScope)}`);
+		if (!SKILL_SCOPE_RE.test(flagScope)) throw new CliUsageError(`无效的 --scope ${JSON.stringify(flagScope)}`);
 		return flagScope;
 	}
 	if (process.env[SKILLS_TOKEN_ENV]?.trim()) {
-		throw new CliUsageError(`--scope is required when publishing with ${SKILLS_TOKEN_ENV}`);
+		throw new CliUsageError(`用 ${SKILLS_TOKEN_ENV} 发布时必须提供 --scope`);
 	}
 	const token = await client.authToken();
 	if (!token) throw new Error(StencilCredential.missingMessage);
@@ -333,7 +333,7 @@ async function handleOwner(cmd: SkillInvocation): Promise<number> {
 	if (spec.range !== undefined) throw new CliUsageError(`owner 作用于整个包；${usage}`);
 	if (username === undefined) throw new CliUsageError(usage);
 	if (!SKILL_SCOPE_RE.test(username)) {
-		throw new CliUsageError(`invalid username ${JSON.stringify(username)}; ${usage}`);
+		throw new CliUsageError(`用户名 ${JSON.stringify(username)} 无效；${usage}`);
 	}
 	await withClient(cmd, client =>
 		op === "add"
@@ -350,11 +350,11 @@ async function createToken(cmd: SkillInvocation): Promise<number> {
 	if (!name) throw new CliUsageError(usage);
 	const packages = (cmd.flags.package ?? []).map(raw => {
 		const spec = specOrThrow(raw, usage);
-		if (spec.range !== undefined) throw new CliUsageError(`--package takes @scope/name without a version`);
+		if (spec.range !== undefined) throw new CliUsageError(`--package 接受不带版本的 @scope/name`);
 		return `@${spec.scope}/${spec.name}`;
 	});
 	const expires = cmd.flags.expires;
-	if (expires !== undefined && expires <= 0) throw new CliUsageError("--expires must be a positive number of days");
+	if (expires !== undefined && expires <= 0) throw new CliUsageError("--expires 必须是正数的天数");
 	const created = await withClient(cmd, client =>
 		client.createToken({
 			name,

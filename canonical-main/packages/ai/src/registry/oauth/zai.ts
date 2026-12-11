@@ -41,7 +41,7 @@ function unwrapEnvelope(body: unknown, operation: string): unknown {
 	if (body && typeof body === "object" && ("code" in body || "success" in body)) {
 		const envelope = body as { code?: unknown; msg?: string; data?: unknown; success?: unknown };
 		if (envelope.success === false || !isSuccessCode(envelope.code)) {
-			throw new AIError.OAuthError(`Z.ai ${operation} failed: ${envelope.msg ?? `code ${String(envelope.code)}`}`, {
+			throw new AIError.OAuthError(`Z.ai ${operation} 失败：${envelope.msg ?? `code ${String(envelope.code)}`}`, {
 				kind: "token-exchange",
 				provider: "zai",
 			});

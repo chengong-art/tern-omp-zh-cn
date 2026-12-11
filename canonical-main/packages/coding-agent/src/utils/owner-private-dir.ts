@@ -15,7 +15,7 @@ export interface OwnerPrivateDirStat {
  * Pure so the rejection matrix is testable without root.
  */
 export function ownerPrivateDirError(stat: OwnerPrivateDirStat, expectedUid: number | undefined): string | null {
-	if (stat.isSymlink) return "is a symlink";
+	if (stat.isSymlink) return "是符号链接";
 	if (!stat.isDir) return "不是目录";
 	if (expectedUid !== undefined && stat.uid !== expectedUid) {
 		return `属主是 uid ${stat.uid}，不是 ${expectedUid}`;
@@ -55,7 +55,7 @@ export function assertOwnerPrivateDir(dir: string, label: string): void {
 			try {
 				isSymlink = fs.lstatSync(dir).isSymbolicLink();
 			} catch {}
-			throw new Error(`${label} ${dir} ${isSymlink ? "is a symlink" : "不是目录"}`);
+			throw new Error(`${label} ${dir} ${isSymlink ? "是符号链接" : "不是目录"}`);
 		}
 		throw err;
 	}

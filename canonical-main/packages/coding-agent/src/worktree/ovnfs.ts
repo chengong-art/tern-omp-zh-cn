@@ -84,7 +84,7 @@ async function inventory(command: string | undefined): Promise<InventoryEntry[]>
 }
 
 function identity(wt: SessionWorktree): OvnfsCheckout {
-	if (!wt.ovnfs) throw new Error(`Not an ovnfs worktree: ${wt.path}`);
+	if (!wt.ovnfs) throw new Error(`不是 ovnfs 工作区：${wt.path}。`);
 	return wt.ovnfs;
 }
 
@@ -97,7 +97,7 @@ async function removeRecorded(record: OvnfsRecord, options: { keepCommits?: bool
 	const { socket } = await startDaemon(record.command);
 	if (await checkoutExists(socket, record)) {
 		if (options.keepCommits && !(await socketFeatures(socket)).has("rm.keep_commits")) {
-			throw new Error("Update ovnfs before clearing worktrees: the daemon cannot protect unpublished commits.");
+			throw new Error("清理工作区前请先更新 ovnfs：守护进程无法保护未发布的提交。");
 		}
 		await removeCheckout(record.command, record.checkout, options);
 	}
@@ -122,7 +122,7 @@ export function ovnfsWorktree(command?: string): WorktreeBackend {
 			} catch (err) {
 				if (err instanceof OvnfsError && err.code === "exists") {
 					throw new Error(
-						`ovnfs checkout ${name} already exists; pick another branch name or remove it with \`ovnfs rm ${name}\`.`,
+						`ovnfs 检出 ${name} 已存在；请换一个分支名，或用 \`ovnfs rm ${name}\` 移除它。`,
 					);
 				}
 				throw err;
@@ -158,11 +158,11 @@ export function ovnfsWorktree(command?: string): WorktreeBackend {
 			const record = (await readOvnfsRecords()).find(
 				record => record.command === command && record.checkout === checkout && record.created === created,
 			);
-			if (!record) throw new Error(`No ovnfs worktree record for ${wt.path}`);
+			if (!record) throw new Error(`没有 ${wt.path} 的 ovnfs 工作区记录。`);
 			if (moved) {
 				const { socket } = await startDaemon(command);
 				if (!(await checkoutExists(socket, record)))
-					throw new Error(`Worktree ${wt.path} is no longer the original checkout.`);
+					throw new Error(`工作区 ${wt.path} 已不再是原始检出。`);
 				const ref = `refs/heads/${wt.branch}`;
 				const source = vcs.requireGit(record.source);
 				// A normal push refuses to overwrite a divergent branch created in the source since /wt.

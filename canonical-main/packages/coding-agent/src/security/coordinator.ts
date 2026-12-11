@@ -480,7 +480,7 @@ export class SecurityCoordinator {
 		await this.#ensureRecovered();
 		const store = await this.#openStore(this.#host.cwd);
 		const plan = await store.getPlan(input.planId);
-		if (!plan) throw new Error(`Unknown security scan plan: ${input.planId}`);
+		if (!plan) throw new Error(`未知安全扫描计划：${input.planId}`);
 		await assertSecurityScanPlanFresh(
 			plan,
 			{
@@ -606,7 +606,7 @@ export class SecurityCoordinator {
 					? activeModel
 					: this.#host.modelRegistry.find(plan.model.provider, plan.model.modelId);
 			if (!model)
-				throw new Error(`Security scan model is unavailable: ${plan.model.provider}/${plan.model.modelId}`);
+				throw new Error(`安全扫描模型不可用：${plan.model.provider}/${plan.model.modelId}`);
 			const sessionsDirectory = path.join(store.projectDirectory, "sessions");
 			await fs.mkdir(sessionsDirectory, { recursive: true, mode: 0o700 });
 			const sessionManager = SessionManager.create(executionTarget.cwd, sessionsDirectory);
@@ -704,7 +704,7 @@ export class SecurityCoordinator {
 			if (publishedBundle) {
 				// The canonical bundle is already persisted by security_publish; a late
 				// failure (metrics/output-directory write) degrades, not invalidates it.
-				logger.warn("Security scan post-publication step failed", {
+				logger.warn("安全扫描发布后步骤失败", {
 					scanId: record.snapshot.scanId,
 					error: error instanceof Error ? error.message : String(error),
 				});

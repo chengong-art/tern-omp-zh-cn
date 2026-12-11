@@ -91,7 +91,7 @@ interface UrlPath {
 
 function parseUrlPath(input: string, spec: SchemeSpec): UrlPath {
 	const match = URL_PATH_RE.exec(input);
-	if (!match) throw new UrlFsError("EINVAL", `Not a URL path: ${input}`);
+	if (!match) throw new UrlFsError("EINVAL", `不是 URL 路径：${input}。`);
 	const scheme = match[1].toLowerCase();
 	if (spec.backing === "remote" && !spec.pathAuthority) {
 		// Remote .. may cross a symlink or the /~/ account-home boundary. It
@@ -449,7 +449,7 @@ export class InternalUrlFilesystem {
 		try {
 			const node = await this.#node(input, true, false);
 			if (node.kind !== "virtual") return await Bun.file(node.path).slice(0, maxBytes).bytes();
-			if (node.directory) throw new UrlFsError("EISDIR", `Is a directory: ${node.url}`);
+			if (node.directory) throw new UrlFsError("EISDIR", `这是目录：${node.url}。`);
 			return node.bytes.subarray(0, maxBytes);
 		} catch (error) {
 			const { code, message } = this.#errno(error);
@@ -599,7 +599,7 @@ export class InternalUrlFilesystem {
 	async #readDir(input: string): Promise<ShellFsResponse> {
 		const node = await this.#node(input, true, false);
 		if (node.kind !== "virtual") return { local: node.path };
-		if (!node.directory) throw new UrlFsError("ENOTDIR", `Not a directory: ${node.url}`);
+		if (!node.directory) throw new UrlFsError("ENOTDIR", `不是目录：${node.url}。`);
 		if (node.entries) return { entries: Array.from(node.entries, ([name, fileType]) => ({ name, fileType })) };
 		if (node.sourcePath) return { local: node.sourcePath };
 		const handler = this.#router.getHandler(schemeOf(node.url));
@@ -613,7 +613,7 @@ export class InternalUrlFilesystem {
 		const node = await this.#node(input, true, false);
 		if (access.write === true) this.#writablePath(node);
 		if (node.kind !== "virtual") return { local: node.path };
-		if (access.execute === true && !node.directory) throw new UrlFsError("EACCES", `Not executable: ${node.url}`);
+		if (access.execute === true && !node.directory) throw new UrlFsError("EACCES", `不可执行：${node.url}。`);
 		return {};
 	}
 
@@ -631,7 +631,7 @@ export class InternalUrlFilesystem {
 			// The native handle of a read-only scheme's backing file refuses fd-level mutation too.
 			return this.#writeRefusal(node) ? { local: node.path, readonly: true } : { local: node.path };
 		}
-		if (node.directory) throw new UrlFsError("EISDIR", `Is a directory: ${node.url}`);
+		if (node.directory) throw new UrlFsError("EISDIR", `这是目录：${node.url}。`);
 		const handle = this.#nextHandle++;
 		this.#handles.set(handle, node);
 		return { handle };
@@ -658,7 +658,7 @@ export class InternalUrlFilesystem {
 		}
 		if (!sink.reply && !this.#onWrite) throw this.#readOnly({ url, spec });
 		if (open.read === true) {
-			throw this.#refuseSink(sink, new UrlFsError("EACCES", `${scheme}:// write handles are write-only: ${url}`));
+			throw this.#refuseSink(sink, new UrlFsError("EACCES", `${scheme}:// 写入句柄是只写的：${url}。`));
 		}
 		// Reply, process and message channels hold no content, so appending to one is writing to it.
 		if (open.truncate !== true && spec.backing !== "device" && spec.write?.scope !== "coordination") {
@@ -666,7 +666,7 @@ export class InternalUrlFilesystem {
 				sink,
 				new UrlFsError(
 					"EINVAL",
-					`${scheme}:// writes replace ${url} whole; truncate (>) instead of appending (>>)`,
+					`${scheme}:// 写入会整体替换 ${url}；请用截断（>）而不是追加（>>）。`,
 				),
 			);
 		}
@@ -690,7 +690,7 @@ export class InternalUrlFilesystem {
 		} catch {
 			throw this.#refuseSink(
 				sink,
-				new UrlFsError("EINVAL", `${schemeOf(sink.url)}:// writes take UTF-8 text: ${sink.url}`),
+				new UrlFsError("EINVAL", `${schemeOf(sink.url)}:// 写入只接受 UTF-8 文本：${sink.url}。`),
 			);
 		}
 		// A handler write's tier is resolved from its payload, which the sink holds only once it closes.
@@ -712,7 +712,7 @@ export class InternalUrlFilesystem {
 		}
 		const answer = result ? result.content.flatMap(part => (part.type === "text" ? [part.text] : [])).join("\n") : "";
 		if (result?.isError === true) {
-			throw this.#refuseSink(sink, new UrlFsError("EIO", answer || `${sink.url} refused the write`));
+			throw this.#refuseSink(sink, new UrlFsError("EIO", answer || `${sink.url} 拒绝了此次写入。`));
 		}
 		this.#onWrite?.({ url: sink.url, text: answer, failed: false });
 	}
@@ -862,7 +862,7 @@ export class InternalUrlFilesystem {
 		const redirected = await this.#urlSymlinkTarget(route, target);
 		if (redirected !== undefined) {
 			if (this.#context.containSkillPaths && schemeOf(url) === "skill") {
-				throw new UrlContainmentError(`Skill link resolves outside its filesystem root: ${url}`);
+				throw new UrlContainmentError(`技能链接解析到了其文件系统根目录之外：${url}。`);
 			}
 			return this.#node(redirected, follow, create, hops + 1);
 		}
@@ -889,7 +889,7 @@ export class InternalUrlFilesystem {
 		if (await this.#entryExists(route, input)) return undefined;
 		if (selector.kind === "raw") return this.#node(bare, follow, false, hops);
 		const node = await this.#node(bare, true, false, hops);
-		if (node.kind === "virtual" && node.directory) throw new UrlFsError("EISDIR", `Is a directory: ${node.url}`);
+		if (node.kind === "virtual" && node.directory) throw new UrlFsError("EISDIR", `这是目录：${node.url}。`);
 		const bytes = node.kind === "virtual" ? node.bytes : await Bun.file(node.path).bytes();
 		return { kind: "virtual", url: input, spec: route.spec, directory: false, bytes: selectLines(bytes, selector) };
 	}
@@ -1009,12 +1009,12 @@ export class InternalUrlFilesystem {
 		const scheme = schemeOf(input);
 		const registered = this.#router.getHandler(scheme);
 		const spec = registered?.spec ?? (this.#router.canResolve(input) ? this.#router.spec("mcp") : undefined);
-		if (!spec) throw new UrlFsError("ENOENT", `No handler for ${scheme}:// URLs: ${input}`);
+		if (!spec) throw new UrlFsError("ENOENT", `没有处理 ${scheme}:// URL 的处理器：${input}。`);
 		const readTier = spec.readTier ?? "read";
 		if (TIER_RANK[readTier] > TIER_RANK[this.#tier]) {
 			throw new UrlFsError(
 				"EACCES",
-				`${scheme}:// access needs ${readTier} approval; this command was approved at ${this.#tier}`,
+				`${scheme}:// 访问需要 ${readTier} 批准；本命令的批准范围是 ${this.#tier}。`,
 			);
 		}
 		return { handler: registered, spec };
@@ -1051,7 +1051,7 @@ export class InternalUrlFilesystem {
 		if (TIER_RANK[tier] > TIER_RANK[this.#tier]) {
 			return new UrlFsError(
 				"EACCES",
-				`${scheme}:// writes need ${tier} approval; this command was approved at ${this.#tier}`,
+				`${scheme}:// 写入需要 ${tier} 批准；本命令的批准范围是 ${this.#tier}。`,
 			);
 		}
 		return undefined;
@@ -1062,7 +1062,7 @@ export class InternalUrlFilesystem {
 		return new UrlFsError(
 			"EROFS",
 			node.spec.write?.via === "handler"
-				? `${scheme}:// takes only whole writes (a bash redirect or the write tool): ${node.url}`
+				? `${scheme}:// 只接受整体写入（bash 重定向或 write 工具）：${node.url}。`
 				: `${scheme}:// 是只读的：${node.url}`,
 		);
 	}

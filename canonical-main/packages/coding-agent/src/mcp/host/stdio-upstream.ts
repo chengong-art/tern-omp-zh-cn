@@ -470,7 +470,7 @@ export class StdioUpstream implements MCPTransport {
 					failure: "eof",
 					message:
 						exit.exitCode !== undefined
-							? `MCP subprocess exited with code ${exit.exitCode} before responding`
+							? `MCP 子进程在应答前以代码 ${exit.exitCode} 退出。`
 							: exit.signal !== undefined
 								? `MCP subprocess was killed by signal ${exit.signal} before responding`
 								: "MCP subprocess closed stdout before responding",

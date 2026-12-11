@@ -801,7 +801,7 @@ export class BtwController {
 				// An initial rejection never dispatched a model or owned a disk
 				// checkpoint; terminal failures must survive removal from #writes.
 				if (request.persisted) this.#failedWrites.set(request, toError(error));
-				logger.error("BTW history save failed", { error });
+				logger.error("BTW 历史保存失败", { error });
 				if (request.sessionId === request.sessionManager.getSessionId()) {
 					this.#error(`无法保存 /btw 历史：${toError(error).message}`);
 				}

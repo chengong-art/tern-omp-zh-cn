@@ -401,7 +401,7 @@ async function callCodexSearch(
 		const errorText = await response.text();
 		const classified = classifyProviderHttpError("codex", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("codex", `Codex API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("codex", `Codex API 错误（${response.status}）：${errorText}`, response.status);
 	}
 
 	if (!response.body) {
@@ -502,7 +502,7 @@ async function callCodexSearch(
 			const { code, message } = extractCodexSseError(rawEvent);
 			throw new SearchProviderError(
 				"codex",
-				`Codex error (${code}): ${message || "未知错误"}`,
+				`Codex 错误（${code}）：${message || "未知错误"}`,
 				classifyCodexSseErrorStatus(code, message),
 			);
 		} else if (eventType === "response.failed") {

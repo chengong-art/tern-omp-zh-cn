@@ -46,9 +46,9 @@ export const transcriptsModule: DaemonModule = {
 	policy: noUnits,
 	open: noUnits,
 	async call(_context, method, params) {
-		if (method !== TRANSCRIPTS_SYNC_METHOD) throw new Error(`unknown transcripts method: ${method}`);
+		if (method !== TRANSCRIPTS_SYNC_METHOD) throw new Error(`未知的 transcripts 方法：${method}。`);
 		const target = SyncTarget(params);
-		if (target instanceof type.errors) throw new Error(`invalid transcripts sync target: ${target.summary}`);
+		if (target instanceof type.errors) throw new Error(`transcripts 同步目标无效：${target.summary}。`);
 		daemonIndexer ??= new TranscriptIndexer({ idleMs: DAEMON_WORKER_IDLE_MS });
 		return daemonIndexer.sync(target);
 	},

@@ -1012,7 +1012,7 @@ export async function generateSummary(
 	}
 	do {
 		// Cancellation ends the fold: no window starts on an aborted signal.
-		if (signal?.aborted) throw new AIError.AbortError("Summarization aborted", { cause: signal.reason });
+		if (signal?.aborted) throw new AIError.AbortError("摘要生成已中止。", { cause: signal.reason });
 		// The previous call's actual output is input to this one. Pack only
 		// this window, not the remaining windows against a hypothetical cap.
 		const escapedSummary = carriedSummary && escapeSummaryBoundaryTags(carriedSummary);
@@ -1164,7 +1164,7 @@ async function summarizeConversationWindow(
 	// Providers report cancellation as a resolved message with partial output.
 	// It is no summary, and the next window would start on the same aborted signal.
 	if (response.stopReason === "aborted") {
-		throw new AIError.AbortError("Summarization aborted", { cause: signal?.reason });
+		throw new AIError.AbortError("摘要生成已中止。", { cause: signal?.reason });
 	}
 	if (response.stopReason === "error") {
 		throw createSummarizationError("总结失败", response);
@@ -1434,7 +1434,7 @@ async function generateShortSummary(
 		case "aborted":
 			throw new AIError.AbortError("简短摘要已中止", { cause: signal?.reason });
 		case "failed":
-			logger.warn("Compaction short summary skipped", {
+			logger.warn("压缩短摘要已跳过。", {
 				error: outcome.error,
 				model: model.id,
 				provider: model.provider,
@@ -1442,7 +1442,7 @@ async function generateShortSummary(
 			return undefined;
 		case "text":
 			if (outcome.text.trim() === "") {
-				logger.warn("Compaction short summary skipped", {
+				logger.warn("压缩短摘要已跳过。", {
 					error: "empty answer",
 					model: model.id,
 					provider: model.provider,
@@ -2287,7 +2287,7 @@ export async function compact(
 			logger.warn(
 				shouldUseOpenAiRemoteCompaction(model)
 					? "OpenAI V2 远端压缩失败，回退到 V1 远端压缩"
-					: "OpenAI V2 remote compaction failed",
+					: "OpenAI V2 远程压缩失败。",
 				{
 					error: err instanceof Error ? err.message : String(err),
 					model: model.id,
@@ -2371,7 +2371,7 @@ export async function compact(
 				error: err,
 				transportRetried: false,
 			});
-			logger.warn("OpenAI remote compaction failed", {
+			logger.warn("OpenAI 远程压缩失败。", {
 				error: err instanceof Error ? err.message : String(err),
 				model: model.id,
 				provider: model.provider,
@@ -2510,7 +2510,7 @@ export async function compact(
 				error: err,
 				transportRetried: model.api === "anthropic-messages",
 			});
-			logger.warn("Anthropic server-side compaction failed", {
+			logger.warn("Anthropic 服务端压缩失败。", {
 				error: err instanceof Error ? err.message : String(err),
 				model: model.id,
 				provider: model.provider,

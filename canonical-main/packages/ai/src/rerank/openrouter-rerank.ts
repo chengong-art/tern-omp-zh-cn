@@ -77,7 +77,7 @@ async function responseError(response: Response, model: Model<Api>): Promise<Rer
 		}
 	} catch {}
 	return new RerankApiError(
-		`${model.provider}/${model.id} rerank API error (${response.status}): ${detail || response.statusText}`,
+		`${model.provider}/${model.id} 重排 API 错误（${response.status}）：${detail || response.statusText}`,
 		response.status,
 		{ headers: response.headers, code },
 	);

@@ -23,7 +23,7 @@ function lookupRule(url: InternalUrl, context?: ResolveContext): { rule: Rule | 
 	const rules = context?.rules ?? getActiveRules();
 	const ruleName = url.rawHost || url.hostname;
 	if (!ruleName) {
-		throw new Error("rule:// URL requires a rule name: rule://<name>");
+		throw new Error("rule:// URL 需要规则名：rule://<name>。");
 	}
 	return { rule: rules.find(r => r.name === ruleName), rules };
 }

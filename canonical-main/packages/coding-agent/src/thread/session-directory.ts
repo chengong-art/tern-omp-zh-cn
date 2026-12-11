@@ -48,7 +48,7 @@ export function registerLocalSession(session: AgentSession): void {
 		try {
 			listener(session);
 		} catch (error) {
-			logger.error("Agent session registration observer failed", { key: session.instanceKey, error });
+			logger.error("代理会话注册观察器失败", { key: session.instanceKey, error });
 		}
 	}
 }

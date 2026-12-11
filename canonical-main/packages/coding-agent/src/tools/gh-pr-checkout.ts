@@ -305,7 +305,7 @@ export async function syncCheckoutBranch(
 	if (existingOid === expectedOid) return;
 	if (!force) {
 		throw new ToolError(
-			`local branch ${localBranch} already exists at ${formatShortSha(existingOid ?? undefined) ?? existingOid ?? "未知提交"}; pass force=true to reset it`,
+			`本地分支 ${localBranch} 已存在于 ${formatShortSha(existingOid ?? undefined) ?? existingOid ?? "未知提交"}；传入 force=true 以重置它。`,
 		);
 	}
 	await repository.createBranch(localBranch, startRef, true, signal);
@@ -872,7 +872,7 @@ export async function executePrUpdate(
 			completedSteps.push(label);
 		} catch (error) {
 			if (error instanceof ToolError && completedSteps.length > 0) {
-				throw new ToolError(`${error.message} (already applied: ${completedSteps.join(", ")})`, error.context);
+				throw new ToolError(`${error.message}（已应用：${completedSteps.join(", ")}）`, error.context);
 			}
 			throw error;
 		}

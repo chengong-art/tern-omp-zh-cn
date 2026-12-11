@@ -173,7 +173,7 @@ async function startServer(): Promise<BridgeServer> {
 			if (markExpectedBridgeShutdownError(err)) {
 				logger.debug("Python tool bridge connection closed during shutdown", { error: err.message });
 			} else {
-				logger.error("Python tool bridge request failed", { error: err });
+				logger.error("Python 工具桥请求失败。", { error: err });
 			}
 			// Bun requires an error response even when the peer has already gone.
 			// An empty body minimizes further writes to a closing socket.

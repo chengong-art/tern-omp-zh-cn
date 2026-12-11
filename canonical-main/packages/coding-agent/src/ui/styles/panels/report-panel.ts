@@ -44,7 +44,7 @@ defineRolePainter("col", "omp.report", (node, cx): Block => {
 		});
 	}
 	if (term.geometry) term.geometry.maxOffset = maxOffset;
-	const hint = `${overflow ? "PgUp/PgDn 滚动 · " : ""}${term.closeKey ?? "Esc"} to close`;
+	const hint = `${overflow ? "PgUp/PgDn 滚动 · " : ""}${term.closeKey ?? "Esc"} 关闭`;
 	const content = ["", ...rows, "", theme.fg("muted", hint)];
 	const box = boxRows(theme, (term.title ?? "").replace(/\s*\n\s*/g, " "), content, cx.width);
 	return { rows: term.maxRows === undefined ? box : box.slice(0, Math.max(0, term.maxRows)) };

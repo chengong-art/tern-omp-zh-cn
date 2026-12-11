@@ -100,7 +100,7 @@ export class AuthBrokerRefresher {
 			}
 			await Promise.all(targets.map(id => this.#refreshOne(id)));
 		} catch (error) {
-			logger.warn("auth-broker refresh sweep failed", { error: String(error) });
+			logger.warn("auth-broker 刷新扫描失败", { error: String(error) });
 		} finally {
 			this.#running = false;
 			this.#nextSweepAt = this.#now() + this.#refreshIntervalMs;
@@ -116,7 +116,7 @@ export class AuthBrokerRefresher {
 				// AuthStorage.oauth.refresh already CAS-disabled the row
 				// (unless a peer/login rotated it first, in which case the live
 				// credential is intentionally kept). Nothing to do here but record it.
-				logger.warn("auth-broker refresh failed definitively", { id, error: errorMsg });
+				logger.warn("auth-broker 刷新彻底失败", { id, error: errorMsg });
 				return;
 			}
 			// A peer may have rotated or removed the row while this refresh ran, so

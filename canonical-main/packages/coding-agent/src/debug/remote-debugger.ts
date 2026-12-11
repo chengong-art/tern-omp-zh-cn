@@ -137,5 +137,5 @@ async function launch({ port, start = startRemoteDebugger }: StartRemoteDebugger
 		return active;
 	}
 
-	throw thrown instanceof Error ? thrown : new Error(`Remote debugger socket never came up on ${host}:${chosen}`);
+	throw thrown instanceof Error ? thrown : new Error(`远程调试器套接字未能在 ${host}:${chosen} 上就绪。`);
 }

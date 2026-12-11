@@ -50,13 +50,13 @@ export async function runSizeBenchCommand(
 	deps: SizeBenchDependencies = {},
 ): Promise<SizeBenchSummary> {
 	if (command.models.length === 0) {
-		throw new Error("Pass at least one model selector, e.g. `omp size-bench opus sonnet`");
+		throw new Error("至少传入一个模型选择器，例如 `omp size-bench opus sonnet`");
 	}
 	const { flags } = command;
 	const probesPerFamily = normalizePositiveInteger("probes", flags.probes, DEFAULT_PROBES_PER_FAMILY);
 	if (probesPerFamily < MIN_PROBES_PER_FAMILY || probesPerFamily > DEFAULT_PROBES_PER_FAMILY) {
 		throw new Error(
-			`Expected ${MIN_PROBES_PER_FAMILY} <= --probes <= ${DEFAULT_PROBES_PER_FAMILY}, got ${probesPerFamily}`,
+			`应为 ${MIN_PROBES_PER_FAMILY} <= --probes <= ${DEFAULT_PROBES_PER_FAMILY}，实际为 ${probesPerFamily}。`,
 		);
 	}
 	// Targets are separate endpoints and `--probe-par` already bounds each one, so all run at once unless capped.

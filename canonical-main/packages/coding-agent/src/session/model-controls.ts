@@ -609,7 +609,7 @@ export class ModelControls {
 			}
 			return pick;
 		} catch (error) {
-			logger.warn("Default model adoption failed after sign-in", { error: String(error) });
+			logger.warn("登录后采用默认模型失败。", { error: String(error) });
 			return undefined;
 		}
 	}

@@ -103,7 +103,7 @@ async function runImageSession(
 		const detail = reply.trim();
 		const quota = quotaNotice(FINAL_NOTICE, detail);
 		if (quota) throw rateLimitError(quota);
-		throw new ImageApiError(`${model.provider}/${model.id} returned no image${detail ? `: ${detail}` : ""}`, 502);
+		throw new ImageApiError(`${model.provider}/${model.id} 未返回图片${detail ? `: ${detail}` : ""}。`, 502);
 	} catch (error) {
 		// A killed process rejects the pending ACP call with a transport error; report the abort instead.
 		signal?.throwIfAborted();

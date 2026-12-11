@@ -65,10 +65,10 @@ export function assertEvalSpawnBudget(session: ToolSession): void {
 	if (!hard || total === null || spent < total) return;
 	if (source === "goal") {
 		throw new ToolError(
-			`agent() blocked: Goal Mode token budget exhausted (${spent}/${total} tokens). Raise or clear the goal budget to continue.`,
+			`agent() 被阻止：目标模式词元预算已耗尽（${spent}/${total} 词元）。请提高或清除目标预算以继续。`,
 		);
 	}
 	throw new ToolError(
-		`agent() blocked: turn token budget exhausted (${spent}/${total} output tokens). Raise or drop the +Nk! ceiling to continue.`,
+		`agent() 被阻止：轮次词元预算已耗尽（${spent}/${total} 输出词元）。请提高或去掉 +Nk! 上限以继续。`,
 	);
 }

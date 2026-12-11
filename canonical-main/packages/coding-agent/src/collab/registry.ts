@@ -352,12 +352,12 @@ function handleConnection(
  */
 async function assertPrivateDir(dir: string): Promise<fs.Stats | null> {
 	const stat = await fs.promises.lstat(dir);
-	if (stat.isSymbolicLink()) throw new Error(`collab registry directory is a symlink: ${dir}`);
-	if (!stat.isDirectory()) throw new Error(`collab registry path is not a directory: ${dir}`);
+	if (stat.isSymbolicLink()) throw new Error(`协作注册表目录是符号链接：${dir}`);
+	if (!stat.isDirectory()) throw new Error(`协作注册表路径不是目录：${dir}`);
 	if (process.platform === "win32") return null;
 	const uid = process.getuid?.();
 	if (uid !== undefined && stat.uid !== uid) {
-		throw new Error(`collab registry directory is not owned by the current user: ${dir}`);
+		throw new Error(`协作注册表目录不属于当前用户：${dir}`);
 	}
 	return stat;
 }

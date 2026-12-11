@@ -48,7 +48,7 @@ function buildSystemReminder(action: string, phases: TodoPhase[], removed = fals
 				: "用户有意删除了下面不再显示的条目。除非用户明确要求，否则不要重新添加它们。",
 		);
 	}
-	lines.push("Current todo list:", "", md, "</system-reminder>");
+	lines.push("当前待办列表：", "", md, "</system-reminder>");
 	return lines.join("\n");
 }
 

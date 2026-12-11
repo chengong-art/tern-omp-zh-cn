@@ -75,17 +75,17 @@ export async function loadTasksFromDir(fixturesDir: string): Promise<EditTask[]>
 
 		const promptFile = Bun.file(promptPath);
 		if (!(await promptFile.exists())) {
-			throw new Error(`Missing prompt.md for ${entry.name}`);
+			throw new Error(`${entry.name} 缺少 prompt.md`);
 		}
 
 		const inputDirStat = await fs.stat(inputDir).catch(() => null);
 		if (!inputDirStat?.isDirectory()) {
-			throw new Error(`Missing input directory for ${entry.name}`);
+			throw new Error(`${entry.name} 缺少输入目录`);
 		}
 
 		const expectedDirStat = await fs.stat(expectedDir).catch(() => null);
 		if (!expectedDirStat?.isDirectory()) {
-			throw new Error(`Missing expected directory for ${entry.name}`);
+			throw new Error(`${entry.name} 缺少预期目录`);
 		}
 
 		const prompt = (await promptFile.text()).trim();

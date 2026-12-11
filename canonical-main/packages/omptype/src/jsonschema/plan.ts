@@ -265,7 +265,7 @@ export class Planner {
 	#build(schema: unknown, location: Location, scope: Scope): Plan {
 		if (schema === true) return TRUE_PLAN;
 		if (schema === false) return FALSE_PLAN;
-		if (!isNode(schema)) throw new OmpTypeError("JSON Schema nodes must be booleans or objects");
+		if (!isNode(schema)) throw new OmpTypeError("JSON Schema 节点必须是布尔值或对象");
 		let memo = this.#memo;
 		if (scope.key !== "") {
 			let scoped = this.#scoped.get(scope.key);
@@ -533,6 +533,6 @@ function pattern(source: string): RegExp {
 	try {
 		return compilePattern(source);
 	} catch {
-		throw new OmpTypeError(`invalid pattern: ${source}`);
+		throw new OmpTypeError(`无效的模式：${source}`);
 	}
 }

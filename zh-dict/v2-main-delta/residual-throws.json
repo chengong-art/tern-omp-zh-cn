@@ -1,0 +1,1755 @@
+{
+ "packages/coding-agent/scripts/gen-rpc/python.ts": [
+  {
+   "en": "Unsupported default ${String(value)}",
+   "zh": "不支持的默认值 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Unknown definition ${name}",
+   "zh": "未知的定义 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: Python decoders support only nullable unions inline",
+   "zh": "${1}：Python 解码器仅支持内联的可空联合类型。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: bare null type",
+   "zh": "${1}：裸 null 类型。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${id}: scalar-or-array needs an array type",
+   "zh": "${1}：scalar-or-array 需要数组类型。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${field.key}: non-empty array defaults are not supported",
+   "zh": "${1}：不支持非空数组默认值。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${field.key}: object default needs a named type",
+   "zh": "${1}：对象默认值需要具名类型。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${name}: flattened member ${leaf.name} is not an object",
+   "zh": "${1}：展开成员 ${2} 不是对象。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${name}.${field.key}: variants disagree on the type",
+   "zh": "${1}.${2}：各变体对类型不一致。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${command.name}: params must be an object",
+   "zh": "${1}：params 必须是对象。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: record-typed parameters need a hand-written command",
+   "zh": "${1}：record 类型的参数需要手写命令。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${command.name}: unwrap field ${command.unwrap} not in ${command.result}",
+   "zh": "${1}：unwrap 字段 ${2} 不在 ${3} 中。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "${name}: union has no discriminator",
+   "zh": "${1}：联合类型没有判别字段。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${member}: frame without a constant type",
+   "zh": "${1}：frame 缺少常量类型。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/cli/bench-cli.ts": [
+  {
+   "en": "--cache builds its own stable-prefix prompts",
+   "zh": "--cache 会自行构建稳定前缀提示词。",
+   "kind": "plain"
+  },
+  {
+   "en": "--profile cannot be combined with --cache",
+   "zh": "--profile 不能与 --cache 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "--par cannot parallelize cold/warm pairs; use --cache-concurrency instead",
+   "zh": "--par 无法并行处理冷/热配对；请改用 --cache-concurrency。",
+   "kind": "plain"
+  },
+  {
+   "en": "--detailed cannot be combined with --cache",
+   "zh": "--detailed 不能与 --cache 组合使用。",
+   "kind": "plain"
+  },
+  {
+   "en": "--prompt requires --profile chat or generation",
+   "zh": "--prompt 需要 --profile chat 或 generation。",
+   "kind": "plain"
+  },
+  {
+   "en": "--prefill-bytes requires prefill challenges (--detailed, or --profile mix or prefill)",
+   "zh": "--prefill-bytes 需要 prefill 类挑战（--detailed，或 --profile mix 或 prefill）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--detailed needs --par of at least 2 for its parallel phase",
+   "zh": "--detailed 的并行阶段需要 --par 至少为 2。",
+   "kind": "plain"
+  }
+ ],
+ "packages/natives/scripts/gen-npm-packages.ts": [
+  {
+   "en": "No native addon files found for ${tag}",
+   "zh": "未找到 ${1} 的原生插件文件。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Leaf ${tag} includes non-addon file: ${file}",
+   "zh": "叶子包 ${1} 包含非插件文件：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Unknown native package tag(s): ${unknown.join(",
+   "zh": "未知的原生包标签：${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Missing native addon files for ${target.tag} in ${nativeDir}",
+   "zh": "在 ${2} 中缺少 ${1} 的原生插件文件。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Missing legal payload ${file} for generated native leaf ${target.tag}",
+   "zh": "生成的原生叶子包 ${2} 缺少法律声明文件 ${1}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "--tag requires a native target tag",
+   "zh": "--tag 需要指定原生目标标签。",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/template.ts": [
+  {
+   "en": "Unclosed tag",
+   "zh": "标签未闭合。",
+   "kind": "plain"
+  },
+  {
+   "en": "Unclosed comment",
+   "zh": "注释未闭合。",
+   "kind": "plain"
+  },
+  {
+   "en": "Unclosed raw block",
+   "zh": "原始块未闭合。",
+   "kind": "plain"
+  },
+  {
+   "en": "tojson got undefined",
+   "zh": "tojson 收到 undefined。",
+   "kind": "plain"
+  },
+  {
+   "en": "verbatim expects text",
+   "zh": "verbatim 需要文本。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/gen-rpc/go.ts": [
+  {
+   "en": "Unknown definition ${name}",
+   "zh": "未知的定义 ${1}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Go name ${name} (${origin}) collides with ${prior}",
+   "zh": "Go 名称 ${1}（${2}）与 ${3} 冲突。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "${where}: unsupported union member ${type.kind}",
+   "zh": "${1}：不支持的联合成员 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${command.name}: unwrap field ${command.unwrap} not in ${command.result}",
+   "zh": "${1}：unwrap 字段 ${2} 不在 ${3} 中。",
+   "kind": "template",
+   "slots": 3
+  }
+ ],
+ "packages/metaharness/scripts/trace-report.ts": [
+  {
+   "en": "trace starts with a toolResult; cannot attach it to a turn",
+   "zh": "轨迹以 toolResult 开头，无法挂到轮次上。",
+   "kind": "plain"
+  },
+  {
+   "en": "no credentials for provider ",
+   "zh": "没有服务商的凭据：",
+   "kind": "plain"
+  },
+  {
+   "en": "completion failed on ${opened.spec}: ${lastError}",
+   "zh": "在 ${1} 上补全失败：${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "trace fetch failed: HTTP ${traceResponse.status} ${await traceResponse.text()}",
+   "zh": "轨迹获取失败：HTTP ${1} ${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/bench-title-models.ts": [
+  {
+   "en": "Ollama ${response.status}: ${await response.text()}",
+   "zh": "Ollama 返回 ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "No history prompts found in ${config.dbPath}",
+   "zh": "在 ${1} 中未找到历史提示词。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Unknown local title model(s): ${invalidLocal.join(",
+   "zh": "未知的本地标题模型：${1}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/cursor.ts": [
+  {
+   "en": "Delete operation cancelled",
+   "zh": "删除操作已取消。",
+   "kind": "plain"
+  },
+  {
+   "en": "Resource read cancelled",
+   "zh": "资源读取已取消。",
+   "kind": "plain"
+  },
+  {
+   "en": "Resource download cancelled",
+   "zh": "资源下载已取消。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/extensibility/extensions/loader.ts": [
+  {
+   "en": "Todo backend id ",
+   "zh": "待办后端 id ",
+   "kind": "plain"
+  },
+  {
+   "en": "Todo backend ",
+   "zh": "待办后端 ",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid service tier ",
+   "zh": "无效的服务档 ",
+   "kind": "plain"
+  }
+ ],
+ "packages/agent/src/agent.ts": [
+  {
+   "en": "Agent run threw",
+   "zh": "代理运行抛出异常",
+   "kind": "plain"
+  },
+  {
+   "en": "Agent listener rejected",
+   "zh": "代理监听器被拒绝",
+   "kind": "plain"
+  },
+  {
+   "en": "Agent listener threw",
+   "zh": "代理监听器抛出异常",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/bench/subagent-tree-cost.bench.ts": [
+  {
+   "en": "Expected a bundled model",
+   "zh": "期望得到随包内置的模型。",
+   "kind": "plain"
+  },
+  {
+   "en": "Cost changed: ${cost} != ${expectedCost}",
+   "zh": "开销发生变化：${1} != ${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/build-binary.ts": [
+  {
+   "en": "Unsupported CROSS_TARGET: ${value}",
+   "zh": "不支持的 CROSS_TARGET：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Command failed with exit code ${exitCode}: ${command.join(",
+   "zh": "命令执行失败，退出码 ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/generate-aria-snapshot.ts": [
+  {
+   "en": "Failed to fetch ${url}: ${res.status}",
+   "zh": "获取 ${1} 失败：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "aria snapshot bundle failed",
+   "zh": "aria snapshot 打包失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/judgment/index.ts": [
+  {
+   "en": "judgment candidate failed",
+   "zh": "judgment 候选失败",
+   "kind": "plain"
+  },
+  {
+   "en": "judgment telemetry failed",
+   "zh": "judgment 遥测失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/cli/bench-runtime.ts": [
+  {
+   "en": "Expected --${name} to be a positive integer, got ${value}",
+   "zh": "期望 --${1} 为正整数，实际为 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Could not resolve ${errors.length === 1 ? ",
+   "zh": "无法解析 ${1}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/debug/debug-signal.ts": [
+  {
+   "en": "Debug action finished",
+   "zh": "调试操作已完成",
+   "kind": "plain"
+  },
+  {
+   "en": "Debug action failed",
+   "zh": "调试操作失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/catalog/scripts/generate-models.ts": [
+  {
+   "en": "kimi-code-global declares no managed base URL (",
+   "zh": "kimi-code-global 未声明托管的 base URL（",
+   "kind": "plain"
+  },
+  {
+   "en": "No catalog rows generated for provider: ${selectedProvider}",
+   "zh": "未为服务商 ${1} 生成任何目录行。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/collab-web/scripts/build-export-viewer.ts": [
+  {
+   "en": "Unexpected external export viewer asset: ${artifact.path}",
+   "zh": "意外的外部导出查看器资源：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Export viewer bundle produced no JavaScript",
+   "zh": "导出查看器打包未产出 JavaScript。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/bench/transcript-compose.bench.tsx": [
+  {
+   "en": "Expected finalized history in scrollback",
+   "zh": "期望在回滚缓冲区中找到已定稿的历史记录。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/examples/extensions/cliproxy-credentials.ts": [
+  {
+   "en": "CLIProxyAPI auth file ${name} is not a JSON object",
+   "zh": "CLIProxyAPI 凭据文件 ${1} 不是 JSON 对象。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/scripts/generate-share-viewer.ts": [
+  {
+   "en": "session-data placeholder survived substitution",
+   "zh": "session-data 占位符替换后仍存在",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/advisor/runtime.ts": [
+  {
+   "en": "advisor quota exhausted",
+   "zh": "顾问配额已耗尽",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/tools/browser/tern/page-capture.ts": [
+  {
+   "en": "Load failed",
+   "zh": "加载失败。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/spotlight/client.ts": [
+  {
+   "en": "spotlight HTTP ${response.status}: ${message}",
+   "zh": "spotlight 接口返回 HTTP ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/modes/controllers/btw-controller.ts": [
+  {
+   "en": "BTW history save failed",
+   "zh": "BTW 历史保存失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/secrets/obfuscator.ts": [
+  {
+   "en": "Invalid secret ID",
+   "zh": "密钥 ID 无效。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/discovery/omp-plugins.ts": [
+  {
+   "en": "[omp-plugins] Invalid JSON in ${mcpPath}",
+   "zh": "[omp-plugins] ${1} 中的 JSON 无效。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/lsp/client.ts": [
+  {
+   "en": "LSP message handling failed",
+   "zh": "LSP 消息处理失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/cli/restart-supervisor.ts": [
+  {
+   "en": "Restart launcher disconnected",
+   "zh": "重启启动器连接已断开。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/daemon/server.ts": [
+  {
+   "en": "Daemon replacement failed",
+   "zh": "守护进程替换失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/task/restore.ts": [
+  {
+   "en": "Restored interrupted subagents",
+   "zh": "已恢复被中断的子代理",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/extensibility/extensions/runner.ts": [
+  {
+   "en": "Extension shortcut conflict",
+   "zh": "扩展快捷键冲突",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/internal-urls/parse.ts": [
+  {
+   "en": "Invalid URL: ${input}",
+   "zh": "无效的 URL：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/memories/index.ts": [
+  {
+   "en": "Memory startup failed",
+   "zh": "记忆功能启动失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/reset-fence.ts": [
+  {
+   "en": "reset spend",
+   "zh": "重置消耗",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/session-index.ts": [
+  {
+   "en": "Session index unavailable",
+   "zh": "会话索引不可用",
+   "kind": "plain"
+  }
+ ],
+ "packages/tui/src/theme/runtime.ts": [
+  {
+   "en": "Theme reload failed",
+   "zh": "主题重载失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/metaharness/src/compaction/cli.ts": [
+  {
+   "en": "jev needs TYPESAFE_API_KEY",
+   "zh": "jev 需要 TYPESAFE_API_KEY。",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/postmortem.ts": [
+  {
+   "en": "Cleanup callback failed",
+   "zh": "清理回调失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/agent/src/compaction/compaction.ts": [
+  {
+   "en": "Summarization aborted",
+   "zh": "摘要生成已中止。",
+   "kind": "plain"
+  }
+ ],
+ "packages/omptype/src/type.ts": [
+  {
+   "en": "type.fn requires a function implementation",
+   "zh": "type.fn 需要函数实现。",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/auth/pool.ts": [
+  {
+   "en": "Auth credential disabled",
+   "zh": "认证凭据已禁用",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/registry/oauth/xai-oauth.ts": [
+  {
+   "en": "Invalid xAI ${field}: ${url}",
+   "zh": "无效的 xAI ${1}：${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/ai/src/auth-gateway/routes/gateway-request.ts": [
+  {
+   "en": "auth-gateway request",
+   "zh": "auth-gateway 请求",
+   "kind": "plain"
+  }
+ ],
+ "packages/natives/scripts/embed-native.ts": [
+  {
+   "en": "No native addon found for ${platformTag}: expected ${addonPath}",
+   "zh": "未找到 ${1} 的原生插件：期望路径为 ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/mnemopi/src/util/datetime.ts": [
+  {
+   "en": "Invalid Date",
+   "zh": "无效日期。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/tools/browser/tern/page-kit.ts": [
+  {
+   "en": "No element matches ",
+   "zh": "没有元素匹配 ",
+   "kind": "plain"
+  },
+  {
+   "en": "Unknown element id ",
+   "zh": "未知元素 id ",
+   "kind": "plain"
+  },
+  {
+   "en": "Element id ",
+   "zh": "元素 id ",
+   "kind": "plain"
+  },
+  {
+   "en": "Unsupported selector engine ",
+   "zh": "不支持的选择器引擎 ",
+   "kind": "plain"
+  },
+  {
+   "en": "Unsupported read property ",
+   "zh": "不支持的读取属性 ",
+   "kind": "plain"
+  },
+  {
+   "en": "No <select> option matches ",
+   "zh": "没有 <select> 选项匹配 ",
+   "kind": "plain"
+  },
+  {
+   "en": "Cannot fill a file input; use tab.uploadFile()",
+   "zh": "无法填充文件输入框；请使用 tab.uploadFile()。",
+   "kind": "plain"
+  },
+  {
+   "en": "tab.fill() requires an input, textarea, select, or contenteditable element; got ",
+   "zh": "tab.fill() 需要 input、textarea、select 或 contenteditable 元素；实际得到 ",
+   "kind": "plain"
+  },
+  {
+   "en": "tab.check() requires a checkbox, radio, or ARIA switch",
+   "zh": "tab.check() 需要 checkbox、radio 或 ARIA switch。",
+   "kind": "plain"
+  },
+  {
+   "en": "frame not found in parent",
+   "zh": "在父级中找不到该框架。",
+   "kind": "plain"
+  }
+ ],
+ "packages/tui/scripts/truetype.ts": [
+  {
+   "en": "composite glyph ${glyphId} nests too deeply",
+   "zh": "复合字形 ${1} 嵌套过深。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "composite glyph uses point-matching arguments, which the flattener does not support",
+   "zh": "复合字形使用了点匹配参数，展平器不支持该形式。",
+   "kind": "plain"
+  },
+  {
+   "en": "font has no ${tag} table",
+   "zh": "字体缺少 ${1} 表。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "outline coordinates must be integers",
+   "zh": "轮廓坐标必须是整数。",
+   "kind": "plain"
+  },
+  {
+   "en": "outline coordinate out of int16 range",
+   "zh": "轮廓坐标超出 int16 范围。",
+   "kind": "plain"
+  },
+  {
+   "en": "composite glyph records are not allowed",
+   "zh": "不允许使用复合字形记录。",
+   "kind": "plain"
+  },
+  {
+   "en": "hinting instructions are not allowed",
+   "zh": "不允许使用 hinting 指令。",
+   "kind": "plain"
+  },
+  {
+   "en": "trailing bytes after glyph record (${bytes.length - end})",
+   "zh": "字形记录之后存在多余字节（${1}）。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/tui/scripts/gen-glyphs.ts": [
+  {
+   "en": "download failed: ${response.status} ${response.statusText}",
+   "zh": "下载失败：${1} ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "tar failed: ${result.stderr.toString()}",
+   "zh": "tar 失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "U+${hex.toUpperCase()} has ${pointCount} points, over the 64 KiB budget",
+   "zh": "U+${1} 有 ${2} 个点，超出 64 KiB 预算。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "U+${hex.toUpperCase()} advance ${aw} differs from ${advance}; use a Mono face",
+   "zh": "U+${1} 的步进 ${2} 与 ${3} 不一致；请使用 Mono 字体。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "U+${hex.toUpperCase()} failed round-trip",
+   "zh": "U+${1} 往返校验失败。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "no glyphs found",
+   "zh": "未找到任何字形。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/sdk.ts": [
+  {
+   "en": "MCP tool load failed",
+   "zh": "MCP 工具加载失败",
+   "kind": "plain"
+  },
+  {
+   "en": "SSH cleanup failed",
+   "zh": "SSH 清理失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Prewalk startup warning",
+   "zh": "Prewalk 启动警告",
+   "kind": "plain"
+  },
+  {
+   "en": "LSP server warmup failed",
+   "zh": "LSP 服务器预热失败",
+   "kind": "plain"
+  },
+  {
+   "en": "MCP tool refresh failed",
+   "zh": "MCP 工具刷新失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/fleet-fixture.ts": [
+  {
+   "en": "the task presenter draws no result",
+   "zh": "任务展示器未绘制任何结果。",
+   "kind": "plain"
+  },
+  {
+   "en": "fake Tern did not answer hello",
+   "zh": "模拟 Tern 未响应 hello。",
+   "kind": "plain"
+  },
+  {
+   "en": "no frame to focus the tray after",
+   "zh": "找不到可在其后聚焦托盘的框架。",
+   "kind": "plain"
+  }
+ ],
+ "packages/browser-relay/scripts/smoke.ts": [
+  {
+   "en": "No local omp browser relay found; supply the relay URL explicitly.",
+   "zh": "未找到本地 omp 浏览器中继；请显式提供中继 URL。",
+   "kind": "plain"
+  },
+  {
+   "en": "no page targets discovered",
+   "zh": "未发现任何页面目标。",
+   "kind": "plain"
+  },
+  {
+   "en": "worker could not adopt page",
+   "zh": "工作器无法接管页面。",
+   "kind": "plain"
+  }
+ ],
+ "packages/natives/scripts/build-bindings.ts": [
+  {
+   "en": "Failed to install ${path.basename(dest)}: ${(finalErr as Error).message}",
+   "zh": "安装 ${1} 失败：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Failed to install generated index.d.ts: ${message}",
+   "zh": "安装生成的 index.d.ts 失败：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "napi build failed (exit ${buildResult.exitCode})${detail}",
+   "zh": "napi 构建失败（退出码 ${1}）${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/windows-branding.ts": [
+  {
+   "en": "${exePath} has no icon group to replace",
+   "zh": "${1} 没有可替换的图标组。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${exePath} has no version resource to replace",
+   "zh": "${1} 没有可替换的版本资源。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Expected Bun's ${PAYLOAD_SECTION} payload as the final section, found ${name}",
+   "zh": "预期 Bun 的 ${1} 载荷为最后一个区段，实际发现 ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/task/executor.ts": [
+  {
+   "en": "Subagent prompt failed",
+   "zh": "子代理提示词失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Extension send failed",
+   "zh": "扩展发送失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Extension error",
+   "zh": "扩展错误",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/ptree.ts": [
+  {
+   "en": "failed to load libc for Linux child supervision",
+   "zh": "为 Linux 子进程监管加载 libc 失败。",
+   "kind": "plain"
+  },
+  {
+   "en": "failed to become a Linux child subreaper",
+   "zh": "未能成为 Linux 子进程 subreaper。",
+   "kind": "plain"
+  },
+  {
+   "en": "missing supervised command",
+   "zh": "缺少受监管的命令。",
+   "kind": "plain"
+  }
+ ],
+ "packages/stats/scripts/generate-client-bundle.ts": [
+  {
+   "en": "Tar value ${value} does not fit in ${length} bytes",
+   "zh": "Tar 值 ${1} 无法容纳在 ${2} 字节内。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Tar checksum ${checksum} exceeds the header field",
+   "zh": "Tar 校验和 ${1} 超出头部字段范围。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Tar entry extends beyond the archive",
+   "zh": "Tar 条目超出归档末尾。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/tools/report-tool-issue.ts": [
+  {
+   "en": "autoqa grievance rejected",
+   "zh": "autoqa 申诉被拒绝",
+   "kind": "plain"
+  },
+  {
+   "en": "autoqa push failed",
+   "zh": "autoqa 推送失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/mcp/manager.ts": [
+  {
+   "en": "MCP tool load failed",
+   "zh": "MCP 工具加载失败",
+   "kind": "plain"
+  },
+  {
+   "en": "MCP reconnect failed",
+   "zh": "MCP 重连失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/task/persisted-revive.ts": [
+  {
+   "en": "Extension send failed",
+   "zh": "扩展发送失败",
+   "kind": "plain"
+  },
+  {
+   "en": "Extension error",
+   "zh": "扩展错误",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/turn-recovery.ts": [
+  {
+   "en": "Assistant kept emitting malformed function calls after retry cap",
+   "zh": "助手在重试次数用尽后仍持续发出格式错误的函数调用",
+   "kind": "plain"
+  },
+  {
+   "en": "Malformed function call; continuing with corrective reminder",
+   "zh": "函数调用格式错误；继续并附纠正提醒",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/ar/sevenzip/decode.ts": [
+  {
+   "en": "Unsupported 7z coder PPMd",
+   "zh": "不支持的 7z 编码器 PPMd。",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid 7z folder CRC32 mismatch",
+   "zh": "7z 文件夹无效：CRC32 不匹配。",
+   "kind": "plain"
+  }
+ ],
+ "packages/snapcompact/research/toolflow.ts": [
+  {
+   "en": "usage: bun toolflow.ts <seed> <windows> <out-dir>",
+   "zh": "用法：bun toolflow.ts <seed> <windows> <out-dir>",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/bench/session-branch.bench.ts": [
+  {
+   "en": "expected branch depth >= ${N}, got ${depth}",
+   "zh": "预期分支深度 >= ${1}，实际为 ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/bench/thinking-retention.bench.tsx": [
+  {
+   "en": "Expected a positive step count",
+   "zh": "步数应为正数。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/embed-relay-extension.ts": [
+  {
+   "en": "The generated omp extension has no build id",
+   "zh": "生成的 omp 扩展没有构建 id。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/main.ts": [
+  {
+   "en": "Startup changelog failed",
+   "zh": "启动更新日志失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/advisor/config.ts": [
+  {
+   "en": "Advisor config",
+   "zh": "Advisor 配置",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/tools/browser/tern/tern-tab.ts": [
+  {
+   "en": "Element handle selector no longer resolves",
+   "zh": "元素句柄选择器不再能解析到元素。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/modes/rpc/rpc-goal.ts": [
+  {
+   "en": "RPC goal controller failed",
+   "zh": "RPC 目标控制器失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/web/http-session.ts": [
+  {
+   "en": "Too many HTTP redirects",
+   "zh": "HTTP 重定向次数过多。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/exa/mcp-client.ts": [
+  {
+   "en": "MCP error: ${response.error.message}",
+   "zh": "MCP 错误：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/utils/late-cleanup.ts": [
+  {
+   "en": "Deferred cleanup failed",
+   "zh": "延迟清理失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/mcp/host/http-upstream.ts": [
+  {
+   "en": "Malformed JSON-RPC error response",
+   "zh": "格式错误的 JSON-RPC 错误响应。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/daemon/modules/blob.ts": [
+  {
+   "en": "blob unit serving",
+   "zh": "blob 单元正在提供服务",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/task/workpool.ts": [
+  {
+   "en": "workpool job id ",
+   "zh": "workpool 作业 id ",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/extensibility/extensions/agent-run.ts": [
+  {
+   "en": "Turn aborted",
+   "zh": "轮次已中止。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/stt/stt-controller.ts": [
+  {
+   "en": "STT dependency setup failed",
+   "zh": "STT 依赖安装失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/session-transfer.ts": [
+  {
+   "en": "Unpacked session",
+   "zh": "已解包会话",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/transcript-index.ts": [
+  {
+   "en": "Transcript index unavailable",
+   "zh": "对话记录索引不可用",
+   "kind": "plain"
+  }
+ ],
+ "packages/catalog/scripts/generate-protocols.ts": [
+  {
+   "en": "No Cursor protocol consumers found",
+   "zh": "未找到 Cursor 协议消费者。",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/regex/nfa.ts": [
+  {
+   "en": "supplementary Unicode word",
+   "zh": "补充平面 Unicode 词字符。",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/ar/codecs/lzma.ts": [
+  {
+   "en": "Invalid LZMA2 properties",
+   "zh": "LZMA2 属性无效。",
+   "kind": "plain"
+  }
+ ],
+ "packages/agent/src/compaction/openai.ts": [
+  {
+   "en": "Remote compaction failed",
+   "zh": "远程压缩失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/omptype/src/ir.ts": [
+  {
+   "en": "morph operator requires a function",
+   "zh": "morph 操作符需要一个函数。",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/judgment/native.ts": [
+  {
+   "en": "${this.label} API error (${response.status}): ${text}",
+   "zh": "${1} API 错误（${2}）：${3}。",
+   "kind": "template",
+   "slots": 3
+  }
+ ],
+ "packages/ai/src/auth-gateway/server.ts": [
+  {
+   "en": "auth-gateway request",
+   "zh": "auth-gateway 请求",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/auth-gateway/routes/spotlight.ts": [
+  {
+   "en": "auth-gateway request",
+   "zh": "auth-gateway 请求",
+   "kind": "plain"
+  }
+ ],
+ "packages/natives/scripts/gen-enums.ts": [
+  {
+   "en": "No public symbols found in index.d.ts — check napi build output",
+   "zh": "index.d.ts 中未找到公开符号——请检查 napi 构建输出。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/gen-rpc/rust.ts": [
+  {
+   "en": "cannot name ${JSON.stringify(text)}",
+   "zh": "无法为 ${1} 命名。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${name} is not an object definition",
+   "zh": "${1} 不是对象定义。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "generated type ${name} collides with a definition",
+   "zh": "生成的类型 ${1} 与某个定义冲突。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "numeric constants are not supported",
+   "zh": "不支持数值常量。",
+   "kind": "plain"
+  },
+  {
+   "en": "${name}: duplicate variant ${variant}",
+   "zh": "${1}：重复的变体 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "unsupported inline union member ${type.kind}",
+   "zh": "不支持的内联联合成员 ${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${def.name}: duplicate field ${name}",
+   "zh": "${1}：重复的字段 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${def.name}.${field.key}: scalar-or-array needs an array",
+   "zh": "${1}.${2}：scalar-or-array 需要数组。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${def.name}: duplicate variant ${variant}",
+   "zh": "${1}：重复的变体 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "${command.name}: cannot unwrap ${command.unwrap}",
+   "zh": "${1}：无法解包 ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/bench/touch-protocol.bench.ts": [
+  {
+   "en": "samples must be a positive integer",
+   "zh": "samples 必须是正整数。",
+   "kind": "plain"
+  },
+  {
+   "en": "Supply the path to a built ovnfs",
+   "zh": "请提供已构建 ovnfs 的路径。",
+   "kind": "plain"
+  },
+  {
+   "en": "Unexpected pull result: ${JSON.stringify(reply)}",
+   "zh": "意外的 pull 结果：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Short fixture write",
+   "zh": "测试夹具写入字节数不足。",
+   "kind": "plain"
+  },
+  {
+   "en": "Incorrect session snapshot for ${size} B file, ${edit} B edit, text=${text}",
+   "zh": "${1} B 文件、${2} B 编辑、text=${3} 的会话快照不正确。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "ovnfs start did not return a socket",
+   "zh": "ovnfs start 未返回套接字。",
+   "kind": "plain"
+  },
+  {
+   "en": "ovnfs daemon does not report splices",
+   "zh": "ovnfs 守护进程未上报 touch.splice 能力。",
+   "kind": "plain"
+  },
+  {
+   "en": "Could not register a daemon touch route",
+   "zh": "无法注册守护进程的 touch 路由。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/bench/muse-hashline.ts": [
+  {
+   "en": "muse-code/muse-spark-1.3-contributor missing from bundled catalog",
+   "zh": "内置目录中缺少 muse-code/muse-spark-1.3-contributor。",
+   "kind": "plain"
+  },
+  {
+   "en": "unexpected provider: ${model.provider}",
+   "zh": "意外的服务商：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "muse-code catalog policy did not resolve edit-prompt-variant compact",
+   "zh": "muse-code 目录策略未解析出 edit-prompt-variant compact。",
+   "kind": "plain"
+  },
+  {
+   "en": "muse-code must not resolve freeform custom tools (Meta 400s type:custom)",
+   "zh": "muse-code 不得解析自由格式的自定义工具（Meta 对 type:custom 返回 400）。",
+   "kind": "plain"
+  },
+  {
+   "en": "unexpected edit operation: ${request.op}",
+   "zh": "意外的编辑操作：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "hashline edit did not apply the expected replacement",
+   "zh": "hashline 编辑未应用预期的替换。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/gen-rpc/model.ts": [
+  {
+   "en": "${where}: unsupported const",
+   "zh": "${1}：不支持 const。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: non-string enum",
+   "zh": "${1}：枚举值不是字符串。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: tuples are not supported on the wire",
+   "zh": "${1}：传输格式不支持元组。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: inline objects must be named definitions",
+   "zh": "${1}：内联对象必须是具名定义。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "${where}: unsupported schema ${JSON.stringify(schema)}",
+   "zh": "${1}：不支持的 schema ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/legacy-pi-virtual-module.ts": [
+  {
+   "en": "Bundled Pi package ${specifier} is not installed for ${layout.packageDir}",
+   "zh": "内置 Pi 包 ${1} 未安装到 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Bundled Pi package manifest not found for ${specifier} (resolved to ${entry})",
+   "zh": "未找到内置 Pi 包 ${1} 的清单（解析到 ${2}）。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Duplicate bundled Pi binding ${binding} for ${key}",
+   "zh": "内置 Pi 绑定 ${1} 在 ${2} 中重复。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Bundled Pi package manifest has no name: ${manifestPath}",
+   "zh": "内置 Pi 包清单缺少 name：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts": [
+  {
+   "en": "Element handle selector no longer resolves",
+   "zh": "元素句柄选择器已无法解析。",
+   "kind": "plain"
+  },
+  {
+   "en": "No element matched ",
+   "zh": "没有匹配的元素 ",
+   "kind": "plain"
+  },
+  {
+   "en": "No <select> option matches ",
+   "zh": "没有匹配的 <select> 选项 ",
+   "kind": "plain"
+  },
+  {
+   "en": "Unsupported selector action ",
+   "zh": "不支持的 selector 操作 ",
+   "kind": "plain"
+  }
+ ],
+ "packages/omptype/bench/candidates/typebox.ts": [
+  {
+   "en": "TypeBox Check failed without an error",
+   "zh": "TypeBox Check 失败且未给出错误。",
+   "kind": "plain"
+  },
+  {
+   "en": "unknown benchmark definition",
+   "zh": "未知的基准测试定义。",
+   "kind": "plain"
+  },
+  {
+   "en": "malformed generated definition",
+   "zh": "生成的定义格式错误。",
+   "kind": "plain"
+  },
+  {
+   "en": "benchmark candidates require object definitions",
+   "zh": "基准测试候选必须使用对象定义。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/scripts/bench-title-fork.ts": [
+  {
+   "en": "${flag}: unknown thinking level ${raw}",
+   "zh": "${1}：未知的思考级别 ${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "The tiny role does not resolve to an available model.",
+   "zh": "tiny 角色未解析到可用模型。",
+   "kind": "plain"
+  },
+  {
+   "en": "${model.provider}/${model.id} is on-device; --tiny needs an online title model.",
+   "zh": "${1}/${2} 是本机模型；--tiny 需要在线标题模型。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/tools/browser/a11y/audit.ts": [
+  {
+   "en": "Accessibility audit world has a locked axe property",
+   "zh": "无障碍审计 world 的 axe 属性被锁定。",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid selector: ",
+   "zh": "无效的 selector：",
+   "kind": "plain"
+  },
+  {
+   "en": "No element matches selector: ",
+   "zh": "没有元素匹配 selector：",
+   "kind": "plain"
+  }
+ ],
+ "packages/catalog/scripts/proto-parser.ts": [
+  {
+   "en": "Unterminated string literal in ${this.#filename}:${this.#line}:${this.#col}",
+   "zh": "${1}:${2}:${3} 处的字符串字面量未终止。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Requested protobuf message '${spec}' was not found",
+   "zh": "未找到请求的 protobuf 消息 '${1}'。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Requested protobuf enum '${spec}' was not found",
+   "zh": "未找到请求的 protobuf 枚举 '${1}'。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/mnemopi/bench/embed-session-threads.bench.ts": [
+  {
+   "en": "embedding produced no vector for ${JSON.stringify(text)}",
+   "zh": "嵌入未为 ${1} 生成向量。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "no bundled fastembed model for ${currentEmbeddingModel()}",
+   "zh": "没有可用于 ${1} 的内置 fastembed 模型。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "budgeted vectors turned: cosine ${minCosine.toFixed(9)}, below ${PARITY_COSINE_FLOOR}",
+   "zh": "预算内向量的余弦相似度 ${1} 低于 ${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/scripts/bench-guard.ts": [
+  {
+   "en": "hyperfine produced no result",
+   "zh": "hyperfine 未产生结果。",
+   "kind": "plain"
+  },
+  {
+   "en": "hyperfine exited ${code}",
+   "zh": "hyperfine 退出，退出码 ${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/scripts/generate-nerd-font-glyphs.ts": [
+  {
+   "en": "--version needs a value",
+   "zh": "--version 需要一个值。",
+   "kind": "plain"
+  },
+  {
+   "en": "unexpected glyphnames.json entry ${key}",
+   "zh": "glyphnames.json 中出现意外条目 ${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/tools/bash.ts": [
+  {
+   "en": "ACP terminal kill failed",
+   "zh": "ACP 终端终止失败",
+   "kind": "plain"
+  },
+  {
+   "en": "ACP terminal release failed",
+   "zh": "ACP 终端释放失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/dap/client.ts": [
+  {
+   "en": "DAP message handling failed",
+   "zh": "DAP 消息处理失败",
+   "kind": "plain"
+  },
+  {
+   "en": "DAP event handler failed",
+   "zh": "DAP 事件处理程序失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/browser-relay/scripts/build-extension.ts": [
+  {
+   "en": "Missing extension file: ${name}",
+   "zh": "缺少扩展文件：${1}。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Bundling ${entry} did not produce ${name}.js",
+   "zh": "打包 ${1} 未生成 ${2}.js。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/agent/bench/stable-prefix.bench.ts": [
+  {
+   "en": "first build must report changed",
+   "zh": "首次构建必须报告已更改。",
+   "kind": "plain"
+  },
+  {
+   "en": "steady-state builds must report unchanged",
+   "zh": "稳态构建必须报告未更改。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/bench/event-fanout.bench.ts": [
+  {
+   "en": "Emitted ${extensionEmitted - beforeExtension} extension updates",
+   "zh": "共发出 ${1} 次扩展更新。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/bench/tool-args-reveal.bench.ts": [
+  {
+   "en": "chunked decode diverged from JSON.parse",
+   "zh": "分块解码与 JSON.parse 的结果不一致。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/cleanse/checkers.ts": [
+  {
+   "en": "invalid JSON: ${error instanceof Error ? error.message : String(error)}",
+   "zh": "JSON 无效：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/tools/prelude-arguments.ts": [
+  {
+   "en": "${label} cannot serialize a native or bound function; pass an arrow or function expression",
+   "zh": "${1} 无法序列化原生函数或绑定函数；请传入箭头函数或函数表达式。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/tools/computer/supervisor.ts": [
+  {
+   "en": "Computer worker failed",
+   "zh": "Computer 工作器失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/modes/controllers/cleanse-command-controller.ts": [
+  {
+   "en": "Cleanse interrupted",
+   "zh": "Cleanse 已中断。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/web/search/providers/exa.ts": [
+  {
+   "en": "MCP error: ${mcpResponse.error.message}",
+   "zh": "MCP 错误：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/discovery/claude-plugins.ts": [
+  {
+   "en": "[claude-plugins] Invalid JSON in ${resolved.path}",
+   "zh": "[claude-plugins] ${1} 中的 JSON 无效。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/utils/event-bus.ts": [
+  {
+   "en": "Event handler error",
+   "zh": "事件处理程序错误",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/mcp/host/sse-upstream.ts": [
+  {
+   "en": "HTTP ${response.status}: ${await response.text()}",
+   "zh": "HTTP ${1} 响应：${2}。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/cli/auth-broker-cli.ts": [
+  {
+   "en": "auth-broker listening",
+   "zh": "auth-broker 正在监听",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/tiny/title-client.ts": [
+  {
+   "en": "tiny worker terminated",
+   "zh": "tiny 工作器已终止。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/wm-bench/runner.ts": [
+  {
+   "en": "request aborted",
+   "zh": "请求已中止。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/exec/direnv.ts": [
+  {
+   "en": "Invalid direnv export",
+   "zh": "无效的 direnv 导出。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/dap/session.ts": [
+  {
+   "en": "Failed to bind function breakpoints in child debug session",
+   "zh": "无法在子调试会话中绑定函数断点",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/thread/rpc.ts": [
+  {
+   "en": "RPC notification handler threw",
+   "zh": "RPC 通知处理程序抛出异常",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/skillshare/manifest.ts": [
+  {
+   "en": "${file}: invalid JSON (${error instanceof Error ? error.message : String(error)})",
+   "zh": "${1}：JSON 无效（${2}）。",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/session/idle-maintenance.ts": [
+  {
+   "en": "Idle compaction failed",
+   "zh": "空闲压缩失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/tui/bench/engine.tsx": [
+  {
+   "en": "Expected a positive block count, got ${flags.n ?? Bun.env.N}",
+   "zh": "块数量应为正数，实际为 ${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/metaharness/src/tb/oci.ts": [
+  {
+   "en": "${url}: HTTP ${response.status} ${(await response.text()).slice(0, 300)}",
+   "zh": "${1} 返回 HTTP ${2}：${3}。",
+   "kind": "template",
+   "slots": 3
+  }
+ ],
+ "packages/catalog/src/discovery/protobuf.ts": [
+  {
+   "en": "Expected Uint8Array",
+   "zh": "需要 Uint8Array。",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/regex/parse.ts": [
+  {
+   "en": "unterminated group name",
+   "zh": "组名未终止。",
+   "kind": "plain"
+  }
+ ],
+ "packages/agent/src/compaction/compaction-v2-streaming.ts": [
+  {
+   "en": "V2 remote compaction failed",
+   "zh": "V2 远程压缩失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/omptype/bench/bench.ts": [
+  {
+   "en": "benchmark sink was not observed",
+   "zh": "未观察到基准测试汇聚点。",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/stream.ts": [
+  {
+   "en": "Unhandled API: ${api}",
+   "zh": "未处理的 API：${1}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/ai/src/auth-gateway/routes/systemone.ts": [
+  {
+   "en": "auth-gateway request",
+   "zh": "auth-gateway 请求",
+   "kind": "plain"
+  }
+ ],
+ "packages/natives/bench/workspace.ts": [
+  {
+   "en": "Usage: bun bench/workspace.ts DIRECTORY",
+   "zh": "用法：bun bench/workspace.ts DIRECTORY",
+   "kind": "plain"
+  }
+ ],
+ "packages/mnemopi/src/core/beam/recall.ts": [
+  {
+   "en": "Invalid query time",
+   "zh": "查询时间无效。",
+   "kind": "plain"
+  }
+ ]
+}

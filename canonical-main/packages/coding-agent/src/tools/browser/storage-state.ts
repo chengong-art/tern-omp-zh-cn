@@ -190,7 +190,7 @@ export function normalizeCookieArguments(args: unknown[]): CookieParam[] {
 	if (items.length === 0) {
 		// Usually `setCookies(await other.cookies())` where the other tab had none for its page.
 		throw new ToolError(
-			"tab.setCookies() received no cookies (an empty list: a tab.cookies() read returns only the cookies for its page's URL, or for the urls passed to it). " +
+			"tab.setCookies() 未收到任何 cookie（空列表：tab.cookies() 只返回其页面 URL 对应的 cookie，或传给它的 urls 对应的 cookie）。 " +
 				COOKIE_SHAPES,
 		);
 	}

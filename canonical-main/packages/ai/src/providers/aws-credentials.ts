@@ -988,7 +988,7 @@ async function readContainerCredentials(
 			endpoint = new URL(fullUri as string);
 		} catch (err) {
 			throw new AIError.AwsCredentialsError(
-				`AWS_CONTAINER_CREDENTIALS_FULL_URI is invalid: ${String(err)}`,
+				`AWS_CONTAINER_CREDENTIALS_FULL_URI 无效：${String(err)}。`,
 				"container",
 				{ cause: err },
 			);

@@ -85,7 +85,7 @@ export async function captureBrowserSession(
 				try {
 					await withTimeout(browser.close(), 5_000, "Timed out closing sign-in browser");
 				} catch {
-					logger.warn("Sign-in browser did not close cleanly", { pid });
+					logger.warn("登录浏览器未正常关闭", { pid });
 					if (pid !== undefined) await gracefulKillTreeOnce(pid);
 				}
 			}

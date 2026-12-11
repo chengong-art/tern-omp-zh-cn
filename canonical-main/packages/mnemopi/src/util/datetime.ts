@@ -5,17 +5,17 @@ export type QueryTime = string | Date | null | undefined;
 
 export function parseIsoDateTimeUtc(value: string): Date {
 	let text = value.trim();
-	if (!text) throw new RangeError("Invalid ISO datetime: empty string");
+	if (!text) throw new RangeError("ISO 日期时间无效：空字符串。");
 	if (DATE_ONLY_RE.test(text)) text += "T00:00:00Z";
 	else if (!TZ_RE.test(text)) text += "Z";
 	const date = new Date(text);
-	if (Number.isNaN(date.getTime())) throw new RangeError(`Invalid ISO datetime: ${value}`);
+	if (Number.isNaN(date.getTime())) throw new RangeError(`ISO 日期时间无效：${value}。`);
 	return date;
 }
 
 export function normalizeDateTimeUtc(value: Date): Date {
 	const time = value.getTime();
-	if (Number.isNaN(time)) throw new RangeError("Invalid Date");
+	if (Number.isNaN(time)) throw new RangeError("无效日期。");
 	return new Date(time);
 }
 

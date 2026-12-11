@@ -536,7 +536,7 @@ export class HttpUpstream implements MCPTransport {
 			}
 			if (result.error !== undefined) {
 				const rpc = jsonRpcErrorOf(result.error);
-				if (!rpc) throw new SyntaxError("Malformed JSON-RPC error response");
+				if (!rpc) throw new SyntaxError("格式错误的 JSON-RPC 错误响应。");
 				throw createMCPJsonRpcError("http", rpc, traceId);
 			}
 			return result.result as T;
@@ -653,7 +653,7 @@ export class HttpUpstream implements MCPTransport {
 					}
 					if (message.error === undefined) return message.result as T;
 					const rpc = jsonRpcErrorOf(message.error);
-					if (!rpc) throw new SyntaxError("Malformed JSON-RPC error response");
+					if (!rpc) throw new SyntaxError("格式错误的 JSON-RPC 错误响应。");
 					throw createMCPJsonRpcError("http", rpc, traceId);
 				}
 			}
@@ -734,7 +734,7 @@ export class HttpUpstream implements MCPTransport {
 													transport: "http",
 													stage: "decode",
 													failure: "malformed_response",
-													message: "Malformed JSON-RPC error response",
+													message: "格式错误的 JSON-RPC 错误响应。",
 													retryable: false,
 													traceId,
 												}),
@@ -862,7 +862,7 @@ export class HttpUpstream implements MCPTransport {
 					transport: "http",
 					stage,
 					failure: "timeout",
-					message: `通知超时（${this.#spec.timeoutMs}m）s`,
+					message: `通知超时（${this.#spec.timeoutMs}ms）`,
 					retryable: false,
 					traceId,
 					cause: error,

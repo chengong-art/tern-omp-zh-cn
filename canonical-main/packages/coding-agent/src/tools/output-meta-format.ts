@@ -152,7 +152,7 @@ const COLUMN_TRUNCATION_CLAUSE = "部分行截断至 ";
  */
 const columnTruncationPattern = (prefix: string): RegExp =>
 	new RegExp(
-		String.raw`^\[${prefix}${COLUMN_TRUNCATION_CLAUSE}-?\d+(?:\.\d+)?(?:e[+-]\d+)? (?:chars|bytes)(?:\. .*)?\]$`,
+		String.raw`^\[${prefix}${COLUMN_TRUNCATION_CLAUSE}-?\d+(?:\.\d+)?(?:e[+-]\d+)? (?:chars|bytes)(?:\. .*|。.*)?\]$`,
 		"u",
 	);
 
@@ -178,7 +178,10 @@ export function stripGeneratedOutputNotice(text: string): string {
 			body.startsWith("Showing ") ||
 			/^\d+ matches limit reached\. Use limit=\d+ for more/u.test(body) ||
 			/^\d+ results limit reached(?: \(limit=\d+ clamped to the max of \d+\))?(?:\.|$)/u.test(body) ||
-			isColumnTruncationNotice(line)
+			isColumnTruncationNotice(line) ||
+			// Chinese truncation notices the tool now prints instead of the English ones.
+			((/^(?:显示第?\s*\d+-\d+ 行|中间.*已省略|已省略|文件还有多行|.*中还有 .* 行)/u.test(body)) &&
+				/(?:继续|已省略|未扫描至 EOF)/u.test(body))
 		);
 	});
 }
@@ -192,9 +195,9 @@ export function formatTruncationMetaNotice(truncation: TruncationMeta, source?: 
 		const elidedBytes = truncation.elidedBytes ?? Math.max(0, totalBytes - outputBytes);
 		const elidedLines = truncation.elidedLines ?? Math.max(0, totalLines - outputLines);
 		if (head && tail) {
-			notice = `Showing lines ${head.start}-${head.end} and ${tail.start}-${tail.end} of ${totalLines}; ${elidedLines.toLocaleString()} middle line${elidedLines === 1 ? "" : "s"} (${formatBytes(elidedBytes)}) elided`;
+			notice = `显示第 ${head.start}-${head.end} 行和后 ${tail.start}-${tail.end} 行（共 ${totalLines} 行）；中间 ${elidedLines.toLocaleString()} 行（${formatBytes(elidedBytes)}）已省略`;
 		} else if (elidedBytes > 0) {
-			notice = `Showing head and tail bytes of ${totalLines.toLocaleString()} line${totalLines === 1 ? "" : "s"}; ${formatBytes(elidedBytes)} elided`;
+			notice = `显示共 ${totalLines.toLocaleString()} 行的首尾字节；已省略 ${formatBytes(elidedBytes)}`;
 		} else {
 			notice = `显示 ${Math.min(outputLines, totalLines)} 行，共 ${totalLines} 行；中间已省略`;
 		}
@@ -203,9 +206,9 @@ export function formatTruncationMetaNotice(truncation: TruncationMeta, source?: 
 	} else {
 		notice =
 			shownRange && shownRange.end >= shownRange.start
-				? `Showing lines ${shownRange.start}-${shownRange.end}（共 ${totalLines}）`
+				? `显示第 ${shownRange.start}-${shownRange.end} 行（共 ${totalLines} 行）`
 				: `显示 ${outputLines} 行，共 ${totalLines} 行`;
-		if (truncation.truncatedBy === "bytes") notice += ` (${formatBytes(truncation.maxBytes ?? outputBytes)} limit)`;
+		if (truncation.truncatedBy === "bytes") notice += `（上限 ${formatBytes(truncation.maxBytes ?? outputBytes)}）`;
 	}
 	// A partial-line preview has no continuation offset.
 	if (truncation.nextOffset != null && (truncation.direction === "middle" || !truncation.partialLine)) {

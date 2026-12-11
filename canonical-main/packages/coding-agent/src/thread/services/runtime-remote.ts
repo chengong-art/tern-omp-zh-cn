@@ -98,7 +98,7 @@ export class RemoteCostGate extends remoteClass<CostGateProtocol>()({ spent: "ge
 				try {
 					listener();
 				} catch (error) {
-					logger.warn("Cost cap listener failed", { error: String(error) });
+					logger.warn("成本上限监听器失败。", { error: String(error) });
 				}
 			}
 			return true;
@@ -183,7 +183,7 @@ export class RemoteEventBus extends EventBus {
 			// An unsendable payload must not fail the emitter; report it once per channel.
 			if (this.#unsendable.has(channel)) return;
 			this.#unsendable.add(channel);
-			logger.warn("Event bus frame could not cross to the main thread", { channel, error: String(error) });
+			logger.warn("事件总线帧无法传递到主线程。", { channel, error: String(error) });
 		}
 	};
 

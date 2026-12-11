@@ -1063,7 +1063,7 @@ export class ModelRegistry {
 				this.#applyMirrorChange(change);
 			} catch (error) {
 				// The owner hit the same failure applying it; its partial effect is mirrored.
-				logger.warn("model registry mirror: owner change failed to apply", {
+				logger.warn("模型注册表镜像：所有者变更未能应用。", {
 					change: change.kind,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1168,7 +1168,7 @@ export class ModelRegistry {
 			try {
 				listener(batch);
 			} catch (error) {
-				logger.warn("model registry mirror listener failed", {
+				logger.warn("模型注册表镜像监听器失败。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			}
@@ -1464,7 +1464,7 @@ export class ModelRegistry {
 
 	/** Track the local CLI's deferred offline replay together with its normal background refresh. */
 	refreshInBackgroundAfterStartup(hydrateOffline: () => Promise<void>): void {
-		if (this.#owner) throw new Error("Deferred startup cache hydration belongs to the catalog owner");
+		if (this.#owner) throw new Error("延迟的启动缓存预热属于目录所有者。");
 		this.#startBackgroundRefresh("online-if-uncached", undefined, hydrateOffline);
 	}
 
@@ -1493,7 +1493,7 @@ export class ModelRegistry {
 					: refresh,
 			)
 			.catch(error => {
-				logger.warn("background model refresh failed", {
+				logger.warn("后台模型刷新失败。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			})
@@ -2179,7 +2179,7 @@ export class ModelRegistry {
 	#warnModelModifierFailure(provider: string, error: string): void {
 		if (this.#lastModelModifierWarnings.get(provider) === error) return;
 		this.#lastModelModifierWarnings.set(provider, error);
-		logger.warn("extension model projection failed; serving unprojected catalog", { provider, error });
+		logger.warn("扩展模型投影失败；改为提供未投影的目录。", { provider, error });
 	}
 
 	/** Built-in and cached models, before runtime discoveries and every projection. */
@@ -3920,7 +3920,7 @@ export class ModelRegistry {
 		this.#lastDiscoveryWarnings.set(providerConfig.provider, error);
 		const { baseUrl } = providerConfig;
 		const url = baseUrl && redactUrlForLog(baseUrl);
-		logger.warn("model discovery failed for provider", {
+		logger.warn("服务商的模型发现失败。", {
 			provider: providerConfig.provider,
 			url,
 			error,
@@ -4415,7 +4415,7 @@ export class ModelRegistry {
 			return { models: [], authoritativeProviders: new Set(), replaceRuntimeProviders: new Set() };
 		} finally {
 			if (failure !== undefined) {
-				logger.warn("model discovery failed for provider", { provider: options.providerId, error: failure });
+				logger.warn("服务商的模型发现失败。", { provider: options.providerId, error: failure });
 			}
 		}
 	}
@@ -4722,7 +4722,7 @@ export class ModelRegistry {
 		const warningKey = `${model.provider}/${model.id}:${unservedKind}`;
 		if (this.#warnedUnservedOverrideKinds.has(warningKey)) return;
 		this.#warnedUnservedOverrideKinds.add(warningKey);
-		logger.warn("modelOverrides kind ignored: the model's api does not serve it", {
+		logger.warn("已忽略 modelOverrides 的 kind：该模型的 api 不提供它。", {
 			provider: model.provider,
 			model: model.id,
 			kind: unservedKind,
@@ -5954,7 +5954,7 @@ export class ModelRegistry {
 					resolveProviderEndpointType(providerName, config, this.#detectedEndpointTypes.get(providerName)),
 				);
 				if (!overlay) {
-					throw new Error(`Provider ${providerName}, model ${modelDef.id}: no "api" specified.`);
+					throw new Error(`服务商 ${providerName}、模型 ${modelDef.id}：未指定 "api"。`);
 				}
 				newOverlays.push(overlay);
 			}
@@ -6056,7 +6056,7 @@ export class ModelRegistry {
 						if (!overlay) continue;
 						// Static registrations fail validation on this mismatch; a live row is dropped instead.
 						if (overlay.kind !== undefined && !apiServesKind(overlay.api, overlay.kind)) {
-							logger.warn("fetchDynamicModels row dropped: its api does not serve its kind", {
+							logger.warn("已丢弃 fetchDynamicModels 行：其 api 不提供它的 kind。", {
 								provider: providerName,
 								model: overlay.id,
 								kind: overlay.kind,

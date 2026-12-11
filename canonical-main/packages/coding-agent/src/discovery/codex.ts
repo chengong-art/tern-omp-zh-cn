@@ -51,7 +51,7 @@ async function loadTomlConfig(path: string): Promise<Record<string, unknown> | n
 	try {
 		return Bun.TOML.parse(content) as Record<string, unknown>;
 	} catch (error) {
-		logger.warn("Failed to parse TOML config", { path, error: String(error) });
+		logger.warn("解析 TOML 配置失败", { path, error: String(error) });
 		return null;
 	}
 }

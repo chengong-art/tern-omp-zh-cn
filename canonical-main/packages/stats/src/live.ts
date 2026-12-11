@@ -172,7 +172,7 @@ export class StatsLive {
 				error: null,
 			};
 		} catch (error) {
-			logger.warn("Stats live sync failed", { error: String(error) });
+			logger.warn("统计实时同步失败", { error: String(error) });
 			this.#sync = { ...this.#sync, phase: "error", error: error instanceof Error ? error.message : String(error) };
 			// Usually lock contention with another omp process writing the same
 			// database; committed batches are kept, so a retry resumes where it stopped.
@@ -258,7 +258,7 @@ export class StatsLive {
 				});
 			} while (this.#refreshAgain);
 		} catch (error) {
-			logger.warn("Stats rollup refresh failed", { error: String(error) });
+			logger.warn("统计汇总刷新失败", { error: String(error) });
 		} finally {
 			this.#refreshing = false;
 		}
@@ -293,7 +293,7 @@ export class StatsLive {
 					logger.debug("Stats session watcher skipped an unreadable directory", { error: String(error) });
 					return;
 				}
-				logger.warn("Stats session watcher failed; relying on periodic sync", { error: String(error) });
+				logger.warn("统计会话监视器失败；依赖周期性同步", { error: String(error) });
 				this.#watcher?.close();
 				this.#watcher = null;
 			});
@@ -320,7 +320,7 @@ export class StatsLive {
 			try {
 				listener(status, frame);
 			} catch (error) {
-				logger.warn("Stats live listener failed", { error: String(error) });
+				logger.warn("统计实时监听器失败", { error: String(error) });
 			}
 		}
 	}

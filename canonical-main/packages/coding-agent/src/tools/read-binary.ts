@@ -130,7 +130,7 @@ Pick a universal slice with ${bin}${SLICE_SEPARATOR}<arch>（在添加视图之�
 	const owner = databaseOwner(target.absolutePath);
 	if (owner && owner.id !== target.backend) {
 		throw new ToolError(
-			`${owner.label} databases require disassembler.backend=${owner.id} with ${owner.label} installed. Read the bare database path for metadata.`,
+			`${owner.label} 数据库需要 disassembler.backend=${owner.id} 并安装 ${owner.label}。读取裸数据库路径即可获得元数据。`,
 		);
 	}
 	const view = parseBinaryView(target.view);

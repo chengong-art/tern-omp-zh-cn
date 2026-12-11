@@ -332,7 +332,7 @@ export async function loginGitHubCopilot(options: GitHubCopilotLoginOptions): Pr
 	const trimmed = input.trim();
 	const normalizedDomain = normalizeDomain(input);
 	if (trimmed && !normalizedDomain) {
-		throw new AIError.OAuthError("Invalid GitHub Enterprise URL/domain", {
+		throw new AIError.OAuthError("无效的 GitHub Enterprise URL/域名。", {
 			kind: "validation",
 			provider: "github-copilot",
 		});

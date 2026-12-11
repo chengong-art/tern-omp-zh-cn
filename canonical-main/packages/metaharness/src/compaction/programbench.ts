@@ -113,6 +113,6 @@ export async function evaluateSubmission(host: RemoteHost, evalDir: string, task
 	);
 	const scores = JSON.parse(score.stdout.trim().split("\n").at(-1) ?? "{}") as Record<string, number>;
 	const value = scores[task.id];
-	if (typeof value !== "number") throw new Error(`programbench wrote no score for ${task.id} in ${evalDir}`);
+	if (typeof value !== "number") throw new Error(`programbench 未在 ${evalDir} 中为 ${task.id} 写入分数。`);
 	return value;
 }

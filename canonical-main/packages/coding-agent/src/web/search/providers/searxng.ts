@@ -379,7 +379,7 @@ async function callSearXNGSearch(
 		const errorText = await response.text();
 		const classified = classifyProviderHttpError("searxng", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("searxng", `SearXNG API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("searxng", `SearXNG API 错误（${response.status}）：${errorText}。`, response.status);
 	}
 
 	return (await response.json()) as SearXNGResponse;

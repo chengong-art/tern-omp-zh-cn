@@ -145,7 +145,7 @@ async function callGoogleHtml(params: SearchParams, numResults: number): Promise
 		);
 	}
 	if (page.status < 200 || page.status >= 300) {
-		throw new SearchProviderError("google", `Google HTML error (${page.status})`, page.status);
+		throw new SearchProviderError("google", `Google HTML 错误（${page.status}）。`, page.status);
 	}
 	if (blocked === "javascript") {
 		throw new SearchProviderError(

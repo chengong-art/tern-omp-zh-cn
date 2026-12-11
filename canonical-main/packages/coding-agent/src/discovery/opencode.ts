@@ -42,11 +42,11 @@ async function loadJsonConfig(configPath: string): Promise<Record<string, unknow
 	try {
 		parsed = JSONC.parse(await substituteConfigVars(content, configPath));
 	} catch {
-		logger.warn("Failed to parse OpenCode config", { path: configPath });
+		logger.warn("解析 OpenCode 配置失败", { path: configPath });
 		return null;
 	}
 	if (!isRecord(parsed)) {
-		logger.warn("Failed to parse OpenCode config", { path: configPath });
+		logger.warn("解析 OpenCode 配置失败", { path: configPath });
 		return null;
 	}
 	return parsed;
@@ -95,7 +95,7 @@ async function substituteConfigVars(text: string, configPath: string): Promise<s
 
 		const fileContent = await readFile(resolved);
 		if (fileContent === null) {
-			logger.warn("OpenCode config references a missing file", { configPath, path: resolved });
+			logger.warn("OpenCode 配置引用了不存在的文件", { configPath, path: resolved });
 			continue;
 		}
 		// JSON-escape so multi-line/quoted contents stay valid inside the string literal.

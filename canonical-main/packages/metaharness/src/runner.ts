@@ -219,7 +219,7 @@ export function parseArgs(argv: string[]): Config {
 		const take = (flag: string): string => {
 			if (inlineValue !== null) return inlineValue;
 			const v = argv[i + 1];
-			if (v === undefined) throw new Error(`missing value for ${flag}`);
+			if (v === undefined) throw new Error(`${flag} 缺少值。`);
 			i++;
 			return v;
 		};
@@ -234,7 +234,7 @@ export function parseArgs(argv: string[]): Config {
 			case "--install": {
 				const v = take(arg);
 				if (v !== "source" && v !== "local" && v !== "published") {
-					throw new Error("--install must be source|local|published");
+					throw new Error("--install 必须是 source|local|published");
 				}
 				cfg.install = v;
 				break;
@@ -255,7 +255,7 @@ export function parseArgs(argv: string[]): Config {
 				const base = path.basename(p);
 				if (/arm64|aarch64/.test(base)) cfg.binaryArm64 = p;
 				else if (/x64|x86[_-]?64|amd64/.test(base)) cfg.binaryX64 = p;
-				else throw new Error(`--binary: cannot infer arch from ${base} (expect arm64/x64 in filename)`);
+				else throw new Error(`--binary：无法从 ${base} 推断架构（文件名中应含 arm64/x64）`);
 				cfg.build = false;
 				break;
 			}
@@ -268,7 +268,7 @@ export function parseArgs(argv: string[]): Config {
 			case "--setting": {
 				const spec = take(arg);
 				const eq = spec.indexOf("=");
-				if (eq <= 0) throw new Error("--setting expects key=value");
+				if (eq <= 0) throw new Error("--setting 需要 key=value 形式");
 				const raw = spec.slice(eq + 1);
 				let value: unknown = raw;
 				try {
@@ -284,7 +284,7 @@ export function parseArgs(argv: string[]): Config {
 					.split(",")
 					.map(tool => tool.trim())
 					.filter(tool => tool.length > 0);
-				if (cfg.tools.length === 0) throw new Error("--tools must name at least one tool");
+				if (cfg.tools.length === 0) throw new Error("--tools 必须至少指定一个工具");
 				break;
 			case "-l":
 			case "--tasks":
@@ -389,18 +389,18 @@ export function parseArgs(argv: string[]): Config {
 			case "--environment": {
 				const v = take(arg);
 				if (v !== "docker" && v !== "apple-container") {
-					throw new Error("--environment must be docker|apple-container");
+					throw new Error("--environment 必须是 docker|apple-container");
 				}
 				cfg.envType = v;
 				break;
 			}
 			default:
-				throw new Error(`unknown flag: ${arg} (see --help)`);
+				throw new Error(`未知旗标：${arg}（见 --help）。`);
 		}
 	}
 	if (cfg.models.length === 0) cfg.models = ["anthropic/claude-sonnet-4-6"];
 	if (cfg.envType === "apple-container") {
-		if (cfg.hostNetwork) throw new Error("--host-network is docker-only (compose overlay)");
+		if (cfg.hostNetwork) throw new Error("--host-network 仅限 docker（compose overlay）");
 		// host.docker.internal doesn't exist on vmnet; containers reach the host at the bridge address.
 		if (cfg.gatewayUrl === DOCKER_GATEWAY_URL) cfg.gatewayUrl = VMNET_GATEWAY_URL;
 	}
@@ -430,7 +430,7 @@ export function resolveResumeConfig(cli: Config): Config {
 	const jobName = path.basename(spec);
 	const jobDir = path.join(jobsDir, jobName);
 	const jobConfig = readJson(path.join(jobDir, "config.json")) as { environment?: { type?: string } } | null;
-	if (!jobConfig) throw new Error(`--resume: ${jobDir} has no harbor config.json (not a harbor job dir)`);
+	if (!jobConfig) throw new Error(`--resume：${jobDir} 中没有 harbor config.json（不是 harbor 任务目录）`);
 
 	let cfg: Config | null = null;
 	const saved = readJson(path.join(jobsDir, "_bench", jobName, "runner-config.json"));
@@ -440,7 +440,7 @@ export function resolveResumeConfig(cli: Config): Config {
 		const manager = readJson(path.join(jobDir, "manager.json")) as ManagerRecord | null;
 		if (manager?.config) {
 			if (manager.benchmark && manager.benchmark !== "harbor") {
-				throw new Error(`--resume supports only harbor runs (${jobName} is ${manager.benchmark})`);
+				throw new Error(`--resume 仅支持 harbor 运行（${jobName} 是 ${manager.benchmark}）`);
 			}
 			const dataset = manager.config.dataset ?? manager.dataset ?? "terminal-bench@2.0";
 			cfg = parseArgs(harborRunnerArgs(manager.config, { jobsDir, jobName, dataset }));
@@ -448,8 +448,8 @@ export function resolveResumeConfig(cli: Config): Config {
 	}
 	if (!cfg) {
 		throw new Error(
-			`--resume: no recorded launch config for ${jobName} ` +
-				`(missing both _bench/${jobName}/runner-config.json and ${jobName}/manager.json)`,
+			`--resume：没有 ${jobName} 的启动配置记录` +
+				`（_bench/${jobName}/runner-config.json 和 ${jobName}/manager.json 都不存在）`,
 		);
 	}
 	cfg.jobsDir = jobsDir;
@@ -1023,14 +1023,14 @@ function buildTarball(benchDir: string): string {
 	});
 	if (r.status !== 0) {
 		process.stderr.write((r.stdout ?? "") + (r.stderr ?? ""));
-		throw new Error("bun pm pack failed");
+		throw new Error("bun pm pack 失败。");
 	}
 	const tgz = fs
 		.readdirSync(benchDir)
 		.filter(f => f.endsWith(".tgz"))
 		.map(f => ({ f, m: fs.statSync(path.join(benchDir, f)).mtimeMs }))
 		.sort((a, b) => b.m - a.m)[0];
-	if (!tgz) throw new Error("no .tgz produced by bun pm pack");
+	if (!tgz) throw new Error("bun pm pack 未生成 .tgz 文件。");
 	return path.join(benchDir, tgz.f);
 }
 
@@ -1074,7 +1074,7 @@ function dockerServerArch(): "arm64" | "x64" {
 	const a = (r.stdout ?? "").trim();
 	if (a === "arm64" || a === "aarch64") return "arm64";
 	if (a === "amd64" || a === "x86_64") return "x64";
-	throw new Error(`cannot detect docker server arch (got ${a || "nothing"}); is docker running?`);
+	throw new Error(`无法检测 docker 服务器架构（得到 ${a || "nothing"}）；docker 是否在运行？`);
 }
 
 /** Workspace member dirs (repo-relative), expanded from root package.json `workspaces.packages`. */
@@ -1184,12 +1184,12 @@ export function prepareSourceDeps(cfg: Config): SourceMount {
 		const r = spawnSync(runArgv[0], runArgv.slice(1), { stdio: ["ignore", "inherit", "inherit"] });
 		if (r.status !== 0) {
 			fs.rmSync(stampFile, { force: true });
-			throw new Error(`source deps install failed (${runArgv[0]} exit ${r.status})`);
+			throw new Error(`源依赖安装失败（${runArgv[0]} 退出码 ${r.status}）。`);
 		}
 		fs.writeFileSync(stampFile, `${stamp}\n`);
 	}
 	if (!fs.existsSync(path.join(depsDir, "node_modules"))) {
-		throw new Error(`source deps tree has no node_modules (${depsDir}); delete it and retry`);
+		throw new Error(`源依赖目录中没有 node_modules（${depsDir}）；删除后重试。`);
 	}
 	// Shadow-mount every node_modules visible in the host tree (they hold darwin
 	// binaries) with the skeleton's linux one; both sides of each mount must exist.
@@ -1609,14 +1609,14 @@ interface BenchmarkRun {
 
 async function runBenchmark(cfg: Config): Promise<BenchmarkRun> {
 	if (!Bun.which("harbor")) {
-		throw new Error("harbor not found on PATH. Install with: uv tool install harbor");
+		throw new Error("PATH 中找不到 harbor。安装：uv tool install harbor。");
 	}
 	if (cfg.agent === "omp" && cfg.envType === "docker" && !Bun.which("docker")) {
-		throw new Error("docker not found on PATH (required to run task containers).");
+		throw new Error("PATH 中找不到 docker（运行任务容器所必需）。");
 	}
 	if (cfg.envType === "apple-container" && !Bun.which("container")) {
 		throw new Error(
-			"Apple 'container' CLI not found. Install with: brew install container && container system start",
+			"找不到 Apple 的 'container' CLI。安装：brew install container && container system start。",
 		);
 	}
 
@@ -1641,7 +1641,7 @@ async function runBenchmark(cfg: Config): Promise<BenchmarkRun> {
 			tarball = buildTarball(path.join(cfg.jobsDir, "_bench"));
 		} else {
 			tarball = newestTarball(path.join(cfg.jobsDir, "_bench"));
-			if (!tarball) throw new Error("--no-build but no tarball found; pass --tarball or drop --no-build");
+			if (!tarball) throw new Error("指定了 --no-build 但未找到 tarball；请传 --tarball 或去掉 --no-build");
 		}
 	}
 
@@ -1778,7 +1778,7 @@ async function runBenchmark(cfg: Config): Promise<BenchmarkRun> {
 async function main(): Promise<void> {
 	const argv = process.argv.slice(2);
 	if (argv[0] === "cleanup") {
-		if (!Bun.which("docker")) throw new Error("docker not found on PATH (required for cleanup).");
+		if (!Bun.which("docker")) throw new Error("PATH 中找不到 docker（清理所必需）。");
 		runDockerCleanup(true);
 		return;
 	}

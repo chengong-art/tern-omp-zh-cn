@@ -518,7 +518,7 @@ function paintEval(node: UiNode, cx: PaintContext): Block {
 			truncate(
 				theme.fg(
 					"dim",
-					`… (${tail.skipped} 行，显示 ${tail.rows.length} of ${tail.skipped + tail.rows.length}) (${expandKeyLabel(theme)} 展开）`,
+					`…（已跳过 ${tail.skipped} 行，显示 ${tail.rows.length}/${tail.skipped + tail.rows.length}）（${expandKeyLabel(theme)} 展开）`,
 				),
 				width,
 			),

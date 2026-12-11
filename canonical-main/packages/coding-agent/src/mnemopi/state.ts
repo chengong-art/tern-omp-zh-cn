@@ -544,7 +544,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 			} catch (error) {
 				const failure = toError(error);
 				failures.push({ bank: target.bank, error: failure });
-				logger.warn("Mnemopi: scoped recall target failed", {
+				logger.warn("Mnemopi：作用域召回目标失败", {
 					bank: target.bank,
 					error: failure.message,
 				});
@@ -592,7 +592,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 		try {
 			return await this.rememberScoped(memory, options);
 		} catch (error) {
-			logger.warn("Mnemopi: retain failed", {
+			logger.warn("Mnemopi：保留失败", {
 				bank: this.#scoped?.retain.bank ?? this.aliasOf?.getScopedRetainTarget().bank,
 				error: String(error),
 			});
@@ -964,7 +964,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 		});
 	}
 	#logLifecycleFailure(operation: string, banks: readonly string[], error: unknown): void {
-		logger.warn("Mnemopi: lifecycle hook failed", {
+		logger.warn("Mnemopi：生命周期钩子失败", {
 			banks,
 			operation,
 			error: toError(error).message,
@@ -995,7 +995,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 				record = recall && this.#deliveredRecall(recall, budget, truncated);
 				context = recall?.text;
 			} catch (error) {
-				logger.warn("Mnemopi: auto-recall failed", {
+				logger.warn("Mnemopi：自动召回失败", {
 					bank: this.config.bank,
 					error: toError(error).message,
 				});
@@ -1125,7 +1125,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 		const results = await Promise.allSettled(this.#local().owned.map(memory => memory.setBusyTimeout(timeoutMs)));
 		for (const result of results) {
 			if (result.status === "rejected") {
-				logger.warn("Mnemopi: bounding a bank's lock wait failed", { error: String(result.reason) });
+				logger.warn("Mnemopi：限制存储库锁等待失败", { error: String(result.reason) });
 			}
 		}
 	}
@@ -1140,7 +1140,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 			const results = await Promise.allSettled(scoped.owned.map(memory => memory.close()));
 			for (const result of results) {
 				if (result.status === "rejected") {
-					logger.warn("Mnemopi: closing a bank failed", { error: String(result.reason) });
+					logger.warn("Mnemopi：关闭存储库失败", { error: String(result.reason) });
 				}
 			}
 		};
@@ -1158,7 +1158,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 			sleep: false,
 			retain: this.config.autoRetain && options.retain !== false,
 		}).catch((error: unknown) => {
-			logger.warn("Mnemopi: consolidation on dispose failed.", { error: String(error) });
+			logger.warn("Mnemopi：释放时整合失败。", { error: String(error) });
 		});
 		if (deadline !== undefined) {
 			const remainingMs = deadline - performance.now();
@@ -1167,7 +1167,7 @@ export class MnemopiSessionState implements MnemopiSessionStateApi {
 					? await Promise.race([consolidatePromise.then(() => true), Bun.sleep(remainingMs).then(() => false)])
 					: false;
 			if (!completed) {
-				logger.warn("Mnemopi: consolidate-on-dispose exceeded shutdown budget; detaching to background.", {
+				logger.warn("Mnemopi：释放时整合超出关闭预算；转到后台执行。", {
 					timeoutMs,
 				});
 				// Defer close until the in-flight consolidate settles so SQLite
@@ -1274,7 +1274,7 @@ async function embedQueryUntil(memory: MnemopiBank, query: string, deadline: Abo
 		return await untilAborted(deadline, memory.embedQuery(query));
 	} catch (error) {
 		if (!deadline.aborted) throw error;
-		logger.warn("Mnemopi: automatic recall stopped waiting for the query embedding; recalling by keyword");
+		logger.warn("Mnemopi：自动召回不再等待查询向量；改按关键字召回");
 		return null;
 	}
 }

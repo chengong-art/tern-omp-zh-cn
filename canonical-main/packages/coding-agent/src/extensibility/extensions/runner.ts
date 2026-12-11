@@ -411,7 +411,7 @@ async function raceHandlerWithTimeout<T>(
 		if (settled) return;
 		settled = true;
 		clearTimer();
-		timeoutController.abort(new DOMException(`处理器超时（${timeoutMs}m）s`, "TimeoutError"));
+		timeoutController.abort(new DOMException(`处理器超时（${timeoutMs}ms）`, "TimeoutError"));
 		resolveInterrupt(EXTENSION_HANDLER_TIMEOUT);
 	};
 	const armTimer = () => {
@@ -1115,7 +1115,7 @@ export class ExtensionRunner {
 		queueMicrotask(() => {
 			for (const event of pending) {
 				this.emit({ type: "credential_disabled", ...event }).catch((error: unknown) => {
-					logger.warn("credential_disabled handler threw during initialize flush", {
+					logger.warn("credential_disabled 处理程序在初始化刷写期间抛出异常。", {
 						provider: event.provider,
 						error: error instanceof Error ? error.message : String(error),
 					});
@@ -1131,7 +1131,7 @@ export class ExtensionRunner {
 		queueMicrotask(() => {
 			for (const event of pendingMcp) {
 				this.emit({ type: "mcp_notification", ...event }).catch((error: unknown) => {
-					logger.warn("mcp_notification handler threw during initialize flush", {
+					logger.warn("mcp_notification 处理程序在初始化刷写期间抛出异常。", {
 						server: event.server,
 						method: event.method,
 						error: error instanceof Error ? error.message : String(error),
@@ -1319,7 +1319,7 @@ export class ExtensionRunner {
 						try {
 							if (await handler(req, ctx)) return true;
 						} catch (error) {
-							logger.warn("Extension file write fallback handler threw; trying next handler", {
+							logger.warn("扩展文件写入的回退处理程序抛出异常；尝试下一个处理程序。", {
 								extension: ext.path,
 								error: error instanceof Error ? error.message : String(error),
 							});
@@ -1339,7 +1339,7 @@ export class ExtensionRunner {
 						try {
 							if (await handler(req, ctx)) return true;
 						} catch (error) {
-							logger.warn("Extension file delete fallback handler threw; trying next handler", {
+							logger.warn("扩展文件删除的回退处理程序抛出异常；尝试下一个处理程序。", {
 								extension: ext.path,
 								error: error instanceof Error ? error.message : String(error),
 							});
@@ -1651,7 +1651,7 @@ export class ExtensionRunner {
 				const id = canonicalKeyId(normalizedKey);
 
 				if (ExtensionRunner.#RESERVED_SHORTCUTS.has(id)) {
-					logger.warn("Extension shortcut conflicts with built-in shortcut", {
+					logger.warn("扩展快捷键与内置快捷键冲突。", {
 						key,
 						extensionPath: shortcut.extensionPath,
 					});
@@ -1661,7 +1661,7 @@ export class ExtensionRunner {
 				const held = holders.get(id);
 				const existing = held === undefined ? undefined : allShortcuts.get(held);
 				if (held !== undefined && existing !== undefined) {
-					logger.warn("Extension shortcut conflict", {
+					logger.warn("扩展快捷键冲突", {
 						key,
 						extensionPath: shortcut.extensionPath,
 						existingExtensionPath: existing.extensionPath,
@@ -1794,7 +1794,7 @@ export class ExtensionRunner {
 				if (!owner) owners.set(scheme, ext);
 				else if (owner !== ext && !this.#warnedLinkSchemes.has(scheme)) {
 					this.#warnedLinkSchemes.add(scheme);
-					logger.warn("Link scheme claimed by several extensions; the first loaded gets its clicks", {
+					logger.warn("链接 scheme 被多个扩展占用；先加载的扩展接收其点击。", {
 						scheme,
 						owner: owner.path,
 						ignored: ext.path,
@@ -1972,7 +1972,7 @@ export class ExtensionRunner {
 				.then(() => {
 					if (this.#todoResyncs.delete(resync)) resync();
 				})
-				.catch((error: unknown) => logger.warn("Todo backend call failed", { error: String(error) }));
+				.catch((error: unknown) => logger.warn("Todo 后端调用失败。", { error: String(error) }));
 		return result;
 	}
 
@@ -1981,7 +1981,7 @@ export class ExtensionRunner {
 		this.#todoQueued = true;
 		this.#todoCalls = this.#todoCalls
 			.then(() => this.#sendTodoList())
-			.catch((error: unknown) => logger.warn("Todo backend call failed", { error: String(error) }));
+			.catch((error: unknown) => logger.warn("Todo 后端调用失败。", { error: String(error) }));
 	}
 
 	async #sendTodoList(): Promise<void> {
@@ -2074,7 +2074,7 @@ export class ExtensionRunner {
 				await this.runScoped(() => handler(event, ctx));
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);
-				logger.warn("link_activate handler failed", { extensionPath: owner.path, url, error: message });
+				logger.warn("link_activate 处理程序失败。", { extensionPath: owner.path, url, error: message });
 				this.emitError({
 					extensionPath: owner.path,
 					event: event.type,
@@ -2422,8 +2422,8 @@ export class ExtensionRunner {
 		}
 		if (handlerResult === EXTENSION_HANDLER_ABORTED) return undefined;
 		if (handlerResult === EXTENSION_HANDLER_TIMEOUT) {
-			const error = `处理器超时（${timeoutMs}m）s`;
-			logger.warn("Extension handler timed out", {
+			const error = `处理器超时（${timeoutMs}ms）`;
+			logger.warn("扩展处理程序超时。", {
 				extensionPath: ext.path,
 				event: event.type,
 				timeoutMs,
@@ -2499,7 +2499,7 @@ export class ExtensionRunner {
 				if (!handlers || handlers.length === 0) continue;
 				const turn = turns?.get(ext);
 				if (turn?.ready && !(await awaitDeliveryTurn(turn.ready, turn.deadline, signal)) && !signal?.aborted) {
-					logger.warn("Extension still handling an earlier event; delivering out of order", {
+					logger.warn("扩展仍在处理较早的事件；将乱序投递。", {
 						extensionPath: ext.path,
 						event: event.type,
 						timeoutMs,
@@ -2815,7 +2815,7 @@ export class ExtensionRunner {
 						block: true,
 						reason:
 							kind === "timeout"
-								? `扩展 ${ext.path} 超时（${timeoutMs}m）s`
+								? `扩展 ${ext.path} 超时（${timeoutMs}ms）`
 								: `Extension ${ext.path} failed: ${message}`,
 					}),
 					signal,

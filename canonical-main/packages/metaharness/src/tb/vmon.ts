@@ -287,7 +287,7 @@ export class TrialVm {
 	/** Upload one host file, creating parent directories. */
 	async copyTo(hostPath: string, guestPath: string): Promise<void> {
 		const file = Bun.file(hostPath);
-		if (!(await file.exists())) throw new Error(`Host file does not exist: ${hostPath}`);
+		if (!(await file.exists())) throw new Error(`宿主文件不存在：${hostPath}。`);
 		await this.#sandbox.files.write(guestPath, file, { user: "root", requestTimeoutMs: UPLOAD_TIMEOUT_MS });
 	}
 
@@ -394,12 +394,12 @@ export class TrialVm {
 		this.#tunnels = { handle, connections };
 		void waitExitCode(handle)
 			.then(
-				code => new Error(`tunnel relay exited with code ${code}: ${stderrTail.trim()}`),
+				code => new Error(`隧道中继以代码 ${code} 退出：${stderrTail.trim()}。`),
 				(error: unknown) => error,
 			)
 			.then(error => ready.reject(error));
 		const timer = setTimeout(
-			() => ready.reject(new Error(`tunnel relay did not start within ${RELAY_READY_TIMEOUT_MS / 1_000}s`)),
+			() => ready.reject(new Error(`隧道中继未在 ${RELAY_READY_TIMEOUT_MS / 1_000}s 内启动。`)),
 			RELAY_READY_TIMEOUT_MS,
 		);
 		try {

@@ -103,9 +103,9 @@ function getTool(session: ToolSession, name: string): AgentTool {
 	if (tool) return tool;
 	// A registry hit means the tool exists, but the session does not expose it here.
 	if (session.getToolForEvalBridge && session.getToolByName?.(name)) {
-		throw new ToolError(`Tool is registered but not available in this session: ${name}`);
+		throw new ToolError(`工具已注册，但在本会话中不可用：${name}`);
 	}
-	throw new ToolError(`Unknown tool from js runtime: ${name}`);
+	throw new ToolError(`来自 js 运行时的未知工具：${name}`);
 }
 
 function parsePreludeRequest(args: unknown): { name: string; parameters: unknown } {
@@ -270,7 +270,7 @@ async function withinCallBudget<T>(
 			cleanupMs > 0
 				? `within its ${span(budgetMs)} budget plus ${span(cleanupMs)} for cleanup`
 				: `within its ${span(budgetMs)} budget`;
-		const error = new ToolError(`${info.call} got no answer ${within}, so omp stopped waiting and cancelled it`);
+		const error = new ToolError(`${info.call} 未收到应答 ${within}，omp 已停止等待并取消它。`);
 		stall.abort(error);
 		stalled.reject(error);
 	}, budgetMs + cleanupMs);
@@ -371,7 +371,7 @@ async function dispatchSessionTool(name: string, args: unknown, options: ToolBri
 async function runEvalMcpCall(args: unknown, options: ToolBridgeOptions): Promise<MCPNamespaceValue> {
 	const request = parseMCPNamespaceCall(args);
 	const tool = getTool(options.session, request.tool);
-	if (!isEvalNamespaceTool(tool)) throw new ToolError(`${request.label} is not an MCP namespace method`);
+	if (!isEvalNamespaceTool(tool)) throw new ToolError(`${request.label} 不是 MCP 命名空间方法。`);
 	const { result } = await runSessionTool(tool, request.args, options);
 	try {
 		const value = await mcpNamespaceValue(request.label, result, options.session.localProtocolOptions ?? {});

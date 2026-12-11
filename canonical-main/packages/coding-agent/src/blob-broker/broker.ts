@@ -182,7 +182,7 @@ export class LocalBlobBackend implements BlobBackend {
 				if (this.#dead) return;
 				this.#dead = true;
 				this.#died.resolve();
-				logger.warn("blob-broker: exposure process exited; image URLs disabled, falling back to inline base64", {
+				logger.warn("blob-broker：暴露进程已退出；图片 URL 已禁用，回退到内联 base64", {
 					kind: this.#config.kind,
 				});
 			});
@@ -195,7 +195,7 @@ export class LocalBlobBackend implements BlobBackend {
 		} catch (error) {
 			this.#dead = true;
 			this.#server?.stop(true);
-			logger.warn("blob-broker: exposure failed to start; image URLs disabled, falling back to inline base64", {
+			logger.warn("blob-broker：暴露进程启动失败；图片 URL 已禁用，回退到内联 base64", {
 				kind: this.#config.kind,
 				error: error instanceof Error ? error.message : String(error),
 			});

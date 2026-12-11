@@ -183,7 +183,7 @@ export class PluginManager {
 			return normalizePluginRuntimeConfig(await Bun.file(lockPath).json());
 		} catch (err) {
 			if (isEnoent(err)) return normalizePluginRuntimeConfig({});
-			logger.warn("Failed to load plugin runtime config", { path: lockPath, error: String(err) });
+			logger.warn("加载插件运行时配置失败", { path: lockPath, error: String(err) });
 			return normalizePluginRuntimeConfig({});
 		}
 	}
@@ -210,7 +210,7 @@ export class PluginManager {
 			return await Bun.file(overridesPath).json();
 		} catch (err) {
 			if (isEnoent(err)) return {};
-			logger.warn("Failed to load project plugin overrides", { path: overridesPath, error: String(err) });
+			logger.warn("加载项目插件覆盖配置失败", { path: overridesPath, error: String(err) });
 			return {};
 		}
 	}
@@ -422,7 +422,7 @@ export class PluginManager {
 		try {
 			await fs.promises.rm(snapshot.backupRoot, { recursive: true, force: true });
 		} catch (err) {
-			logger.warn("Failed to remove plugin install backup", { plugin: snapshot.actualName, error: String(err) });
+			logger.warn("删除插件安装备份失败", { plugin: snapshot.actualName, error: String(err) });
 		}
 	}
 
@@ -726,7 +726,8 @@ ${errors.join("\n")}`);
 			} catch (rollbackErr) {
 				const message = err instanceof Error ? err.message : String(err);
 				const rollbackMessage = rollbackErr instanceof Error ? rollbackErr.message : String(rollbackErr);
-				throw new Error(`${message}\nRollback failed: ${rollbackMessage}`);
+				throw new Error(`${message}
+回滚失败：${rollbackMessage}`);
 			}
 			throw err;
 		} finally {
@@ -801,7 +802,7 @@ ${errors.join("\n")}`);
 
 		const { exitCode } = await runBunCli(["uninstall", name], getPluginsDir());
 		if (exitCode !== 0) {
-			throw new Error(`npm uninstall failed for ${name}`);
+			throw new Error(`卸载 ${name} 的 npm 包失败。`);
 		}
 
 		// Linked plugins have no package.json dependency, so Bun has no entry to
@@ -910,7 +911,7 @@ ${errors.join("\n")}`);
 		try {
 			pkg = await Bun.file(pkgFilePath).json();
 		} catch (err) {
-			if (isEnoent(err)) throw new Error(`package.json not found at ${absolutePath}`);
+			if (isEnoent(err)) throw new Error(`在 ${absolutePath} 未找到 package.json。`);
 			throw err;
 		}
 		if (!pkg.name) {

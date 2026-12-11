@@ -170,12 +170,12 @@ export class InternalUrlRouter {
 		if (spec.write?.edits !== undefined) {
 			if (via !== "handler" || spec.write.payload !== "text" || spec.backing !== "remote") {
 				throw new Error(
-					`${scheme}:// spec.write.edits requires backing "remote" with a handler-written text payload`,
+					`${scheme}:// 的 spec.write.edits 要求以处理程序写入的文本载荷支撑 "remote"。`,
 				);
 			}
-			if (!handler.edit) throw new Error(`${scheme}:// spec.write.edits requires edit() hooks`);
+			if (!handler.edit) throw new Error(`${scheme}:// 的 spec.write.edits 需要 edit() 钩子。`);
 		} else if (handler.edit) {
-			throw new Error(`${scheme}:// handler has edit() hooks but spec.write.edits is absent`);
+			throw new Error(`${scheme}:// 处理程序有 edit() 钩子，但缺少 spec.write.edits。`);
 		}
 		if (spec.write?.scope === "sandbox" && (!spec.linkable || !handler.locateSync)) {
 			throw new Error(`${scheme}:// spec.write.scope "sandbox" 需要 spec.linkable 与 locateSync() 钩子`);

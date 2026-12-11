@@ -69,11 +69,11 @@ export function parseRequest(body: unknown, _headers?: Headers): PiNativeParsedR
 		const m = obj.model as Record<string, unknown>;
 		if (typeof m.id === "string" && m.id.length > 0) modelId = m.id;
 	}
-	if (!modelId) throw new AIError.ValidationError("Missing `modelId` (or `model.id`) field");
+	if (!modelId) throw new AIError.ValidationError("缺少 `modelId`（或 `model.id`）字段");
 
 	const context = obj.context;
 	if (typeof context !== "object" || context === null || Array.isArray(context)) {
-		throw new AIError.ValidationError("Missing `context` object");
+		throw new AIError.ValidationError("缺少 `context` 对象");
 	}
 	const ctxObj = context as Record<string, unknown>;
 	if (!Array.isArray(ctxObj.messages)) {

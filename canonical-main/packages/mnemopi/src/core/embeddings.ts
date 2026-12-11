@@ -99,7 +99,7 @@ export async function quarantineCorruptModelFile(message: string, cacheDir?: str
 	if (!modelFile.startsWith(cacheRoot + nodePath.sep)) return false;
 	try {
 		await fsp.rename(modelFile, `${modelFile}.corrupt-${Date.now()}`);
-		logger.warn("mnemopi: quarantined corrupt local embedding model; retrying init", { modelFile });
+		logger.warn("mnemopi：已隔离损坏的本地嵌入模型；正在重试初始化", { modelFile });
 	} catch {
 		// Concurrent heal or vanished file: the single retry stays safe. A
 		// rename that failed with the file still in place just makes the
@@ -606,7 +606,7 @@ async function embedApiBatch(
 			if (res.status === 401) {
 				// Keep the provider's denial text: the log can only show what the error carries.
 				const detail = (await res.text().catch(() => "")).trim();
-				throw new ProviderHttpError(detail || "mnemopi embedding request unauthorized (401)", 401, {
+				throw new ProviderHttpError(detail || "mnemopi 嵌入请求未获授权（401）。", 401, {
 					headers: res.headers,
 				});
 			}

@@ -462,7 +462,7 @@ function describe(found: InheritedConfig, agentDir: string): string {
 	const lines = [`omp 不再从 ${found.tool.label} 读取 ${shortenPath(found.tool.root)} 配置。`];
 	if (found.items.length > 0) {
 		// One line per kind: column padding only lines up in monospace, and Tern draws dialogs proportionally.
-		lines.push("You were inheriting:");
+		lines.push("你此前继承的是：");
 		for (const [kind, heading] of KIND_HEADINGS) {
 			const names = found.items.filter(item => item.kind === kind).map(item => display(item.name));
 			if (names.length === 0) continue;

@@ -18,7 +18,7 @@ export function resolvePlanFilePath(
 		cwd: options.cwd,
 		localProtocolOptions: options.localProtocolOptions,
 	});
-	if (located === undefined) throw new Error(`No local file backs plan path ${planFilePath}`);
+	if (located === undefined) throw new Error(`没有本地文件支撑计划路径 ${planFilePath}。`);
 	return located;
 }
 

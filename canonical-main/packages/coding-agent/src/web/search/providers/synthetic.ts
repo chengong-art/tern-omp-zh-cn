@@ -52,7 +52,7 @@ async function callSyntheticSearch(
 		if (classified) throw classified;
 		throw new SearchProviderError(
 			"synthetic",
-			`Synthetic API error (${response.status}): ${errorText}`,
+			`Synthetic API 错误（${response.status}）：${errorText}。`,
 			response.status,
 		);
 	}

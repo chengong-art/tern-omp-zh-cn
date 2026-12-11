@@ -323,7 +323,7 @@ function describeArgument(value: unknown): string {
 function validateString(value: unknown, call: string, options?: { nonEmpty?: boolean }): asserts value is string {
 	if (typeof value === "string" && (!options?.nonEmpty || value.trim())) return;
 	throw new ToolError(
-		`${call} requires ${options?.nonEmpty ? "非空字符串" : "a string"}, got ${describeArgument(value)}`,
+		`${call} 需要 ${options?.nonEmpty ? "非空字符串" : "a string"}，得到 ${describeArgument(value)}`,
 	);
 }
 
@@ -738,7 +738,7 @@ async function sendInput<O extends InputOptions>(
 			const [, code, detail] = /^(\w+): ([\s\S]*)$/.exec(message) ?? [];
 			const failed = code === undefined ? message : detail;
 			throw new ToolError(
-				`${code === undefined ? "" : `${code}: `}${method} fell back to takeover because ${why}, and the takeover failed: ${failed}`,
+				`${code === undefined ? "" : `${code}: `}${method} 因 ${why} 回退到接管模式，而接管失败：${failed}`,
 			);
 		}
 		const pid = typeof target === "object" ? target.pid : undefined;
@@ -1898,7 +1898,7 @@ export class ComputerWorkerCore {
 				if (selector !== "active" && selector !== "all") {
 					const displays = await nativeCall(signal, () => session.listDisplays());
 					if (!displays.some(display => display.id === selector))
-						throw new ToolError(`Unknown display: ${selector}`);
+						throw new ToolError(`未知显示器：${selector}`);
 				}
 				return { id: selector, ...screen(`display:${selector}`, "").screenHelpers() };
 			},

@@ -76,7 +76,7 @@ function resolveHandle(ref: EvalHandleRef, options: EvalHandleBridgeOptions): Re
 		const manager = options.session.asyncJobManager;
 		const job = manager?.getJob(ref.id);
 		if (!manager || !job || job.ownerId !== ownerId) {
-			throw new ToolError(`unknown agent handle ${ref.id}; result expired — read agent://${ref.id}`);
+			throw new ToolError(`未知代理句柄 ${ref.id}；结果已过期 — 请读取 agent://${ref.id}`);
 		}
 		return { ref, job, manager };
 	}

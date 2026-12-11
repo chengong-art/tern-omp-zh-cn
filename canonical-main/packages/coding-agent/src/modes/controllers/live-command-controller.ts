@@ -31,7 +31,7 @@ function notifyRemote(callback: () => void): void {
 	try {
 		callback();
 	} catch (cause) {
-		logger.warn("Live session observer threw", { error: toError(cause).message });
+		logger.warn("实时会话观察器抛出异常", { error: toError(cause).message });
 	}
 }
 

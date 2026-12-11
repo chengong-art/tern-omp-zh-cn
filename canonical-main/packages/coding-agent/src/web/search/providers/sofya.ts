@@ -108,7 +108,7 @@ async function callSofyaSearch(
 		const errorText = await readLimitedText(response, "sofya", MAX_ERROR_BYTES, true);
 		throw (
 			classifyProviderHttpError("sofya", response.status, errorText) ??
-			new SearchProviderError("sofya", `Sofya search API error (${response.status}): ${errorText}`, response.status)
+			new SearchProviderError("sofya", `Sofya 搜索 API 错误（${response.status}）：${errorText}。`, response.status)
 		);
 	}
 

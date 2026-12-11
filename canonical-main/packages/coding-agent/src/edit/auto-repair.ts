@@ -424,7 +424,7 @@ export async function attemptEditAutoRepair(options: {
 		if (response.stopReason === "aborted") {
 			throw new Error(
 				timeout.aborted
-					? `auto-repair timed out after ${REPAIR_TIMEOUT_MS}ms waiting on ${modelName}`
+					? `auto-repair 在等待 ${modelName} 时于 ${REPAIR_TIMEOUT_MS}ms 后超时。`
 					: "auto-repair 已中止",
 			);
 		}

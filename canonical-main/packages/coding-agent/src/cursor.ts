@@ -564,7 +564,7 @@ async function executeDelete(
 
 	try {
 		if (signal?.aborted) {
-			throw new Error("Delete operation cancelled");
+			throw new Error("删除操作已取消。");
 		}
 		let fileStat: fs.Stats | undefined;
 		try {
@@ -576,7 +576,7 @@ async function executeDelete(
 			throw new Error(`路径不是文件：${pathArg}`);
 		}
 		if (signal?.aborted) {
-			throw new Error("Delete operation cancelled");
+			throw new Error("删除操作已取消。");
 		}
 
 		fs.rmSync(absolutePath);
@@ -1104,7 +1104,7 @@ export class CursorExecHandlers implements ICursorExecHandlers {
 			if (refusal) throw new Error(refusal);
 		}
 		if (frame?.signal?.aborted) {
-			throw new Error("Resource read cancelled");
+			throw new Error("资源读取已取消。");
 		}
 		const mcp = this.options.mcpResources;
 		if (!mcp) return null;
@@ -1135,7 +1135,7 @@ export class CursorExecHandlers implements ICursorExecHandlers {
 			const absolutePath = await confineToWorkspace(downloadPath, cwd);
 			if (!absolutePath) throw new Error(`拒绝下载到工作区之外：${downloadPath}`);
 			if (frame?.signal?.aborted) {
-				throw new Error("Resource download cancelled");
+				throw new Error("资源下载已取消。");
 			}
 			await writeWithoutFollowingLinks(absolutePath, payload);
 			// The path echoed back is the one the frame asked for; the model

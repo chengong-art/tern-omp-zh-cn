@@ -189,7 +189,7 @@ export function parseFrontmatter(
 			loc ?? `Inline '${truncate(content, 64)}'`,
 		);
 		if (level === "warn" || level === "fatal") {
-			logger.warn("Failed to parse YAML frontmatter", { err: err.toString() });
+			logger.warn("解析 YAML frontmatter 失败", { err: err.toString() });
 		}
 		if (level === "fatal") {
 			throw err;

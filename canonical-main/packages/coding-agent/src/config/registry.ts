@@ -392,7 +392,7 @@ function sameInputs(a: readonly unknown[], b: readonly unknown[]): boolean {
 }
 
 function reportListenerError(sources: readonly AnySetting[], error: unknown): void {
-	logger.warn("Settings: listener failed", {
+	logger.warn("设置：监听器失败。", {
 		settings: sources.map(source => source.id).join(","),
 		error: String(error),
 	});
@@ -629,11 +629,11 @@ export class Setting<T, Id extends string = string> extends Derived<T> {
 				const lower = trimmed.toLowerCase();
 				if (["true", "1", "yes", "on"].includes(lower)) return true as T;
 				if (["false", "0", "no", "off"].includes(lower)) return false as T;
-				throw new Error(`Invalid boolean value: ${text}. Use true/false, yes/no, on/off, or 1/0`);
+				throw new Error(`布尔值无效：${text}。可用 true/false、yes/no、on/off 或 1/0。`);
 			}
 			case "number": {
 				const parsed = trimmed === "" ? Number.NaN : Number(trimmed);
-				if (!Number.isFinite(parsed)) throw new Error(`Invalid number: ${text}`);
+				if (!Number.isFinite(parsed)) throw new Error(`数字无效：${text}。`);
 				return parsed as T;
 			}
 			case "array":
@@ -660,7 +660,7 @@ export class Setting<T, Id extends string = string> extends Derived<T> {
 				}
 				const valid = this.enumValues;
 				if (valid && !valid.includes(value)) {
-					throw new Error(`Invalid value: ${text}. Valid values: ${valid.join(", ")}`);
+					throw new Error(`值无效：${text}。有效值：${valid.join(", ")}。`);
 				}
 				return value as T;
 			}
@@ -709,7 +709,7 @@ export class Setting<T, Id extends string = string> extends Derived<T> {
 		const warned = settings.warnState.invalid;
 		if (!warned.has(this.id) || !Bun.deepEquals(warned.get(this.id), raw)) {
 			warned.set(this.id, raw);
-			logger.warn("Settings: ignoring invalid value, using the default", { setting: this.id, value: raw });
+			logger.warn("设置：忽略无效值，改用默认值。", { setting: this.id, value: raw });
 		}
 		return this.default;
 	}
@@ -725,12 +725,12 @@ export class Setting<T, Id extends string = string> extends Derived<T> {
 		if (unknown.length > 0 && this.definition.type === "array" && this.definition.items) {
 			const { values, label } = this.definition.items;
 			const noun = unknown.length === 1 ? label : `${label}s`;
-			throw new Error(`Unknown ${noun}: ${unknown.join(", ")}. Valid ${label}s: ${values.join(", ")}`);
+			throw new Error(`未知的 ${noun}：${unknown.join(", ")}。有效的 ${label}：${values.join(", ")}。`);
 		}
 		this.definition.validate?.(value);
 		if (!this.accepts(value)) {
 			const expected = this.enumValues ? `one of ${this.enumValues.join(", ")}` : `a ${this.definition.type}`;
-			throw new Error(`Invalid value for ${this.id}: ${Bun.inspect(value)} (expected ${expected})`);
+			throw new Error(`${this.id} 的值无效：${Bun.inspect(value)}（应为 ${expected}）。`);
 		}
 	}
 
@@ -765,7 +765,7 @@ export class Setting<T, Id extends string = string> extends Derived<T> {
 		for (const entry of unknown) {
 			if (warned.has(entry)) continue;
 			warned.add(entry);
-			logger.warn(`Settings: 未知的${label ?? "条目"} ${entry}`, { setting: this.id });
+			logger.warn(`设置：未知的${label ?? "条目"} ${entry}`, { setting: this.id });
 		}
 	}
 
@@ -885,7 +885,7 @@ const ordered: AnySetting[] = [];
  * @throws Error when `id` is already registered.
  */
 export function register<const D extends SettingDefinition>(definition: D): Setting<DefinitionValue<D>, D["id"]> {
-	if (byId.has(definition.id)) throw new Error(`Setting "${definition.id}" is registered twice`);
+	if (byId.has(definition.id)) throw new Error(`设置「${definition.id}」被注册了两次。`);
 	const handle = new Setting<DefinitionValue<D>, D["id"]>(definition);
 	byId.set(definition.id, handle as AnySetting);
 	ordered.push(handle as AnySetting);

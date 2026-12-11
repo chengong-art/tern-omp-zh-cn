@@ -70,7 +70,7 @@ async function releaseCheckoutRecord(dir: string, command: string, checkout: str
 	try {
 		if (!(await releaseOvnfsCheckout(dir))) await removeCheckout(command, checkout);
 	} catch (err) {
-		logger.warn("ovnfs checkout removal failed; `omp worktree clear` retries it", {
+		logger.warn("ovnfs 检出移除失败；`omp worktree clear` 会重试", {
 			dir,
 			checkout,
 			error: err instanceof Error ? err.message : String(err),
@@ -143,7 +143,7 @@ class OvnfsWorkspace implements IsolationWorkspace {
 				await removeCheckout(this.command, start);
 				await Bun.write(recordPath, JSON.stringify(record));
 			} catch (err) {
-				logger.warn("ovnfs start checkout removal failed; `omp worktree clear` retries it", {
+				logger.warn("ovnfs 起始检出移除失败；`omp worktree clear` 会重试", {
 					checkout: start,
 					error: err instanceof Error ? err.message : String(err),
 				});
@@ -219,7 +219,7 @@ export function ovnfsWorkspace(command: string, session?: string): OpenWorkspace
 				const message = err instanceof Error ? err.message : String(err);
 				const preserved = await vacateIsolationSlot(baseDir);
 				if (!preserved) {
-					logger.warn("releasing a stale ovnfs checkout failed", {
+					logger.warn("释放过期的 ovnfs 检出失败", {
 						dir: baseDir,
 						error: message,
 					});
@@ -227,7 +227,7 @@ export function ovnfsWorkspace(command: string, session?: string): OpenWorkspace
 						`ovnfs 隔离失败：无法释放先前检出（${message}）；其记录已为 \`omp worktree clear\` 保留（将 isolation.backend 设为原生后端以绕过 ovnfs）`,
 					);
 				}
-				logger.warn("moved a stale ovnfs checkout record aside after removal failed", {
+				logger.warn("移除失败后，已将过期的 ovnfs 检出记录移开", {
 					dir: baseDir,
 					preserved,
 					error: message,

@@ -161,7 +161,7 @@ function parseRecordPatch(content: string): Record<string, unknown> {
 	} catch {
 		patch = undefined;
 	}
-	if (!isRecord(patch)) throw new Error(`Invalid record JSON: ${content}`);
+	if (!isRecord(patch)) throw new Error(`无效的记录 JSON：${content}`);
 	return patch;
 }
 

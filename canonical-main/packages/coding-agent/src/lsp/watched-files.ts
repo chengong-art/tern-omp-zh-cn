@@ -639,7 +639,7 @@ export class WatchedFilesForwarder {
 	/** Open one watch; settles once it reports changes (or failed). */
 	#open(key: string, dir: string, recursive: boolean): Promise<void> {
 		const fail = (error: unknown) => {
-			logger.warn("LSP watched-files watcher failed; changes below it go unreported", { dir, error: String(error) });
+			logger.warn("LSP 监视文件 watcher 失败；其下的变更将不会上报", { dir, error: String(error) });
 			// A watch that fails on a directory that still exists stays off while it
 			// is wanted, so a failing watch cannot become a re-arm loop; one whose
 			// directory went away is resolved again by the resync.
@@ -758,7 +758,7 @@ export class WatchedFilesForwarder {
 		const skip = (dir: string, error: unknown) => {
 			if (skipped) return;
 			skipped = true;
-			logger.warn("LSP watched-files could not watch every directory; changes below them go unreported", {
+			logger.warn("LSP 监视文件无法监视所有目录；这些目录下的变更将不会上报", {
 				dir,
 				error: String(error),
 			});

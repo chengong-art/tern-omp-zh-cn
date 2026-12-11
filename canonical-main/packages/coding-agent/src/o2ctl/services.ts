@@ -51,10 +51,10 @@ function targetPid(target: string, request: ShellCommandRequest): number {
 	if (/^\d+$/.test(target)) return Number(target);
 	if (target.startsWith("%")) {
 		const pid = request.jobs?.[target];
-		if (pid === undefined) throw new Error(`${target}: no job of this shell runs a program by that spec`);
+		if (pid === undefined) throw new Error(`${target}：此 shell 中没有任务按该 spec 运行程序。`);
 		return pid;
 	}
-	throw new Error(`${target}: not a pid or a %job spec`);
+	throw new Error(`${target}：不是 pid 或 %job 规格。`);
 }
 
 /** Where an adopted service's output comes from, read back from its unit log link. */

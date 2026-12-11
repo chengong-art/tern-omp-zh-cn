@@ -64,11 +64,11 @@ function parseParams(params: unknown): BlobUnitParams {
 			timeout !== undefined &&
 			!(typeof timeout === "number" && Number.isInteger(timeout) && timeout > 0 && timeout <= MAX_LAZY_RENDER_MS)
 		) {
-			throw new Error(`blob: renderTimeoutMs must be an integer in 1..${MAX_LAZY_RENDER_MS}`);
+			throw new Error(`blob：renderTimeoutMs 必须是 1..${MAX_LAZY_RENDER_MS} 范围内的整数`);
 		}
 		return params as unknown as BlobUnitParams;
 	}
-	throw new Error("blob: open params need config and spawn { env, cwd }");
+	throw new Error("blob：open 参数需要 config 和 spawn { env, cwd }");
 }
 
 function record(params: unknown): Record<string, unknown> {
@@ -77,7 +77,7 @@ function record(params: unknown): Record<string, unknown> {
 
 function requireString(params: Record<string, unknown>, field: string): string {
 	const value = params[field];
-	if (typeof value !== "string") throw new Error(`blob: ${field} must be a string`);
+	if (typeof value !== "string") throw new Error(`blob：${field} 必须是字符串`);
 	return value;
 }
 
@@ -99,12 +99,12 @@ class RenderPeer {
 	}
 
 	render(key: string): Promise<Uint8Array | null> {
-		if (this.#closed) return Promise.reject(new Error(`lazy blob ${key}: owning session disconnected`));
+		if (this.#closed) return Promise.reject(new Error(`惰性 blob ${key}：所属会话已断开。`));
 		const id = this.#nextId++;
 		const pending = Promise.withResolvers<Uint8Array | null>();
 		this.#pending.set(id, pending);
 		const timer = setTimeout(() => {
-			if (this.#pending.delete(id)) pending.reject(new Error(`lazy blob ${key}: render timed out`));
+			if (this.#pending.delete(id)) pending.reject(new Error(`惰性 blob ${key}：渲染超时。`));
 		}, this.#timeoutMs);
 		timer.unref();
 		void pending.promise.finally(() => clearTimeout(timer)).catch(() => {});
@@ -168,13 +168,13 @@ class BlobUnit implements ModuleUnit {
 		const baseUrl = await this.#backend.ensureStarted();
 		if (baseUrl === null) {
 			void this.stop("exposure 启动失败");
-			throw new Error(`blob exposure ${this.#config.kind} failed to start`);
+			throw new Error(`blob 暴露进程 ${this.#config.kind} 启动失败。`);
 		}
 		this.#baseUrl = baseUrl;
 		const shown = redactUrl(baseUrl);
 		this.label = `blob ${this.#config.kind} ${shown}`;
 		this.#context.changed(this.#unitId);
-		logger.info("blob unit serving", { kind: this.#config.kind, baseUrl: shown });
+		logger.info("blob 单元正在提供服务", { kind: this.#config.kind, baseUrl: shown });
 	}
 
 	pids(): number[] {
@@ -189,7 +189,7 @@ class BlobUnit implements ModuleUnit {
 	attach(tunnel: ModuleTunnel, channel: string | undefined): void {
 		if (channel !== BLOB_RENDER_CHANNEL) {
 			tunnel.close();
-			throw new Error(`blob: unknown channel ${channel ?? "(none)"}`);
+			throw new Error(`blob：未知通道 ${channel ?? "(none)"}`);
 		}
 		const peer = new RenderPeer(tunnel, this.#renderTimeoutMs);
 		let owner: string | undefined;
@@ -277,7 +277,7 @@ class BlobUnit implements ModuleUnit {
 					owner: requireString(params, "owner"),
 				});
 			default:
-				throw new Error(`blob: unknown method ${method}`);
+				throw new Error(`blob：未知方法 ${method}`);
 		}
 	}
 
@@ -322,7 +322,7 @@ class BlobUnit implements ModuleUnit {
 
 	#takeUpload(upload: string): Buffer {
 		const staged = this.#uploads.get(upload);
-		if (!staged) throw new Error(`blob: unknown or expired upload ${upload}`);
+		if (!staged) throw new Error(`blob：未知或已过期的上传 ${upload}`);
 		this.#uploads.delete(upload);
 		clearTimeout(staged.timer);
 		return Buffer.concat(staged.chunks);
@@ -331,7 +331,7 @@ class BlobUnit implements ModuleUnit {
 	async #ensureBlob(request: EnsureBlobRequest, uploaded?: Buffer): Promise<EnsureBlobResponse> {
 		if (uploaded) {
 			const publication = await this.#backend.ensureBlob(request.key, request.mimeType, () => uploaded);
-			if (!publication) throw new Error(`blob ${this.#config.kind}: publication unavailable`);
+			if (!publication) throw new Error(`blob ${this.#config.kind}：发布不可用。`);
 			return { publication };
 		}
 		if (request.data === undefined) {
@@ -340,21 +340,21 @@ class BlobUnit implements ModuleUnit {
 		}
 		const bytes = Buffer.from(request.data, "base64");
 		const publication = await this.#backend.ensureBlob(request.key, request.mimeType, () => bytes);
-		if (!publication) throw new Error(`blob ${this.#config.kind}: publication unavailable`);
+		if (!publication) throw new Error(`blob ${this.#config.kind}：发布不可用。`);
 		return { publication };
 	}
 
 	async #ensureLazy(request: EnsureLazyRequest): Promise<EnsureBlobResponse> {
 		const { key, owner } = request;
-		if (!this.#peers.has(owner)) throw new Error(`blob: no render tunnel attached for owner ${owner}`);
+		if (!this.#peers.has(owner)) throw new Error(`blob：所有者 ${owner} 未附加渲染隧道`);
 		const publication = await this.#backend.ensureLazy(key, request.mimeType, () => {
 			const peer = this.#peers.get(owner);
 			if (!peer || peer.closed) {
-				return Promise.reject(new Error(`lazy blob ${key}: owning session disconnected`));
+				return Promise.reject(new Error(`惰性 blob ${key}：所属会话已断开。`));
 			}
 			return peer.render(key);
 		});
-		if (!publication) throw new Error(`blob ${this.#config.kind}: lazy publication unavailable`);
+		if (!publication) throw new Error(`blob ${this.#config.kind}：惰性发布不可用。`);
 		return { publication };
 	}
 
@@ -383,7 +383,7 @@ export const blobModule: DaemonModule = {
 	open: (context, request) => new BlobUnit(context, request.unitId, parseParams(request.params)),
 	async call(_context, method, params, _client, unit) {
 		if (!unit) throw new Error("blob 调用必须指明单元");
-		if (!(unit.unit instanceof BlobUnit)) throw new Error(`blob: unit ${unit.snapshot.id} is not a blob unit`);
+		if (!(unit.unit instanceof BlobUnit)) throw new Error(`blob：单元 ${unit.snapshot.id} 不是 blob 单元`);
 		return unit.unit.call(method, params);
 	},
 };

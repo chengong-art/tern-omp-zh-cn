@@ -21,7 +21,7 @@ export function parseJsonPayload(text: string): unknown {
 	}
 	const match = trimmed.match(/\{[\s\S]*\}/);
 	if (!match) {
-		throw new Error("No JSON payload found in response");
+		throw new Error("响应中未找到 JSON 载荷。");
 	}
 	return JSON.parse(match[0]) as unknown;
 }

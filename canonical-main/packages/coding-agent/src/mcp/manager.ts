@@ -936,7 +936,7 @@ export class MCPManager implements MCPManagerApi {
 		const merged = { ...configs };
 		for (const [name, mount] of this.#mounts) {
 			if (name in configs) {
-				logger.warn("MCP config now defines a mounted server; the config entry replaces the mount", {
+				logger.warn("MCP 配置现在定义了一个已挂载的服务器；配置条目会取代该挂载", {
 					path: `mcp:${name}`,
 				});
 				await this.#forgetMount(name);
@@ -1214,12 +1214,12 @@ export class MCPManager implements MCPManagerApi {
 					try {
 						await this.#notifyOwnerToolsChanged();
 					} catch (error) {
-						logger.warn("MCP owner tools-changed notification failed", { path: `mcp:${name}`, error });
+						logger.warn("MCP 所有者工具变更通知失败", { path: `mcp:${name}`, error });
 					}
 					try {
 						notify({ type: "connected", serverName: name });
 					} catch (error) {
-						logger.warn("MCP connection status listener failed", { path: `mcp:${name}`, error });
+						logger.warn("MCP 连接状态监听器失败", { path: `mcp:${name}`, error });
 					}
 					void this.#loadServerResourcesAndPrompts(name, connection);
 				})
@@ -1237,7 +1237,7 @@ export class MCPManager implements MCPManagerApi {
 					const message = error instanceof Error ? error.message : String(error);
 					notify(createMcpStartupFailure(name, message, sources[name]));
 					if (allowBackgroundLogging && !reportedErrors.has(name)) {
-						logger.error("MCP tool load failed", { path: `mcp:${name}`, error: message });
+						logger.error("MCP 工具加载失败", { path: `mcp:${name}`, error: message });
 					}
 					if (error instanceof MCPConnectionTimeoutError) {
 						notify({ type: "reconnecting", serverName: name });
@@ -1848,7 +1848,7 @@ export class MCPManager implements MCPManagerApi {
 		signal?.addEventListener("abort", onAbort, { once: true });
 		try {
 			if (replacing) await this.#teardownServer(name);
-			if (this.#mounts.get(name) !== mount) throw new Error(`MCP mount "${name}" was replaced while connecting`);
+			if (this.#mounts.get(name) !== mount) throw new Error(`MCP 挂载 "${name}" 在连接过程中被替换。`);
 			signal?.throwIfAborted();
 			if (activate) this.#builtinDrops.delete(name);
 			await this.#connectMount(name, mount);
@@ -1866,8 +1866,8 @@ export class MCPManager implements MCPManagerApi {
 		if (!this.#mounts.has(name)) {
 			throw new Error(
 				this.#isKnown(name)
-					? `"${name}" is a configured MCP server, not a mount`
-					: `MCP server "${name}" is not mounted`,
+					? `"${name}" 是已配置的 MCP 服务器，不是挂载。`
+					: `MCP 服务器 "${name}" 未挂载。`,
 			);
 		}
 		await this.#forgetMount(name);
@@ -1875,14 +1875,14 @@ export class MCPManager implements MCPManagerApi {
 	}
 
 	async restartServer(name: string): Promise<MCPServerSummary> {
-		if (!this.#isKnown(name)) throw new Error(`Unknown MCP server "${name}"`);
+		if (!this.#isKnown(name)) throw new Error(`未知的 MCP 服务器 "${name}"。`);
 		// A mount outlives `disconnectAll`, which forgets the config a reconnect reads.
 		const mount = this.#mounts.get(name);
 		if (mount && !this.#serverConfigs.has(name)) this.#serverConfigs.set(name, mount.config);
 		const connection = await this.reconnectServer(name, { manual: true });
 		if (!connection) {
 			const reason = this.#lastConnectErrors.get(name);
-			throw new Error(`Failed to restart MCP server "${name}"${reason ? `: ${reason}` : ""}`);
+			throw new Error(`重启 MCP 服务器 "${name}" 失败${reason ? `: ${reason}` : ""}。`);
 		}
 		await this.#ownerToolsRun?.catch(() => {});
 		return this.#summarize(name);
@@ -1891,14 +1891,14 @@ export class MCPManager implements MCPManagerApi {
 	/** Reject a mount of `name` that would shadow a configured server or, without `replace`, another mount. */
 	#assertMountable(name: string, activate: boolean, replace: boolean): void {
 		if (this.#mounts.has(name)) {
-			if (!replace) throw new Error(`"${name}" is already mounted; replace it to swap its config`);
+			if (!replace) throw new Error(`"${name}" 已挂载；如需更换配置请替换它。`);
 			return;
 		}
 		if (!this.#isKnown(name)) return;
 		if (activate && this.getConnectionStatus(name) !== "disconnected") {
-			throw new Error(`"${name}" is already connected`);
+			throw new Error(`"${name}" 已连接。`);
 		}
-		throw new Error(`"${name}" is a configured MCP server`);
+		throw new Error(`"${name}" 已是配置好的 MCP 服务器。`);
 	}
 
 	/**
@@ -1917,7 +1917,7 @@ export class MCPManager implements MCPManagerApi {
 			activate: name,
 		});
 		const config = loaded.configs[name];
-		if (!config) throw new Error(`"${name}" is not a configured MCP server; give a command or URL to mount it`);
+		if (!config) throw new Error(`"${name}" 不是已配置的 MCP 服务器；请提供命令或 URL 来挂载它。`);
 		return config;
 	}
 
@@ -2138,7 +2138,7 @@ export class MCPManager implements MCPManagerApi {
 
 		if (options.authChallenge) {
 			if (!this.#authHandler) {
-				logger.error("MCP auth challenge cannot be handled; no auth handler is configured", {
+				logger.error("无法处理 MCP 认证质询；未配置认证处理器", {
 					path: `mcp:${name}`,
 				});
 				if (!connection) {
@@ -2159,7 +2159,7 @@ export class MCPManager implements MCPManagerApi {
 				return null;
 			}
 			if (authError !== undefined) {
-				logger.error("MCP auth challenge handling failed", { path: `mcp:${name}`, error: authError });
+				logger.error("MCP 认证质询处理失败", { path: `mcp:${name}`, error: authError });
 				if (!connection) {
 					const error = authError instanceof Error ? authError.message : String(authError);
 					this.#emitConnectionStatus({ type: "failed", serverName: name, error });
@@ -2212,7 +2212,7 @@ export class MCPManager implements MCPManagerApi {
 			// Stale tools stay registered so they remain selected: a later call
 			// retries the reconnect, or the user runs /mcp reconnect <name>.
 			const msg = error instanceof Error ? error.message : String(error);
-			logger.error("MCP reconnect failed", { path: `mcp:${name}`, error: msg });
+			logger.error("MCP 重连失败", { path: `mcp:${name}`, error: msg });
 			this.#emitConnectionStatus({ type: "failed", serverName: name, error: msg });
 			return null;
 		}
@@ -2762,7 +2762,7 @@ export class MCPManager implements MCPManagerApi {
 						forceRefresh: opts?.forceRefresh,
 						keepCredentialOnRefreshFailure: true,
 						onRefreshFailure: refreshError => {
-							logger.warn("MCP OAuth refresh failed, using existing token", {
+							logger.warn("MCP OAuth 刷新失败，沿用现有令牌", {
 								credentialId,
 								error: refreshError,
 							});
@@ -2770,7 +2770,7 @@ export class MCPManager implements MCPManagerApi {
 					}),
 				);
 				if (refreshResult.removed) {
-					logger.warn("MCP OAuth refresh failed definitively; cleared credential", { credentialId });
+					logger.warn("MCP OAuth 刷新彻底失败；已清除凭据", { credentialId });
 				}
 				credential = refreshResult.credential;
 
@@ -2793,7 +2793,7 @@ export class MCPManager implements MCPManagerApi {
 				}
 			} catch (error) {
 				if (signal?.aborted) throw error;
-				logger.warn("Failed to resolve OAuth credential", { credentialId, error });
+				logger.warn("解析 OAuth 凭据失败", { credentialId, error });
 			}
 		}
 

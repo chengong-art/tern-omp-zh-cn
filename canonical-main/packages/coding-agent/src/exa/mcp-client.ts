@@ -81,7 +81,7 @@ export async function fetchExaTools(apiKey: string | null, toolNames: string[]):
 	const response = await callMCP(url, "tools/list");
 
 	if (response.error) {
-		logger.error("MCP tools/list error", { toolNames, error: response.error });
+		logger.error("MCP tools/list 错误。", { toolNames, error: response.error });
 		throw new Error(`MCP error: ${response.error.message}`);
 	}
 
@@ -94,7 +94,7 @@ export async function fetchWebsetsTools(apiKey: string): Promise<MCPTool[]> {
 	const response = await callMCP(url, "tools/list");
 
 	if (response.error) {
-		logger.error("Websets MCP tools/list error", { error: response.error });
+		logger.error("Websets MCP tools/list 错误。", { error: response.error });
 		throw new Error(`MCP error: ${response.error.message}`);
 	}
 
@@ -123,7 +123,7 @@ export async function callExaTool(
 	);
 
 	if (response.error) {
-		logger.error("MCP tools/call error", { toolName, args, error: response.error });
+		logger.error("MCP tools/call 错误。", { toolName, args, error: response.error });
 		throw new Error(`MCP error: ${response.error.message}`);
 	}
 
@@ -143,7 +143,7 @@ export async function callWebsetsTool(
 	});
 
 	if (response.error) {
-		logger.error("Websets MCP tools/call error", { toolName, args, error: response.error });
+		logger.error("Websets MCP tools/call 错误。", { toolName, args, error: response.error });
 		throw new Error(`MCP error: ${response.error.message}`);
 	}
 
@@ -286,7 +286,7 @@ export async function fetchMCPToolSchema(
 			return tool;
 		}
 	} catch (error) {
-		logger.warn("Failed to fetch MCP tool schema", { mcpToolName, isWebsetsTool, error: String(error) });
+		logger.warn("获取 MCP 工具 schema 失败。", { mcpToolName, isWebsetsTool, error: String(error) });
 	}
 	return null;
 }

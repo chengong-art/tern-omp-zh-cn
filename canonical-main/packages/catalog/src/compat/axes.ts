@@ -843,20 +843,20 @@ function payloadValue(directive: string, object: Record<string, unknown>, verbat
 	const resolved: Record<string, unknown> = {};
 	for (const name in object) {
 		if (!verbatim && /[A-Z]/.test(name)) {
-			throw new Error(`\`${directive}\`: object payload key \`${name}\` must be kebab-case`);
+			throw new Error(`\`${directive}\`：对象载荷键 \`${name}\` 必须为 kebab-case。`);
 		}
 		const value = object[name];
 		const key = verbatim ? name : axisPayloadKey(name);
 		if (isPayloadScalar(value)) resolved[key] = value;
 		else if (isRecord(value)) resolved[key] = payloadValue(directive, value, verbatim || name === "extra-body");
-		else throw new Error(`\`${directive}\`: payload key \`${name}\` must be a scalar or an object`);
+		else throw new Error(`\`${directive}\`：载荷键 \`${name}\` 必须是标量或对象。`);
 	}
 	return resolved;
 }
 
 function directiveValue(name: string, axis: AxisDef, value: unknown): unknown {
 	const scalar = (item: unknown): string | number | boolean => {
-		if (!isPayloadScalar(item)) throw new Error(`\`${name}\` takes a string, number, or boolean`);
+		if (!isPayloadScalar(item)) throw new Error(`\`${name}\` 接受字符串、数字或布尔值。`);
 		if (!axisAcceptsValue(axis, item)) throw new Error(`axis \`${name}\` 拒绝值 \`${item}\``);
 		return item;
 	};
@@ -864,16 +864,16 @@ function directiveValue(name: string, axis: AxisDef, value: unknown): unknown {
 		case "scalar": {
 			const item = scalar(value);
 			if (axis.key === "editRevision" && (typeof item !== "string" || !item.trim())) {
-				throw new Error(`\`${name}\` takes a non-empty string`);
+				throw new Error(`\`${name}\` 接受非空字符串。`);
 			}
 			return item;
 		}
 		case "array":
-			if (!Array.isArray(value)) throw new Error(`\`${name}\` takes an array`);
-			if (value.length === 0 && axis.emptyArray !== true) throw new Error(`\`${name}\` takes at least one value`);
+			if (!Array.isArray(value)) throw new Error(`\`${name}\` 接受数组。`);
+			if (value.length === 0 && axis.emptyArray !== true) throw new Error(`\`${name}\` 至少接受一个值。`);
 			return value.map(scalar);
 		case "object":
-			if (!isRecord(value)) throw new Error(`\`${name}\` takes an object`);
+			if (!isRecord(value)) throw new Error(`\`${name}\` 接受对象。`);
 			return payloadValue(name, value, axis.verbatimKeys === true);
 	}
 }
@@ -890,9 +890,9 @@ export function compileRuleDirectives(directives: Readonly<Record<string, unknow
 	const axes: RuleAxes = { wire: {}, thinking: {}, catalog: {} };
 	for (const name in directives) {
 		const axis = AXES[name];
-		if (!axis) throw new Error(`unknown directive \`${name}\``);
+		if (!axis) throw new Error(`未知指令 \`${name}\`。`);
 		const map = axes[axis.set];
-		if (axis.key in map) throw new Error(`axis \`${axis.key}\` assigned twice`);
+		if (axis.key in map) throw new Error(`轴 \`${axis.key}\` 被赋值了两次。`);
 		map[axis.key] = directiveValue(name, axis, directives[name]);
 	}
 	return axes;

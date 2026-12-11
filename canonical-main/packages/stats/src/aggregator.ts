@@ -222,7 +222,7 @@ export async function smokeTestSyncWorker({ timeoutMs = 5_000 }: { timeoutMs?: n
 			return;
 		}
 		if (data.kind !== "pong") {
-			reject(new Error(`sync worker: expected pong, got ${JSON.stringify(data)}`));
+			reject(new Error(`同步 worker：应为 pong，实际收到 ${JSON.stringify(data)}。`));
 			return;
 		}
 		resolve();
@@ -415,7 +415,7 @@ async function syncAllSessionsLocked(
 			// One transcript the OS refuses to read (antivirus lock, permissions) must not fail the whole history.
 			if (!(error instanceof Error && "code" in error && typeof error.code === "string")) throw error;
 			deferReplay(sessionFile, stored);
-			logger.warn("Skipping unreadable session file in stats sync", {
+			logger.warn("统计同步中跳过无法读取的会话文件", {
 				sessionFile,
 				code: error.code,
 				error: error.message,

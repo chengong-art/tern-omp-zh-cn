@@ -413,7 +413,7 @@ async function attemptCompactionV2Streaming(
 
 	if (!response.ok) {
 		const cause = await captureOpenAIHttpError(response);
-		logger.warn("V2 remote compaction failed", {
+		logger.warn("V2 远程压缩失败", {
 			endpoint,
 			status: response.status,
 			statusText: response.statusText,
@@ -715,7 +715,8 @@ function isRetryableCompactionError(error: Error): boolean {
 	const message = error.message.toLowerCase();
 	return (
 		isUnexpectedSocketCloseMessage(message) ||
-		message.includes("流在 response.completed 之前关闭") ||
+		message.includes("response.completed 前关闭") ||
+		message.includes("closed before response.completed") ||
 		message.includes("stream parse failed") ||
 		message.includes("server_error") ||
 		message.includes("internal_error") ||

@@ -115,7 +115,7 @@ async function searchWithPublicMcp(
 	);
 
 	if (mcpResponse.error) {
-		throw new SearchProviderError("parallel", `Parallel MCP error: ${mcpResponse.error.message}`);
+		throw new SearchProviderError("parallel", `并行 MCP 错误：${mcpResponse.error.message}。`);
 	}
 	const result = toMcpToolResult(mcpResponse.result);
 	if (result?.isError) {

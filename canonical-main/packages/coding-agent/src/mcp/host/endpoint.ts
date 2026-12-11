@@ -860,7 +860,7 @@ export class McpEndpoint implements ModuleUnit {
 					transport: this.#transport,
 					stage: "receive",
 					failure: "timeout",
-					message: `MCP server "${this.#name}" did not answer the host within ${timeoutMs} ms`,
+					message: `MCP 服务器「${this.#name}」未在 ${timeoutMs} ms 内应答主机。`,
 					retryable: false,
 				}),
 			);
@@ -877,7 +877,7 @@ export class McpEndpoint implements ModuleUnit {
 	}
 
 	#abortHostWork(reason: string): void {
-		for (const controller of this.#hostWork) controller.abort(new Error(`MCP host work abandoned: ${reason}`));
+		for (const controller of this.#hostWork) controller.abort(new Error(`MCP 主机工作已放弃：${reason}`));
 	}
 
 	/** Fetch a cacheable result in the background so the store catches up with the server. */
@@ -1068,7 +1068,7 @@ export class McpEndpoint implements ModuleUnit {
 				transport: this.#transport,
 				stage: "connect",
 				failure: "closed",
-				message: `MCP server "${this.#name}" start interrupted: ${reason}`,
+				message: `MCP 服务器「${this.#name}」启动被中断：${reason}`,
 				retryable: false,
 			}),
 		);
@@ -1118,7 +1118,7 @@ export class McpEndpoint implements ModuleUnit {
 								transport: this.#transport,
 								stage: "connect",
 								failure: "timeout",
-								message: `MCP server "${this.#name}" did not start within ${timeoutMs} ms`,
+								message: `MCP 服务器「${this.#name}」未在 ${timeoutMs} ms 内启动。`,
 								retryable: false,
 							}),
 						);

@@ -197,7 +197,7 @@ export class ModelWorkerHost<
 			// Every model worker's Inbound union carries `ping`; the generic cannot prove it.
 			id => ({ type: "ping", id }) as unknown as Inbound,
 			(resolve, reject) => ({ kind: "ping", resolve: () => resolve(), reject }),
-			(_resolve, reject) => reject(new Error(`${this.#options.name} worker did not pong within ${timeoutMs}ms`)),
+			(_resolve, reject) => reject(new Error(`${this.#options.name} worker 未在 ${timeoutMs}ms 内返回 pong。`)),
 		);
 	}
 
@@ -227,7 +227,7 @@ export class ModelWorkerHost<
 		this.#connection = null;
 		this.#connectionKey = undefined;
 		this.#generation++;
-		this.#failAll(new Error(`${this.#options.name} worker terminated`), true);
+		this.#failAll(new Error(`${this.#options.name} worker 已终止。`), true);
 		if (!connection) return;
 		try {
 			await this.#dispose(await connection);
@@ -271,7 +271,7 @@ export class ModelWorkerHost<
 		connection.catch(error => {
 			if (generation !== this.#generation) return;
 			const failure = error instanceof Error ? error : new Error(String(error));
-			logger.warn(`${this.#options.name}: worker unavailable`, { error: failure.message });
+			logger.warn(`${this.#options.name}：worker 不可用`, { error: failure.message });
 			this.#lost(failure);
 		});
 		return connection;
@@ -299,7 +299,7 @@ export class ModelWorkerHost<
 		// The lease died with the old daemon connection; the next use opens the unit again.
 		const offReconnect = daemon.onReconnect(() => {
 			if (generation !== this.#generation) return;
-			this.#lost(new Error(`${this.#options.name} worker lost: daemon restarted`));
+			this.#lost(new Error(`${this.#options.name} worker 丢失：守护进程已重启。`));
 		});
 		const decoder = new FrameDecoder();
 		tunnel.start(
@@ -308,7 +308,7 @@ export class ModelWorkerHost<
 				try {
 					decoder.push(chunk, frame => this.#handleMessage(decodeMessage<Outbound>(frame)));
 				} catch (error) {
-					logger.warn(`${this.#options.name}: malformed worker frame`, {
+					logger.warn(`${this.#options.name}：worker 帧格式错误`, {
 						error: error instanceof Error ? error.message : String(error),
 					});
 					tunnel.close();

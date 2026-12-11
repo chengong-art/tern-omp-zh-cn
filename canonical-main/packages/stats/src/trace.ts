@@ -922,7 +922,7 @@ export async function buildSessionTrace(fileParam: string, fingerprint?: TraceFi
 	const scans: TrackScan[] = [];
 	const rootScan = await buildTrackTree(resolved, "main", null, 0, new Set(), tracks, scans);
 	if (!rootScan) {
-		throw Object.assign(new Error(`ENOENT: session not found: ${resolved}`), { code: "ENOENT" });
+		throw Object.assign(new Error(`ENOENT：未找到会话：${resolved}。`), { code: "ENOENT" });
 	}
 	// Re-collect the fingerprint AFTER the parse: a child append landing
 	// between the pre-build check and now would otherwise be baked into

@@ -3424,7 +3424,7 @@ function convertTools(
 		const violation = findStrictToolSchemaViolation(emittedParameters, "#", { rejectRootObjectUnion });
 		if (violation) {
 			logger.warn(
-				`Tool "${tool.name}" omitted from the openai-completions request: its parameter schema is invalid for this provider at ${violation} (an enum/const value cannot match its declared type, or leftover xAI object-root union). Other tools are unaffected.`,
+				`工具 "${tool.name}" 已从 openai-completions 请求中省略：其参数 schema 对此服务商在 ${violation} 处无效（enum/const 值无法匹配其声明类型，或残留了 xAI 对象根联合）。其他工具不受影响。`,
 			);
 			continue;
 		}

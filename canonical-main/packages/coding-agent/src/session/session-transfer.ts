@@ -177,7 +177,7 @@ async function requireFile(file: string, what: string): Promise<void> {
 	try {
 		stat = await fs.promises.stat(file);
 	} catch (error) {
-		if (isEnoent(error) || isEnotdir(error)) throw new SessionTransferError(`${what} not found: ${file}`);
+		if (isEnoent(error) || isEnotdir(error)) throw new SessionTransferError(`未找到 ${what}：${file}。`);
 		throw error;
 	}
 	if (!stat.isFile()) throw new SessionTransferError(`${what} 不是文件：${file}`);
@@ -191,7 +191,7 @@ async function requireDirectory(dir: string): Promise<void> {
 		if (isEnoent(error) || isEnotdir(error)) throw new SessionTransferError(`目录未找到：${dir}`);
 		throw error;
 	}
-	if (!stat.isDirectory()) throw new SessionTransferError(`Not a directory: ${dir}`);
+	if (!stat.isDirectory()) throw new SessionTransferError(`不是目录：${dir}。`);
 }
 
 /** The session id in `file`'s header; refuses anything that is not a session journal. */
@@ -632,7 +632,7 @@ export async function unpackSession(archivePath: string, options: UnpackSessionO
 			}
 			for (const { backup } of aside) await fs.promises.rm(backup, { recursive: true, force: true });
 			const mode: UnpackMode = localCopies.length > 0 ? "replaced" : "created";
-			logger.info("Unpacked session", { mode, replaced: localCopies, ...placed });
+			logger.info("已解包会话", { mode, replaced: localCopies, ...placed });
 			return { ...placed, mode };
 		} finally {
 			for (const release of releases) release();

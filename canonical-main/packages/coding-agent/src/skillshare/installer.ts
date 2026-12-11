@@ -76,7 +76,7 @@ export function resolveSkillVersion(packument: SkillPackument, request: string):
 		if (version === undefined) throw new Error(`No non-yanked version of ${id} 没有匹配 "${request}"`);
 	}
 	const summary = packument.versions[version];
-	if (!summary) throw new Error(`${id}: dist-tag "${request}" points at unknown version ${version}`);
+	if (!summary) throw new Error(`${id}：dist-tag「${request}」指向未知版本 ${version}`);
 	return { version, summary, warnings: versionWarnings(id, summary) };
 }
 
@@ -116,9 +116,9 @@ export async function storeSkillVersion(
 	// Bun's gzip APIs need an ArrayBuffer-backed view; the client's bytes may sit on a SharedArrayBuffer-typed backing.
 	const entries = readTar(Bun.gunzipSync(new Uint8Array(tgz)));
 	if (entries.some(entry => entry.path === STORE_INTEGRITY_FILE)) {
-		throw new Error(`${label}: archive contains reserved path ${STORE_INTEGRITY_FILE}`);
+		throw new Error(`${label}：归档包含保留路径 ${STORE_INTEGRITY_FILE}`);
 	}
-	if (!entries.some(entry => entry.path === "SKILL.md")) throw new Error(`${label}: archive has no SKILL.md`);
+	if (!entries.some(entry => entry.path === "SKILL.md")) throw new Error(`${label}：归档中没有 SKILL.md`);
 
 	const parent = path.dirname(dir);
 	await fs.mkdir(parent, { recursive: true });
@@ -244,7 +244,7 @@ async function fetchPackument(client: SkillshareClient, scope: string, name: str
 		return await client.packument(scope, name);
 	} catch (error) {
 		if (error instanceof SkillshareError && error.status === 404) {
-			throw new Error(`${formatSkillId(scope, name)} was not found in the registry`);
+			throw new Error(`注册表中找不到 ${formatSkillId(scope, name)}`);
 		}
 		throw error;
 	}
@@ -428,7 +428,7 @@ export async function updateSkillPackages(
 		const parsed = parseSkillId(id);
 		if (!parsed) throw new Error(`无效的技能名 "${id}"：应为 @scope/name`);
 		const range = manifest.skills[id];
-		if (range === undefined) throw new Error(`${id} is not listed in ${paths.manifest}`);
+		if (range === undefined) throw new Error(`${id} 未列于 ${paths.manifest}`);
 		const packument = await fetchPackument(client, parsed.scope, parsed.name);
 		plans.push(planFromResolution(parsed.scope, parsed.name, range, resolveSkillVersion(packument, range), hooks));
 	}

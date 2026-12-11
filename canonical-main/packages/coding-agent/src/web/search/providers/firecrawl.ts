@@ -94,7 +94,7 @@ async function callFirecrawlSearch(
 		if (classified) throw classified;
 		throw new SearchProviderError(
 			"firecrawl",
-			`Firecrawl API error (${response.status}): ${errorText}`,
+			`Firecrawl API 错误（${response.status}）：${errorText}`,
 			response.status,
 		);
 	}

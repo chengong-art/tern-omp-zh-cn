@@ -244,12 +244,12 @@ export async function completeWidgetRequest(
 		costGate?.record(response.usage.cost.total);
 		options.onUsage?.(response, request.prompt);
 		if (response.stopReason === "aborted" || signal.aborted) {
-			throw new Error(response.errorMessage ?? `${request.oneshotKind} request aborted`);
+			throw new Error(response.errorMessage ?? `${request.oneshotKind} 请求已中止。`);
 		}
 		if (response.stopReason !== "error") return response;
 		failure = response;
 	}
-	if (failure) throw new Error(failure.errorMessage ?? `${request.oneshotKind} request failed`);
+	if (failure) throw new Error(failure.errorMessage ?? `${request.oneshotKind} 请求失败。`);
 	return undefined;
 }
 

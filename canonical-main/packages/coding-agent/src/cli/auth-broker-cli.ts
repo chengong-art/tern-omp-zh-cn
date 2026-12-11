@@ -162,15 +162,15 @@ async function runServe(flags: AuthBrokerCommandArgs["flags"]): Promise<void> {
 		trustProxyHeaders: flags.trustProxyHeaders,
 		version: VERSION,
 	});
-	logger.info("auth-broker listening", { url: handle.url });
-	logger.info("auth-broker bearer token loaded", { path: getTokenFilePath(), mode: "0600" });
+	logger.info("auth-broker 正在监听", { url: handle.url });
+	logger.info("auth-broker 的 bearer 词元已加载", { path: getTokenFilePath(), mode: "0600" });
 
 	// Stopping returns from `serve` and leaves the exit to the process signal handler, which first
 	// waits for a refresh still saving a token the provider already rotated. Exiting here would
 	// drop that save and leave the store with a spent refresh token.
 	const stopped = Promise.withResolvers<void>();
 	const shutdown = (signal: NodeJS.Signals): void => {
-		logger.info("auth-broker shutting down", { signal });
+		logger.info("auth-broker 正在关闭", { signal });
 		void handle
 			.close()
 			.finally(() => storage.close())
@@ -237,7 +237,7 @@ export function remoteLoginSshArgs(provider: string, via: string): string[] {
 	const configurable = callback?.portEnv;
 	const port = callback && configurable ? resolveCallbackPort(callback, provider) : policy?.callbackPort;
 	if (configurable && port === 0) {
-		throw new Error(`${configurable}=0 cannot be forwarded over SSH; choose a fixed port or unset it.`);
+		throw new Error(`${configurable}=0 无法通过 SSH 转发；请选择固定端口或取消设置。`);
 	}
 	if (!port) {
 		throw new Error(
@@ -415,7 +415,7 @@ async function loadImportPlan(
 			continue;
 		}
 		if (!json.access_token || !json.refresh_token) {
-			skipped.push({ file, reason: "missing access_token or refresh_token" });
+			skipped.push({ file, reason: "缺少 access_token 或 refresh_token" });
 			continue;
 		}
 		const expiresAt = parseCliProxyExpiry(json.expired);
@@ -625,7 +625,7 @@ async function runMigrate(flags: AuthBrokerCommandArgs["flags"]): Promise<void> 
 					source: "local-sqlite",
 					provider: row.provider,
 					identity,
-					reason: "login is bound to this machine's key and never leaves it",
+					reason: "登录凭据绑定本机密钥，且永不离开本机",
 				});
 				continue;
 			}

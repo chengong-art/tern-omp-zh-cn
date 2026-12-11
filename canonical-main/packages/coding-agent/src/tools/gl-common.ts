@@ -457,7 +457,7 @@ export async function resolveGitlabMrIid(
 	if (withIid.length > 1) {
 		const ids = withIid.map(mr => `!${mr.iid}`).join(", ");
 		throw new ToolError(
-			`Ambiguous open merge requests for current branch '${branch}' in ${ref.full} (${ids}). Pass \`mr\` explicitly (IID or URL).`,
+			`当前分支 '${branch}' 在 ${ref.full} 中有多个打开的合并请求（${ids}）。请显式传入 \`mr\`（IID 或 URL）。`,
 		);
 	}
 	const iid = withIid[0]?.iid;

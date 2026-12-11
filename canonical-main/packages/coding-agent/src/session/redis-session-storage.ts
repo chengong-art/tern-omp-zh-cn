@@ -260,7 +260,7 @@ class RedisSessionStorageBackend implements SessionStorageBackend {
 			const title = titleMeta[src];
 			if (title !== undefined) await this.#client.hset(this.#titleMetaKey(), dst, title);
 		} catch (err) {
-			logger.warn("Redis session storage meta rename failed", {
+			logger.warn("Redis 会话存储元数据重命名失败", {
 				src,
 				dst,
 				error: toError(err).message,

@@ -11,7 +11,7 @@ export function ghidraHostSupported(
 
 /** Distribution directory name for the current host's Ghidra native executables. */
 export function ghidraNativesPlatform(): string {
-	if (!ghidraHostSupported()) throw new Error(`Ghidra does not support ${process.platform}/${process.arch}`);
+	if (!ghidraHostSupported()) throw new Error(`Ghidra 不支持 ${process.platform}/${process.arch}`);
 	const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : "linux";
 	return `${os}_${process.arch === "arm64" ? "arm_64" : "x86_64"}`;
 }

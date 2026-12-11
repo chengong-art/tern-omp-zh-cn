@@ -85,7 +85,7 @@ export class UrlContainmentError extends Error {
  */
 export function ensureWithinRoot(targetPath: string, rootPath: string, scheme: string, url?: string): void {
 	if (targetPath !== rootPath && !targetPath.startsWith(`${rootPath}${path.sep}`)) {
-		throw new UrlContainmentError(`${scheme}:// URL escapes ${scheme} root${url ? `: ${url}` : ""}`);
+		throw new UrlContainmentError(`${scheme}:// URL 超出 ${scheme} 根目录范围${url ? `: ${url}` : ""}。`);
 	}
 }
 

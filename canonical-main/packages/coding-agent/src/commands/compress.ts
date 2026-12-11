@@ -29,9 +29,9 @@ export default class Compress extends Command {
 		const { args, flags } = await this.parse(Compress);
 		const files = args.files ?? [];
 		if (files.length === 0) throw new CliUsageError("compress 至少需要一个文件或 glob 模式");
-		if (flags.rounds <= 0) throw new CliUsageError("--rounds must be a positive integer");
-		if (flags.agents <= 0) throw new CliUsageError("--agents must be a positive integer");
-		if (flags.inPlace && flags.out) throw new CliUsageError("--in-place and --out are mutually exclusive");
+		if (flags.rounds <= 0) throw new CliUsageError("--rounds 必须是正整数。");
+		if (flags.agents <= 0) throw new CliUsageError("--agents 必须是正整数。");
+		if (flags.inPlace && flags.out) throw new CliUsageError("--in-place 与 --out 互斥。");
 		const result = await runCompressCommand({
 			files,
 			model: flags.model,

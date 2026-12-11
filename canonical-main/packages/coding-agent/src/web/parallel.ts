@@ -86,7 +86,7 @@ function extractParallelErrorMessage(payload: unknown): string | null {
 
 function createParallelApiError(statusCode: number, detail?: string): ParallelApiError {
 	return new ParallelApiError(
-		detail ? `Parallel API error (${statusCode}): ${detail}` : `Parallel API error (${statusCode})`,
+		detail ? `Parallel API 错误（${statusCode}）：${detail}。` : `Parallel API 错误（${statusCode}）。`,
 		statusCode,
 	);
 }

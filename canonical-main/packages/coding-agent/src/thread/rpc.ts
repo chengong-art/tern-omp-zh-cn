@@ -261,7 +261,7 @@ export class RpcClosedError extends Error {
 	}
 
 	static forLink(link: string, reason?: string): RpcClosedError {
-		return new RpcClosedError(reason ? `RPC link ${link} closed: ${reason}` : `RPC link ${link} closed`);
+		return new RpcClosedError(reason ? `RPC 链路 ${link} 已关闭：${reason}` : `RPC 链路 ${link} 已关闭。`);
 	}
 }
 
@@ -666,12 +666,12 @@ export class RpcLink<Local extends RpcApi, Remote extends RpcApi> {
 					}
 					const handler = this.#notes.get(frame.m);
 					if (!handler) {
-						logger.warn("RPC notification has no handler", { link: this.name, method: frame.m });
+						logger.warn("RPC 通知没有处理器", { link: this.name, method: frame.m });
 						return;
 					}
 					handler.invoke(this.#decodeArgs(frame.a, frame.raw));
 				} catch (error) {
-					logger.error("RPC notification handler threw", { link: this.name, method: frame.m, error });
+					logger.error("RPC 通知处理程序抛出异常", { link: this.name, method: frame.m, error });
 				}
 				return;
 			case "abort": {
@@ -725,7 +725,7 @@ export class RpcLink<Local extends RpcApi, Remote extends RpcApi> {
 	#serveSync(id: number, method: string, wireArgs: unknown[], raw: boolean): void {
 		const channel = this.#syncReplies;
 		if (!channel) {
-			logger.error("Sync RPC received without a reply channel", { link: this.name, method });
+			logger.error("收到的同步 RPC 没有回复通道", { link: this.name, method });
 			return;
 		}
 		let reply: SyncReply;

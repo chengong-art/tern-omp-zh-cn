@@ -150,7 +150,7 @@ function readUnits(db: Database): StoredUnit[] {
 		try {
 			units.push(decodeRow(row, row.env_hash === null ? undefined : envs.get(row.env_hash)));
 		} catch (error) {
-			logger.warn("Skipping malformed daemon unit row", {
+			logger.warn("跳过格式有误的守护进程单元行", {
 				id: row.id,
 				error: error instanceof Error ? error.message : String(error),
 			});

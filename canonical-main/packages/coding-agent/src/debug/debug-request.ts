@@ -94,7 +94,7 @@ export function registerDebugSignal(dir: string = getDebugSignalDir()): void {
 	fs.promises
 		.mkdir(dir, { recursive: true })
 		.then(() => writeFileAtomically(file, `${JSON.stringify(record)}\n`))
-		.catch(error => logger.warn("Failed to advertise the debug signal handler", { err: error }));
+		.catch(error => logger.warn("声明调试信号处理器失败", { err: error }));
 }
 
 /**
@@ -131,7 +131,7 @@ export function isDebugAction(value: unknown): value is DebugAction {
 /** Validate a profile length in seconds; throws with a user-facing message. */
 export function validateProfileSeconds(seconds: unknown): number {
 	if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0 || seconds > MAX_PROFILE_SECONDS) {
-		throw new Error(`seconds must be a number in (0, ${MAX_PROFILE_SECONDS}], got ${JSON.stringify(seconds)}`);
+		throw new Error(`seconds 必须是 (0, ${MAX_PROFILE_SECONDS}] 内的数字，实际为 ${JSON.stringify(seconds)}。`);
 	}
 	return seconds;
 }
@@ -143,14 +143,14 @@ export function parseDebugRequest(text: string | undefined): DebugRequest {
 	try {
 		data = JSON.parse(text);
 	} catch (error) {
-		throw new Error(`debug request is not JSON: ${error instanceof Error ? error.message : String(error)}`);
+		throw new Error(`调试请求不是 JSON：${error instanceof Error ? error.message : String(error)}。`);
 	}
-	if (!isRecord(data)) throw new Error("debug request must be a JSON object");
+	if (!isRecord(data)) throw new Error("调试请求必须是 JSON 对象。");
 	const { action, seconds, id } = data;
 	if (!isDebugAction(action)) {
-		throw new Error(`unknown debug action ${JSON.stringify(action)}; expected ${DEBUG_ACTIONS.join(", ")}`);
+		throw new Error(`未知的调试操作 ${JSON.stringify(action)}；应为 ${DEBUG_ACTIONS.join(", ")}。`);
 	}
-	if (id !== undefined && typeof id !== "string") throw new Error("debug request id must be a string");
+	if (id !== undefined && typeof id !== "string") throw new Error("调试请求 id 必须是字符串。");
 	return {
 		action,
 		seconds: seconds === undefined ? DEFAULT_PROFILE_SECONDS : validateProfileSeconds(seconds),

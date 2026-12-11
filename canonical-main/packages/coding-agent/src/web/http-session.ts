@@ -53,8 +53,8 @@ interface StoredCookie {
 
 function httpUrl(input: string, base?: URL): URL {
 	const url = new URL(input, base);
-	if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Expected an HTTP(S) URL");
-	if (url.username || url.password) throw new Error("Credentials in URLs are not permitted");
+	if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("应为 HTTP(S) URL。");
+	if (url.username || url.password) throw new Error("不允许在 URL 中携带凭据。");
 	return url;
 }
 
@@ -199,12 +199,12 @@ export class HttpSession {
 
 				if (REDIRECT_STATUSES.has(status)) {
 					discard(response.body);
-					if (redirects++ === MAX_REDIRECTS) throw new Error("Too many HTTP redirects");
+					if (redirects++ === MAX_REDIRECTS) throw new Error("HTTP 重定向次数过多。");
 					const location = response.headers.get("location");
-					if (!location) throw new Error("HTTP redirect has no Location");
+					if (!location) throw new Error("HTTP 重定向缺少 Location。");
 					const next = httpUrl(location, url);
 					if (url.protocol === "https:" && next.protocol === "http:")
-						throw new Error("Refusing HTTPS to HTTP redirect");
+						throw new Error("拒绝从 HTTPS 重定向到 HTTP。");
 					const verb = method?.toUpperCase() ?? "GET";
 					if (status === 303 || ((status === 301 || status === 302) && verb === "POST")) {
 						if (body instanceof ReadableStream) discard(body);
@@ -212,7 +212,7 @@ export class HttpSession {
 						method = "GET";
 						for (const name of BODY_HEADERS) headers.delete(name);
 					} else if (url.origin !== next.origin && (body != null || (verb !== "GET" && verb !== "HEAD"))) {
-						throw new Error(`Refusing to forward ${method} on a cross-origin redirect`);
+						throw new Error(`拒绝在跨源重定向时转发 ${method}。`);
 					}
 					if (url.origin !== next.origin) for (const name of ORIGIN_HEADERS) headers.delete(name);
 					url = next;

@@ -634,7 +634,7 @@ export class CmuxTab implements InProcessRunTab {
 			while (Date.now() <= deadline) {
 				const state = await this.#evalScript<Record<string, unknown>>(`globalThis[${key}] || { done: false }`);
 				if (state.done === true) {
-					if (typeof state.error === "string") throw new ToolError(`tab.a11y() failed: ${state.error}`);
+					if (typeof state.error === "string") throw new ToolError(`tab.a11y() 失败：${state.error}`);
 					const result = normalizeA11yResult(this.#lastUrl, state.value, options.includeIncomplete === true);
 					context.output.push({ type: "text", text: formatA11ySummary(result) });
 					return result;
@@ -1103,7 +1103,7 @@ export class CmuxTab implements InProcessRunTab {
 		}
 		const content = format === "markdown" ? readable.markdown : readable.text;
 		if (!content) {
-			throw new ToolError(`tab.extract(${JSON.stringify(format)}) produced empty ${format} content for ${url}`);
+			throw new ToolError(`tab.extract(${JSON.stringify(format)}) 为 ${url} 产生了空的 ${format} 内容。`);
 		}
 		return content;
 	}
@@ -2263,7 +2263,7 @@ function refuseUnpressableClick(
 	}
 	if (options?.count !== undefined && options.count !== 1) {
 		throw new ToolError(
-			`${call}{ count: ${options.count} }) is not supported in a cmux browser; use ${dblclick} for a double click`,
+			`${call}{ count: ${options.count} }) 在 cmux 浏览器中不受支持；双击请改用 ${dblclick}`,
 		);
 	}
 }

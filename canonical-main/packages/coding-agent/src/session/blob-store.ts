@@ -307,7 +307,7 @@ export function parseBlobRef(data: string): string | null {
 	if (!isBlobRef(data)) return null;
 	const hash = parseCanonicalBlobRef(data);
 	if (!hash) {
-		logger.warn("Rejected malformed blob reference", { suffix: data.slice(BLOB_PREFIX.length) });
+		logger.warn("拒绝格式错误的 blob 引用", { suffix: data.slice(BLOB_PREFIX.length) });
 		return null;
 	}
 	return hash;

@@ -137,7 +137,7 @@ export class CollabSocket {
 			try {
 				this.onControl?.(JSON.parse(data) as RelayControlMessage);
 			} catch {
-				console.warn("collab: ignoring malformed control message");
+				console.warn("协作：忽略格式有误的控制消息");
 			}
 			return;
 		}

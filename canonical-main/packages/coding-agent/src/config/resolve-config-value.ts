@@ -84,7 +84,7 @@ async function executeCommand(valueConfig: string): Promise<string | undefined> 
 				typeof (error as NodeJS.ErrnoException | null)?.code === "string"
 					? (error as NodeJS.ErrnoException).code
 					: "unknown";
-			logger.warn("config: !command value resolution failed", { code });
+			logger.warn("config：!command 值解析失败。", { code });
 			if ((commandGeneration.get(command) ?? 0) === generation) {
 				commandFailureRetryAt.set(command, Date.now() + COMMAND_FAILURE_RETRY_MS);
 			}

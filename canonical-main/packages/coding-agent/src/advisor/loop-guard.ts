@@ -50,7 +50,7 @@ export class AdvisorLoopGuard {
 		const detection = this.#guard.recordTurn(this.#host.settings, context);
 		if (!detection) return;
 		if (this.#redirectIssued) {
-			logger.warn("advisor ignored tool-call loop redirect; aborting update", {
+			logger.warn("advisor 忽略了工具调用循环重定向；正在中止更新", {
 				advisor: this.#host.name,
 				toolName: detection.toolName,
 				count: detection.count,
@@ -59,7 +59,7 @@ export class AdvisorLoopGuard {
 			this.reset();
 			return;
 		}
-		logger.warn("advisor tool-call loop detected", {
+		logger.warn("检测到 advisor 工具调用循环", {
 			advisor: this.#host.name,
 			toolName: detection.toolName,
 			count: detection.count,

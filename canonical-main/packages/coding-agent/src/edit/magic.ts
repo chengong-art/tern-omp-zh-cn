@@ -117,7 +117,7 @@ export function parseMagicInput(input: string): MagicSection[] {
 	const sections: MagicSection[] = [];
 	for (const [path, body] of bodies) {
 		const change = body.filter(Boolean).join("\n\n");
-		if (change === "") throw new ToolError(`No change is described for ${path}.`);
+		if (change === "") throw new ToolError(`未描述对 ${path} 的任何更改。`);
 		sections.push({ path, change });
 	}
 	return sections;
@@ -290,7 +290,7 @@ export async function applyDescribedChange(options: {
 				const refusal = text.match(REFUSAL);
 				if (refusal) {
 					if (!inspected && applied.length === 0 && viewIndex + 1 < views.length) continue viewLoop;
-					throw new ToolError(`No change was made to ${path}: ${refusal[1].trim() || "未给出原因"}`);
+					throw new ToolError(`未对 ${path} 做任何更改：${refusal[1].trim() || "未给出原因"}。`);
 				}
 				if (failedReplacement) feedback.failed = true;
 				else if (/^DONE[.!]?$/i.test(text) && working !== content) {
@@ -351,14 +351,14 @@ async function resolveApplier(session: ToolSession, signal?: AbortSignal): Promi
 	if (!registry || !model) {
 		throw new ToolError(
 			selector
-				? `\`edit.magic.model\` (${selector}) matches no available model.`
+				? `\`edit.magic.model\`（${selector}）没有匹配任何可用模型。`
 				: "`edit.mode: magic` 需要一个模型来应用修改：请配置 `smol` 角色或 `edit.magic.model`。",
 		);
 	}
 	const name = `${model.provider}/${model.id}`;
 	const sessionId = session.getSessionId?.() ?? undefined;
 	if (!(await registry.getApiKey(model, sessionId))) {
-		throw new ToolError(`The edit cannot reach ${name}: no credential for ${model.provider}.`);
+		throw new ToolError(`该编辑无法访问 ${name}：没有 ${model.provider} 的凭据。`);
 	}
 
 	const timeout = AbortSignal.timeout(APPLY_TIMEOUT_MS);
@@ -396,13 +396,13 @@ async function resolveApplier(session: ToolSession, signal?: AbortSignal): Promi
 			{ signal: combined, provider: model.provider },
 		);
 		if (response.stopReason === "error") {
-			throw new ToolError(`${name} failed while writing the edit: ${response.errorMessage ?? "未知错误"}`);
+			throw new ToolError(`${name} 在写入编辑时失败：${response.errorMessage ?? "未知错误"}。`);
 		}
 		// An abort resolves with empty content rather than rejecting.
 		if (response.stopReason === "aborted") {
 			throw new ToolError(
 				timeout.aborted
-					? `The edit timed out after ${APPLY_TIMEOUT_MS / 1000}s waiting on ${name}; the file is unchanged.`
+					? `该编辑在等待 ${name} 超过 ${APPLY_TIMEOUT_MS / 1000}s 后超时；文件未改动。`
 					: "编辑已中止；文件未变。",
 			);
 		}
@@ -433,10 +433,10 @@ async function applySection(options: {
 	try {
 		raw = await Bun.file(absolute).text();
 	} catch (error) {
-		if (isEnoent(error)) throw new ToolError(`${target} does not exist; this edit changes existing files.`);
+		if (isEnoent(error)) throw new ToolError(`${target} 不存在；该编辑只修改已存在的文件。`);
 		throw error;
 	}
-	if (raw.includes("\0")) throw new ToolError(`${target} is binary; this edit changes text files.`);
+	if (raw.includes("\0")) throw new ToolError(`${target} 是二进制文件；该编辑只修改文本文件。`);
 	// LF line ends and no BOM, as the edit engine matches it.
 	const content = normalizeToLF(stripBom(raw).text);
 	const window = applier.model.contextWindow ?? 0;

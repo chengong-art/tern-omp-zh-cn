@@ -119,7 +119,7 @@ const SIBLING_UNBLOCK_BUFFER_MS = 1_000;
 /** Bounds best-effort usage-limit bookkeeping so a stalled report or sibling probe cannot hold the terminal agent_end event. */
 const USAGE_LIMIT_BOOKKEEPING_TIMEOUT_MS = 3_000;
 const NON_WHITESPACE_RE = /\S/;
-const USAGE_PREFLIGHT_BLOCKED_PREFIX = "Usage preflight blocked:";
+const USAGE_PREFLIGHT_BLOCKED_PREFIX = "用量预检未通过：";
 const STREAM_STALL_ERROR_RE = /stream stall/i;
 const HTTP2_STREAM_RESET_ERROR_RE =
 	/stream closed with error code\s+nghttp2_(?:internal_error|refused_stream)|nghttp2_(?:internal_error|refused_stream)|HTTP2(?:StreamReset|RefusedStream)/i;
@@ -130,7 +130,7 @@ const HTTP2_STREAM_RESET_ERROR_RE =
 // Same transport-failure class as the stall/reset entries: retriable, and
 // eligible for preserved-turn continuation on resolved tool turns.
 const PREMATURE_STREAM_CLOSE_ERROR_RE =
-	/(?:stream closed before a (?:finish_reason|terminal response event)|Codex stream ended before terminal completion event|Cursor stream ended before turnEnded)/i;
+	/(?:stream closed before a (?:finish_reason|terminal response event)|Codex stream ended before terminal completion event|Cursor stream ended before turnEnded|流在收到\s*(?:finish_reason|终止响应事件(?:\s*（[^）]*）)?)\s*(?:之前就已|之前|前)?\s*关闭|流在\s*(?:message_stop|message_start|给出结束原因|初始快照)?\s*前结束)/i;
 
 /**
  * Bare abort sentinels with no provider reason: our own `"请求已中止"`
@@ -798,7 +798,7 @@ export class TurnRecovery {
 
 		this.#malformedFunctionCallRetryCount++;
 		if (this.#malformedFunctionCallRetryCount > MALFORMED_FUNCTION_CALL_MAX_RETRIES) {
-			logger.warn("Assistant kept emitting malformed function calls after retry cap", {
+			logger.warn("助手在重试次数用尽后仍持续发出格式错误的函数调用", {
 				attempts: this.#malformedFunctionCallRetryCount - 1,
 				model: message.model,
 				provider: message.provider,
@@ -807,7 +807,7 @@ export class TurnRecovery {
 			return false;
 		}
 
-		logger.info("Malformed function call; continuing with corrective reminder", {
+		logger.info("函数调用格式错误；继续并附纠正提醒", {
 			attempt: this.#malformedFunctionCallRetryCount,
 			model: message.model,
 			provider: message.provider,
@@ -1984,7 +1984,7 @@ export class TurnRecovery {
 			(message.provider === "github-copilot" &&
 				message.model === "grok-4.6" &&
 				message.api === "openai-responses" &&
-				/OpenAI responses stream closed before a terminal response event was received/i.test(errorMessage))
+				/OpenAI responses (?:stream closed before a terminal response event was received|流在收到终止响应事件之前就已关闭)/i.test(errorMessage))
 		);
 	}
 	/**

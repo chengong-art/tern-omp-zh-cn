@@ -186,7 +186,7 @@ async function readOrCreateToken(): Promise<string> {
 		// The daemon created the file and has not written it yet.
 		await Bun.sleep(10);
 	}
-	throw new Error(`Timed out initializing the daemon token at ${tokenPath}`);
+	throw new Error(`${tokenPath} 处的守护进程令牌初始化超时。`);
 }
 
 function dial(): Promise<IpcConnection> {
@@ -233,7 +233,7 @@ function spawnDaemon(): void {
 }
 
 function abortError(op: DaemonOp["op"]): Error {
-	return new Error(`Daemon ${op} request aborted`);
+	return new Error(`守护进程 ${op} 请求已中止。`);
 }
 
 /** Settle with `promise`, or reject with the abort error of `op` as soon as `signal` fires. */
@@ -248,8 +248,8 @@ function untilAborted<T>(promise: Promise<T>, signal: AbortSignal | undefined, o
 
 function unreachableError(lastError: Error | undefined): Error {
 	return new Error(
-		`The omp daemon did not answer at ${daemonAddress()} within ${START_TIMEOUT_MS / 1000}s: ` +
-			`${lastError?.message ?? "endpoint unavailable"}. Runtime dir: ${daemonDir()}. ` +
+		`${daemonAddress()} 处的 omp 守护进程在 ${START_TIMEOUT_MS / 1000} 秒内没有应答：` +
+			`${lastError?.message ?? "endpoint unavailable"}。运行时目录：${daemonDir()}。` +
 			"运行 `omp --smoke-test` 验证守护进程启动，或用 `omp ps` 检查它。",
 	);
 }
@@ -304,7 +304,7 @@ function handshake(conn: IpcConnection, token: string, handlers: LinkHandlers): 
 				if (!isWelcome(reply)) throw new Error("守护进程 welcome 格式错误");
 				if (reply.v !== DAEMON_PROTOCOL_VERSION) {
 					throw new DaemonRejectedError(
-						`Daemon protocol ${reply.v} does not match client protocol ${DAEMON_PROTOCOL_VERSION}`,
+						`守护进程协议 ${reply.v} 与客户端协议 ${DAEMON_PROTOCOL_VERSION} 不匹配。`,
 					);
 				}
 				resolve({ conn, welcome: reply, closed });
@@ -320,7 +320,7 @@ function handshake(conn: IpcConnection, token: string, handlers: LinkHandlers): 
 				// Accepted, then dropped by a daemon that is closing its transport.
 				reject(
 					new DaemonTransientError(
-						`The omp daemon closed the connection during the hello${reason ? `: ${reason}` : ""}`,
+						`omp 守护进程在 hello 阶段关闭了连接${reason ? `: ${reason}` : ""}。`,
 					),
 				);
 				return;
@@ -508,7 +508,7 @@ class DaemonConnection implements DaemonClient {
 			if (operation.op === "open") this.#abandonOpen(id);
 			this.#updateRef();
 			pending.removeAbort?.();
-			reject(new DaemonTimeoutError(`Daemon ${operation.op} request timed out`));
+			reject(new DaemonTimeoutError(`守护进程 ${operation.op} 请求超时。`));
 		}, timeoutMs);
 		const pending: PendingRequest = { op: operation.op, resolve, reject, timer };
 		if (signal) {
@@ -615,7 +615,7 @@ class DaemonConnection implements DaemonClient {
 			},
 			onClose: reason => {
 				if (tunnel) tunnel.end(reason);
-				else settle(new Error(`Daemon attach connection closed${reason ? `: ${reason}` : ""}`));
+				else settle(new Error(`守护进程 attach 连接已关闭${reason ? `: ${reason}` : ""}。`));
 			},
 		}).then(
 			() => {
@@ -847,7 +847,7 @@ class DaemonConnection implements DaemonClient {
 		if (this.#upgradeRetryLink !== link) {
 			this.#upgradeRetryLink = link;
 			this.#upgradeRetryDelayMs = UPGRADE_RETRY_MIN_MS;
-			logger.warn("The omp daemon deferred its upgrade while tool steps track file changes; retrying", {
+			logger.warn("omp 守护进程因工具步骤正在跟踪文件变更而推迟了升级；正在重试", {
 				build: link.welcome.daemon.build,
 				client: daemonBuildId(),
 			});
@@ -892,7 +892,7 @@ class DaemonConnection implements DaemonClient {
 			try {
 				sink();
 			} catch (error) {
-				logger.warn("Daemon reconnect sink failed", { error: toError(error).message });
+				logger.warn("守护进程重连接收器失败", { error: toError(error).message });
 			}
 		}
 	}
@@ -1005,7 +1005,7 @@ class DaemonConnection implements DaemonClient {
 		try {
 			message = JSON.parse(line) as DaemonResponse | DaemonEvent;
 		} catch (error) {
-			logger.warn("Ignoring unreadable daemon line", { error: toError(error).message });
+			logger.warn("忽略无法解析的守护进程输出行", { error: toError(error).message });
 			return;
 		}
 		if ("ev" in message) {
@@ -1041,7 +1041,7 @@ class DaemonConnection implements DaemonClient {
 				try {
 					this.#notifySinks.get(event.owner)?.(event);
 				} catch (error) {
-					logger.warn("Daemon notify sink failed", {
+					logger.warn("守护进程通知接收器失败", {
 						owner: event.owner,
 						unit: event.unit.key,
 						error: toError(error).message,
@@ -1053,7 +1053,7 @@ class DaemonConnection implements DaemonClient {
 					try {
 						sink(event);
 					} catch (error) {
-						logger.warn("Daemon unit sink failed", { unit: event.unit.id, error: toError(error).message });
+						logger.warn("守护进程单元接收器失败", { unit: event.unit.id, error: toError(error).message });
 					}
 				}
 				return;
@@ -1082,7 +1082,7 @@ class DaemonConnection implements DaemonClient {
 			this.#seenCompletionIds.add(event.completionId);
 			this.#ack(event.completionId);
 		} catch (error) {
-			logger.warn("Daemon completion sink failed", {
+			logger.warn("守护进程完成接收器失败", {
 				owner: event.owner,
 				completionId: event.completionId,
 				error: toError(error).message,
@@ -1350,7 +1350,7 @@ export async function smokeTestDaemon(): Promise<void> {
 			throw new Error("守护进程 ping 不匹配");
 		}
 		if (ping.build !== daemonBuildId()) {
-			throw new Error(`daemon build ${ping.build} is not this build ${daemonBuildId()}`);
+			throw new Error(`守护进程构建 ${ping.build} 不是当前构建 ${daemonBuildId()}。`);
 		}
 	} finally {
 		client.close();

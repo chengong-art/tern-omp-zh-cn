@@ -42,7 +42,7 @@ export class BoundedOutput {
 	#ensure(additional: number): void {
 		const needed = this.#length + additional;
 		if (!Number.isSafeInteger(needed) || needed > this.#limit) {
-			throw new ArchiveError(`${this.#format} output exceeds the ${this.#limit}-byte limit`);
+			throw new ArchiveError(`${this.#format} 输出超过 ${this.#limit} 字节上限。`);
 		}
 		if (needed <= this.#bytes.byteLength) {
 			return;

@@ -105,7 +105,7 @@ export function assertSelectorString(selector: unknown): asserts selector is str
 	if (typeof selector === "string") return;
 	throw new ToolError(
 		`浏览器 selector 必须是字符串；得到 ${describeNonString(selector)}. ` +
-			"tab.click/type/fill/waitFor take string selectors only — " +
+			"tab.click/type/fill/waitFor 只接受字符串选择器 —" +
 			'改为调用元素自身的方法（tab.id(n).click()），或传字符串如 "aria-ref=eN"。',
 	);
 }
@@ -142,8 +142,8 @@ export function assertSupportedSelector(selector: unknown): asserts selector is 
 		PLAYWRIGHT_ONLY_SELECTOR_RE.test(selector)
 	) {
 		throw new ToolError(
-			`Playwright-only selector ${JSON.stringify(selector)} is not supported by the browser tool. ` +
-				`Use a puppeteer text selector ("text/Allow all"), an aria selector ("aria/Name"), CSS, or "xpath/...".`,
+			`浏览器工具不支持仅 Playwright 可用的选择器 ${JSON.stringify(selector)}。` +
+				`请使用 puppeteer 文本选择器（"text/Allow all"）、aria 选择器（"aria/Name"）、CSS 或 "xpath/..."。`,
 		);
 	}
 	// Only an engine-shaped `p-<name>/` prefix is a retired query handler; `p-button` is a custom element (PrimeNG).

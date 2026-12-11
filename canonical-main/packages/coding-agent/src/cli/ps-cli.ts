@@ -68,7 +68,7 @@ async function restartUnit(client: DaemonClient, unit: UnitSnapshot): Promise<Un
 async function stopUnit(client: DaemonClient, unit: UnitSnapshot, timeoutMs: number): Promise<UnitSnapshot> {
 	const current = (await client.request({ op: "stop", unit: unit.id, timeoutMs, generation: unit.generation })).unit;
 	if (current.generation !== unit.generation && !TERMINAL_STATES[current.state]) {
-		throw new Error(`${unitName(unit)} was restarted since it was listed and was left running; list it again`);
+		throw new Error(`${unitName(unit)} 在列出后已重启，且仍保持运行；请重新列出。`);
 	}
 	return current;
 }
@@ -267,7 +267,7 @@ async function runAction(cmd: PsCommandArgs, name: string): Promise<void> {
 				const signalName = cmd.flags.signal?.toUpperCase();
 				const signal = SIGNALS.find(candidate => candidate === signalName);
 				if (signalName !== undefined && signal === undefined)
-					throw new Error(`Signal must be one of ${SIGNALS.join(", ")}`);
+					throw new Error(`信号必须是 ${SIGNALS.join(", ")} 之一。`);
 				if (cmd.value === undefined && signal === undefined)
 					throw new Error("send 需要输入文本或 --signal");
 				const result = await client.request({ op: "send", unit: unit.id, data: cmd.value, signal });
@@ -276,7 +276,7 @@ async function runAction(cmd: PsCommandArgs, name: string): Promise<void> {
 			}
 			case "mode": {
 				const mode = MODES.find(candidate => candidate === cmd.value);
-				if (!mode) throw new Error(`mode requires one of ${MODES.join(", ")}`);
+				if (!mode) throw new Error(`mode 必须是 ${MODES.join(", ")} 之一。`);
 				printUnitResult(cmd, `Mode ${mode}:`, (await client.request({ op: "mode", unit: unit.id, mode })).unit);
 				return;
 			}

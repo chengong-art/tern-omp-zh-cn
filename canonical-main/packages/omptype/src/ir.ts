@@ -219,10 +219,10 @@ function tokenize(src: string): Tok[] {
 		if (c === "d" && (src[i + 1] === "'" || src[i + 1] === '"')) {
 			const quote = src[i + 1];
 			const end = src.indexOf(quote, i + 2);
-			if (end < 0) throw new OmpTypeError(`unterminated date literal in "${src}"`);
+			if (end < 0) throw new OmpTypeError(`"${src}" 中的日期字面量未终止。`);
 			const source = src.slice(i + 2, end).trim();
 			const value = /^\d+$/.test(source) ? new Date(Number(source)) : new Date(source);
-			if (Number.isNaN(value.valueOf())) throw new OmpTypeError(`invalid date literal in "${src}"`);
+			if (Number.isNaN(value.valueOf())) throw new OmpTypeError(`"${src}" 中的日期字面量无效。`);
 			toks.push({ t: "date", v: value });
 			i = end + 1;
 			continue;
@@ -237,7 +237,7 @@ function tokenize(src: string): Tok[] {
 				}
 				value += src[j];
 			}
-			if (j >= n) throw new OmpTypeError(`unterminated string literal in "${src}"`);
+			if (j >= n) throw new OmpTypeError(`"${src}" 中的字符串字面量未终止。`);
 			toks.push({ t: "str", v: value });
 			i = j + 1;
 			continue;
@@ -248,7 +248,7 @@ function tokenize(src: string): Tok[] {
 				if (src[j] === "\\") j++;
 				else if (src[j] === "/") break;
 			}
-			if (j >= n) throw new OmpTypeError(`unterminated regular expression in "${src}"`);
+			if (j >= n) throw new OmpTypeError(`"${src}" 中的正则表达式未终止。`);
 			let end = j + 1;
 			while (end < n && /[dgimsuvy]/.test(src[end])) end++;
 			const source = src.slice(i + 1, j);
@@ -256,7 +256,7 @@ function tokenize(src: string): Tok[] {
 			try {
 				toks.push({ t: "regex", v: new RegExp(source, flags) });
 			} catch {
-				throw new OmpTypeError(`invalid regular expression "${src.slice(i, end)}"`);
+				throw new OmpTypeError(`正则表达式 "${src.slice(i, end)}" 无效。`);
 			}
 			i = end;
 			continue;
@@ -270,7 +270,7 @@ function tokenize(src: string): Tok[] {
 			} else {
 				const value = Number(raw);
 				const valid = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw) && !Object.is(value, -0) && String(value) === raw;
-				if (!valid) throw new OmpTypeError(`Malformed number literal '${raw}'`);
+				if (!valid) throw new OmpTypeError(`数字字面量 '${raw}' 格式错误。`);
 				toks.push({ t: "num", v: value });
 			}
 			i = j;
@@ -286,7 +286,7 @@ function tokenize(src: string): Tok[] {
 			i = j;
 			continue;
 		}
-		throw new OmpTypeError(`unexpected character '${c}' in "${src}"`);
+		throw new OmpTypeError(`"${src}" 中出现意外字符 '${c}'。`);
 	}
 	return toks;
 }
@@ -316,7 +316,7 @@ export function markThisOnlyResolver(resolve: AliasResolver): void {
 
 function resolveIdentifier(name: string, src: string, resolve?: AliasResolver): IR {
 	const ir = resolve?.(name) ?? keywordIR(name);
-	if (!ir) throw new OmpTypeError(`unknown keyword "${name}" in "${src}"`);
+	if (!ir) throw new OmpTypeError(`"${src}" 中存在未知关键字 "${name}"。`);
 	return ir;
 }
 
@@ -346,7 +346,7 @@ class StrParser {
 
 	#next(): Tok {
 		const t = this.#toks[this.#pos++];
-		if (!t) throw new OmpTypeError(`unexpected end of definition "${this.#src}"`);
+		if (!t) throw new OmpTypeError(`定义 "${this.#src}" 意外结束。`);
 		return t;
 	}
 
@@ -370,7 +370,7 @@ class StrParser {
 			else if (t.t === "id" && (t.v === "true" || t.v === "false")) def = t.v === "true";
 			else if (t.t === "id" && t.v === "null") def = null;
 			else if (t.t === "id" && t.v === "undefined") def = undefined;
-			else throw new OmpTypeError(`unsupported default literal in "${this.#src}"`);
+			else throw new OmpTypeError(`"${this.#src}" 中不支持该默认字面量。`);
 			hasDefault = true;
 		}
 		const optional = this.#eatOp("?");
@@ -380,7 +380,7 @@ class StrParser {
 
 	#expectEnd(): void {
 		if (this.#pos < this.#toks.length) {
-			throw new OmpTypeError(`trailing tokens in definition "${this.#src}"`);
+			throw new OmpTypeError(`定义 "${this.#src}" 中存在多余词元。`);
 		}
 	}
 
@@ -407,7 +407,7 @@ class StrParser {
 						(member.min !== undefined && (member.xmin ? literal.v <= member.min : literal.v < member.min)) ||
 						(member.max !== undefined && (member.xmax ? literal.v >= member.max : literal.v > member.max)))
 				) {
-					throw new OmpTypeError("literal is excluded by intersection");
+					throw new OmpTypeError("字面量被交集排除。");
 				}
 			}
 			return literal;
@@ -430,15 +430,15 @@ class StrParser {
 			node = applyBound(node, flip(t1.v), lo, this.#src);
 			const t2 = this.#peek();
 			if (!(t2?.t === "op" && CMP[t2.v])) {
-				throw new OmpTypeError(`left bound requires a corresponding right bound in "${this.#src}"`);
+				throw new OmpTypeError(`"${this.#src}" 中左边界需要对应的右边界。`);
 			}
 			if (t2.v === ">" || t2.v === ">=") {
-				throw new OmpTypeError(`right bound must use < or <= in "${this.#src}"`);
+				throw new OmpTypeError(`"${this.#src}" 中右边界必须使用 < 或 <=。`);
 			}
 			this.#pos++;
 			const hi = this.#next();
 			if (hi.t !== "num" && hi.t !== "date") {
-				throw new OmpTypeError(`expected bound after comparator in "${this.#src}"`);
+				throw new OmpTypeError(`"${this.#src}" 中比较符后应为边界。`);
 			}
 			node = applyBound(node, t2.v, hi.v, this.#src);
 			return this.#eatArraySuffixes(node);
@@ -449,7 +449,7 @@ class StrParser {
 			this.#pos++;
 			const limit = this.#next();
 			if (limit.t !== "num" && limit.t !== "bigint" && limit.t !== "date") {
-				throw new OmpTypeError(`expected literal after == in "${this.#src}"`);
+				throw new OmpTypeError(`"${this.#src}" 中 == 后应为字面量。`);
 			}
 			node = applyEquality(node, limit.v, this.#src);
 		} else if (t2?.t === "op" && CMP[t2.v] && (this.#peek(1)?.t === "num" || this.#peek(1)?.t === "date")) {
@@ -464,10 +464,10 @@ class StrParser {
 	#eatDivisor(node: IR): IR {
 		if (!this.#eatOp("%")) return node;
 		const divisor = this.#next();
-		if (divisor.t !== "num") throw new OmpTypeError(`expected number after % in "${this.#src}"`);
-		if (node.k !== "number") throw new OmpTypeError(`% requires number in "${this.#src}"`);
+		if (divisor.t !== "num") throw new OmpTypeError(`"${this.#src}" 中 % 后应为数字。`);
+		if (node.k !== "number") throw new OmpTypeError(`"${this.#src}" 中 % 需要数字。`);
 		if (!Number.isFinite(divisor.v) || !Number.isInteger(divisor.v) || divisor.v === 0)
-			throw new OmpTypeError(`divisor must be a non-zero integer in "${this.#src}"`);
+			throw new OmpTypeError(`"${this.#src}" 中除数必须是非零整数。`);
 		// Copy-on-write: the primary may be a shared node (string-def cache,
 		// generic arguments); stamping it in place would leak into other schemas.
 		return { ...node, divisor: Math.abs(divisor.v) };
@@ -479,7 +479,7 @@ class StrParser {
 			const t = this.#peek();
 			if (!(t?.t === "op" && t.v === "[")) return node;
 			this.#pos++;
-			if (!this.#eatOp("]")) throw new OmpTypeError(`expected ']' in "${this.#src}"`);
+			if (!this.#eatOp("]")) throw new OmpTypeError(`"${this.#src}" 中应为 ']'。`);
 			node = { k: "array", el: node };
 		}
 	}
@@ -490,14 +490,14 @@ class StrParser {
 			const t = this.#peek();
 			if (t?.t === "op" && t.v === "[") {
 				this.#pos++;
-				if (!this.#eatOp("]")) throw new OmpTypeError(`expected ']' in "${this.#src}"`);
+				if (!this.#eatOp("]")) throw new OmpTypeError(`"${this.#src}" 中应为 ']'。`);
 				node = { k: "array", el: node };
 				continue;
 			}
 			if (t?.t === "op" && t.v === "#") {
 				this.#pos++;
 				const name = this.#next();
-				if (name.t !== "id") throw new OmpTypeError(`expected brand name after # in "${this.#src}"`);
+				if (name.t !== "id") throw new OmpTypeError(`"${this.#src}" 中 # 后应为品牌名。`);
 				continue;
 			}
 			break;
@@ -512,10 +512,10 @@ class StrParser {
 		for (;;) {
 			arguments_.push(this.parseUnion());
 			if (this.#eatOp(">")) return arguments_;
-			if (!this.#eatOp(",")) throw new OmpTypeError(`expected ',' or '>' in "${this.#src}"`);
+			if (!this.#eatOp(",")) throw new OmpTypeError(`"${this.#src}" 中应为 ',' 或 '>'。`);
 			const next = this.#peek();
 			if (next?.t === "op" && (next.v === "," || next.v === ">")) {
-				throw new OmpTypeError(`generic arguments cannot be empty in "${this.#src}"`);
+				throw new OmpTypeError(`"${this.#src}" 中泛型参数不能为空。`);
 			}
 		}
 	}
@@ -524,7 +524,7 @@ class StrParser {
 		const t = this.#next();
 		if (t.t === "op" && t.v === "(") {
 			const inner = this.parseUnion();
-			if (!this.#eatOp(")")) throw new OmpTypeError(`expected ')' in "${this.#src}"`);
+			if (!this.#eatOp(")")) throw new OmpTypeError(`"${this.#src}" 中应为 ')'。`);
 			return inner;
 		}
 		if (t.t === "str" || t.t === "num" || t.t === "bigint" || t.t === "date") return { k: "lit", v: t.v };
@@ -534,30 +534,30 @@ class StrParser {
 				try {
 					return keyOf(this.parsePostfix());
 				} catch (error) {
-					if (error instanceof OmpTypeError) throw new OmpTypeError("keyof operand must be an object");
+					if (error instanceof OmpTypeError) throw new OmpTypeError("keyof 的操作数必须是对象。");
 					throw error;
 				}
 			}
 			if (t.v === "Array.liftFrom" && this.#peek()?.t === "op" && this.#peek()?.v === "<") {
 				this.#pos++;
 				const element = this.parsePrimary();
-				if (!this.#eatOp(">")) throw new OmpTypeError(`expected '>' in "${this.#src}"`);
+				if (!this.#eatOp(">")) throw new OmpTypeError(`"${this.#src}" 中应为 '>'。`);
 				return liftFromIR(element);
 			}
 			if (t.v === "Record" && this.#peek()?.t === "op" && this.#peek()?.v === "<") {
 				const arguments_ = this.#parseGenericArguments();
-				if (arguments_.length !== 2) throw new OmpTypeError("Record requires two arguments");
+				if (arguments_.length !== 2) throw new OmpTypeError("Record 需要两个参数。");
 				return { k: "object", props: [], index: arguments_[1], extras: "keep" };
 			}
 			if (this.#peek()?.t === "op" && this.#peek()?.v === "<" && this.#resolve?.hasGeneric?.(t.v)) {
 				const arguments_ = this.#parseGenericArguments();
 				const instantiated = this.#resolve.generic?.(t.v, arguments_);
-				if (!instantiated) throw new OmpTypeError(`unknown generic "${t.v}" in "${this.#src}"`);
+				if (!instantiated) throw new OmpTypeError(`"${this.#src}" 中存在未知泛型 "${t.v}"。`);
 				return instantiated;
 			}
 			return resolveIdentifier(t.v, this.#src, this.#resolve);
 		}
-		throw new OmpTypeError(`unexpected token in "${this.#src}"`);
+		throw new OmpTypeError(`"${this.#src}" 中出现意外词元。`);
 	}
 }
 
@@ -642,7 +642,7 @@ function genericKeys(ir: IR): Set<PropertyKey> {
 function resolveStructuralIR(ir: IR): IR {
 	const seen = new Set<IR>();
 	while (ir.k === "alias") {
-		if (seen.has(ir)) throw new OmpTypeError(`cannot structurally transform recursive alias "${ir.name}"`);
+		if (seen.has(ir)) throw new OmpTypeError(`无法对递归别名 "${ir.name}" 做结构化变换。`);
 		seen.add(ir);
 		ir = ir.resolve();
 	}
@@ -653,7 +653,7 @@ function mergeObjectIR(left: IR, right: IR): ObjectIR {
 	left = resolveStructuralIR(left);
 	right = resolveStructuralIR(right);
 	if (left.k !== "object" || right.k !== "object") {
-		throw new OmpTypeError("Merge requires object arguments");
+		throw new OmpTypeError("Merge 需要对象参数。");
 	}
 	return mergeObjects(left, right);
 }
@@ -708,13 +708,13 @@ function parseGeneric(src: string, resolve?: AliasResolver): IR | undefined {
 	}
 	if ((generic.name === "Partial" || generic.name === "Required") && generic.args.length === 1) {
 		const object = resolveStructuralIR(parseDef(generic.args[0], resolve));
-		if (object.k !== "object") throw new OmpTypeError(`${generic.name} requires an object`);
+		if (object.k !== "object") throw new OmpTypeError(`${generic.name} 需要对象。`);
 		const optional = generic.name === "Partial";
 		return { ...object, props: object.props.map(prop => ({ ...prop, opt: optional })) };
 	}
 	if ((generic.name === "Pick" || generic.name === "Omit") && generic.args.length === 2) {
 		const object = resolveStructuralIR(parseDef(generic.args[0], resolve));
-		if (object.k !== "object") throw new OmpTypeError(`${generic.name} requires an object`);
+		if (object.k !== "object") throw new OmpTypeError(`${generic.name} 需要对象。`);
 		const keys = genericKeys(parseDef(generic.args[1], resolve));
 		const pick = generic.name === "Pick";
 		return { ...object, props: object.props.filter(prop => keys.has(prop.key) === pick) };
@@ -750,12 +750,12 @@ export function distributeFilter(base: IR, target: IR, keepAssignable: boolean):
 
 function parseRegexExec(src: string): IR {
 	const end = src.lastIndexOf("/");
-	if (end < 2) throw new OmpTypeError(`unterminated regular expression in "${src}"`);
+	if (end < 2) throw new OmpTypeError(`"${src}" 中的正则表达式未终止。`);
 	let regex: RegExp;
 	try {
 		regex = new RegExp(src.slice(2, end), src.slice(end + 1));
 	} catch {
-		throw new OmpTypeError(`invalid regular expression "${src.slice(1)}"`);
+		throw new OmpTypeError(`正则表达式 "${src.slice(1)}" 无效。`);
 	}
 	return {
 		k: "morph",
@@ -793,11 +793,11 @@ function parseStringDef(src: string, resolve?: AliasResolver): ParsedTop {
 		const input = src.slice(0, pipeIndex).trim();
 		const output = src.slice(pipeIndex + 2).trim();
 		if (input.length === 0 || output.length === 0) {
-			throw new OmpTypeError(`pipe expression requires operands in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中的管道表达式需要操作数。`);
 		}
 		const parsedInput = parseStringDef(input, resolve);
 		if (parsedInput.hasDefault) {
-			throw new OmpTypeError(`unexpected pipe expression after default in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中默认值后出现意外管道表达式。`);
 		}
 		const parsed: ParsedTop = {
 			ir: {
@@ -845,18 +845,18 @@ function applyEquality(node: IR, value: number | bigint | Date, src: string): IR
 		return { k: "union", members: node.members.map(member => applyEquality(member, value, src)) };
 	}
 	if (value instanceof Date) {
-		if (!acceptsDate(node)) throw new OmpTypeError(`Date equality requires Date in "${src}"`);
+		if (!acceptsDate(node)) throw new OmpTypeError(`"${src}" 中 Date 相等比较需要 Date。`);
 		return { k: "lit", v: value };
 	}
 	if (node.k === "number" && typeof value === "number") return { k: "lit", v: value };
 	if (node.k === "bigint" && typeof value === "bigint") return { k: "lit", v: value };
 	if ((node.k === "string" || node.k === "array") && typeof value === "number") {
 		if (!Number.isInteger(value) || value < 0) {
-			throw new OmpTypeError(`exact length must be a non-negative integer in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中精确长度必须是非负整数。`);
 		}
 		return { ...node, min: value, max: value };
 	}
-	throw new OmpTypeError(`equality literal is incompatible with ${node.k} in "${src}"`);
+	throw new OmpTypeError(`"${src}" 中等值字面量与 ${node.k} 不兼容。`);
 }
 
 /**
@@ -871,14 +871,14 @@ function applyBound(node: IR, op: string, value: number | Date, src: string): IR
 	}
 	if (node.k === "union") {
 		const kinds = new Set(node.members.map(boundKind));
-		if (kinds.size !== 1) throw new OmpTypeError(`cannot apply one bound to multiple bound kinds in "${src}"`);
+		if (kinds.size !== 1) throw new OmpTypeError(`"${src}" 中无法把同一边界施加到多种边界类型。`);
 		return { k: "union", members: node.members.map(member => applyBound(member, op, value, src)) };
 	}
 	if (!(value instanceof Date) && acceptsDate(node)) {
 		return applyBound(node, op, new Date(value), src);
 	}
 	if (value instanceof Date) {
-		if (!acceptsDate(node)) throw new OmpTypeError(`date bound requires Date in "${src}"`);
+		if (!acceptsDate(node)) throw new OmpTypeError(`"${src}" 中日期边界需要 Date。`);
 		const limit = value.valueOf();
 		const relation =
 			op === ">=" ? "on or after" : op === ">" ? "later than" : op === "<=" ? "on or before" : "earlier than";
@@ -918,13 +918,13 @@ function applyBound(node: IR, op: string, value: number | Date, src: string): IR
 			bounded.max !== undefined &&
 			(bounded.min > bounded.max || (bounded.min === bounded.max && (bounded.xmin || bounded.xmax)))
 		) {
-			throw new OmpTypeError(`numeric range is unsatisfiable in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中数值范围不可满足。`);
 		}
 		return bounded;
 	}
 	if (node.k === "string" || node.k === "array") {
 		if (!Number.isInteger(value) || value < 0) {
-			throw new OmpTypeError(`length bound must be a non-negative integer in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中长度边界必须是非负整数。`);
 		}
 		const bounded = { ...node };
 		switch (op) {
@@ -945,11 +945,11 @@ function applyBound(node: IR, op: string, value: number | Date, src: string): IR
 			(bounded.min !== undefined && bounded.max !== undefined && bounded.min > bounded.max) ||
 			(bounded.max ?? 0) < 0
 		) {
-			throw new OmpTypeError(`length range is unsatisfiable in "${src}"`);
+			throw new OmpTypeError(`"${src}" 中长度范围不可满足。`);
 		}
 		return bounded;
 	}
-	throw new OmpTypeError(`cannot bound ${node.k} in "${src}"`);
+	throw new OmpTypeError(`"${src}" 中无法限制 ${node.k}。`);
 }
 
 function acceptsDate(node: IR): boolean {
@@ -1025,26 +1025,26 @@ function hasOptionalPrefix(tuple: TupleIR): boolean {
 function appendTupleItem(tuple: TupleIR, item: TupleItemIR): void {
 	if (tuple.variadic !== undefined) {
 		if (item.opt || item.hasDefault) {
-			throw new OmpTypeError("An optional element may not follow a variadic element");
+			throw new OmpTypeError("可选元素不能跟在可变参数元素之后。");
 		}
 		if (hasOptionalPrefix(tuple)) {
-			throw new OmpTypeError("A postfix required element cannot follow an optional or defaultable element");
+			throw new OmpTypeError("后缀必需元素不能跟在可选或可默认元素之后。");
 		}
 		tuple.postfix.push(item.val);
 		return;
 	}
 	if (item.hasDefault && tuple.prefix.some(prefixItem => prefixItem.opt && !prefixItem.hasDefault)) {
-		throw new OmpTypeError("A defaultable element may not follow an optional element without a default");
+		throw new OmpTypeError("可默认元素不能跟在没有默认值的可选元素之后。");
 	}
 	if (hasOptionalPrefix(tuple) && !item.opt) {
-		throw new OmpTypeError("required tuple elements cannot follow optional elements");
+		throw new OmpTypeError("必需元组元素不能跟在可选元素之后。");
 	}
 	tuple.prefix.push(item);
 }
 
 function appendTuple(target: TupleIR, spread: TupleIR): void {
 	if (target.variadic !== undefined && spread.variadic !== undefined) {
-		throw new OmpTypeError("a tuple may have one spread followed by an array definition");
+		throw new OmpTypeError("元组只能有一个展开元素，且其后跟一个数组定义。");
 	}
 	for (const item of spread.prefix) appendTupleItem(target, { ...item });
 	if (spread.variadic !== undefined) {
@@ -1059,7 +1059,7 @@ function spreadAlternatives(spread: IR): TupleIR[] {
 	if (spread.k === "union") return spread.members.flatMap(spreadAlternatives);
 	if (spread.k === "array") return [{ k: "tuple", prefix: [], variadic: spread.el, postfix: [] }];
 	if (spread.k === "tuple") return [spread];
-	throw new OmpTypeError("tuple spread element must be an array");
+	throw new OmpTypeError("元组展开元素必须是数组。");
 }
 
 function parseTuple(def: readonly unknown[], resolve?: AliasResolver): IR {
@@ -1067,7 +1067,7 @@ function parseTuple(def: readonly unknown[], resolve?: AliasResolver): IR {
 	for (let index = 0; index < def.length; index++) {
 		if (def[index] === "...") {
 			if (index + 1 >= def.length) {
-				throw new OmpTypeError("a tuple may have one spread followed by an array definition");
+				throw new OmpTypeError("元组只能有一个展开元素，且其后跟一个数组定义。");
 			}
 			const alternatives = spreadAlternatives(parseDef(def[++index], resolve));
 			const distributed: TupleIR[] = [];
@@ -1124,11 +1124,11 @@ export function keyOf(node: IR): IR {
 			return keys;
 		});
 		const common = [...literalSets[0]].filter(key => literalSets.slice(1).every(keys => keys.has(key)));
-		if (common.length === 0) throw new OmpTypeError("keyof operand must be an object");
+		if (common.length === 0) throw new OmpTypeError("keyof 的操作数必须是对象。");
 		const members = common.map(value => ({ k: "lit", v: value }) satisfies IR);
 		return members.length === 1 ? members[0] : { k: "union", members };
 	}
-	throw new OmpTypeError("keyof operand must be an object");
+	throw new OmpTypeError("keyof 的操作数必须是对象。");
 }
 
 function parseArrayExpression(def: readonly unknown[], resolve?: AliasResolver): IR {
@@ -1138,7 +1138,7 @@ function parseArrayExpression(def: readonly unknown[], resolve?: AliasResolver):
 		const members: IR[] = [];
 		for (let index = 1; index < def.length; index++) {
 			const ctor = def[index];
-			if (!isConstructor(ctor)) throw new OmpTypeError("instanceof operands must be constructors");
+			if (!isConstructor(ctor)) throw new OmpTypeError("instanceof 的操作数必须是构造函数。");
 			members.push({
 				k: "instance",
 				ctor,
@@ -1159,14 +1159,14 @@ function parseArrayExpression(def: readonly unknown[], resolve?: AliasResolver):
 		return { k: "intersection", members: [parseDef(def[0], resolve), parseDef(def[2], resolve)] };
 	}
 	if (def.length === 3 && def[1] === "=>") {
-		if (!isCallback(def[2])) throw new OmpTypeError("morph operator requires a function");
+		if (!isCallback(def[2])) throw new OmpTypeError("morph 操作符需要一个函数。");
 		return { k: "morph", input: parseDef(def[0], resolve), fn: def[2] };
 	}
 	if (def.length === 3 && def[1] === "|>") {
 		return { k: "morph", input: parseDef(def[0], resolve), fn: value => value, out: parseDef(def[2], resolve) };
 	}
 	if (def.length === 3 && def[1] === ":") {
-		if (!isCallback(def[2])) throw new OmpTypeError("narrow operator requires a predicate");
+		if (!isCallback(def[2])) throw new OmpTypeError("narrow 运算符需要谓词。");
 		const predicate = def[2];
 		const name = predicate.name;
 		const expected = name.length === 0 ? "valid according to an anonymous predicate" : `valid according to ${name}`;
@@ -1277,7 +1277,7 @@ function indexKeyKind(
 		indexes.patterns.push({ key, val: value });
 		return;
 	}
-	throw new OmpTypeError(`indexed key definition must resolve to a string or symbol (was ${expectedOf(key)})`);
+	throw new OmpTypeError(`索引键定义必须解析为字符串或 symbol（实际为 ${expectedOf(key)}）。`);
 }
 
 function addObjectProp(props: PropIR[], spreadKeys: Set<PropertyKey> | undefined, prop: PropIR): void {
@@ -1290,7 +1290,7 @@ function addObjectProp(props: PropIR[], spreadKeys: Set<PropertyKey> | undefined
 		props.push(prop);
 		return;
 	}
-	if (!spreadKeys.delete(prop.key)) throw new OmpTypeError(`duplicate object key ${String(prop.key)}`);
+	if (!spreadKeys.delete(prop.key)) throw new OmpTypeError(`重复的对象键 ${String(prop.key)}。`);
 	props[previous] = prop;
 }
 
@@ -1367,14 +1367,14 @@ function parseObjectDefinition(def: Record<PropertyKey, unknown>, resolve?: Alia
 				extras = val;
 				if (val === "delete") simple = false;
 			} else if (val === "ignore") extras = "keep";
-			else throw new OmpTypeError(`bad "+" value ${String(val)}`);
+			else throw new OmpTypeError(`无效的 "+" 值 ${String(val)}。`);
 			continue;
 		}
 		if (originalKey === "...") {
 			const parsed = parseDef(val, resolve);
 			const spread = spreadObjectOf(parsed);
 			if (spread === undefined) {
-				throw new OmpTypeError(`object spread must resolve to an object literal (was ${expectedOf(parsed)})`);
+				throw new OmpTypeError(`对象展开必须解析为对象字面量（实际为 ${expectedOf(parsed)}）。`);
 			}
 			if (simple && !isSimpleIR(spread)) simple = false;
 			spreadKeys ??= new Set();
@@ -1399,15 +1399,15 @@ function parseObjectDefinition(def: Record<PropertyKey, unknown>, resolve?: Alia
 			let value: IR;
 			if (typeof val === "string") {
 				const parsed = parseStringDef(val, resolve);
-				if (parsed.hasDefault) throw new OmpTypeError("index signatures cannot specify a default");
+				if (parsed.hasDefault) throw new OmpTypeError("索引签名不能指定默认值。");
 				value = parsed.ir;
 			} else {
 				if (Array.isArray(val) && val.length === 3 && val[1] === "=") {
-					throw new OmpTypeError("index signatures cannot specify a default");
+					throw new OmpTypeError("索引签名不能指定默认值。");
 				}
 				value = parseDef(val, resolve);
 				if (isEmbedded(val) && val.hasDefault) {
-					throw new OmpTypeError("index signatures cannot specify a default");
+					throw new OmpTypeError("索引签名不能指定默认值。");
 				}
 			}
 			const keyDefinition = originalKey.slice(1, -1);
@@ -1419,7 +1419,7 @@ function parseObjectDefinition(def: Record<PropertyKey, unknown>, resolve?: Alia
 				try {
 					key = patternIR(new RegExp(regex[1], regex[2]));
 				} catch {
-					throw new OmpTypeError(`invalid index signature pattern ${keyDefinition}`);
+					throw new OmpTypeError(`无效的索引签名模式 ${keyDefinition}。`);
 				}
 			}
 			const objectIndexes = indexes ?? { patterns: [] };
@@ -1446,7 +1446,7 @@ function parseObjectDefinition(def: Record<PropertyKey, unknown>, resolve?: Alia
 			if (!spreadKeys?.has(key)) {
 				const end = opt ? optionalRunStart : props.length;
 				for (let i = 0; i < end; i++) {
-					if (props[i].key === key) throw new OmpTypeError(`duplicate object key ${String(key)}`);
+					if (props[i].key === key) throw new OmpTypeError(`重复的对象键 ${String(key)}。`);
 				}
 			}
 			if (normalizedKey === undefined) normalizedKey = key;
@@ -1455,9 +1455,9 @@ function parseObjectDefinition(def: Record<PropertyKey, unknown>, resolve?: Alia
 				normalizedKeys.push(key);
 			}
 		} else if (!spreadKeys?.has(key) && (key === normalizedKey || normalizedKeys?.includes(key))) {
-			throw new OmpTypeError(`duplicate object key ${String(key)}`);
+			throw new OmpTypeError(`重复的对象键 ${String(key)}。`);
 		}
-		if (opt && prop.hasDefault) throw new OmpTypeError(`optional key ${String(key)} cannot specify a default`);
+		if (opt && prop.hasDefault) throw new OmpTypeError(`可选键 ${String(key)} 不能指定默认值。`);
 		if (simple && (prop.hasDefault || !isSimpleIR(prop.val))) simple = false;
 		addObjectProp(props, spreadKeys, prop);
 		if (!opt) optionalRunStart = props.length;
@@ -1487,16 +1487,16 @@ export function parseDef(def: unknown, resolve?: AliasResolver): IR {
 	if (typeof def === "string") {
 		const parsed = parseStringDef(def, resolve);
 		if (parsed.hasDefault) {
-			throw new OmpTypeError("A default may only be specified for an object property or tuple element");
+			throw new OmpTypeError("只能为对象属性或元组元素指定默认值。");
 		}
 		if (parsed.optional) {
-			throw new OmpTypeError(`optional "?" marker is only valid on object property values`);
+			throw new OmpTypeError(`可选 "?" 标记只对对象属性值有效。`);
 		}
 		return parsed.ir;
 	}
 	if (Array.isArray(def)) {
 		if (def.length === 3 && def[1] === "=") {
-			throw new OmpTypeError("A default may only be specified for an object property or tuple element");
+			throw new OmpTypeError("只能为对象属性或元组元素指定默认值。");
 		}
 		return parseArrayExpression(def, resolve);
 	}
@@ -1506,12 +1506,12 @@ export function parseDef(def: unknown, resolve?: AliasResolver): IR {
 	if (typeof def === "function") {
 		const resolved = Reflect.apply(def, undefined, []);
 		if (!isEmbedded(resolved)) {
-			throw new OmpTypeError(`thunk must return a Type (was ${typeof resolved})`);
+			throw new OmpTypeError(`thunk 必须返回 Type（实际为 ${typeof resolved}）。`);
 		}
 		return embed(resolved);
 	}
 	if (isObjectDefinition(def)) return parseObjectDefinition(def, resolve);
-	throw new OmpTypeError(`unsupported definition ${String(def)} (was ${typeof def})`);
+	throw new OmpTypeError(`不支持的定义 ${String(def)}（实际为 ${typeof def}）。`);
 }
 
 /** Whether `ir` needs no construction-time normalization or morph analysis. */

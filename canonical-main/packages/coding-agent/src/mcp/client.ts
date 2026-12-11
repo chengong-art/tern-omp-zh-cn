@@ -397,7 +397,7 @@ function assertComplete(connection: MCPServerConnection, method: string, result:
 		transport: "unknown",
 		stage: "protocol",
 		failure: "malformed_response",
-		message: `MCP server "${connection.name}" answered ${method} with an unusable result: ${problem}`,
+		message: `MCP 服务器「${connection.name}」对 ${method} 返回了无法使用的结果：${problem}。`,
 		retryable: false,
 	});
 }
@@ -424,7 +424,7 @@ export async function discoverServer(
 			transport: "unknown",
 			stage: "protocol",
 			failure: "malformed_response",
-			message: `MCP server "${connection.name}" answered server/discover without capabilities`,
+			message: `MCP 服务器「${connection.name}」对 server/discover 的应答缺少 capabilities。`,
 			retryable: false,
 		});
 	}
@@ -585,7 +585,7 @@ async function requestWithInput<T>(
 		if (resultTypeOf(result) === "complete") return result as T;
 		const { inputRequests, requestState } = result as MCPInputRequiredResult;
 		if (inputRequests === undefined && requestState === undefined) {
-			throw new Error(`MCP server "${connection.name}" asked for input on ${method} without saying which`);
+			throw new Error(`MCP 服务器「${connection.name}」请求 ${method} 上的输入，但未说明是哪一个。`);
 		}
 		// Each retry is the original request plus this round's answers; state is echoed only when given.
 		attempt = { ...params };
@@ -601,7 +601,7 @@ async function requestWithInput<T>(
 				typeof asked === "string" && Object.hasOwn(resolvers, asked) ? resolvers[asked as MCPAskMethod] : undefined;
 			if (!resolve) {
 				throw new Error(
-					`MCP server "${connection.name}" asked for unsupported input "${String(asked)}" on ${method}`,
+					`MCP 服务器「${connection.name}」在 ${method} 上请求了不支持的输入「${String(asked)}」。`,
 				);
 			}
 			inputResponses[key] = await resolve(isRecord(ask) ? ask.params : undefined);
@@ -609,7 +609,7 @@ async function requestWithInput<T>(
 		attempt.inputResponses = inputResponses;
 	}
 	throw new Error(
-		`MCP server "${connection.name}" still asked for input on ${method} after ${MCP_MAX_ROUND_TRIPS} round trips`,
+		`MCP 服务器「${connection.name}」在 ${MCP_MAX_ROUND_TRIPS} 次往返后仍请求 ${method} 上的输入。`,
 	);
 }
 
@@ -620,7 +620,7 @@ async function requestWithInput<T>(
  */
 function elicitRequestOf(connection: MCPServerConnection, method: string, params: unknown): MCPElicitRequest {
 	const fail = (why: string): never => {
-		throw new Error(`MCP server "${connection.name}" sent a malformed elicitation on ${method}: ${why}`);
+		throw new Error(`MCP 服务器「${connection.name}」在 ${method} 上发送了格式错误的 elicitation：${why}。`);
 	};
 	const request = MCPElicitRequest(params);
 	if (request instanceof type.errors) return fail(request.summary);
@@ -733,7 +733,7 @@ export async function readResource(
 async function watchResources(connection: MCPServerConnection, uris: string[], watched: boolean): Promise<void> {
 	if (uris.length === 0 || !connection.capabilities.resources?.subscribe) return;
 	const listens = (connection as ListeningConnection)[kListens];
-	if (!listens) throw new Error(`MCP server "${connection.name}" is not connected through the MCP host`);
+	if (!listens) throw new Error(`MCP 服务器「${connection.name}」未通过 MCP 主机连接。`);
 	try {
 		await listens.watch(uris, watched);
 	} catch (error) {

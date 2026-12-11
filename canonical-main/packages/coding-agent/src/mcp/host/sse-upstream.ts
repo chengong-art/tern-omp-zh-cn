@@ -132,7 +132,7 @@ export class SseUpstream implements MCPTransport {
 					transport: "http",
 					stage: "connect",
 					failure: "timeout",
-					message: `旧式 SSE 端点超时（${timeoutMs}m）s`,
+					message: `旧式 SSE 端点超时（${timeoutMs}ms）`,
 					retryable: false,
 					cause: error,
 				});
@@ -159,7 +159,7 @@ export class SseUpstream implements MCPTransport {
 						const configuredUrl = new URL(this.#spec.url);
 						if (endpointUrl.origin !== configuredUrl.origin) {
 							throw new Error(
-								`Legacy SSE endpoint origin mismatch: expected ${configuredUrl.origin}, received ${endpointUrl.origin}`,
+								`旧版 SSE 端点 origin 不匹配：应为 ${configuredUrl.origin}，实际为 ${endpointUrl.origin}`,
 							);
 						}
 						this.#endpointUrl = endpointUrl.href;
@@ -175,7 +175,7 @@ export class SseUpstream implements MCPTransport {
 				try {
 					payload = JSON.parse(event.data);
 				} catch {
-					throw new SyntaxError(`Legacy SSE message event contained non-JSON data: ${event.data}`);
+					throw new SyntaxError(`旧版 SSE 消息事件包含非 JSON 数据：${event.data}`);
 				}
 				for (const message of Array.isArray(payload) ? payload : [payload]) this.#dispatchMessage(message);
 			}
@@ -303,7 +303,7 @@ export class SseUpstream implements MCPTransport {
 					transport: "http",
 					stage: "send",
 					failure: "timeout",
-					message: `通知超时（${timeoutMs}m）s`,
+					message: `通知超时（${timeoutMs}ms）`,
 					retryable: false,
 					cause: error,
 				});

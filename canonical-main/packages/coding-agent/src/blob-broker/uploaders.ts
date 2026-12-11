@@ -108,7 +108,7 @@ export function createCommandUploader(template: string, spawnContext?: Destinati
 				);
 				const cwd = spawnContext?.cwd ?? getProjectDir();
 				if (!directoryIsEnterableSync(cwd)) {
-					throw new Error(`Project directory is not accessible: ${cwd}`);
+					throw new Error(`项目目录不可访问：${cwd}`);
 				}
 				const proc = Bun.spawn(argv, {
 					stdin: "ignore",
@@ -125,7 +125,7 @@ export function createCommandUploader(template: string, spawnContext?: Destinati
 				]);
 				clearTimeout(timeout);
 				if (exitCode !== 0) {
-					throw new Error(`${argv[0]} exited with code ${exitCode}: ${stderr.trim().slice(-300)}`);
+					throw new Error(`${argv[0]} 以代码 ${exitCode} 退出：${stderr.trim().slice(-300)}`);
 				}
 				const url = extractUploadUrl(stdout);
 				if (!url) throw new Error(`${argv[0]} 未在 stdout 输出 URL`);
@@ -190,7 +190,7 @@ export function memoizeUploader(
 		if (!pending) {
 			pending = uploader.upload(request).catch(error => {
 				byHash.delete(hash);
-				logger.warn("blob-broker: upload failed; image stays inline", {
+				logger.warn("blob-broker：上传失败；图片保持内联", {
 					uploader: uploader.destination,
 					error: error instanceof Error ? error.message : String(error),
 				});

@@ -83,14 +83,14 @@ function parseOpenParams(params: unknown): TextPredictOpenParams {
 
 function requireString(params: Record<string, unknown>, field: string): string {
 	const value = params[field];
-	if (typeof value !== "string") throw new Error(`predict: ${field} must be a string`);
+	if (typeof value !== "string") throw new Error(`predict：${field} 必须是字符串`);
 	return value;
 }
 
 function requireMethod(params: Record<string, unknown>): TextPredictMethod {
 	const method = params.method;
 	if (typeof method !== "string" || !(TEXT_PREDICT_METHODS as readonly string[]).includes(method)) {
-		throw new Error(`predict: unknown method ${String(method)}`);
+		throw new Error(`predict：未知方法 ${String(method)}`);
 	}
 	return method as TextPredictMethod;
 }
@@ -358,7 +358,7 @@ class PredictUnit implements ModuleUnit {
 				return { ingested };
 			}
 			default:
-				throw new Error(`predict: unknown call ${method}`);
+				throw new Error(`predict：未知调用 ${method}`);
 		}
 	}
 
@@ -474,7 +474,7 @@ export const predictModule: DaemonModule = {
 	async call(_context, method, params, _client, unit) {
 		if (!unit) throw new Error("predict 调用必须指明单元");
 		if (!(unit.unit instanceof PredictUnit))
-			throw new Error(`predict: unit ${unit.snapshot.id} is not a predict unit`);
+			throw new Error(`predict：单元 ${unit.snapshot.id} 不是 predict 单元`);
 		return unit.unit.call(method, params);
 	},
 };

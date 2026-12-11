@@ -53,7 +53,7 @@ const PeerState = type({
 
 function parseSpec(value: unknown): McpServerSpec {
 	const spec = isRecord(value) && value.transport === "stdio" ? StdioSpec(value) : RemoteSpec(value);
-	if (spec instanceof type.errors) throw new Error(`invalid mcp server spec: ${spec.summary}`);
+	if (spec instanceof type.errors) throw new Error(`mcp 服务器规格无效：${spec.summary}。`);
 	return spec;
 }
 
@@ -65,7 +65,7 @@ function parseUnitParams(value: unknown): McpUnitParams {
 }
 
 function parseEra(value: unknown): McpEra {
-	if (value !== "modern" && value !== "legacy") throw new Error(`invalid mcp era: ${String(value)}`);
+	if (value !== "modern" && value !== "legacy") throw new Error(`mcp era 无效：${String(value)}。`);
 	return value;
 }
 
@@ -100,7 +100,7 @@ export const mcpModule: DaemonModule = {
 		});
 	},
 	async call(_context, method, params) {
-		if (method !== MCP_RESOLVE_METHOD) throw new Error(`unknown mcp method: ${method}`);
+		if (method !== MCP_RESOLVE_METHOD) throw new Error(`未知的 mcp 方法：${method}。`);
 		if (!resolver) throw new Error("mcp 模块未初始化");
 		const spec = parseSpec(params);
 		let reply: McpResolveReply;

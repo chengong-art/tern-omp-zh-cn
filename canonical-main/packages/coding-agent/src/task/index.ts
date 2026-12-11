@@ -1027,13 +1027,13 @@ export class TaskTool implements AgentTool<TaskToolSchemaInstance, TaskToolDetai
 			const ownerId = this.session.getAgentId?.() ?? undefined;
 			const outcome = await cancelAgentRegistration(this.session, ownerId, agentId, AGENT_KILL_LABEL);
 			if (outcome.status === "already_completed") {
-				logger.warn("task: discarded speculative agent was not fully retired", {
+				logger.warn("task：被丢弃的推测代理未完全退出。", {
 					agentId,
 					message: outcome.message,
 				});
 			}
 		} catch (error) {
-			logger.warn("task: failed to retire discarded speculative agent", { agentId, error: String(error) });
+			logger.warn("task：无法让被丢弃的推测代理退出。", { agentId, error: String(error) });
 		}
 	}
 

@@ -302,7 +302,7 @@ export async function pickTarget(
 	if (!declined && lookAlikes.length > 0) {
 		throw new ToolError(
 			[
-				`${call} acted on nothing: ${lookAlikes.length + 1} elements read ${pick.role} ${JSON.stringify(pick.label)}, the intent names nothing that tells them apart${unconfirmed}:`,
+				`${call} 未对任何元素生效：读取了 ${lookAlikes.length + 1} 个元素 ${pick.role} ${JSON.stringify(pick.label)}，意图中没有能区分它们的依据${unconfirmed}：`,
 				...[pick, ...lookAlikes].map(
 					candidate =>
 						`  ${candidate.ref}${candidate.menu ? ` menu: ${candidate.menu}` : ""}${candidate.near ? ` near: ${candidate.near}` : ""}${candidate.in ? ` in ${candidate.in}` : ""}${candidate.under ? ` under: ${candidate.under}` : ""}`,
@@ -316,7 +316,7 @@ export async function pickTarget(
 		: `its best pick is at ${decision.probability.toFixed(2)}, below ${threshold}${unconfirmed}`;
 	throw new ToolError(
 		[
-			`${call} acted on nothing: ${why}. Leading candidates:`,
+			`${call} 未对任何元素生效：${why}。主要候选：`,
 			...[decision, ...rivals.slice(0, 3)].map(choice => `  ${describeAlternative(choice)}`),
 			declined
 				? "更精确地描述该元素，或查看屏幕：它可能还没有显示出来。"

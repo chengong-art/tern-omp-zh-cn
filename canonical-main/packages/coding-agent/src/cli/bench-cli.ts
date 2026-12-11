@@ -1015,13 +1015,13 @@ export async function runBenchCommand(command: BenchCommandArgs, deps: BenchDepe
 	if (!cacheMode && cacheFlagsUsed) throw new Error("缓存相关选项需要 --cache");
 	if (cacheMode && command.flags.runs !== undefined)
 		throw new Error("与 --cache 搭配时请用 --cache-pairs 而非 --runs");
-	if (cacheMode && command.flags.prompt !== undefined) throw new Error("--cache builds its own stable-prefix prompts");
-	if (cacheMode && command.flags.profile !== undefined) throw new Error("--profile cannot be combined with --cache");
+	if (cacheMode && command.flags.prompt !== undefined) throw new Error("--cache 会自行构建稳定前缀提示词。");
+	if (cacheMode && command.flags.profile !== undefined) throw new Error("--profile 不能与 --cache 组合使用。");
 	if (cacheMode && (command.flags.par ?? 1) > 1) {
-		throw new Error("--par cannot parallelize cold/warm pairs; use --cache-concurrency instead");
+		throw new Error("--par 无法并行处理冷/热配对；请改用 --cache-concurrency。");
 	}
 	const detailed = command.flags.detailed === true;
-	if (detailed && cacheMode) throw new Error("--detailed cannot be combined with --cache");
+	if (detailed && cacheMode) throw new Error("--detailed 不能与 --cache 组合使用。");
 	if (detailed && command.flags.profile !== undefined) {
 		throw new Error(
 			"--profile cannot be combined with --detailed, which runs single-user, parallel, and prefill phases",
@@ -1039,13 +1039,13 @@ export async function runBenchCommand(command: BenchCommandArgs, deps: BenchDepe
 	}
 	const profile: BenchProfile = profileFlag ?? "chat";
 	if (!cacheMode && command.flags.prompt !== undefined && profile !== "chat" && profile !== "generation") {
-		throw new Error("--prompt requires --profile chat or generation");
+		throw new Error("--prompt 需要 --profile chat 或 generation。");
 	}
 	if (
 		command.flags.prefillBytes !== undefined &&
 		(cacheMode || (!detailed && profile !== "mix" && profile !== "prefill"))
 	) {
-		throw new Error("--prefill-bytes requires prefill challenges (--detailed, or --profile mix or prefill)");
+		throw new Error("--prefill-bytes 需要 prefill 类挑战（--detailed，或 --profile mix 或 prefill）。");
 	}
 
 	const cachePairs = cacheMode
@@ -1066,7 +1066,7 @@ export async function runBenchCommand(command: BenchCommandArgs, deps: BenchDepe
 	const cacheMaxTokens = cacheMode ? (maxTokensOverride ?? DEFAULT_CACHE_MAX_TOKENS) : undefined;
 	const par =
 		command.flags.par !== undefined ? normalizePositiveInteger("par", command.flags.par, DEFAULT_PAR) : DEFAULT_PAR;
-	if (detailed && par < 2) throw new Error("--detailed needs --par of at least 2 for its parallel phase");
+	if (detailed && par < 2) throw new Error("--detailed 的并行阶段需要 --par 至少为 2。");
 	const promptOverride = command.flags.prompt?.trim() || undefined;
 	const explicitPrefillBytes =
 		command.flags.prefillBytes !== undefined

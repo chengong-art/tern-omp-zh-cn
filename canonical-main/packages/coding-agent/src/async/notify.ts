@@ -53,7 +53,7 @@ export function compileNotifyPattern(source: string): NotifyPattern {
 	} catch (error) {
 		// The matcher names the failing pattern's index; a notify regex is its only one.
 		const message = error instanceof Error ? error.message : String(error);
-		throw new ToolError(`Invalid notify regex: ${message.replace(/^pattern 0: /, "")}`);
+		throw new ToolError(`notify 正则表达式无效：${message.replace(/^pattern 0: /, "")}。`);
 	}
 }
 

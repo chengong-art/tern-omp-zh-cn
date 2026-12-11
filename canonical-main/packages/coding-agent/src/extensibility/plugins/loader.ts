@@ -77,7 +77,7 @@ async function loadProjectOverrides(cwd: string): Promise<ProjectPluginOverrides
 			// as {} — project-disabled plugins re-enable and project settings
 			// vanish without a trace. Report it, then fall through like a
 			// missing file so plugin collection still degrades gracefully.
-			logger.warn("plugins: failed to load project plugin overrides, ignoring them", {
+			logger.warn("plugins：加载项目插件覆盖失败，已忽略", {
 				path: overridesPath,
 				error: String(err),
 			});
@@ -129,7 +129,7 @@ async function collectPluginsAtRoot(
 		// Linked-only setups may have no `<root>/package.json` yet — that's
 		// fine, the lockfile still records the link.
 		if (isUnreadableRoot(err)) {
-			logger.warn("plugins: skipping unreadable plugin root", { root, path: pkgJsonPath });
+			logger.warn("plugins：跳过不可读的插件根目录", { root, path: pkgJsonPath });
 			return [];
 		}
 		if (!isEnoent(err)) throw err;
@@ -141,7 +141,7 @@ async function collectPluginsAtRoot(
 		runtimeConfig = normalizePluginRuntimeConfig(await Bun.file(lockPath).json());
 	} catch (err) {
 		if (isUnreadableRoot(err)) {
-			logger.warn("plugins: skipping unreadable plugin root", { root, path: lockPath });
+			logger.warn("plugins：跳过不可读的插件根目录", { root, path: lockPath });
 			return [];
 		}
 		if (!isEnoent(err)) throw err;
@@ -175,7 +175,7 @@ async function collectPluginsAtRoot(
 		// registration), which are symlinks into node_modules. Without a
 		// manifest, retain the established lockfile-only directory layout.
 		if (hasPackageManifest && !depsKeys.includes(name) && !(await isSymlink(path.join(nodeModulesPath, name)))) {
-			logger.warn("plugins: skipping stale lockfile entry not declared in package.json", {
+			logger.warn("plugins：跳过 package.json 中未声明的过期 lockfile 条目", {
 				name,
 				root,
 			});
@@ -193,7 +193,7 @@ async function collectPluginsAtRoot(
 			// just this one — loudly, because unlike a deleted link it is a
 			// plugin the user still expects to load.
 			if (isUnreadableRoot(err)) {
-				logger.warn("plugins: skipping unreadable plugin", {
+				logger.warn("plugins：跳过不可读的插件", {
 					name,
 					root,
 					path: pluginPkgPath,

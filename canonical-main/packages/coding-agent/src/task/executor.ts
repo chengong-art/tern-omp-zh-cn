@@ -1339,7 +1339,7 @@ export function followMCPTools(
 		scheduled = false;
 		if (!session || !pending) return;
 		refresh(session).catch(error => {
-			logger.warn("Subagent MCP tool refresh failed", {
+			logger.warn("子代理 MCP 工具刷新失败", {
 				error: error instanceof Error ? error.message : String(error),
 			});
 		});
@@ -1965,7 +1965,7 @@ function createSubagentRunMonitor(args: RunMonitorArgs): SubagentRunMonitor {
 	if (maxRuntimeMs > 0) {
 		runtimeTimeoutId = setTimeout(() => {
 			if (!resolved) {
-				logger.warn("Subagent runtime limit exceeded; aborting", {
+				logger.warn("子代理运行时限已超；正在中止", {
 					id,
 					agent: agent.name,
 					maxRuntimeMs,
@@ -2334,7 +2334,7 @@ function createSubagentRunMonitor(args: RunMonitorArgs): SubagentRunMonitor {
 		void Promise.resolve()
 			.then(() => steerSession.sendUserMessage(notice, { deliverAs: "steer", attribution: "agent" }))
 			.catch(err => {
-				logger.warn("Subagent budget steer failed", {
+				logger.warn("子代理预算引导失败", {
 					error: err instanceof Error ? err.message : String(err),
 				});
 			});
@@ -2904,7 +2904,7 @@ function createSubagentRunMonitor(args: RunMonitorArgs): SubagentRunMonitor {
 				try {
 					processEvent(event);
 				} catch (err) {
-					logger.error("Subagent event processing failed", {
+					logger.error("子代理事件处理失败", {
 						error: err instanceof Error ? err.message : String(err),
 					});
 					requestAbort("terminate");
@@ -3334,7 +3334,7 @@ async function driveSessionToResult(
 						// would spam operator dashboards with non-failures.
 						logger.debug("Subagent prompt aborted");
 					} else {
-						logger.error("Subagent prompt failed", {
+						logger.error("子代理提示词失败", {
 							error: err instanceof Error ? err.message : String(err),
 						});
 					}
@@ -3386,7 +3386,7 @@ async function driveSessionToResult(
 				await awaitAbortable(session.waitForIdle());
 			} catch (err) {
 				if (abortSignal.aborted || err instanceof ToolAbortError || endsRun(err)) throw err;
-				logger.warn("Subagent notice turn failed", {
+				logger.warn("子代理通知回合失败", {
 					label,
 					error: err instanceof Error ? err.message : String(err),
 				});
@@ -3742,7 +3742,7 @@ async function finalizeRunResult(args: FinalizeRunArgs): Promise<SingleResult> {
 				charCount: rawOutput.length,
 			};
 		} catch (error) {
-			logger.warn("Failed to persist subagent output artifact", {
+			logger.warn("未能持久化子代理输出产物", {
 				agentId: id,
 				path: candidatePath,
 				error: error instanceof Error ? error.message : String(error),
@@ -3761,7 +3761,7 @@ async function finalizeRunResult(args: FinalizeRunArgs): Promise<SingleResult> {
 				if (serialized !== undefined) await writeArtifact(sidecarPath, `${serialized}\n`);
 				else await fs.rm(sidecarPath, { force: true });
 			} catch (error) {
-				logger.warn("Failed to persist subagent structured output sidecar", {
+				logger.warn("未能持久化子代理结构化输出附属文件", {
 					agentId: id,
 					path: sidecarPath,
 					error: error instanceof Error ? error.message : String(error),
@@ -3772,7 +3772,7 @@ async function finalizeRunResult(args: FinalizeRunArgs): Promise<SingleResult> {
 				try {
 					await fs.rm(sidecarPath, { force: true });
 				} catch (rmError) {
-					logger.warn("Failed to drop stale subagent structured output sidecar", {
+					logger.warn("未能丢弃过期的子代理结构化输出附属文件", {
 						agentId: id,
 						path: sidecarPath,
 						error: rmError instanceof Error ? rmError.message : String(rmError),
@@ -3786,7 +3786,7 @@ async function finalizeRunResult(args: FinalizeRunArgs): Promise<SingleResult> {
 			try {
 				await fs.rm(sidecarPath, { force: true });
 			} catch (error) {
-				logger.warn("Failed to drop stale subagent structured output sidecar", {
+				logger.warn("未能丢弃过期的子代理结构化输出附属文件", {
 					agentId: id,
 					path: sidecarPath,
 					error: error instanceof Error ? error.message : String(error),
@@ -4006,7 +4006,7 @@ async function relayWakeTurnOutput(args: {
 			wakeRelay: true,
 		});
 		if (receipt.outcome === "failed") {
-			logger.warn("IRC wake-turn relay failed", { from: args.id, to: source.from, error: receipt.error });
+			logger.warn("IRC 唤醒回合中继失败", { from: args.id, to: source.from, error: receipt.error });
 		}
 	}
 }
@@ -4309,7 +4309,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 							try {
 								options.onWakeJob?.({ jobId, state, text, progress });
 							} catch (error) {
-								logger.warn("IRC wake-turn job report failed", {
+								logger.warn("IRC 唤醒回合任务报告失败", {
 									id,
 									error: error instanceof Error ? error.message : String(error),
 								});
@@ -4344,7 +4344,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 				);
 				wakeJob = { ownerId, outcome };
 			} catch (error) {
-				logger.warn("IRC wake-turn job registration failed", {
+				logger.warn("IRC 唤醒回合任务注册失败", {
 					id,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -4480,7 +4480,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 				lifecycle.markSettled();
 			} catch (caught) {
 				finalizeError = caught;
-				logger.warn("IRC subagent turn finalization failed", {
+				logger.warn("IRC 子代理回合收尾失败", {
 					id,
 					error: caught instanceof Error ? caught.message : String(caught),
 				});
@@ -4495,7 +4495,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 					try {
 						session.asyncJobManager.publishCompleted("task", id, { text }, { id, agentId: id, ownerId });
 					} catch (error) {
-						logger.warn("User-resumed subagent result delivery failed", {
+						logger.warn("用户恢复的子代理结果投递失败", {
 							id,
 							error: error instanceof Error ? error.message : String(error),
 						});
@@ -4545,7 +4545,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 							session.asyncJobManager.publishFailed("task", id, text, { id, agentId: id, ownerId });
 							notifiedOwnerId = ownerId;
 						} catch (error) {
-							logger.warn("Subagent failure delivery failed", { id, error: String(error) });
+							logger.warn("子代理失败投递失败", { id, error: String(error) });
 						}
 					}
 				}
@@ -4568,7 +4568,7 @@ export function attachIrcWakeTurnMonitor(session: AgentSession, options: IrcWake
 						failureOwnerId: unanswered && !notifiedOwnerId ? ownerId : undefined,
 					});
 				} catch (relayError) {
-					logger.warn("IRC wake-turn relay threw", {
+					logger.warn("IRC 唤醒回合中继抛出异常", {
 						id,
 						error: relayError instanceof Error ? relayError.message : String(relayError),
 					});
@@ -4627,7 +4627,7 @@ export async function finalizeSubagentLifecycle(args: {
 				args.onCleanupDeferred?.(disposal);
 				return;
 			}
-			logger.warn("Subagent session cleanup failed", {
+			logger.warn("子代理会话清理失败", {
 				id: args.id,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -4637,7 +4637,7 @@ export async function finalizeSubagentLifecycle(args: {
 		try {
 			await args.onRelease?.();
 		} catch (error) {
-			logger.warn("Subagent lifecycle resource cleanup failed", { id: args.id, error: String(error) });
+			logger.warn("子代理生命周期资源清理失败", { id: args.id, error: String(error) });
 		}
 	};
 
@@ -4657,7 +4657,7 @@ export async function finalizeSubagentLifecycle(args: {
 				try {
 					await AgentLifecycleManager.global().release(args.id, ref, { dispose: shutdownDispose });
 				} catch (error) {
-					logger.warn("runSubagent: failed to release session during manager shutdown", {
+					logger.warn("runSubagent：管理器关闭期间未能释放会话", {
 						id: args.id,
 						error: String(error),
 					});
@@ -4671,7 +4671,7 @@ export async function finalizeSubagentLifecycle(args: {
 				try {
 					await AgentLifecycleManager.global().release(args.id, ref, { tombstone: true });
 				} catch (error) {
-					logger.warn("runSubagent: failed to persist kill tombstone", { id: args.id, error: String(error) });
+					logger.warn("runSubagent：未能持久化终止标记", { id: args.id, error: String(error) });
 					registry.setStatus(args.id, "aborted", ref);
 					registry.detachSession(args.id, ref);
 					await disposeSession();
@@ -5393,8 +5393,8 @@ function createWarmSubagentReviver(capture: WarmReviveCapture): AgentReviver {
 			// runner pre-init, so a `tool_call` handler touching a runtime action trips the
 			// fail-closed gate and blocks every tool (including `yield`) in the revived agent (issue #8824).
 			await initializeExtensions(revived, {
-				reportSendError: (action, err) => logger.error("Extension send failed", { action, error: err.message }),
-				reportRuntimeError: err => logger.error("Extension error", { path: err.extensionPath, error: err.error }),
+				reportSendError: (action, err) => logger.error("扩展发送失败", { action, error: err.message }),
+				reportRuntimeError: err => logger.error("扩展错误", { path: err.extensionPath, error: err.error }),
 				filterActiveTools: withoutParentOwnedTools,
 			});
 			await replayRevivedAgentStart(revived);
@@ -5792,13 +5792,13 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				);
 			}
 			if (modelResolutionWarning) {
-				logger.warn("Subagent model resolution warning", {
+				logger.warn("子代理模型解析警告", {
 					warning: modelResolutionWarning,
 					requested: modelPatterns,
 				});
 			}
 			if (authFallbackUsed && model) {
-				logger.warn("Subagent model has no working credentials; falling back to parent session model", {
+				logger.warn("子代理模型没有可用凭据；回退到父会话模型", {
 					requested: modelPatterns,
 					parentModel: options.parentActiveModelPattern,
 					resolvedProvider: model.provider,
@@ -5985,7 +5985,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				const resolvedPrewalk = resolveModelOverride([prewalkPattern], modelRegistry, settings);
 				const target = resolvedPrewalk.model;
 				if (!target || !modelRegistry.hasConfiguredAuth(target)) {
-					logger.warn("Subagent prewalk target unavailable; skipping prewalk", {
+					logger.warn("子代理 prewalk 目标不可用；跳过 prewalk", {
 						agent: agent.name,
 						pattern: prewalkPattern,
 						warning: resolvedPrewalk.warning,
@@ -6027,7 +6027,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				// Looks up only the declared names: `listServers()` would summarize every server's tools per spawn.
 				const unknown = declaredMcp.filter(name => parentMcp.describeServer(name) === undefined);
 				if (unknown.length > 0) {
-					logger.warn("Agent mcp declaration names unknown MCP servers", { agent: agent.name, servers: unknown });
+					logger.warn("代理的 mcp 声明引用了未知的 MCP 服务器", { agent: agent.name, servers: unknown });
 				}
 			}
 			const enableMCP = !restrictToolNames && (options.enableMCP ?? true) && mcpServers?.length !== 0;
@@ -6248,7 +6248,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 					`\`task.agentModelOverrides.${agent.name}\``,
 				].join(" or ");
 				throw new Error(
-					`Agent \`${agent.name}\` has no usable model: ${modelFallbackMessage}. Configure ${configure}, or spawn another agent.`,
+					`代理「${agent.name}」没有可用的模型：${modelFallbackMessage}。请配置 ${configure}，或派生出另一个代理。`,
 				);
 			}
 			// Run-state notifications precede deferrable wire-level `agent_end`,
@@ -6383,9 +6383,9 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 			const pendingExtensionMessages: Array<Promise<unknown>> = [];
 			await awaitAbortable(
 				initializeExtensions(session, {
-					reportSendError: (action, err) => logger.error("Extension send failed", { action, error: err.message }),
+					reportSendError: (action, err) => logger.error("扩展发送失败", { action, error: err.message }),
 					reportRuntimeError: err =>
-						logger.error("Extension error", { path: err.extensionPath, error: err.error }),
+						logger.error("扩展错误", { path: err.extensionPath, error: err.error }),
 					trackExtensionSend: task => {
 						pendingExtensionMessages.push(task.catch(() => {}));
 					},
@@ -6485,7 +6485,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				if (Date.now() >= cleanupDeadlineAt) {
 					deferCleanup(activeSessionAbort);
 				} else {
-					logger.warn("Subagent abort cleanup failed", {
+					logger.warn("子代理中止清理失败", {
 						id,
 						error: cleanupError instanceof Error ? cleanupError.message : String(cleanupError),
 					});
@@ -6531,7 +6531,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				const reap = await jobManager.cancelAndReapOwnerJobs(id, cleanupDeadlineAt);
 				if (!reap.settled) {
 					deferCleanup(reap.completion);
-					logger.warn("Subagent async job cleanup exceeded its deadline", {
+					logger.warn("子代理异步任务清理超出时限", {
 						id,
 						pendingJobIds: reap.pendingJobIds,
 					});
@@ -6572,7 +6572,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 					const reap = await jobManager.cancelAndReapOwnerJobs(id, cleanupDeadlineAt);
 					if (!reap.settled) {
 						deferCleanup(reap.completion);
-						logger.warn("Subagent async job cleanup exceeded its deadline after session shutdown", {
+						logger.warn("子代理异步任务清理在会话关闭后超出时限", {
 							id,
 							pendingJobIds: reap.pendingJobIds,
 						});

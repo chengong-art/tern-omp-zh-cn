@@ -74,12 +74,12 @@ function parseRemotePath(url: InternalUrl): { homeRelative: boolean; decoded: st
 	// must be percent-encoded (`%3F`/`%23`).
 	if (url.search) {
 		throw new Error(
-			`ssh:// does not support URL query strings; percent-encode a literal '?' as %3F in the path: ${url.href}`,
+			`ssh:// 不支持 URL 查询字符串；请把路径中的字面 '?' 百分号编码为 %3F：${url.href}。`,
 		);
 	}
 	if (url.hash) {
 		throw new Error(
-			`ssh:// does not support URL fragments; percent-encode a literal '#' as %23 in the path: ${url.href}`,
+			`ssh:// 不支持 URL 片段；请把路径中的字面 '#' 百分号编码为 %23：${url.href}。`,
 		);
 	}
 	const raw = url.rawPathname ?? url.pathname;
@@ -94,11 +94,11 @@ function parseRemotePath(url: InternalUrl): { homeRelative: boolean; decoded: st
 	}
 	if (!decoded) {
 		throw new Error(
-			"ssh:// requires an absolute path, e.g. ssh://host/etc/hosts or ssh://host/ for the root directory",
+			"ssh:// 需要绝对路径，例如 ssh://host/etc/hosts，根目录用 ssh://host/",
 		);
 	}
 	if (!homeRelative && raw.startsWith("/~") && !decoded.startsWith("/~/")) {
-		throw new Error("ssh://: named-user /~user paths are unsupported; use /~/ for the connected account's HOME");
+		throw new Error("ssh://：不支持命名用户 /~user 路径；连接账号的 HOME 请用 /~/");
 	}
 	return { homeRelative, decoded };
 }
@@ -164,12 +164,12 @@ function editTransferError(error: unknown, url: string): unknown {
 			return new RemoteEditMissingError(url);
 		case "symlink":
 			return new Error(
-				`${url} is a symbolic link${error.linkTarget ? ` to ${error.linkTarget}` : ""}; edit does not write through symbolic links. Edit the link's target instead.`,
+				`「${url}」是符号链接${error.linkTarget ? ` to ${error.linkTarget}` : ""}；编辑不会穿透符号链接写入。请改为编辑该链接指向的目标。`,
 			);
 		case "directory":
-			return new Error(`${url} is a directory`);
+			return new Error(`「${url}」是目录。`);
 		case "special":
-			return new Error(`${url} is not a regular file (FIFO, socket, or device)`);
+			return new Error(`「${url}」不是普通文件（FIFO、套接字或设备）。`);
 	}
 }
 
@@ -215,7 +215,7 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 	// which would otherwise be mis-read as an opaque host and silently connect to the
 	// default port. Reject it before resolving.
 	if (!URL.canParse(url.href)) {
-		throw new Error(`ssh://: invalid host or port in "${url.href}"; use ssh://host[:1-65535]/<absolute-path>`);
+		throw new Error(`ssh://：「${url.href}」中的主机或端口无效；请使用 ssh://host[:1-65535]/<absolute-path>`);
 	}
 	// WHATWG `hostname` is bracketed only for a *valid* IPv6 literal, so a bracketed
 	// host is unambiguously IPv6 — hand OpenSSH the bare address. Percent-encoded
@@ -224,7 +224,7 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 	const bareHost = url.hostname;
 	const rawAuthority = url.rawHost || bareHost;
 	if (!bareHost && !rawAuthority) {
-		throw new Error("ssh:// requires a host: ssh://<host>/<absolute-path>");
+		throw new Error("ssh:// 需要主机：ssh://<host>/<absolute-path>");
 	}
 	// `decodeOr` fails open, so a malformed percent-escape (`%ZZ`) in the authority
 	// would otherwise pass the canonical check below and reach OpenSSH literally.
@@ -234,13 +234,13 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 			try {
 				decodeURIComponent(part);
 			} catch {
-				throw new Error(`ssh://: invalid percent-escape in authority "${url.href}"`);
+				throw new Error(`ssh://：授权部分「${url.href}」中的百分号转义无效`);
 			}
 		}
 	}
 	if (url.password) {
 		throw new Error(
-			"ssh://: password authentication is not supported; ssh:// uses key/agent auth — drop the ':<password>' from the URL",
+			"ssh://：不支持密码认证；ssh:// 使用密钥/agent 认证 — 请从 URL 中去掉 ':<password>'",
 		);
 	}
 	const isIpv6Literal = bareHost.startsWith("[") && bareHost.endsWith("]");
@@ -248,7 +248,7 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 	const username = url.username || undefined;
 	const port = url.port ? Number(url.port) : undefined;
 	if (port === 0) {
-		throw new Error("ssh://: port 0 is not a valid SSH port; use ssh://host:<1-65535>/<path> or omit the port");
+		throw new Error("ssh://：端口 0 不是有效的 SSH 端口；请使用 ssh://host:<1-65535>/<path>，或省略端口");
 	}
 	// An empty port (`ssh://prod:/path`, `ssh://user@host:/path`, including
 	// percent-encoded authority parts) parses cleanly with `url.port === ""`, so it
@@ -266,14 +266,14 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 		}
 	};
 	if (port === undefined && url.rawHost === `${username ? `${decodeOr(username)}@` : ""}${decodeOr(bareHost)}:`) {
-		throw new Error(`ssh://: empty port in "${url.href}"; use ssh://host:<1-65535>/<path> or drop the colon`);
+		throw new Error(`ssh://：「${url.href}」中的端口为空；请使用 ssh://host:<1-65535>/<path>，或去掉冒号`);
 	}
 	// A literal but empty userinfo (`ssh://@host`) sets username to "" — WHATWG drops
 	// the `@` from hostname, but rawHost keeps the leading `@`. A percent-encoded
 	// alias like `%40prod` decodes to `@prod` in rawHost too, but its hostname keeps
 	// `%40`, so the reconstruction is `@@prod` and is left alone.
 	if (username === undefined && url.rawHost === `@${decodeOr(bareHost)}${port !== undefined ? `:${port}` : ""}`) {
-		throw new Error(`ssh://: empty username in "${url.href}"; drop the leading '@' or provide a username before it`);
+		throw new Error(`ssh://：「${url.href}」中的用户名为空；请去掉开头的 '@'，或在其前提供用户名`);
 	}
 	// Backstop for any remaining stray/empty authority marker the explicit checks
 	// above do not name — notably an empty password (`ssh://user:@host`, `ssh://:@host`,
@@ -284,7 +284,7 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 	const canonicalAuthority = `${url.username ? `${decodeOr(url.username)}@` : ""}${decodeOr(bareHost)}${port !== undefined ? `:${port}` : ""}`;
 	if (url.rawHost !== canonicalAuthority) {
 		throw new Error(
-			`ssh://: unsupported or malformed authority in "${url.href}"; use ssh://[user@]host[:1-65535]/<absolute-path>`,
+			`ssh://：授权部分「${url.href}」不受支持或格式有误；请使用 ssh://[user@]host[:1-65535]/<absolute-path>`,
 		);
 	}
 	const items = await loadConfiguredHosts(cwd);
@@ -309,7 +309,7 @@ async function resolveDestination(url: InternalUrl, cwd?: string): Promise<SSHCo
 		);
 		if (pinned) {
 			throw new Error(
-				`ssh://: user/port overrides are not allowed for the configured host "${decodedBareHost}"; use ssh://${bareHost}/<path> or an unconfigured hostname`,
+				`ssh://：已配置的主机「${decodedBareHost}」不允许覆盖用户名/端口；请使用 ssh://${bareHost}/<path> 或未配置的主机名`,
 			);
 		}
 		const sshUser = username ? decodeOr(username) : undefined;
@@ -390,12 +390,12 @@ export class SshProtocolHandler implements ProtocolHandler {
 			}
 			if (file.truncated) {
 				throw new Error(
-					`${canonical} exceeds the 1 MiB limit; ssh:// edits text files up to 1 MiB — use an sshfs mount for larger files`,
+					`「${canonical}」超出 1 MiB 上限；ssh:// 只能编辑不超过 1 MiB 的文本文件 — 更大的文件请用 sshfs 挂载`,
 				);
 			}
 			const content = decodeEditableText(file.bytes);
 			if (content === null)
-				throw new Error(`${canonical} is a binary or non-UTF-8 file; ssh:// edits UTF-8 text only`);
+				throw new Error(`「${canonical}」是二进制或非 UTF-8 文件；ssh:// 只能编辑 UTF-8 文本`);
 			return { ...location, content, checksum: posixCksum(file.bytes) };
 		},
 		update: async (url, content, checksum, context) => {
@@ -428,7 +428,7 @@ export class SshProtocolHandler implements ProtocolHandler {
 			const rawPath = url.rawPathname ?? url.pathname;
 			if (rawPath && rawPath !== "/") {
 				throw new Error(
-					`ssh:// requires a host before the path: ssh://<host>${rawPath} (host-less ssh://${rawPath} is not valid)`,
+					`ssh:// 需要在路径前指定主机：ssh://<host>${rawPath}（无主机的 ssh://${rawPath} 无效）`,
 				);
 			}
 			return this.#resolveHostIndex(url, context?.cwd);
@@ -451,7 +451,7 @@ export class SshProtocolHandler implements ProtocolHandler {
 		}
 		if (kind === "other") {
 			throw new Error(
-				`ssh://: ${remotePath} is not a regular file (FIFO, socket, or device); ssh:// reads UTF-8 text files only — use \`bash\` with a remote SSH command for special files`,
+				`ssh://：「${remotePath}」不是普通文件（FIFO、套接字或设备）；ssh:// 只读取 UTF-8 文本文件 — 特殊文件请用 \`bash\` 执行远程 SSH 命令`,
 			);
 		}
 		const fileResult = await readRemoteFile(target, remotePath, {
@@ -460,13 +460,13 @@ export class SshProtocolHandler implements ProtocolHandler {
 		});
 		if (fileResult.truncated) {
 			throw new Error(
-				`ssh://: ${remotePath} exceeds the 1 MiB limit; ssh:// supports text files up to 1 MiB — use an sshfs mount for larger files`,
+				`ssh://：「${remotePath}」超出 1 MiB 上限；ssh:// 支持的文本文件最大 1 MiB — 更大的文件请用 sshfs 挂载`,
 			);
 		}
 		const content = decodeUtf8Text(fileResult.bytes);
 		if (content === null) {
 			throw new Error(
-				`ssh://: ${remotePath} is a binary or non-UTF-8 file; ssh:// supports UTF-8 text only — use \`bash\` with a remote SSH command or an \`sshfs\` mount`,
+				`ssh://：「${remotePath}」是二进制或非 UTF-8 文件；ssh:// 只支持 UTF-8 文本 — 请用 \`bash\` 执行远程 SSH 命令或 \`sshfs\` 挂载`,
 			);
 		}
 		// No `sourcePath`: keeps search on the virtual-resource path so the

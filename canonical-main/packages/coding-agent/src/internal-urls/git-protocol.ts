@@ -131,10 +131,10 @@ function decodeTargetPath(url: InternalUrl): string {
 		try {
 			decoded = decodeURIComponent(seg);
 		} catch {
-			throw new Error(`Invalid git:// URL: malformed percent-encoding in '${rawPath}'`);
+			throw new Error(`无效的 git:// URL：'${rawPath}' 中的百分号编码格式错误。`);
 		}
 		if (decoded === "") {
-			throw new Error(`Invalid git:// URL: empty path segment in '${rawPath}'`);
+			throw new Error(`无效的 git:// URL：'${rawPath}' 中有空的路径段。`);
 		}
 		decodedSegments.push(decoded);
 	}
@@ -149,15 +149,15 @@ function parseGitUrl(url: InternalUrl): ParsedGitUrl {
 	}
 	const lowered = host.toLowerCase();
 	if (lowered === "commit") {
-		if (!targetPath) throw new Error("Invalid git:// URL: expected git://commit/<rev>");
+		if (!targetPath) throw new Error("无效的 git:// URL：应为 git://commit/<rev>。");
 		return { kind: "commit", rev: targetPath };
 	}
 	if (lowered === "branch") {
-		if (!targetPath) throw new Error("Invalid git:// URL: expected git://branch/<name>");
+		if (!targetPath) throw new Error("无效的 git:// URL：应为 git://branch/<name>。");
 		return { kind: "branch", name: targetPath };
 	}
 	if (lowered === "tag") {
-		if (!targetPath) throw new Error("Invalid git:// URL: expected git://tag/<name>");
+		if (!targetPath) throw new Error("无效的 git:// URL：应为 git://tag/<name>。");
 		return { kind: "tag", name: targetPath };
 	}
 	if (lowered === "diff") {
@@ -318,7 +318,7 @@ async function resolveCommit(
 		details = await repo.commitDetails(rev, signal);
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		throw new Error(`Git commit '${rev}' could not be resolved: ${message}`);
+		throw new Error(`无法解析 Git 提交 '${rev}'：${message}`);
 	}
 
 	const diffBase = details.parents[0] ?? EMPTY_TREE_SHA;
@@ -385,7 +385,7 @@ async function resolveDiff(
 		case "branch": {
 			const target = base ?? "HEAD";
 			const mergeBase = await repo.mergeBase(target, "HEAD", signal).catch(() => null);
-			if (!mergeBase) throw new Error(`git://diff/${target}: no merge base between '${target}' and HEAD`);
+			if (!mergeBase) throw new Error(`git://diff/${target}：'${target}' 与 HEAD 之间没有合并基点。`);
 			options = { base: mergeBase, head: "HEAD" };
 			heading = `Changes on HEAD since \`${target}\` (merge base \`${shortSha(mergeBase)}\` → HEAD)`;
 			break;
@@ -437,7 +437,7 @@ async function resolveBranch(
 		(await repo.resolveRef(`refs/heads/${name}`, signal).catch(() => null)) ??
 		(await repo.resolveRef(name, signal).catch(() => null));
 	if (!resolved) {
-		throw new Error(`Git branch not found: ${name}`);
+		throw new Error(`未找到 Git 分支：${name}。`);
 	}
 
 	const [details, head, baseRef] = await Promise.all([
@@ -504,7 +504,7 @@ async function resolveTag(
 		(await repo.resolveRef(`refs/tags/${name}`, signal).catch(() => null)) ??
 		(await repo.resolveRef(name, signal).catch(() => null));
 	if (!resolved) {
-		throw new Error(`Git tag not found: ${name}`);
+		throw new Error(`未找到 Git 标签：${name}。`);
 	}
 
 	let details: VcsCommitDetails;
@@ -512,7 +512,7 @@ async function resolveTag(
 		details = await repo.commitDetails(resolved, signal);
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		throw new Error(`Git tag '${name}' does not resolve to a commit: ${message}`);
+		throw new Error(`Git 标签 '${name}' 未指向提交：${message}`);
 	}
 
 	const tagsAtCommit = await repo.tagsAt(details.sha, signal).catch(() => [] as string[]);
@@ -550,7 +550,7 @@ export class GitProtocolHandler implements ProtocolHandler {
 		const cwd = resolveCwd(context);
 		const repo = vcs.git(cwd);
 		if (!repo) {
-			throw new Error(`git:// requires a git repository (not found from '${cwd}')`);
+			throw new Error(`git:// 需要 Git 仓库（从 '${cwd}' 起未找到）。`);
 		}
 		const signal = context?.signal;
 		switch (parsed.kind) {

@@ -118,7 +118,7 @@ export function armPreResponseTimeout(
 	if (timeoutMs === undefined || timeoutMs <= 0) return { signal: callerSignal, clear: () => {} };
 	const controller = new AbortController();
 	const timer = setTimeout(() => {
-		controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+		controller.abort(new DOMException("操作超时。", "TimeoutError"));
 	}, timeoutMs);
 	timer.unref?.();
 	const signal = callerSignal ? AbortSignal.any([callerSignal, controller.signal]) : controller.signal;

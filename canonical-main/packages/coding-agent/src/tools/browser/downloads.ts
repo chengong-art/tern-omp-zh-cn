@@ -488,7 +488,7 @@ export class DownloadManager {
 				return;
 			}
 			await this.#complete(pending, event.filePath).catch(error => {
-				this.#settle(new ToolError(`Download failed: ${pending.url}: ${toError(error).message}`));
+				this.#settle(new ToolError(`下载失败：${pending.url}：${toError(error).message}。`));
 			});
 		});
 	};
@@ -800,7 +800,7 @@ export async function fetchFileFromPage(
 			.catch(() => undefined);
 	if (!head.ok) {
 		void release();
-		throw new ToolError(`tab.fetchFile(): ${head.url || url} answered ${head.status} ${head.statusText}`.trim());
+		throw new ToolError(`tab.fetchFile()：${head.url || url} 返回 ${head.status} ${head.statusText}。`.trim());
 	}
 	const suggestedFilename = responseFilename(head.disposition, head.url || url);
 	const filename = options.filename === undefined ? suggestedFilename : plainFilename(options.filename);

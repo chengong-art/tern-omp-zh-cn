@@ -487,5 +487,5 @@ export class RpcGoalController {
 }
 
 function reportControllerError(error: unknown): void {
-	logger.warn("RPC goal controller failed", { error: error instanceof Error ? error.message : String(error) });
+	logger.warn("RPC 目标控制器失败", { error: error instanceof Error ? error.message : String(error) });
 }

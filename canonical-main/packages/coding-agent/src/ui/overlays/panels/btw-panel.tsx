@@ -91,7 +91,7 @@ function footerOf(props: BtwPanelProps): Footer {
 	const hasText = state.answer().trim() !== "";
 	const symbols = currentTheme().symbols;
 	return untrack(() => {
-		const close: KeyHint = { keys: interruptKbd(), label: "to close" };
+		const close: KeyHint = { keys: interruptKbd(), label: "关闭" };
 		switch (status) {
 			case "streaming":
 				return { hints: [{ keys: interruptKbd(), label: "to cancel" }] };

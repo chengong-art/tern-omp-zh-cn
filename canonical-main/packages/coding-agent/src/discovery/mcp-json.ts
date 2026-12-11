@@ -69,7 +69,7 @@ function transformMCPConfig(config: MCPConfigFile, source: SourceMeta): MCPServe
 				if (typeof serverConfig.enabled === "boolean") {
 					enabled = serverConfig.enabled;
 				} else {
-					logger.warn("MCP server has invalid 'enabled' value, ignoring", { name, value: serverConfig.enabled });
+					logger.warn("MCP 服务器的 'enabled' 值无效，已忽略", { name, value: serverConfig.enabled });
 				}
 			}
 
@@ -82,13 +82,13 @@ function transformMCPConfig(config: MCPConfigFile, source: SourceMeta): MCPServe
 				) {
 					timeout = serverConfig.timeout;
 				} else {
-					logger.warn("MCP server has invalid 'timeout' value, ignoring", { name, value: serverConfig.timeout });
+					logger.warn("MCP 服务器的 'timeout' 值无效，已忽略", { name, value: serverConfig.timeout });
 				}
 			}
 
 			const requestIdFormat = parseRequestIdFormat(serverConfig.requestIdFormat);
 			if (requestIdFormat === undefined && serverConfig.requestIdFormat !== undefined) {
-				logger.warn("MCP server has invalid 'requestIdFormat' value, ignoring", {
+				logger.warn("MCP 服务器的 'requestIdFormat' 值无效，已忽略", {
 					name,
 					value: serverConfig.requestIdFormat,
 				});
@@ -96,7 +96,7 @@ function transformMCPConfig(config: MCPConfigFile, source: SourceMeta): MCPServe
 
 			const instructions = typeof serverConfig.instructions === "boolean" ? serverConfig.instructions : undefined;
 			if (instructions === undefined && serverConfig.instructions !== undefined) {
-				logger.warn("MCP server has invalid 'instructions' value, ignoring", {
+				logger.warn("MCP 服务器的 'instructions' 值无效，已忽略", {
 					name,
 					value: serverConfig.instructions,
 				});
@@ -104,7 +104,7 @@ function transformMCPConfig(config: MCPConfigFile, source: SourceMeta): MCPServe
 
 			const platforms = parseMcpPlatforms(serverConfig.platforms);
 			if (platforms === undefined && serverConfig.platforms !== undefined) {
-				logger.warn("MCP server has invalid 'platforms' value, ignoring", { name, value: serverConfig.platforms });
+				logger.warn("MCP 服务器的 'platforms' 值无效，已忽略", { name, value: serverConfig.platforms });
 			}
 
 			const server: MCPServer = {

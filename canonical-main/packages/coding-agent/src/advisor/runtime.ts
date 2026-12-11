@@ -471,7 +471,7 @@ export class AdvisorRuntime {
 			this.#seenContext = seenBefore;
 			this.#failing = true;
 			this.#releaseFailureWaiters();
-			logger.warn("advisor delta render failed", { err: String(err) });
+			logger.warn("顾问增量渲染失败", { err: String(err) });
 		}
 		if (opts?.dispatch === false) {
 			if (!rendered) return;
@@ -720,7 +720,7 @@ export class AdvisorRuntime {
 		this.#pending = [];
 		this.#held = [];
 		this.#wakeAllWaiters();
-		logger.warn("advisor halted after repeated failures; use /advisor or reload config to re-enable", {
+		logger.warn("顾问在多次失败后已停止；使用 /advisor 或重新加载配置以重新启用", {
 			droppedBacklogs: this.#droppedBacklogs,
 			err: String(error),
 		});
@@ -1405,7 +1405,7 @@ export class AdvisorRuntime {
 		try {
 			this.host.notifyFailure?.(error);
 		} catch (notifyErr) {
-			logger.warn("advisor failure notification failed", { err: String(notifyErr) });
+			logger.warn("顾问失败通知失败", { err: String(notifyErr) });
 		}
 	}
 	#notifyTurnAbandoned(): void {
@@ -1726,7 +1726,7 @@ export class AdvisorRuntime {
 					if (AIError.isUsageLimit(err)) {
 						// Host recovery declined. Keep the failed review queued without
 						// spending more retries until a credential can serve it.
-						logger.warn("advisor quota exhausted", { err: String(err) });
+						logger.warn("顾问配额已耗尽", { err: String(err) });
 						this.#quotaExhausted = true;
 						this.#consecutiveFailures = 0;
 						this.#failureNotified = false;
@@ -1744,17 +1744,17 @@ export class AdvisorRuntime {
 						try {
 							this.#watchQuotaRecovery(epoch);
 						} catch (watchErr) {
-							logger.warn("advisor quota recovery watcher failed", { err: String(watchErr) });
+							logger.warn("顾问配额恢复监视器失败", { err: String(watchErr) });
 						}
 						try {
 							this.host.notifyQuotaExhausted?.();
 						} catch (notifyErr) {
-							logger.warn("advisor quota notification failed", { err: String(notifyErr) });
+							logger.warn("顾问配额通知失败", { err: String(notifyErr) });
 						}
 						break;
 					}
 					if (!terminalFailureRetriable) {
-						logger.warn("advisor terminal failure is non-retriable; dropping bounded batch");
+						logger.warn("顾问终态失败不可重试；正在丢弃有界批次");
 						this.#notifyFailureOnce(err);
 						this.#notifyTurnAbandoned();
 						this.#consecutiveFailures = 0;
@@ -1770,7 +1770,7 @@ export class AdvisorRuntime {
 							// The bounded update cannot fit even with no advisor history. Drop
 							// only this batch after its one fresh-context retry; pending and later
 							// deltas remain eligible so one oversized update cannot disable the advisor.
-							logger.warn("advisor update overflowed a fresh context; dropping bounded batch");
+							logger.warn("顾问更新溢出新上下文；正在丢弃有界批次");
 							this.#notifyFailureOnce(err);
 							this.#notifyTurnAbandoned();
 							success = true;
@@ -1794,7 +1794,7 @@ export class AdvisorRuntime {
 					} else {
 						this.#consecutiveFailures++;
 						if (this.#consecutiveFailures >= 3) {
-							logger.warn("advisor failed consecutively 3 times; dropping backlog to prevent stall");
+							logger.warn("顾问连续失败 3 次；正在丢弃积压以避免停滞");
 							this.#notifyFailureOnce(err);
 							this.#notifyTurnAbandoned();
 							this.#consecutiveFailures = 0;

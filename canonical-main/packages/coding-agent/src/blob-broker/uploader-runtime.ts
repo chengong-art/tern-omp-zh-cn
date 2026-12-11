@@ -108,7 +108,7 @@ export function credentialString(config: DestinationRuntimeConfig, key: string):
 /** Read a required credential without exposing its value in an error. */
 export function requireCredential(config: DestinationRuntimeConfig, key: string): string {
 	const value = credentialString(config, key);
-	if (value === undefined) throw new Error(`Missing required destination credential: ${key}`);
+	if (value === undefined) throw new Error(`缺少必需的目标凭据：${key}`);
 	return value;
 }
 
@@ -142,7 +142,7 @@ export function multipartFile(
 export async function expectOk(response: Response, destination: BlobDestinationId | string): Promise<Response> {
 	if (!response.ok) {
 		const status = response.statusText ? `${response.status} ${response.statusText}` : String(response.status);
-		throw new Error(`${destination} upload failed with HTTP ${status}`);
+		throw new Error(`${destination} 上传失败，HTTP ${status}`);
 	}
 	return response;
 }

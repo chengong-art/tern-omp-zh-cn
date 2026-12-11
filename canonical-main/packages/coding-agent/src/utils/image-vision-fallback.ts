@@ -200,7 +200,7 @@ async function describeImage(
 		deps.costGate?.record(response.usage.cost.total);
 		journal?.(response);
 		if (response.stopReason === "error" || response.stopReason === "aborted") {
-			logger.warn("image attachment description did not complete", {
+			logger.warn("图片附件描述未完成。", {
 				stopReason: response.stopReason,
 				model: `${visionModel.provider}/${visionModel.id}`,
 			});
@@ -209,7 +209,7 @@ async function describeImage(
 		const text = extractTextContent(response).trim();
 		return text.length > 0 ? text : null;
 	} catch (err) {
-		logger.warn("image attachment description failed", {
+		logger.warn("图片附件描述失败。", {
 			error: toError(err).message,
 			model: `${visionModel.provider}/${visionModel.id}`,
 		});

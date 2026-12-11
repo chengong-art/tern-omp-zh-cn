@@ -2248,7 +2248,7 @@ async function checkpointWal(dbPath: string, apply: boolean, busyTimeoutMs: numb
 		result.walBytes = 0;
 	}
 	if (checkpointAttempted && (result.busy > 0 || result.walBytes > 0)) {
-		throw new Error(`WAL checkpoint failed for ${dbPath}: busy=${result.busy}, walBytes=${result.walBytes}`);
+		throw new Error(`${dbPath} 的 WAL 检查点失败：busy=${result.busy}，walBytes=${result.walBytes}。`);
 	}
 	result.checkpointed = checkpointAttempted;
 	return result;
@@ -2382,9 +2382,9 @@ async function openGcBreakerLock(lockPath: string): Promise<{ path: string; hand
 				throw error;
 			}
 		}
-		if (!(await removeStaleGcLock(breakerPath))) throw new Error(`GC already running: ${lockPath}`);
+		if (!(await removeStaleGcLock(breakerPath))) throw new Error(`GC 已在运行：${lockPath}。`);
 	}
-	throw new Error(`GC already running: ${lockPath}`);
+	throw new Error(`GC 已在运行：${lockPath}。`);
 }
 
 async function openGcLock(lockPath: string): Promise<fs.FileHandle> {
@@ -2395,10 +2395,10 @@ async function openGcLock(lockPath: string): Promise<fs.FileHandle> {
 	try {
 		const raced = await openNewGcLock(lockPath);
 		if (raced) return raced;
-		if (!(await removeStaleGcLock(lockPath))) throw new Error(`GC already running: ${lockPath}`);
+		if (!(await removeStaleGcLock(lockPath))) throw new Error(`GC 已在运行：${lockPath}。`);
 		const takeover = await openNewGcLock(lockPath);
 		if (takeover) return takeover;
-		throw new Error(`GC already running: ${lockPath}`);
+		throw new Error(`GC 已在运行：${lockPath}。`);
 	} finally {
 		await releaseGcLockFile(breaker.path, breaker.handle);
 	}
@@ -2439,16 +2439,16 @@ function renderText(result: GcResult): string {
 	if (result.stale) {
 		const stale = result.stale;
 		lines.push(
-			`stale: ${stale.deleted}/${stale.wouldDelete} entries, ${formatBytes(stale.bytes)} (${stale.danglingMarkers} session markers, ${stale.staleBreadcrumbs} breadcrumbs, ${stale.expiredReports} reports, ${stale.expiredReplicas} collab replicas)`,
+			`过期：${stale.deleted}/${stale.wouldDelete} 条，${formatBytes(stale.bytes)}（${stale.danglingMarkers} 个会话标记、${stale.staleBreadcrumbs} 个面包屑、${stale.expiredReports} 份报告、${stale.expiredReplicas} 份协作副本）`,
 		);
 		if (stale.errors.length > 0) lines.push(`stale errors: ${stale.errors.length}`);
 	}
 	if (result.strip) {
 		const strip = result.strip;
 		lines.push(
-			`strip: ${strip.stripped}/${strip.wouldStrip} transcripts, ${formatBytes(strip.bytes)} of replay data in ${strip.records} records`,
+			`剥离：${strip.stripped}/${strip.wouldStrip} 份会话记录，${formatBytes(strip.bytes)} 重放数据位于 ${strip.records} 条记录中`,
 		);
-		if (strip.skippedLive > 0) lines.push(`strip skipped live: ${strip.skippedLive}`);
+		if (strip.skippedLive > 0) lines.push(`剥离时跳过活跃项：${strip.skippedLive}`);
 		if (strip.errors.length > 0) lines.push(`strip errors: ${strip.errors.length}`);
 	}
 	if (result.blobs) {
@@ -2459,12 +2459,12 @@ function renderText(result: GcResult): string {
 	}
 	if (result.archive) {
 		lines.push(
-			`sessions: ${result.archive.archived}/${result.archive.wouldArchive} archived, ${result.archive.historyRowsDeleted} history rows and ${result.archive.statsRowsDeleted} stats rows removed`,
+			`会话：已归档 ${result.archive.archived}/${result.archive.wouldArchive}，移除了 ${result.archive.historyRowsDeleted} 行历史记录和 ${result.archive.statsRowsDeleted} 行统计记录`,
 		);
-		if (result.archive.skippedActive > 0) lines.push(`sessions skipped active: ${result.archive.skippedActive}`);
+		if (result.archive.skippedActive > 0) lines.push(`会话跳过活跃项：${result.archive.skippedActive}`);
 		if (result.archive.wouldDeleteTemps > 0) {
 			lines.push(
-				`session staging temps: ${result.archive.deletedTemps}/${result.archive.wouldDeleteTemps} files, ${formatBytes(result.archive.tempBytes)}`,
+				`会话暂存临时文件：${result.archive.deletedTemps}/${result.archive.wouldDeleteTemps} 个文件，${formatBytes(result.archive.tempBytes)}`,
 			);
 		}
 		if (result.archive.errors.length > 0) lines.push(`session errors: ${result.archive.errors.length}`);
@@ -2472,7 +2472,7 @@ function renderText(result: GcResult): string {
 	if (result.compress) {
 		const compress = result.compress;
 		if (!compress.supported) {
-			lines.push("compress: unsupported on this filesystem (APFS or NTFS only)");
+			lines.push("compress：此文件系统不支持（仅 APFS 或 NTFS）");
 		} else {
 			if (compress.probeFailure !== undefined) {
 				lines.push(`compress skipped: ${compress.probeFailure}`);

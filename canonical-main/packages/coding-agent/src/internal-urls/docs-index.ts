@@ -123,7 +123,7 @@ function readShippedEmbed(): DocsIndex | null {
 /** Empty index for when no docs corpus is reachable — degrades `omp://` instead of throwing ENOENT at callers. */
 function emptyIndex(): DocsIndex {
 	logger.warn(
-		"omp:// docs corpus unavailable: no build-time embed, on-disk docs/ directory, or shipped dist embed found",
+		"omp:// 文档语料不可用：未找到构建时嵌入、磁盘上的 docs/ 目录或随附 dist 嵌入",
 	);
 	return { filenames: [], getBody: () => Promise.resolve(undefined) };
 }

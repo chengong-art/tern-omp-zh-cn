@@ -164,7 +164,7 @@ async function deleteHostInfoFromDisk(hostName: string): Promise<void> {
 		await fs.promises.unlink(path);
 	} catch (err) {
 		if (isEnoent(err)) return;
-		logger.warn("Failed to delete SSH host info", { host: hostName, error: String(err) });
+		logger.warn("删除 SSH 主机信息失败", { host: hostName, error: String(err) });
 	}
 }
 
@@ -175,17 +175,17 @@ async function validateKeyPermissions(keyPath?: string, platform: SshPlatform = 
 		stats = await fs.promises.stat(keyPath);
 	} catch (err) {
 		if (isEnoent(err)) {
-			throw new Error(`SSH key not found: ${keyPath}`);
+			throw new Error(`未找到 SSH 密钥：${keyPath}。`);
 		}
 		throw err;
 	}
 	if (!stats.isFile()) {
-		throw new Error(`SSH key is not a file: ${keyPath}`);
+		throw new Error(`SSH 密钥不是文件：${keyPath}。`);
 	}
 	if (platform === "win32") return;
 	const mode = stats.mode & 0o777;
 	if ((mode & 0o077) !== 0) {
-		throw new Error(`SSH key permissions must be 600 or stricter: ${keyPath}`);
+		throw new Error(`SSH 密钥权限必须为 600 或更严格：${keyPath}。`);
 	}
 }
 
@@ -373,7 +373,7 @@ function applyCompatOverride(host: SSHConnectionTarget, info: SSHHostInfo): SSHH
 				: undefined);
 	const compatEnabled = host.compat === false ? false : info.os === "windows" && compatShell !== undefined;
 	if (host.compat === true && !compatShell) {
-		logger.warn("SSH compat requested but no compatible shell detected", {
+		logger.warn("请求了 SSH 兼容模式，但未检测到兼容的 shell", {
 			host: host.name,
 			shell: info.shell,
 		});
@@ -432,7 +432,7 @@ function cachePersistedHostInfo(host: SSHConnectionTarget, raw: string): SSHHost
 
 /** Treat a failed host-info cache read as a miss: silent for a missing file, logged otherwise. */
 function hostInfoLoadFailed(hostName: string, err: unknown): undefined {
-	if (!isEnoent(err)) logger.warn("Failed to load SSH host info", { host: hostName, error: String(err) });
+	if (!isEnoent(err)) logger.warn("加载 SSH 主机信息失败", { host: hostName, error: String(err) });
 	return undefined;
 }
 
@@ -451,7 +451,7 @@ async function persistHostInfo(host: SSHConnectionTarget, info: SSHHostInfo): Pr
 		hostInfoCache.set(host.name, payload);
 		await Bun.write(path, JSON.stringify(payload, null, 2), { createPath: true });
 	} catch (err) {
-		logger.warn("Failed to persist SSH host info", { host: host.name, error: String(err) });
+		logger.warn("持久化 SSH 主机信息失败", { host: host.name, error: String(err) });
 	}
 }
 
@@ -742,7 +742,7 @@ export async function ensureConnection(host: SSHConnectionTarget): Promise<void>
 		const start = await runSshSync(["-M", "-N", "-f", ...commonArgs, target]);
 		if (start.exitCode !== 0) {
 			const detail = start.stderr ? `: ${start.stderr}` : "";
-			throw new Error(`Failed to start SSH master for ${target}${detail}`);
+			throw new Error(`为 ${target} 启动 SSH 主连接失败${detail}。`);
 		}
 
 		activeHosts.set(key, host);

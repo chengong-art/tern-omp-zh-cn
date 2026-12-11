@@ -96,7 +96,7 @@ async function readTitle(filePath: string): Promise<string | undefined> {
 		return await fs.readFile(filePath, "utf8");
 	} catch (error) {
 		if (!isEnoent(error)) {
-			logger.warn("Ignoring unreadable BTW history title", { path: filePath, error: toError(error).message });
+			logger.warn("忽略无法读取的 BTW 历史标题", { path: filePath, error: toError(error).message });
 		}
 		return undefined;
 	}

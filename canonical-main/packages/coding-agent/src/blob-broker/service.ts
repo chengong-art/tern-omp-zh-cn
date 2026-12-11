@@ -470,7 +470,7 @@ export class FallbackBlobBackend implements BlobBackend {
 				);
 				if (publication) return publication;
 			} catch (error) {
-				logger.warn("blob-broker: backend publication failed; trying next backend", {
+				logger.warn("blob-broker：后端发布失败；正在尝试下一个后端", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			}
@@ -485,7 +485,7 @@ export class FallbackBlobBackend implements BlobBackend {
 				const publication = await backend.ensureLazy(key, mimeType, fetcher);
 				if (publication) return publication;
 			} catch (error) {
-				logger.warn("blob-broker: lazy backend failed; trying next backend", {
+				logger.warn("blob-broker：惰性后端失败；正在尝试下一个后端", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			}
@@ -568,7 +568,7 @@ export class ImageUrlService {
 				const { LocalBlobBackend }: typeof LocalBroker = require("./broker");
 				backends.push(new LocalBlobBackend(config));
 			} catch (error) {
-				logger.warn("blob-broker: backend unavailable; trying next backend", {
+				logger.warn("blob-broker：后端不可用；正在尝试下一个后端", {
 					destination: config.kind,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -716,7 +716,7 @@ export class ImageUrlService {
 						() => data,
 					);
 				} catch (error) {
-					logger.warn("blob-broker: backend publication failed", {
+					logger.warn("blob-broker：后端发布失败", {
 						error: error instanceof Error ? error.message : String(error),
 					});
 					return;
@@ -873,7 +873,7 @@ export class ImageUrlService {
 	quarantine(provider: string, reason: string): void {
 		if (this.#quarantined.has(provider)) return;
 		this.#quarantined.add(provider);
-		logger.warn("blob-broker: provider quarantined from image URLs", { provider, reason });
+		logger.warn("blob-broker：该服务商已被排除在图片 URL 之外", { provider, reason });
 	}
 
 	isQuarantined(provider: string): boolean {
@@ -975,7 +975,7 @@ export function createImageUrlServiceFromSettings(
 		else urlPosition++;
 	}
 	if (configs.length === 0 && providerFilePosition === undefined) {
-		logger.warn("blob-broker: no configured image backend is available; images stay inline");
+		logger.warn("blob-broker：没有可用的已配置图片后端；图片将保持内联");
 		return undefined;
 	}
 	const savingsJournal = new BlobBrokerSavingsJournal(blobBrokerSavingsJournalPath(settings, projectDir));

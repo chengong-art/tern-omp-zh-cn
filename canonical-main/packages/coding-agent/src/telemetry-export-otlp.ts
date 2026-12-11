@@ -228,7 +228,7 @@ export async function registerProviders(signalConfig: TelemetrySignalConfig): Pr
 			await untilAborted(timeout, Promise.all(shutdowns));
 		} catch (error) {
 			if (!timeout.aborted) throw error;
-			logger.warn("OTLP export did not finish before process exit", { timeoutMs: SHUTDOWN_EXPORT_BUDGET_MS });
+			logger.warn("进程退出前 OTLP 导出未完成", { timeoutMs: SHUTDOWN_EXPORT_BUDGET_MS });
 		}
 	});
 }

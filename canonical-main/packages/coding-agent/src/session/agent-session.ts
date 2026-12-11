@@ -3312,7 +3312,7 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 					label: chainJudge.label,
 					judge: (request, options) =>
 						chainJudge.withCandidate((candidate, kind) => {
-							if (kind !== "native") throw new Error(`${purpose}: the judge role has no native backend`);
+							if (kind !== "native") throw new Error(`${purpose}：judge 角色没有原生后端。`);
 							return candidate.judge(request, options);
 						}, options),
 				};
@@ -11603,7 +11603,7 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 	/** Lazily create the runner-less command-context timer registry (#5664). */
 	#fallbackTimers(): ManagedTimers {
 		this.#fallbackExtensionTimers ??= new ManagedTimers((event, error) =>
-			logger.warn("Extension timer callback threw", { event, error }),
+			logger.warn("扩展定时器回调抛出异常。", { event, error }),
 		);
 		return this.#fallbackExtensionTimers;
 	}
@@ -17829,7 +17829,7 @@ ${lines.join("\n")}`;
 			}
 			if (choice === "Redeem once" || choice === "Always redeem") return actions;
 		} catch (error) {
-			logger.warn(`${source} prompt failed`, { error: String(error) });
+			logger.warn(`${source} 提示词失败。`, { error: String(error) });
 		}
 		return [];
 	}

@@ -80,7 +80,7 @@ export class OutProtocolHandler implements ProtocolHandler {
 
 	async resolve(): Promise<InternalResource> {
 		throw new ToolError(
-			"out:// is write-only; reading it is not allowed. Write Markdown to it to show the user a reply.",
+			"out:// 是只写的；不允许读取。向其中写入 Markdown 即可向用户展示回复。",
 		);
 	}
 
@@ -92,11 +92,11 @@ export class OutProtocolHandler implements ProtocolHandler {
 	async write(_url: InternalUrl, content: string, context?: WriteContext): Promise<InternalWriteResult> {
 		const reason = refusal(context?.session);
 		if (reason) throw new ToolError(reason);
-		if (content.trim().length === 0) throw new ToolError("out:// needs non-empty Markdown content.");
+		if (content.trim().length === 0) throw new ToolError("out:// 需要非空的 Markdown 内容。");
 		const bytes = Buffer.byteLength(content, "utf8");
 		if (bytes > MAX_REPLY_BYTES) {
 			throw new ToolError(
-				`out:// replies are capped at ${MAX_REPLY_BYTES / 1024} KiB (got ${bytes} bytes); shorten it or split it up.`,
+				`out:// 回复上限为 ${MAX_REPLY_BYTES / 1024} KiB（当前 ${bytes} 字节）；请精简或拆分。`,
 			);
 		}
 		return { content: [{ type: "text", text: "已展示给用户。" }], useless: true };

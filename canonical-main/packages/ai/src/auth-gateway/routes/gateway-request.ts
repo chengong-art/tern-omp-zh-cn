@@ -46,7 +46,7 @@ export function logGatewayRequest(
 		apiKey: ResolvedApiKey;
 	},
 ): void {
-	logger.info("auth-gateway request", {
+	logger.info("auth-gateway 请求", {
 		requestId: request.requestId,
 		format: request.format,
 		model: request.modelId,
@@ -68,6 +68,6 @@ export function gatewayFailureResponse(
 ): Response {
 	if (signal.aborted) return abortedResponse();
 	const classified = classifyGatewayError(error);
-	logger.warn(`auth-gateway ${failure} failed`, { format, error: classified.message, peer });
+	logger.warn(`auth-gateway ${failure} 失败。`, { format, error: classified.message, peer });
 	return codedErrorResponse(classified.status, classified.type, classified.message);
 }

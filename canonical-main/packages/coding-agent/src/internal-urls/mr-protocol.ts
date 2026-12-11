@@ -72,7 +72,7 @@ const INVALID_MR_URL =
 function parseListOptions(url: InternalUrl, project: string | undefined): ParsedMrListUrl {
 	const stateRaw = url.searchParams.get("state");
 	if (stateRaw !== null && !(ALLOWED_LIST_STATES as readonly string[]).includes(stateRaw)) {
-		throw new Error(`Invalid mr:// list state '${stateRaw}'. Expected one of: ${ALLOWED_LIST_STATES.join(", ")}.`);
+		throw new Error(`无效的 mr:// list 状态 '${stateRaw}'。应为以下之一：${ALLOWED_LIST_STATES.join(", ")}。`);
 	}
 	const state = (stateRaw ?? "opened") as ParsedMrListUrl["state"];
 
@@ -82,7 +82,7 @@ function parseListOptions(url: InternalUrl, project: string | undefined): Parsed
 		const parsed = parsePositiveDecimalInt(limitRaw);
 		if (parsed === undefined) {
 			throw new Error(
-				`Invalid mr:// list limit '${limitRaw}'. Expected a positive integer (max ${LIST_LIMIT_MAX}).`,
+				`无效的 mr:// list 限制 '${limitRaw}'。应为正整数（最大 ${LIST_LIMIT_MAX}）。`,
 			);
 		}
 		limit = Math.min(parsed, LIST_LIMIT_MAX);
@@ -216,7 +216,7 @@ async function resolveMrProject(
 		return await resolveDefaultGitlabProjectMemoized(cwd, signal);
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		throw new Error(`${fallbackHint} could not resolve a default project from the current session: ${message}`);
+		throw new Error(`${fallbackHint} 无法从当前会话解析出默认项目：${message}。`);
 	}
 }
 

@@ -68,7 +68,7 @@ export async function transcriptionResponseError(
 ): Promise<TranscriptionApiError> {
 	const { detail, code } = await readOpenAIErrorEnvelope(response);
 	return new TranscriptionApiError(
-		`${model.provider}/${model.id} transcription API error (${response.status}): ${detail || response.statusText}`,
+		`${model.provider}/${model.id} 转写 API 错误（${response.status}）：${detail || response.statusText}。`,
 		response.status,
 		{ headers: response.headers, code },
 	);

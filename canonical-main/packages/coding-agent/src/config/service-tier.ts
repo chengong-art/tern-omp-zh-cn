@@ -105,13 +105,13 @@ export function validateAgentServiceTierOverrides(value: unknown): Record<string
 	if (value === undefined || value === null) return overrides;
 	if (typeof value !== "object" || Array.isArray(value)) {
 		throw new Error(
-			`Invalid task.agentServiceTierOverrides: expected a map of agent name to service tier, got ${Array.isArray(value) ? "an array" : `a ${typeof value}`}.`,
+			`task.agentServiceTierOverrides 无效：应为代理名到服务档位的映射，得到 ${Array.isArray(value) ? "an array" : `a ${typeof value}`}。`,
 		);
 	}
 	for (const [agentName, setting] of Object.entries(value)) {
 		if (!isServiceTierInheritSettingValue(setting)) {
 			throw new Error(
-				`Invalid service tier for task.agentServiceTierOverrides.${agentName}: ${String(setting)}。应为以下之一：${SERVICE_TIER_INHERIT_SETTING_VALUES.join(", ")}。`,
+				`task.agentServiceTierOverrides.${agentName} 的服务档无效：${String(setting)}。应为以下之一：${SERVICE_TIER_INHERIT_SETTING_VALUES.join(", ")}。`,
 			);
 		}
 		overrides[agentName] = setting;

@@ -827,7 +827,7 @@ async function loadBundledModule(moduleKey: string): Promise<BundledModule> {
 	const loaders = await ensureBundledModuleLoadersLoaded();
 	const loader = loaders[moduleKey];
 	if (!loader) {
-		throw new Error(`omp:legacy-pi-shim: no bundled module registered for ${moduleKey}`);
+		throw new Error(`omp:legacy-pi-shim：未注册适用于 ${moduleKey} 的内置模块`);
 	}
 	const module = await loader();
 	loadedBundledModules[moduleKey] = module;
@@ -911,10 +911,10 @@ export class PiTuiImportError extends Error {
 	) {
 		super(
 			`${importerPath} 导入 "${specifier}"，omp 已不再提供：其组件 API 已` +
-				`已被响应式 @oh-my-pi/pi-tui 取代。请返回 pi-tui 节点（来自 "@oh-my-pi/pi-tui" 的 JSX）或 { render(width): string[] } ` +
+				`被响应式 @oh-my-pi/pi-tui 取代。请返回 pi-tui 节点（来自 "@oh-my-pi/pi-tui" 的 JSX）或 { render(width): string[] } ` +
 				`行对象，来自渲染器、ctx.ui.custom 和 ctx.ui.setWidget；请替换 ctx.ui.setEditorComponent ` +
 				`用 ctx.ui.composer 钩子；从 "@oh-my-pi/pi-coding-agent" 导入 Theme 类型。` +
-				`See ${PI_TUI_MIGRATION_DOC}.`,
+				`参见 ${PI_TUI_MIGRATION_DOC}。`,
 		);
 		this.name = "PiTuiImportError";
 	}

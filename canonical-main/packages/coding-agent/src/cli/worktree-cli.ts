@@ -93,7 +93,7 @@ export async function addWorktree(options: AddWorktreeOptions): Promise<void> {
 		console.log(`HEAD 现在位于 ${shortSha} ${subject}`);
 		if (result.clonedWith != null) {
 			console.log(
-				`Cloned from ${repository.info().repoRoot} via ${formatIsolationBackend(result.clonedWith)}, leaving out .git, other worktrees, and untracked .env files`,
+				`已通过 ${formatIsolationBackend(result.clonedWith)} 从 ${repository.info().repoRoot} 克隆，略过 .git、其他工作区和未跟踪的 .env 文件`,
 			);
 		}
 	}

@@ -236,7 +236,7 @@ export const kiroUsageProvider: UsageProvider = {
 				error instanceof KiroManagementHttpError &&
 				(error.status === 401 || error.status === 403)
 			) {
-				throw new ProviderHttpError(`Kiro usage endpoint returned ${error.status}`, error.status);
+				throw new ProviderHttpError(`Kiro 用量端点返回 ${error.status}`, error.status);
 			}
 			ctx.logger?.warn("Kiro usage request failed", { provider: PROVIDER_ID, error: String(error) });
 			return null;

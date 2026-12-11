@@ -281,7 +281,7 @@ export async function generateSessionTitle(
 	const models = getTitleModels(registry, settings, currentModel);
 	const firstModel = models[0];
 	if (!firstModel) {
-		logger.warn("title-generator: no title model found", { titleSessionId: sessionId, reason: "no-title-model" });
+		logger.warn("title-generator：未找到标题模型", { titleSessionId: sessionId, reason: "no-title-model" });
 		return null;
 	}
 
@@ -320,7 +320,7 @@ export async function generateSessionTitle(
 			localTitle = await tinyTitleClient.generate(firstModel.id, firstMessage);
 		}
 		if (!localTitle) {
-			logger.warn("title-generator: local tiny model produced no title; skipping (no online fallback)", {
+			logger.warn("title-generator：本地微型模型未生成标题；已跳过（无在线回退）", {
 				titleSessionId: sessionId,
 				model: firstModel.id,
 				reason: "local-no-output",
@@ -337,7 +337,7 @@ export async function generateSessionTitle(
 		);
 		return localTitle;
 	} catch (err) {
-		logger.warn("title-generator: local tiny model errored; skipping (no online fallback)", {
+		logger.warn("title-generator：本地微型模型出错；已跳过（无在线回退）", {
 			titleSessionId: sessionId,
 			model: firstModel.id,
 			error: err instanceof Error ? err.message : String(err),
@@ -395,7 +395,7 @@ async function generateTitleOnlineWithModels(
 			}
 			const apiKey = await registry.getApiKey(model, sessionId);
 			if (!apiKey) {
-				logger.warn("title-generator: no API key", { ...modelContext, reason: "missing-api-key" });
+				logger.warn("title-generator：没有 API 密钥", { ...modelContext, reason: "missing-api-key" });
 				continue;
 			}
 			if (signal?.aborted) {
@@ -462,7 +462,7 @@ async function generateTitleOnlineWithModels(
 			}
 
 			if (response.stopReason === "error") {
-				logger.warn("title-generator: response error", {
+				logger.warn("title-generator：响应错误", {
 					...modelContext,
 					reason: "provider-response-error",
 					stopReason: response.stopReason,
@@ -502,7 +502,7 @@ async function generateTitleOnlineWithModels(
 				});
 				return null;
 			}
-			logger.warn("title-generator: error", {
+			logger.warn("title-generator：出错", {
 				...modelContext,
 				reason: "exception",
 				error: err instanceof Error ? err.message : String(err),

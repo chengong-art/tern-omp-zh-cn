@@ -123,7 +123,7 @@ function closeSessionState(
 			// One provider's teardown must not abort the rest: a throw here
 			// propagates out of the eviction into whichever request happened to
 			// trigger it, or abandons the remainder of the shutdown drain.
-			logger.warn("auth-gateway provider session state close failed", {
+			logger.warn("auth-gateway 服务商会话状态关闭失败", {
 				sessionKey,
 				providerKey,
 				reason,

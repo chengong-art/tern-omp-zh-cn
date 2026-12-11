@@ -16,7 +16,7 @@ export function hasRecallBackend(session: ToolSession): boolean {
 /** The session's Mnemopi state, or the error a tool reports when it is missing. */
 export function requireMnemopi(session: ToolSession): MnemopiSessionState {
 	const state = session.getMnemopiSessionState?.();
-	if (!state) throw new Error("Mnemopi backend is not initialised for this session.");
+	if (!state) throw new Error("本会话尚未初始化 Mnemopi 后端。");
 	return state;
 }
 

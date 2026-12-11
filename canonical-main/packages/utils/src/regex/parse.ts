@@ -127,7 +127,7 @@ export function parsePattern(source: string, flags = ""): ParsedPattern {
 	if (parser.unicode && nullable(root)) {
 		root = { type: "seq", items: [BOUNDARY, ...(root.type === "seq" ? root.items : [root])] };
 	}
-	if (parser.pos !== source.length) throw new UnsupportedPatternError(`unbalanced ")" at ${parser.pos}`);
+	if (parser.pos !== source.length) throw new UnsupportedPatternError(`")" 在 ${parser.pos} 处不配对。`);
 	return { root, groups: parser.groups, names: parser.names, unicode: parser.unicode, scopedCase: parser.scopedCase };
 }
 
@@ -354,7 +354,7 @@ function readClassString(
 				}
 			}
 		}
-		if (code === undefined) throw new UnsupportedPatternError("unsupported escape in v-mode class string");
+		if (code === undefined) throw new UnsupportedPatternError("v-mode 类字符串中不支持该转义。");
 		const boundary = text.length;
 		text += String.fromCodePoint(code);
 		// Two separately escaped surrogates are distinct set elements but can
@@ -362,7 +362,7 @@ function readClassString(
 		matchable &&= !insideSurrogatePair(text, boundary);
 		codePoints++;
 	}
-	throw new UnsupportedPatternError("unterminated v-mode class string");
+	throw new UnsupportedPatternError("v-mode 类字符串未终止。");
 }
 
 /**
@@ -499,7 +499,7 @@ class Parser {
 			node = { type: "look", body: this.disjunction(), behind: true, negate: source[start + 3] === "!" };
 		} else if (isGroupName(source, start)) {
 			const close = source.indexOf(">", start + 3);
-			if (close === -1) throw new UnsupportedPatternError("unterminated group name");
+			if (close === -1) throw new UnsupportedPatternError("组名未终止。");
 			const name = decodeName(source.slice(start + 3, close));
 			const index = this.#nextGroup++;
 			const indices = this.names.get(name);
@@ -510,7 +510,7 @@ class Parser {
 		} else if (source[start + 1] === "?") {
 			MODIFIER_GROUP.lastIndex = start;
 			const match = MODIFIER_GROUP.exec(source);
-			if (!match) throw new UnsupportedPatternError(`unsupported group "${source.slice(start, start + 4)}"`);
+			if (!match) throw new UnsupportedPatternError(`不支持的分组 "${source.slice(start, start + 4)}"。`);
 			this.pos = MODIFIER_GROUP.lastIndex;
 			const previous = this.#modifiers;
 			const add = match[1]!;
@@ -529,7 +529,7 @@ class Parser {
 			this.pos++;
 			node = this.#capture(this.#nextGroup++);
 		}
-		if (source[this.pos] !== ")") throw new UnsupportedPatternError(`unterminated group at ${start}`);
+		if (source[this.pos] !== ")") throw new UnsupportedPatternError(`位置 ${start} 处的分组未终止。`);
 		this.pos++;
 		return node;
 	}

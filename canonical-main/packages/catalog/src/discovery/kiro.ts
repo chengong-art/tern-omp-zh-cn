@@ -79,7 +79,7 @@ async function* listPages(
 			...options,
 			body: { ...options.body, ...(nextToken ? { nextToken } : {}) },
 		});
-		if (!isRecord(page)) throw new Error(`${options.target}: invalid response`);
+		if (!isRecord(page)) throw new Error(`${options.target}：无效响应`);
 		yield page;
 		const token = page.nextToken;
 		if (typeof token !== "string" || token.length === 0 || seen.has(token)) return;
@@ -281,7 +281,7 @@ export async function fetchKiroModels(options: {
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		if (signal?.aborted) logger.debug("Kiro model discovery aborted", { error: message });
-		else logger.warn("Kiro model discovery failed", { error: message });
+		else logger.warn("Kiro 模型发现失败", { error: message });
 		return null;
 	}
 }

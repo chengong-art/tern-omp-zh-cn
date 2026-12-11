@@ -132,7 +132,7 @@ export class JobWidgets implements JobWidgetRegistry {
 		try {
 			brief = job.widgetInputs.brief();
 		} catch (error) {
-			logger.warn("Job caption brief failed", { jobId: job.id, error: String(error) });
+			logger.warn("任务标题简报失败", { jobId: job.id, error: String(error) });
 			return;
 		}
 		this.#maybeCaption(this.#entry(job), brief, this.#now());
@@ -209,7 +209,7 @@ export class JobWidgets implements JobWidgetRegistry {
 			if (entry.runtime.ingest(inputs.sources(), settled)) this.#dropMisfit(entry);
 			brief = inputs.brief();
 		} catch (error) {
-			logger.warn("Job widget refresh failed", { jobId: entry.job.id, error: String(error) });
+			logger.warn("任务部件刷新失败", { jobId: entry.job.id, error: String(error) });
 			return false;
 		}
 		if (settled) {
@@ -369,7 +369,7 @@ export class JobWidgets implements JobWidgetRegistry {
 		try {
 			if (inputs) runtime.ingest(inputs.sources(), job.status !== "running");
 		} catch (error) {
-			logger.warn("Job widget refresh failed", { jobId: job.id, error: String(error) });
+			logger.warn("任务部件刷新失败", { jobId: job.id, error: String(error) });
 		}
 		return runtime;
 	}
@@ -402,7 +402,7 @@ export class JobWidgets implements JobWidgetRegistry {
 			try {
 				listener();
 			} catch (error) {
-				logger.warn("Job widget listener failed", { error: String(error) });
+				logger.warn("任务部件监听器失败", { error: String(error) });
 			}
 		}
 	}

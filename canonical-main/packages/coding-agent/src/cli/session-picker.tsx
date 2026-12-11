@@ -45,7 +45,7 @@ export async function selectSession<T extends SessionSelectorEntry>(
 		try {
 			historyMatcher = host.loadHistoryMatcher?.();
 		} catch (error) {
-			logger.warn("History storage unavailable for session ranking", { error: String(error) });
+			logger.warn("会话排序所需的历史存储不可用", { error: String(error) });
 		}
 	}
 	const rename = options.onRename ?? host.renameSession;

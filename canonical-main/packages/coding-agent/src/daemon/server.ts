@@ -237,7 +237,7 @@ class Daemon {
 			try {
 				await this.#units.shutdown();
 			} catch (error) {
-				logger.error("Daemon unit shutdown failed", { error: errorMessage(error) });
+				logger.error("守护进程单元关闭失败。", { error: errorMessage(error) });
 			}
 			await this.#closeTransport();
 			this.#store.close();
@@ -282,7 +282,7 @@ class Daemon {
 			try {
 				const hello = parseHello(line);
 				if (hello.v !== DAEMON_PROTOCOL_VERSION) {
-					throw new Error(`Daemon protocol ${DAEMON_PROTOCOL_VERSION} does not match client protocol ${hello.v}`);
+					throw new Error(`守护进程协议 ${DAEMON_PROTOCOL_VERSION} 与客户端协议 ${hello.v} 不匹配。`);
 				}
 				if (hello.token !== this.#token) throw new Error("守护进程鉴权失败");
 				if (this.#closing) throw new Error("守护进程正在关闭");
@@ -330,7 +330,7 @@ class Daemon {
 			if (request.op === "shutdown") setTimeout(() => void this.shutdown(), 10);
 			if (request.op === "upgrade" && (result as DaemonResults["upgrade"]).reexec) {
 				void this.#replace(state.hello).catch(error => {
-					logger.error("Daemon replacement failed", { error: errorMessage(error) });
+					logger.error("守护进程替换失败", { error: errorMessage(error) });
 					process.exit(1);
 				});
 			}
@@ -397,7 +397,7 @@ class Daemon {
 			case "call":
 				return units.call(state, request);
 			case "attach":
-				throw new Error("attach is handled before dispatch");
+				throw new Error("attach 在分发之前处理。");
 			case "register":
 				return units.register(state, request);
 			case "unregister":
@@ -412,7 +412,7 @@ class Daemon {
 				return {} satisfies DaemonResults["shutdown"];
 			default: {
 				const unknown: { op: string } = request;
-				throw new Error(`Unknown daemon operation ${unknown.op}`);
+				throw new Error(`未知的守护进程操作 ${unknown.op}。`);
 			}
 		}
 	}
@@ -423,7 +423,7 @@ class Daemon {
 		if (compareDaemonBuilds(hello.client.build, daemonBuildId()) <= 0) return { reexec: false, reason: "not-newer" };
 		if (this.#touch && !this.#touch.stopIfIdle()) {
 			// Open routes belong to running tool steps; the client asks again once they may have closed.
-			logger.warn("Daemon upgrade deferred: touch routes are open", {
+			logger.warn("守护进程升级已推迟：touch 路由仍处于打开状态。", {
 				build: daemonBuildId(),
 				client: hello.client.build,
 				clientPid: hello.client.pid,
@@ -575,7 +575,7 @@ export async function startDaemonFromEnvironment(): Promise<void> {
 			started = true;
 			// Best-effort: a stale backoff record that cannot be removed must not tear down a daemon that is serving.
 			await fs.rm(daemonStartFailurePath(), { force: true }).catch(error => {
-				logger.warn("Could not remove the daemon start-failure record", { error: errorMessage(error) });
+				logger.warn("无法移除守护进程启动失败记录。", { error: errorMessage(error) });
 			});
 			await daemon.finished;
 		} finally {

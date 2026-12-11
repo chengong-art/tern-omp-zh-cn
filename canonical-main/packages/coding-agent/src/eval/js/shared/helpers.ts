@@ -128,7 +128,7 @@ function resolveHelperPath(ctx: HelperContext, rawPath: string, op: "read" | "wr
 	const scheme = match[1].toLowerCase();
 	const root = ctx.localRoots()[scheme];
 	if (!root) {
-		throw new ToolError(`Protocol paths are not supported by ${op}(): ${rawPath}`);
+		throw new ToolError(`${op}() 不支持协议路径：${rawPath}`);
 	}
 	return resolveUnderRoot(scheme, root, match[2], rawPath);
 }
@@ -140,20 +140,20 @@ function resolveUnderRoot(scheme: string, root: string, rawRelative: string, raw
 	try {
 		relative = decodeURIComponent(rawRelative.replaceAll("\\", "/"));
 	} catch {
-		throw new ToolError(`Invalid URL encoding in ${scheme}:// path: ${rawPath}`);
+		throw new ToolError(`${scheme}:// 路径中的 URL 编码无效：${rawPath}`);
 	}
 	const rootPath = path.resolve(root);
 	if (relative === "") return rootPath;
 	if (path.isAbsolute(relative)) {
-		throw new ToolError(`Absolute paths are not allowed in ${scheme}:// URLs: ${rawPath}`);
+		throw new ToolError(`${scheme}:// URL 中不允许绝对路径：${rawPath}`);
 	}
 	const normalized = path.normalize(relative);
 	if (normalized.startsWith("..") || normalized.includes("/../") || normalized.includes("/..")) {
-		throw new ToolError(`Path traversal (..) is not allowed in ${scheme}:// URLs: ${rawPath}`);
+		throw new ToolError(`${scheme}:// URL 中不允许路径穿越（..）：${rawPath}`);
 	}
 	const resolved = path.resolve(rootPath, normalized);
 	if (resolved !== rootPath && !resolved.startsWith(`${rootPath}${path.sep}`)) {
-		throw new ToolError(`${scheme}:// path escapes its root: ${rawPath}`);
+		throw new ToolError(`${scheme}:// 路径逃出其根目录：${rawPath}`);
 	}
 	return resolved;
 }

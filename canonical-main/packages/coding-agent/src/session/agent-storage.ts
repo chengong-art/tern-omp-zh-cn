@@ -469,7 +469,7 @@ CREATE TABLE settings (
 					if (isRecord(parsed)) {
 						legacySettings = parsed;
 					} else {
-						logger.warn("AgentStorage legacy settings invalid shape");
+						logger.warn("AgentStorage 旧版设置结构无效");
 					}
 				} catch (error) {
 					logger.warn("AgentStorage 解析旧版设置失败", { error: String(error) });
@@ -505,7 +505,7 @@ CREATE TABLE settings (
 		const versionRow = versionStmt.get() as { version?: number } | undefined;
 		const schemaVersion = typeof versionRow?.version === "number" ? versionRow.version : 0;
 		if (versionRow?.version !== undefined && versionRow.version !== SCHEMA_VERSION) {
-			logger.warn("AgentStorage schema version mismatch", {
+			logger.warn("AgentStorage schema 版本不匹配", {
 				current: versionRow.version,
 				expected: SCHEMA_VERSION,
 			});
@@ -923,10 +923,10 @@ FROM model_usage_legacy
 					logger.info("AgentStorage 已从 stats.db 导入模型性能历史", { imported });
 				})
 				.catch(error => {
-					logger.warn("AgentStorage model perf backfill failed", { error: String(error) });
+					logger.warn("AgentStorage 模型性能回填失败", { error: String(error) });
 				});
 		} catch (error) {
-			logger.warn("AgentStorage model perf backfill failed", { error: String(error) });
+			logger.warn("AgentStorage 模型性能回填失败", { error: String(error) });
 		}
 	}
 

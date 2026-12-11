@@ -165,7 +165,7 @@ export function startMemoryStartupTask(options: {
 	const signal = session.beginLocalMemoryStartup?.() ?? new AbortController().signal;
 	void runMemoryStartup({ session, settings, modelRegistry, agentDir, config: cfg, signal })
 		.catch(error => {
-			if (!signal.aborted) logger.warn("Memory startup failed", { error: String(error) });
+			if (!signal.aborted) logger.warn("记忆功能启动失败", { error: String(error) });
 		})
 		.finally(() => session.endLocalMemoryStartup?.(signal));
 }
@@ -512,7 +512,7 @@ async function runPhase1(options: MemoryStartupOptions): Promise<void> {
 			if (!isMemoryStartupActive(options)) return;
 
 			if (result.kind === "failed") {
-				logger.error("Memory phase1 stage1 job failed", {
+				logger.error("记忆 phase1 stage1 任务失败", {
 					threadId: claim.threadId,
 					rolloutPath: claim.rolloutPath,
 					reason: result.reason,
@@ -609,7 +609,7 @@ async function runPhase2(options: MemoryStartupOptions): Promise<void> {
 				cwd,
 			});
 			if (!marked) {
-				logger.warn("Phase2 empty-input completion lost ownership", { memoryRoot });
+				logger.warn("Phase2 空输入补全丢失了所有权", { memoryRoot });
 			}
 			return;
 		}
@@ -736,7 +736,7 @@ function markPhase2FailureWithFallback(
 		cwd,
 	});
 	if (!unownedFailed) {
-		logger.warn("Phase2 could not mark failure (ownership lost and unowned fallback skipped)", {
+		logger.warn("Phase2 无法标记失败（所有权已丢失且跳过了无主回退）", {
 			error: error ? String(error) : undefined,
 			memoryRoot,
 			reason,

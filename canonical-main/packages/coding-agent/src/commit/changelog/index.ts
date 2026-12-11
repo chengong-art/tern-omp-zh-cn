@@ -67,7 +67,7 @@ export async function runChangelogFlow({
 		try {
 			unreleased = parseUnreleasedSection(changelogContent);
 		} catch (error) {
-			logger.warn("commit changelog parse skipped", { path: boundary.changelogPath, error: String(error) });
+			logger.warn("已跳过提交变更日志解析", { path: boundary.changelogPath, error: String(error) });
 			continue;
 		}
 		const existingEntries = formatExistingEntries(unreleased.entries);
@@ -116,7 +116,7 @@ export async function applyChangelogProposals({
 		onProgress?.(`正在应用 ${proposal.path}…`);
 		const exists = await Bun.file(proposal.path).exists();
 		if (!exists) {
-			logger.warn("commit changelog path missing", { path: proposal.path });
+			logger.warn("提交变更日志路径缺失", { path: proposal.path });
 			continue;
 		}
 		const changelogContent = await Bun.file(proposal.path).text();
@@ -124,7 +124,7 @@ export async function applyChangelogProposals({
 		try {
 			unreleased = parseUnreleasedSection(changelogContent);
 		} catch (error) {
-			logger.warn("commit changelog parse skipped", { path: proposal.path, error: String(error) });
+			logger.warn("已跳过提交变更日志解析", { path: proposal.path, error: String(error) });
 			continue;
 		}
 		const normalized = normalizeEntries(proposal.entries);

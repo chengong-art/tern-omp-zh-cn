@@ -184,7 +184,7 @@ async function ensureSourceRepo(typescriptDir: string): Promise<void> {
 	if (fs.existsSync(typescriptDir)) {
 		const packagesDir = path.join(typescriptDir, "packages");
 		if (fs.existsSync(packagesDir) && fs.statSync(packagesDir).isDirectory()) return;
-		throw new Error(`Directory exists but missing packages/: ${typescriptDir}`);
+		throw new Error(`目录已存在但缺少 packages/：${typescriptDir}。`);
 	}
 
 	console.log(`Cloning pi-mono repository to ${typescriptDir}…`);
@@ -193,7 +193,7 @@ async function ensureSourceRepo(typescriptDir: string): Promise<void> {
 	if (result.exitCode !== 0) {
 		const decoder = new TextDecoder();
 		const stderr = result.stderr ? decoder.decode(result.stderr) : "";
-		throw new Error(`Failed to clone pi-mono: ${stderr.trim()}`);
+		throw new Error(`克隆 pi-mono 失败：${stderr.trim()}。`);
 	}
 	console.log("Clone complete.");
 }
@@ -1109,10 +1109,10 @@ async function buildCaseEntries(result: CaseResult, typescriptDir: string): Prom
 	};
 
 	if (!result.formattedOriginalContent.includes(result.finalInfo.originalSnippet)) {
-		throw new Error(`Generated case ${result.caseId} has invalid original snippet metadata`);
+		throw new Error(`生成的用例 ${result.caseId} 的原始片段元数据无效。`);
 	}
 	if (!result.formattedMutatedContent.includes(result.finalInfo.mutatedSnippet)) {
-		throw new Error(`Generated case ${result.caseId} has invalid mutated snippet metadata`);
+		throw new Error(`生成的用例 ${result.caseId} 的变更后片段元数据无效。`);
 	}
 
 	return [
@@ -1137,7 +1137,7 @@ async function main(): Promise<number> {
 	const rawFiles = await collectFiles(typescriptDir);
 	const files = await filterFiles(rawFiles);
 	if (files.length === 0) {
-		console.error("No eligible files found.");
+		console.error("未找到符合条件的文件。");
 		return 1;
 	}
 
@@ -1152,7 +1152,7 @@ async function main(): Promise<number> {
 		.map(s => s.trim())
 		.filter(Boolean) as Difficulty[];
 	if (difficulties.length === 0) {
-		console.error("No difficulties specified.");
+		console.error("未指定难度。");
 		return 1;
 	}
 
@@ -1166,7 +1166,7 @@ async function main(): Promise<number> {
 		);
 		const unknown = Array.from(categories).filter(c => !(c in CATEGORY_MAP));
 		if (unknown.length > 0) {
-			console.error(`Unknown categories: ${unknown.join(", ")}`);
+			console.error(`未知类别：${unknown.join(", ")}。`);
 			return 1;
 		}
 		mutations = ALL_MUTATIONS.filter(m => categories.has(m.category));

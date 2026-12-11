@@ -186,7 +186,7 @@ export function wrapFetchForRequestCompression(base: FetchImpl, model: Model): F
 		const plain = await base(input, init);
 		if (plain.ok) {
 			rejectedEncodings.add(`${origin} ${encoding}`);
-			logger.warn("Endpoint rejected compressed request body; disabling this encoding for the host", {
+			logger.warn("端点拒绝了压缩请求体；正在为该主机禁用此编码", {
 				origin,
 				encoding,
 				status: response.status,

@@ -156,7 +156,7 @@ export class YieldQueue {
 				delivery.commit();
 			} catch (error) {
 				delivery.discard(toError(error));
-				logger.warn("Yield queue idle dispatch failed", { error: errorMessage(error) });
+				logger.warn("Yield 队列空闲派发失败", { error: errorMessage(error) });
 			}
 			return;
 		}
@@ -172,7 +172,7 @@ export class YieldQueue {
 			} catch (error) {
 				const dispatchError = toError(error);
 				this.#rejectEntries(built.entries, dispatchError);
-				logger.warn("Yield queue streaming dispatch failed", { kind, error: errorMessage(error) });
+				logger.warn("Yield 队列流式派发失败", { kind, error: errorMessage(error) });
 			}
 		}
 	}
@@ -258,7 +258,7 @@ export class YieldQueue {
 			});
 		} catch (error) {
 			this.#idleFlushPending = false;
-			logger.warn("Yield queue idle flush scheduling failed", { error: errorMessage(error) });
+			logger.warn("Yield 队列空闲刷写调度失败", { error: errorMessage(error) });
 		}
 	}
 
@@ -279,7 +279,7 @@ export class YieldQueue {
 				} catch (error) {
 					const staleError = toError(error);
 					entry.reject?.(staleError);
-					logger.warn("Yield queue stale check failed", { kind, error: errorMessage(error) });
+					logger.warn("Yield 队列过期检查失败", { kind, error: errorMessage(error) });
 					continue;
 				}
 				if (stale) {
@@ -300,7 +300,7 @@ export class YieldQueue {
 		} catch (error) {
 			const buildError = toError(error);
 			this.#rejectEntries(survivors, buildError);
-			logger.warn("Yield queue build failed", { kind, error: errorMessage(error) });
+			logger.warn("Yield 队列构建失败", { kind, error: errorMessage(error) });
 			return null;
 		}
 	}

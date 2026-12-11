@@ -62,7 +62,7 @@ export async function readUrl(url: string, options: ReadOptions): Promise<ReadOu
 	while (step.kind !== "done") {
 		if (signal?.aborted) throw new ToolAbortError();
 		const target = step.url;
-		if (!target) throw new Error(`Web reader ${step.kind} step is missing its URL`);
+		if (!target) throw new Error(`Web 阅读器的 ${step.kind} 步骤缺少 URL`);
 		let response: ReaderResponse;
 		if (step.kind === "browse") {
 			response = await browse(target, signal ?? new AbortController().signal, timeoutMs);
@@ -95,7 +95,7 @@ export async function readUrl(url: string, options: ReadOptions): Promise<ReadOu
 		if (step.purpose !== "remote" && !(step.kind === "browse" && response.status === 0)) source = response;
 		step = await reader.resolve(response);
 	}
-	if (!step.output) throw new Error("Web reader done step is missing its output");
+	if (!step.output) throw new Error("Web 阅读器的 done 步骤缺少输出");
 	return {
 		...step.output,
 		status: step.output.status ?? pageStatus,

@@ -251,7 +251,7 @@ export class PeerAgentSession implements AgentSessionHandle {
 			try {
 				listener(event);
 			} catch (error) {
-				logger.warn("PeerAgentSession listener threw", {
+				logger.warn("PeerAgentSession 监听器抛出异常", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -265,7 +265,7 @@ export class PeerAgentSession implements AgentSessionHandle {
 			try {
 				listener(state);
 			} catch (error) {
-				logger.warn("PeerAgentSession run-state listener threw", {
+				logger.warn("PeerAgentSession 运行状态监听器抛出异常", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});

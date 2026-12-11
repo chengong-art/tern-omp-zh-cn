@@ -634,7 +634,7 @@ export class UnitTable {
 		let entry = this.#byIdentity.get(id);
 		let created = false;
 		if (request.adopt !== undefined && entry && !isTerminal(entry.snapshot.state)) {
-			throw new Error(`Service ${request.key} already exists`);
+			throw new Error(`服务 ${request.key} 已存在。`);
 		}
 		if (entry && !isTerminal(entry.snapshot.state) && entry.snapshot.state !== "stopping" && !request.replace) {
 			// Adopt the live unit.
@@ -696,9 +696,9 @@ export class UnitTable {
 
 	detach(operation: Op<"detach">): DaemonResults["detach"] {
 		const entry = this.#resolve(operation.unit);
-		if (!entry.snapshot.adopted) throw new Error(`Unit ${entry.snapshot.key} is not an adopted process`);
+		if (!entry.snapshot.adopted) throw new Error(`单元 ${entry.snapshot.key} 不是已接管的进程。`);
 		// A stop that already sent TERM may still escalate; do not claim the process was left alone.
-		if (entry.snapshot.state === "stopping") throw new Error(`Unit ${entry.snapshot.key} is already stopping`);
+		if (entry.snapshot.state === "stopping") throw new Error(`单元 ${entry.snapshot.key} 已在停止中。`);
 		this.#removeEntry(entry, "detach");
 		this.#onLivenessChange();
 		return { unit: copySnapshot(entry.snapshot) };
@@ -713,7 +713,7 @@ export class UnitTable {
 	async mode(operation: Op<"mode">): Promise<DaemonResults["mode"]> {
 		const entry = this.#resolve(operation.unit);
 		const proc = entry.proc;
-		if (!entry.procRuntime) throw new Error(`Unit ${entry.snapshot.key} is not a supervised process`);
+		if (!entry.procRuntime) throw new Error(`单元 ${entry.snapshot.key} 不是受监管的进程。`);
 		await this.#refreshDetached(entry);
 		this.#assertLive(entry);
 		const policy = entry.snapshot.policy;
@@ -732,7 +732,7 @@ export class UnitTable {
 			}
 		} else {
 			if (policy.hold === "detached" && operation.mode === "session") {
-				throw new Error(`Detached unit ${entry.snapshot.key} must remain persistent`);
+				throw new Error(`分离的单元 ${entry.snapshot.key} 必须保持常驻。`);
 			}
 			entry.snapshot.policy = { ...policy, hold: operation.mode === "persist" ? "persist" : "leases" };
 			this.#transition(entry);
@@ -753,7 +753,7 @@ export class UnitTable {
 				operation.timeoutMs,
 				signal,
 			);
-			if (signal?.aborted) throw new Error(`Unit ${entry.snapshot.key} logs request cancelled`);
+			if (signal?.aborted) throw new Error(`单元 ${entry.snapshot.key} 的日志请求已取消。`);
 			this.#assertNotDetached(entry);
 		}
 		const lines = Math.max(1, Math.min(1_000, Math.floor(operation.lines)));
@@ -762,7 +762,7 @@ export class UnitTable {
 			try {
 				grep = new RegExp(operation.grep, "u");
 			} catch (error) {
-				throw new Error(`Invalid log regex: ${errorMessage(error)}`);
+				throw new Error(`无效的日志正则表达式：${errorMessage(error)}。`);
 			}
 		}
 		const log = entry.procRuntime?.log;
@@ -804,7 +804,7 @@ export class UnitTable {
 			try {
 				pattern = new RegExp(operation.pattern, DAEMON_OUTPUT_PATTERN_FLAGS);
 			} catch (error) {
-				throw new Error(`Invalid wait regex: ${errorMessage(error)}`);
+				throw new Error(`无效的等待正则表达式：${errorMessage(error)}。`);
 			}
 		}
 		let match: string | undefined;
@@ -829,12 +829,12 @@ export class UnitTable {
 			return readyObserved() || isTerminal(entry.snapshot.state);
 		};
 		const woke = await this.#waitFor(entry, condition, operation.timeoutMs, signal);
-		if (signal?.aborted) throw new Error(`Unit ${entry.snapshot.key} wait cancelled`);
+		if (signal?.aborted) throw new Error(`单元 ${entry.snapshot.key} 的等待已取消。`);
 		this.#assertNotDetached(entry);
 		if (generationEnded()) {
 			const exit = entry.snapshot.exitCode === undefined ? "" : `，退出代码 ${entry.snapshot.exitCode}`;
 			throw new Error(
-				`Unit ${entry.snapshot.key} generation ${boundGeneration} exited${exit}; ` +
+				`单元 ${entry.snapshot.key} 的第 ${boundGeneration} 代已退出${exit}；` +
 					"等待被拒绝，而非继续作用于换代后的新进程",
 			);
 		}
@@ -846,7 +846,7 @@ export class UnitTable {
 	async send(operation: Op<"send">): Promise<DaemonResults["send"]> {
 		const entry = this.#resolve(operation.unit);
 		const runtime = entry.procRuntime;
-		if (!runtime) throw new Error(`Unit ${entry.snapshot.key} accepts no input`);
+		if (!runtime) throw new Error(`单元 ${entry.snapshot.key} 不接受输入。`);
 		await this.#refreshDetached(entry);
 		this.#assertLive(entry);
 		if (operation.data === undefined && operation.signal === undefined) {
@@ -854,14 +854,14 @@ export class UnitTable {
 		}
 		if (operation.data !== undefined) {
 			if (entry.snapshot.policy.survive === "detached") {
-				throw new Error(`Unit ${entry.snapshot.key} runs detached and has no stdin; only signals can be sent`);
+				throw new Error(`单元 ${entry.snapshot.key} 以分离方式运行且没有 stdin；只能发送信号。`);
 			}
 			if (runtime.pty) runtime.pty.write(operation.data);
 			else if (runtime.child) {
 				// PTYs interpret Enter as CR; pipe-backed programs need LF to end a line.
 				const data = operation.data.endsWith("\r") ? `${operation.data.slice(0, -1)}\n` : operation.data;
 				if (!runtime.child.write(data)) await runtime.child.drained();
-			} else throw new Error(`Unit ${entry.snapshot.key} stdin is unavailable`);
+			} else throw new Error(`单元 ${entry.snapshot.key} 的 stdin 不可用。`);
 		}
 		if (operation.signal) {
 			if (process.platform === "win32" && runtime.pty) {
@@ -870,7 +870,7 @@ export class UnitTable {
 			} else {
 				const pid = entry.snapshot.pids[0];
 				const processRef = pid === undefined ? null : Process.fromPid(pid);
-				if (!processRef) throw new Error(`Unit ${entry.snapshot.key} process is unavailable`);
+				if (!processRef) throw new Error(`单元 ${entry.snapshot.key} 的进程不可用。`);
 				processRef.killTree(SIGNAL_NUMBER[operation.signal]);
 			}
 		}
@@ -879,7 +879,7 @@ export class UnitTable {
 
 	async call(connection: UnitConnection, operation: Op<"call">): Promise<DaemonResults["call"]> {
 		const module = this.#modules.get(operation.module);
-		if (!module?.call) throw new Error(`Daemon module ${operation.module} has no calls`);
+		if (!module?.call) throw new Error(`守护进程模块 ${operation.module} 没有调用。`);
 		let target: { snapshot: UnitSnapshot; unit: ModuleUnit } | undefined;
 		let entry: UnitEntry | undefined;
 		if (operation.unit !== undefined) {
@@ -887,7 +887,7 @@ export class UnitTable {
 			await entry.ready;
 			const unit = entry.moduleRuntime?.unit;
 			if (entry.snapshot.kind !== module.kind || !unit) {
-				throw new Error(`Unit ${entry.snapshot.id} is not a ${module.kind} unit`);
+				throw new Error(`单元 ${entry.snapshot.id} 不是 ${module.kind} 类型的单元。`);
 			}
 			target = { snapshot: copySnapshot(entry.snapshot), unit };
 			entry.lastUsed = Date.now();
@@ -920,7 +920,7 @@ export class UnitTable {
 		this.#assertNotDetached(entry);
 		if (entry.moduleRuntime?.unit) return copySnapshot(entry.snapshot);
 		if (entry.procRuntime && !isTerminal(entry.snapshot.state)) return copySnapshot(entry.snapshot);
-		throw new Error(`Unit ${entry.snapshot.key} does not accept tunnels`);
+		throw new Error(`单元 ${entry.snapshot.key} 不接受隧道。`);
 	}
 
 	/** Hand an attached tunnel to the unit. */
@@ -933,7 +933,7 @@ export class UnitTable {
 			return;
 		}
 		const runtime = entry.procRuntime;
-		if (!runtime) throw new Error(`Unit ${entry.snapshot.key} does not accept tunnels`);
+		if (!runtime) throw new Error(`单元 ${entry.snapshot.key} 不接受隧道。`);
 		entry.tunnels.add(tunnel);
 		tunnel.start(
 			chunk => {
@@ -987,7 +987,7 @@ export class UnitTable {
 		}
 		if (!entry) return { removed: false };
 		if (entry.externalConnection !== connection.client.connectionId) {
-			throw new Error(`Unit ${entry.snapshot.key} was not registered by this connection`);
+			throw new Error(`单元 ${entry.snapshot.key} 不是由本连接注册的。`);
 		}
 		this.#removeEntry(entry);
 		return { removed: true };
@@ -1281,7 +1281,7 @@ export class UnitTable {
 	#assertLive(entry: UnitEntry): void {
 		this.#assertNotDetached(entry);
 		if (isTerminal(entry.snapshot.state) || entry.snapshot.state === "stopping") {
-			throw new Error(`Unit ${entry.snapshot.key} is ${entry.snapshot.state}`);
+			throw new Error(`单元 ${entry.snapshot.key} 当前为 ${entry.snapshot.state}。`);
 		}
 	}
 
@@ -1393,7 +1393,7 @@ export class UnitTable {
 				: this.#adoptProc(request, request.adopt, existing);
 		}
 		const module = this.#modules.get(request.kind);
-		if (!module) throw new Error(`Unknown daemon unit kind ${request.kind}`);
+		if (!module) throw new Error(`未知的守护进程单元类型 ${request.kind}。`);
 		if (existing && !isTerminal(existing.snapshot.state)) await this.#stopEntry(existing, 2_000, "replaced");
 		if (existing) this.#removeEntry(existing);
 		const policy: UnitPolicy = { ...module.policy(request.params), ...request.policy };
@@ -1509,11 +1509,11 @@ export class UnitTable {
 			if (!isTerminal(existing.snapshot.state)) {
 				await this.#stopEntry(existing, 2_000, "replaced");
 				if (!existing.removedByDetach && !isTerminal(existing.snapshot.state)) {
-					throw new Error(`Service ${request.key} did not stop`);
+					throw new Error(`服务 ${request.key} 未停止。`);
 				}
 			}
 			if (existing.pendingCompletions.length > 0 && !request.replace) {
-				throw new Error(`Service ${request.key} has unacknowledged completion notifications`);
+				throw new Error(`服务 ${request.key} 有未确认的完成通知。`);
 			}
 		}
 		if (proc.ready?.log) {
@@ -1525,13 +1525,13 @@ export class UnitTable {
 		}
 		if (proc.notify) compileNotifyPattern(proc.notify);
 		const stat = await fsp.stat(proc.cwd);
-		if (!stat.isDirectory()) throw new Error(`Service cwd is not a directory: ${proc.cwd}`);
+		if (!stat.isDirectory()) throw new Error(`服务的工作目录不是目录：${proc.cwd}。`);
 		// A listener already on the port would satisfy the probe before this service binds it.
 		if (proc.ready?.port !== undefined) {
 			const busy = await listeningHost(readinessHosts(proc.ready), proc.ready.port);
 			if (busy !== undefined) {
 				throw new Error(
-					`Port ${proc.ready.port} already accepts connections on ${busy} before ${request.key} started; another process holds it, so ready.port cannot tell when ${request.key} is ready. Stop that process or use another port.`,
+					`端口 ${proc.ready.port} 在 ${request.key} 启动之前就已在 ${busy} 上接受连接；它被另一个进程占用，因此 ready.port 无法判断 ${request.key} 何时就绪。请停止该进程或改用其他端口。`,
 				);
 			}
 		}
@@ -2369,9 +2369,9 @@ export class UnitTable {
 
 	async #restartEntry(entry: UnitEntry): Promise<void> {
 		const moduleRuntime = entry.moduleRuntime;
-		if (moduleRuntime) throw new Error(`Module unit ${entry.snapshot.key} restarts by being opened again`);
+		if (moduleRuntime) throw new Error(`模块单元 ${entry.snapshot.key} 通过再次打开来重启。`);
 		const runtime = entry.procRuntime;
-		if (!runtime) throw new Error(`Unit ${entry.snapshot.key} cannot be restarted`);
+		if (!runtime) throw new Error(`单元 ${entry.snapshot.key} 无法重启。`);
 		if (!entry.proc) throw new Error(`Service ${entry.snapshot.key} 已被收养且没有命令可重启`);
 		await this.#stopEntry(entry, 2_000, "restarting");
 		await runtime.log?.close();
@@ -2675,15 +2675,15 @@ export class UnitTable {
 			const names = [...this.#units.values()]
 				.filter(entry => entry.snapshot.kind === "proc")
 				.map(entry => entry.snapshot.key);
-			throw new Error(`Unknown unit ${ref}${names.length ? `. Available: ${names.join(", ")}` : ""}`);
+			throw new Error(`未知单元 ${ref}${names.length ? `. Available: ${names.join(", ")}` : ""}。`);
 		}
 		const entry = this.#byIdentity.get(identity(ref.kind, ref.scope, ref.key));
-		if (!entry) throw new Error(`Unknown ${ref.kind} unit ${ref.key} in ${scopeKey(ref.scope)}`);
+		if (!entry) throw new Error(`在 ${scopeKey(ref.scope)} 中有未知的 ${ref.kind} 单元 ${ref.key}。`);
 		return entry;
 	}
 
 	#assertNotDetached(entry: UnitEntry): void {
-		if (entry.removedByDetach) throw new Error(`Unit ${entry.snapshot.key} was detached`);
+		if (entry.removedByDetach) throw new Error(`单元 ${entry.snapshot.key} 已分离。`);
 	}
 
 	/** Resolve on a match, timeout, cancellation, or detach (false). */

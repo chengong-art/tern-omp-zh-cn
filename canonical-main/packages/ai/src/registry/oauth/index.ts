@@ -158,7 +158,7 @@ export async function refreshOAuthToken(
 	reason?: OAuthRefreshReason,
 ): Promise<OAuthCredentials> {
 	if (!credentials) {
-		throw new AIError.OAuthError(`No OAuth credentials found for ${provider}`, {
+		throw new AIError.OAuthError(`未找到 ${provider} 的 OAuth 凭据。`, {
 			kind: "validation",
 			provider,
 		});
@@ -191,7 +191,7 @@ export async function refreshProviderOAuthToken(
 	const custom = customOAuthProviders.get(provider);
 	if (!custom) return refreshOAuthToken(provider, credentials, signal, reason);
 	if (!custom.refreshToken) {
-		throw new AIError.OAuthError(`OAuth provider "${provider}" does not support token refresh`, {
+		throw new AIError.OAuthError(`OAuth provider "${provider}" 不支持词元刷新。`, {
 			kind: "configuration",
 			provider,
 		});

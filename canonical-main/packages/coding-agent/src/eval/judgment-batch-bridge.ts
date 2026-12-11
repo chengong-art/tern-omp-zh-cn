@@ -112,7 +112,7 @@ interface BatchOptions {
 }
 
 function invalid(detail: string): ToolError {
-	return new ToolError(`judge_batch() received invalid arguments: ${detail}`);
+	return new ToolError(`judge_batch() 收到无效参数：${detail}`);
 }
 
 function isBatchKey(value: unknown): value is BatchKey {

@@ -239,7 +239,7 @@ async function approvePreludeInvocation(
 		);
 	}
 	if (answer === "deny") {
-		throw new Error(`Eval prelude call denied by ${by === "extension" ? "extension" : "user"}: ${definition.name}`);
+		throw new Error(`Eval prelude 调用被 ${by === "extension" ? "extension" : "user"} 拒绝：${definition.name}。`);
 	}
 }
 

@@ -183,7 +183,7 @@ export class IdleMaintenance {
 		const check = ++this.#check;
 		if (this.#disposed || !this.#pending) return;
 		void this.#armWhenQuiet(() => this.#check === check).catch(error =>
-			logger.warn("Idle maintenance check failed", { error: String(error) }),
+			logger.warn("空闲维护检查失败", { error: String(error) }),
 		);
 	}
 
@@ -254,7 +254,7 @@ export class IdleMaintenance {
 		this.#complete(pending, "compaction");
 		this.#session
 			.runIdleCompaction({ methods: decision.methods, trigger: "idle-timer" })
-			.catch(error => logger.warn("Idle compaction failed", { error: String(error) }));
+			.catch(error => logger.warn("空闲压缩失败", { error: String(error) }));
 	}
 
 	#onRecapDue(): void {

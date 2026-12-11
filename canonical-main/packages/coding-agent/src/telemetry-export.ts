@@ -147,7 +147,7 @@ function signalEnabled(
 
 	const protocol = protocolSelection?.trim().toLowerCase();
 	if (protocol && protocol !== "http/protobuf") {
-		logger.warn(`OTEL ${signal} export disabled: OTEL_EXPORTER_OTLP_PROTOCOL=${protocol} is unsupported`, {
+		logger.warn(`OTEL ${signal} 导出已禁用：不支持 OTEL_EXPORTER_OTLP_PROTOCOL=${protocol}`, {
 			supported: "http/protobuf",
 		});
 		return false;

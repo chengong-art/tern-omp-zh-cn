@@ -804,7 +804,7 @@ export class MCPOAuthFlow extends OAuthCallbackFlow {
 					: "network error";
 		return new MCPOAuthClientIdRequiredError(
 			`OAuth 服务商要求 client_id，且 dynamic client registration 被拒绝` +
-				`(POST ${failure.endpoint} → ${outcome}). The server likely restricts registration to pre-approved clients. ${manualHint}`,
+				`（POST ${failure.endpoint} → ${outcome}）。服务器可能只允许预批准的客户端注册。${manualHint}`,
 		);
 	}
 }

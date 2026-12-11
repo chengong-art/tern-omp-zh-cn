@@ -184,13 +184,13 @@ function normalizeCollabWebBaseUrl(relayUrl: string, webUrl?: string): string {
 	try {
 		url = new URL(explicitWebUrl);
 	} catch {
-		throw new Error("collab.webUrl must start with http:// or https://");
+		throw new Error("collab.webUrl 必须以 http:// 或 https:// 开头。");
 	}
 	if (url.protocol !== "http:" && url.protocol !== "https:") {
-		throw new Error("collab.webUrl must start with http:// or https://");
+		throw new Error("collab.webUrl 必须以 http:// 或 https:// 开头。");
 	}
 	if (url.protocol === "http:" && !isLocalRelayHostname(url.hostname)) {
-		throw new Error("collab.webUrl must use https:// unless it targets localhost");
+		throw new Error("collab.webUrl 必须使用 https://，除非目标为 localhost。");
 	}
 	if (url.search || url.hash) {
 		throw new Error("collab.webUrl 不能包含查询串或 fragment");

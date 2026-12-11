@@ -967,7 +967,7 @@ const TOOL_HANDLERS: Record<string, Handler> = {
 
 export async function handleToolCall(name: string, args: ToolArguments = {}): Promise<ToolResult> {
 	const handler = TOOL_HANDLERS[name];
-	if (handler === undefined) throw new Error(`Unknown tool: ${name}`);
+	if (handler === undefined) throw new Error(`未知工具：${name}`);
 	return handler(args);
 }
 export function getToolDefinitions(): readonly ToolDefinition[] {

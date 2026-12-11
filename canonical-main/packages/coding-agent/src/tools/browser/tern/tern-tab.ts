@@ -424,7 +424,7 @@ function targetTimeout(label: string, elapsedMs: number, failure?: TargetFailure
 							: failure.reason === "offViewport"
 								? "元素在视口外"
 								: "the element keeps moving";
-	return new ToolError(`${message}: ${why} (${failure.count} match(es))`);
+	return new ToolError(`${message}：${why}（${failure.count} 个匹配）`);
 }
 
 /** Only a read that exhausted this action's deadline can give way to its last observed refusal. */
@@ -880,7 +880,7 @@ export class TernTab implements InProcessRunTab {
 					!this.#dialogState().open
 				) {
 					this.#rendererFailure = new ToolError(
-						`WebKit renderer for tab ${JSON.stringify(this.#name)} (block ${this.block}) is unresponsive: ` +
+						`标签页 ${JSON.stringify(this.#name)}（块 ${this.block}）的 WebKit 渲染进程无响应： ` +
 							`页面读取与独立的 renderer 探测都超时了。` +
 							`请关闭并重开此标签页；没有浏览器进程被自动终止。`,
 					);
@@ -933,7 +933,7 @@ export class TernTab implements InProcessRunTab {
 		}
 		return new TernError(
 			"unresponsive",
-			`${cause}. In tab ${JSON.stringify(this.#name)}, tab.reload() or tab.goto() ends that web process and loads ` +
+			`${cause}。在标签页 ${JSON.stringify(this.#name)} 中，tab.reload() 或 tab.goto() 会结束该 web 进程并加载 ` +
 				`新页面中的页面；关闭标签页也会结束它。`,
 		);
 	}
@@ -966,7 +966,8 @@ export class TernTab implements InProcessRunTab {
 				: `用 browser.open({ name: ${quoted}, app: "own", url }) 重新打开它。`;
 		this.#gone = {
 			reason,
-			error: new ToolError(`Tab ${quoted} is gone: ${reason}. omp closed the tab. ${reopen}\n(${error.message})`),
+			error: new ToolError(`标签页 ${quoted} 已不存在：${reason}。omp 关闭了该标签页。${reopen}
+（${error.message}）`),
 		};
 		return this.#gone.error;
 	}
@@ -1864,7 +1865,7 @@ ${pageErrorText(error)}`);
 			? "它是用户的块，停靠在其布局里"
 			: "omp 把它开成画中画；此后它被停靠了（由用户操作，或其悬浮的窗格被关闭/停放/移动时由 Tern 停靠）";
 		return new ToolError(
-			`${this.product} browser block ${this.block} of tab ${JSON.stringify(this.#name)} is docked, so its page takes the block's size (${now} now) and cannot be set to ${width}x${height}. ${how}. ` +
+			`${this.product} 浏览器块 ${this.block}（标签页 ${JSON.stringify(this.#name)}）处于停靠状态，因此其页面尺寸由该块决定（当前 ${now}），无法设置为 ${width}x${height}。${how}。 ` +
 				`要固定视口，请用 browser.open({ name, app: "own", url, viewport: { width: ${width}, height: ${height} } }) 打开标签页，或请用户把该区块弹出为画中画，然后再次调用 emulate({ viewport })。`,
 		);
 	}
@@ -2330,7 +2331,7 @@ ${pageErrorText(error)}`);
 			});
 			if (first.matched) return first.nodes ?? [];
 			if ((await this.#query(spec, frame, { limit: 1 })).nodes.length === 0) {
-				throw new ToolError(`${label} failed fast after ${Date.now() - started}ms${formatSelectorMatchHint(0)}`);
+				throw new ToolError(`${label} 在 ${Date.now() - started}ms 后快速失败${formatSelectorMatchHint(0)}`);
 			}
 			left = Math.max(1, timeoutMs - (Date.now() - started));
 		}
@@ -3331,7 +3332,7 @@ ${pageErrorText(error)}`);
 			context.timeoutMs,
 		).catch(error => {
 			if (error instanceof TernError && error.kind === "js") {
-				throw new ToolError(`tab.a11y() failed: ${kitErrorText(error)}`);
+				throw new ToolError(`tab.a11y() 失败：${kitErrorText(error)}`);
 			}
 			throw error;
 		});
@@ -3388,7 +3389,7 @@ ${pageErrorText(error)}`);
 			const content = format === "markdown" ? readable.markdown : readable.text;
 			if (!content) {
 				throw new ToolError(
-					`tab.extract(${JSON.stringify(format)}) produced empty ${format} content for ${this.#url}`,
+					`tab.extract(${JSON.stringify(format)}) 为 ${this.#url} 产出了空的 ${format} 内容`,
 				);
 			}
 			return content;
@@ -3596,7 +3597,7 @@ ${pageErrorText(error)}`);
 		const threshold = screenshotThreshold(opts.threshold);
 		const changeDetection = opts.ifChanged === true || opts.threshold !== undefined;
 		if (opts.format === "webp") {
-			throw new ToolError('tab.screenshot() format "webp" is Chromium-only; use "png" or "jpeg" here');
+			throw new ToolError('tab.screenshot() 的 "webp" 格式仅 Chromium 支持；此处请用 "png" 或 "jpeg"');
 		}
 		const format = opts.format ?? "png";
 		const mime = format === "jpeg" ? "image/jpeg" : "image/png";
@@ -4109,7 +4110,7 @@ ${pageErrorText(error)}`);
 				if (ready) return { ...ready };
 				for (const [id, entry] of this.#downloads) {
 					if (entry.state === "failed" && !failedBefore.has(id)) {
-						throw new ToolError(`Download of ${entry.url} failed: ${entry.error ?? "未知错误"}`);
+						throw new ToolError(`下载 ${entry.url} 失败：${entry.error ?? "未知错误"}`);
 					}
 				}
 				return undefined;
@@ -5023,8 +5024,8 @@ export class TernPageFacade {
 	async setExtraHTTPHeaders(headers: Record<string, string>): Promise<void> {
 		if (headers !== null && typeof headers === "object" && Object.keys(headers).length === 0) return;
 		throw new ToolError(
-			`page.setExtraHTTPHeaders() is not supported on the ${this.#tab.product} browser backend: extra HTTP headers cannot be added to the web view's navigations and subresources. ` +
-				"For HTTP basic auth, use tab.emulate({ credentials: { username, password } }); " +
+			`${this.#tab.product} 浏览器后端不支持 page.setExtraHTTPHeaders()：无法为 Web 视图的导航与子资源添加额外 HTTP 头。` +
+				"HTTP 基本认证请使用 tab.emulate({ credentials: { username, password } })；" +
 				'其他头请用 browser.open({ name, app: "own", url }) 在 omp 自带浏览器中打开标签页，再调用 tab.emulate({ headers })。',
 		);
 	}
@@ -5065,7 +5066,7 @@ export class TernPageFacade {
 	#noEvents(method: string, event: unknown): ToolError {
 		const name = typeof event === "string" ? JSON.stringify(event) : "";
 		return new ToolError(
-			`page.${method}(${name}) is not supported on the ${this.#tab.product} browser backend: its page emits no events. ` +
+			`${this.#tab.product} 浏览器后端不支持 page.${method}(${name})：其页面不发出任何事件。` +
 				"用 tab.requests() 与 tab.request(id) 读取网络流量，或用 tab.waitForResponse(pattern) 等待某个；" +
 				"用 tab.console() 读控制台消息与页面错误；用 tab.dialog() 看挂起的对话框；" +
 				"用 tab.waitForNavigation() 或 tab.waitForUrl(pattern) 等待导航。",

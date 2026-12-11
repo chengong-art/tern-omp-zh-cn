@@ -165,7 +165,7 @@ export function createSkillDescriptionCompressor(
 				throw new SkillDescriptionLengthError("模型停止：length");
 			}
 			if (response.stopReason !== "stop") {
-				throw new Error(`Model stopped: ${response.stopReason} ${response.errorMessage ?? ""}`);
+				throw new Error(`模型已停止：${response.stopReason} ${response.errorMessage ?? ""}`);
 			}
 			return response.content
 				.filter(block => block.type === "text")
@@ -226,7 +226,7 @@ export function sharedSkillDescriptionStore(): SkillDescriptionStore | undefined
 			postmortem.register("skill-descriptions-db", () => store.close(), { exitOnly: true });
 			shared = store;
 		} catch (error) {
-			logger.warn("Skill description cache unavailable", { error: String(error) });
+			logger.warn("技能描述缓存不可用。", { error: String(error) });
 			shared = null;
 		}
 	}
@@ -245,7 +245,7 @@ export function openSessionSkillDescriptionStore(agentDir: string): SkillDescrip
 	try {
 		return SkillDescriptionStore.open(resolveSkillDescriptionsDbPath(agentDir));
 	} catch (error) {
-		logger.warn("Skill description cache unavailable", { agentDir, error: String(error) });
+		logger.warn("技能描述缓存不可用。", { agentDir, error: String(error) });
 		return undefined;
 	}
 }
@@ -485,7 +485,7 @@ export class RoutingHintCatalog {
 			try {
 				hint = store?.get(request.key);
 			} catch (error) {
-				logger.warn("Routing hint cache read failed", { error: String(error) });
+				logger.warn("路由提示缓存读取失败。", { error: String(error) });
 			}
 			if (hint === undefined) {
 				hint = request.placeholder;
@@ -607,7 +607,7 @@ async function compressHint(
 		}
 	} catch (error) {
 		failure = toError(error).message;
-		logger.warn("Routing hint compression failed", { name, error: String(error) });
+		logger.warn("路由提示压缩失败。", { name, error: String(error) });
 	} finally {
 		settle?.(failure);
 	}

@@ -221,7 +221,7 @@ function importedDispositionStatus(value: unknown): SecurityFinding["disposition
 export async function importSarif(input: unknown, options: SarifImportOptions): Promise<SecurityScanBundle> {
 	const sarif = input as SarifLog;
 	if (sarif.version !== "2.1.0" || !Array.isArray(sarif.runs)) {
-		throw new Error("Expected SARIF 2.1.0 input");
+		throw new Error("期望 SARIF 2.1.0 输入");
 	}
 	const canonicalRoot = await fs.realpath(path.resolve(options.repositoryRoot));
 	const scanId = options.createScanId?.() ?? createSecurityScanId();

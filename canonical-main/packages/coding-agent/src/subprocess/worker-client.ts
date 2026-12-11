@@ -349,7 +349,7 @@ export function createWorkerSubprocess<Outbound>(options: {
 			// surfacing the error so the tail is complete.
 			void stderrDrained.promise.finally(() => {
 				const suffix = stderrTail.suffix();
-				const err = new Error(`${options.exitLabel} exited with ${reason}${suffix}`);
+				const err = new Error(`${options.exitLabel} 以 ${reason} 退出${suffix}。`);
 				for (const handler of errors) handler(err);
 			});
 		},

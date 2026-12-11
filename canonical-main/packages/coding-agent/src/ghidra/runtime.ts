@@ -91,14 +91,14 @@ async function resolveRuntime(
 			try {
 				const result = await $`${candidate.pythonPath} -c ${"import pyghidra"}`.cwd(cwd).env(env).quiet().nothrow();
 				if (result.exitCode !== 0)
-					throw new DisasmUnavailableError(`ghidra.python cannot import pyghidra: ${candidate.pythonPath}`);
+					throw new DisasmUnavailableError(`ghidra.python 无法导入 pyghidra：${candidate.pythonPath}。`);
 			} catch {
-				throw new DisasmUnavailableError(`ghidra.python cannot import pyghidra: ${candidate.pythonPath}`);
+				throw new DisasmUnavailableError(`ghidra.python 无法导入 pyghidra：${candidate.pythonPath}。`);
 			}
 		}
 		return { pythonPath: candidate.pythonPath, env };
 	} catch (error) {
 		if (error instanceof DisasmUnavailableError) throw error;
-		throw new DisasmUnavailableError(`Ghidra unavailable: ${error instanceof Error ? error.message : String(error)}`);
+		throw new DisasmUnavailableError(`Ghidra 不可用：${error instanceof Error ? error.message : String(error)}。`);
 	}
 }

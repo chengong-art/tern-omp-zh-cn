@@ -415,7 +415,7 @@ function consolidateKgFact(
 	} catch (error) {
 		// Fact consolidation is an enrichment; the MEMORIA/KG rows above are already written,
 		// and the next polyphonic engine built on this bank backfills the fact.
-		logger.warn("mnemopi: fact consolidation failed", { subject: cleanSubject, error: String(error) });
+		logger.warn("mnemopi：事实整合失败", { subject: cleanSubject, error: String(error) });
 	}
 }
 

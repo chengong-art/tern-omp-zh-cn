@@ -94,7 +94,7 @@ import { titleTextFromSkillPrompt } from "./transcript/skill-title-input";
 export function logTurnError(msg: AssistantMessage): void {
 	if (msg.stopReason !== "error" || msg.errorInternal) return;
 	logger.warn(
-		msg.errorFromAgentLoop ? "agent loop stopped the turn with an error" : "代理轮次以服务商错误结束",
+		msg.errorFromAgentLoop ? "代理循环因错误中止了该轮次。" : "代理轮次以服务商错误结束",
 		{
 			provider: msg.provider,
 			model: msg.model,

@@ -180,7 +180,7 @@ export async function callMCP(
 	try {
 		return await readMcpJsonRpcResponse(response, body.id, signal);
 	} catch (error) {
-		logger.error("Failed to parse MCP response", {
+		logger.error("解析 MCP 响应失败", {
 			url: redactUrlForLog(url),
 			method,
 			error: error instanceof Error ? error.message : String(error),

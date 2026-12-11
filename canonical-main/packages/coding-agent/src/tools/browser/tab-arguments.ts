@@ -171,7 +171,7 @@ export function scrollDeltas(label: string, deltaX: unknown, deltaY: unknown): {
 	const y = deltaY ?? 0;
 	if (typeof x !== "number" || typeof y !== "number" || !Number.isFinite(x) || !Number.isFinite(y)) {
 		throw new ToolError(
-			`${label} takes pixel deltas as numbers: (dx, dy) or ({x, y}); got (${String(deltaX)}, ${String(deltaY)})`,
+			`${label} 以数字形式接收像素增量：(dx, dy) 或 ({x, y})；得到 (${String(deltaX)}, ${String(deltaY)})`,
 		);
 	}
 	return { deltaX: x, deltaY: y };

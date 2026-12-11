@@ -77,7 +77,7 @@ function decodeEmbeddings(data: object[], model: Model<Api>): EmbeddingResult["e
 async function responseError(response: Response, model: Model<Api>): Promise<EmbeddingApiError> {
 	const { detail, code } = await readOpenAIErrorEnvelope(response);
 	return new EmbeddingApiError(
-		`${model.provider}/${model.id} embeddings API error (${response.status}): ${detail || response.statusText}`,
+		`${model.provider}/${model.id} 嵌入 API 错误（${response.status}）：${detail || response.statusText}`,
 		response.status,
 		{ headers: response.headers, code },
 	);

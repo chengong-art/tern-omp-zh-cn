@@ -155,7 +155,7 @@ export class RemoteSpan implements Span {
 		try {
 			this.#remote.notify(method, ...args);
 		} catch (error) {
-			logger.warn("Dropped a span update that cannot cross threads", { method, error: String(error) });
+			logger.warn("已丢弃无法跨线程传递的 span 更新。", { method, error: String(error) });
 		}
 	}
 }

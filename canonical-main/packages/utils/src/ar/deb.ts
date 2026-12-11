@@ -128,7 +128,7 @@ async function readDebImpl(source: ByteSource, options: FormatReadOptions): Prom
 		const tar = classifyTarMember(outerEntry.path);
 		if (!tar) {
 			if (outerEntry.path.startsWith("control.tar.") || outerEntry.path.startsWith("data.tar.")) {
-				throw new ArchiveError(`Unsupported deb tar compression in '${outerEntry.path}'`);
+				throw new ArchiveError(`不支持「${outerEntry.path}」中的 deb tar 压缩格式。`);
 			}
 			upsertArchiveEntry(result, outerEntry);
 			continue;

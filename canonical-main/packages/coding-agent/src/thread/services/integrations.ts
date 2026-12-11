@@ -268,7 +268,7 @@ const reportedInlineExtensions = new WeakSet<PreparedExtension>();
 function reportInlineTransfer(prepared: PreparedExtension): void {
 	if (reportedInlineExtensions.has(prepared)) return;
 	reportedInlineExtensions.add(prepared);
-	logger.warn("Inline extension unavailable in worker-thread subagents; use an extension file to inherit it", {
+	logger.warn("工作线程子代理中无法使用内联扩展；请改用扩展文件以继承它", {
 		extension: prepared.path,
 		factory: prepared.factory?.name || undefined,
 	});

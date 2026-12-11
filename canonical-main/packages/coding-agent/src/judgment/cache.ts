@@ -156,7 +156,7 @@ export function sharedJudgmentCache(): JudgmentCache | undefined {
 			postmortem.register("judgment-cache", () => cache.close(), { exitOnly: true });
 			shared = cache;
 		} catch (error) {
-			logger.warn("judgment cache unavailable; judgments run uncached", { error: String(error) });
+			logger.warn("judgment 缓存不可用；判定将在无缓存下运行。", { error: String(error) });
 			shared = null;
 		}
 	}
@@ -213,7 +213,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
 				if (row) answers[name] = JSON.parse(row.answer);
 			}
 		} catch (error) {
-			logger.warn("judgment cache lookup failed", { error: String(error) });
+			logger.warn("judgment 缓存查询失败。", { error: String(error) });
 			return { stateId, state, answers: idMap() };
 		}
 		return { stateId, state, answers };
@@ -256,7 +256,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
 				);
 			})();
 		} catch (error) {
-			logger.warn("judgment cache write failed", { error: String(error) });
+			logger.warn("judgment 缓存写入失败。", { error: String(error) });
 		}
 	}
 

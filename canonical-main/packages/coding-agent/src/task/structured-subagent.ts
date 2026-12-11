@@ -447,7 +447,7 @@ function preflightPerCallModel(
 			"preflight",
 			model
 				? `\`model\` ${JSON.stringify(perCallModel)} 是 ${modelKind(model)} 模型；子代理需要聊天模型。`
-				: `No available model matches \`model\` ${JSON.stringify(perCallModel)}. Use the exact provider/model-id and a supported thinking level. Stop and report an unavailable model instead of substituting another or dropping \`model\`.`,
+				: `没有可用模型匹配 \`model\` ${JSON.stringify(perCallModel)}。请使用精确的 provider/model-id 和受支持的思考级别。若模型不可用，应停下并报告，而不是替换成其他模型或丢弃 \`model\`。`,
 		);
 	}
 	try {
@@ -525,7 +525,7 @@ export async function resolveEffectiveSubagentPolicy(
 			.map(candidate => candidate.name);
 		throw new StructuredSubagentError(
 			"preflight",
-			`Agent "${agentName}" is disabled in settings. Enable it via /agents, or use a different agent type.${enabled.length > 0 ? ` Available: ${enabled.join(", ")}` : ""}`,
+			`代理 "${agentName}" 在设置中已禁用。请通过 /agents 启用它，或改用其他代理类型。${enabled.length > 0 ? ` Available: ${enabled.join(", ")}` : ""}`,
 		);
 	}
 	const effectiveAgent = planMode ? createPlanModeAgent(agent) : agent;

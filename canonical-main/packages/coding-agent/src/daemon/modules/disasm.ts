@@ -126,7 +126,7 @@ class DisasmUnit implements ModuleUnit {
 			},
 			async (error: unknown) => {
 				const reason = errorMessage(error);
-				logger.warn(`${this.#backend.label} open failed`, { id: params.loc.id, error: reason });
+				logger.warn(`${this.#backend.label} 打开失败。`, { id: params.loc.id, error: reason });
 				this.#context.changed(this.#unitId);
 				await Bun.sleep(OPEN_FAILED_LINGER_MS);
 				await this.#finish(1, reason);
@@ -194,7 +194,7 @@ class DisasmUnit implements ModuleUnit {
 				else if (worker.adopted && worker.running) await worker.close({ save: true });
 				else await worker.kill();
 			} catch (error) {
-				logger.warn(`${this.#backend.label} close failed`, { id: this.#params.loc.id, error: errorMessage(error) });
+				logger.warn(`${this.#backend.label} 关闭失败。`, { id: this.#params.loc.id, error: errorMessage(error) });
 			}
 		}
 		await this.#opening.catch(() => undefined);
@@ -258,7 +258,7 @@ class DisasmUnit implements ModuleUnit {
 		try {
 			request = parseHostRequest(line);
 		} catch (error) {
-			logger.warn(`${this.#backend.label} unit received a malformed request`, { error: errorMessage(error) });
+			logger.warn(`${this.#backend.label} 单元收到格式错误的请求。`, { error: errorMessage(error) });
 			return;
 		}
 		if (request.op === "cancel") {
@@ -294,7 +294,7 @@ class DisasmUnit implements ModuleUnit {
 		this.#saveOnRelease = true;
 		this.#context.changed(this.#unitId);
 		void this.#closeUnreferenced()?.catch(error => {
-			logger.warn("Disassembler orphaned-reference close failed", {
+			logger.warn("反汇编器孤立引用关闭失败。", {
 				id: this.#params.loc.id,
 				error: errorMessage(error),
 			});
@@ -360,7 +360,7 @@ class DisasmUnit implements ModuleUnit {
 				await this.#liveWorker();
 				if (this.#references.size > 0) {
 					throw new ToolError(
-						`Database has ${this.#references.size} active dsm references; each owner must close its own handle`,
+						`数据库还有 ${this.#references.size} 个活动的 dsm 引用；每个所有者必须关闭自己的句柄。`,
 					);
 				}
 				this.#saveOnRelease ||= request.save;
@@ -385,7 +385,7 @@ class DisasmUnit implements ModuleUnit {
 	}
 
 	#goneError(): UnitGoneError {
-		return new UnitGoneError(`${this.#backend.label} database ${this.#params.loc.id} is closing`);
+		return new UnitGoneError(`${this.#backend.label} 数据库 ${this.#params.loc.id} 正在关闭。`);
 	}
 }
 
@@ -400,9 +400,9 @@ async function startWorker(
 	const label = DISASM_BACKENDS[backend].label;
 	if (loc.kind === "store") await fs.mkdir(loc.dir, { recursive: true });
 	const lock: FileLockHandle = await acquireFileLock(loc.lockTarget, { retries: 1 }).catch(() => {
-		throw new ToolError(`${label} database ${loc.id} is in use by another process`);
+		throw new ToolError(`${label} 数据库 ${loc.id} 正被另一个进程使用。`);
 	});
-	const stopped = () => new ToolError(`${label} database ${loc.id} was stopped while opening`);
+	const stopped = () => new ToolError(`${label} 数据库 ${loc.id} 在打开过程中被停止。`);
 	let worker: DisasmWorker;
 	try {
 		if (unit.stopRequested) throw stopped();
@@ -469,7 +469,7 @@ export const disasmModule: DaemonModule = {
 		const lock = tryAcquireFileLock(loc.lockTarget);
 		if (!lock) {
 			// Another process opened the database while it had no daemon: the orphan must not save over it.
-			logger.warn(`${DISASM_BACKENDS[backend].label} database lock taken across a daemon restart`, { id: loc.id });
+			logger.warn(`${DISASM_BACKENDS[backend].label} 数据库锁在守护进程重启后仍被持有。`, { id: loc.id });
 			await DisasmWorker.discard(snapshot.worker, { kill: true });
 			return undefined;
 		}

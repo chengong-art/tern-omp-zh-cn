@@ -299,7 +299,7 @@ function emitObject(
 	// order); downstream wire consumers rely on that stable ordering.
 	const ordered = [...props.filter(filled), ...props.filter(prop => !filled(prop))];
 	for (const prop of ordered) {
-		if (typeof prop.key === "symbol") throw new TypeError("Cannot convert a symbol to a string");
+		if (typeof prop.key === "symbol") throw new TypeError("无法把符号转换为字符串");
 		const key = String(prop.key);
 		const propertySchema = emit(prop.val, ctx);
 		if (prop.hasDefault) {

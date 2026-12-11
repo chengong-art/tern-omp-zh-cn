@@ -1409,7 +1409,7 @@ export class Agent {
 			try {
 				listener();
 			} catch (err) {
-				logger.warn("Agent queue listener threw", {
+				logger.warn("代理队列监听器抛出异常。", {
 					error: err instanceof Error ? err.message : String(err),
 				});
 			}
@@ -1422,7 +1422,7 @@ export class Agent {
 			try {
 				listener(paused);
 			} catch (err) {
-				logger.warn("Agent pause listener threw", {
+				logger.warn("代理暂停监听器抛出异常。", {
 					error: err instanceof Error ? err.message : String(err),
 				});
 			}
@@ -2024,7 +2024,7 @@ export class Agent {
 						updated = (await transform(message)) ?? message;
 					} catch (error) {
 						const text = error instanceof Error ? error.message : String(error);
-						logger.warn("agent: cursor tool result transform failed", {
+						logger.warn("agent：cursor 工具结果转换失败。", {
 							error: this.#sanitizeToolText?.(text) ?? text,
 						});
 					}
@@ -2314,7 +2314,7 @@ export class Agent {
 				(!stoppedForAbort && !errorFromAgentLoop && errorStatus === undefined && errorId === undefined) ||
 				undefined;
 			if (errorInternal) {
-				logger.warn("Agent run threw", { provider: errorModel.provider, model: errorModel.id, error: err });
+				logger.warn("代理运行抛出异常", { provider: errorModel.provider, model: errorModel.id, error: err });
 			}
 			const shouldEmitVisibleError = !stoppedForAbort;
 			const assistantPartial = partial?.role === "assistant" ? partial : undefined;
@@ -2461,10 +2461,10 @@ export class Agent {
 			try {
 				const result = listener(e) as unknown;
 				if (isPromise(result)) {
-					result.catch(error => logger.warn("Agent listener rejected", { event: e.type, error }));
+					result.catch(error => logger.warn("代理监听器被拒绝", { event: e.type, error }));
 				}
 			} catch (error) {
-				logger.warn("Agent listener threw", { event: e.type, error });
+				logger.warn("代理监听器抛出异常", { event: e.type, error });
 			}
 		}
 	}

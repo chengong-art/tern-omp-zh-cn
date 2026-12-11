@@ -516,7 +516,7 @@ function validateLaunchProgram(
 function getActiveSessionSnapshot(dapSessionManager: DapSessionManager): DapSessionSummary {
 	const snapshot = dapSessionManager.getActiveSession();
 	if (!snapshot) {
-		throw new ToolError("No active debug session. Launch or attach first.");
+		throw new ToolError("没有活动的调试会话。请先启动或附加。");
 	}
 	return snapshot;
 }

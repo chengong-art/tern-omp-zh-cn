@@ -1308,7 +1308,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 				timeout: 10_000,
 				signal,
 			});
-			if (result.exitCode !== 0) throw new Error(result.output || `env exited ${result.exitCode}`);
+			if (result.exitCode !== 0) throw new Error(result.output || `env 退出码 ${result.exitCode}。`);
 			const [dumped, script] = await Promise.all([Bun.file(dumpPath).text(), Bun.file(scriptPath).text()]);
 			const env: Record<string, string> = {};
 			for (const entry of dumped.split("\0")) {
@@ -2460,7 +2460,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 				if (!currentHandle) return Promise.resolve();
 				killStarted = true;
 				return currentHandle.kill().catch((error: unknown) => {
-					logger.warn("ACP terminal kill failed", { terminalId: currentHandle.terminalId, error });
+					logger.warn("ACP 终端终止失败", { terminalId: currentHandle.terminalId, error });
 				});
 			};
 			const cleanupLateCreate = (createP: Promise<ClientBridgeTerminalHandle>): void => {
@@ -2469,16 +2469,16 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 						try {
 							await lateHandle.kill();
 						} catch (error) {
-							logger.warn("ACP terminal kill failed", { terminalId: lateHandle.terminalId, error });
+							logger.warn("ACP 终端终止失败", { terminalId: lateHandle.terminalId, error });
 						}
 						try {
 							await lateHandle.release();
 						} catch (error) {
-							logger.warn("ACP terminal release failed", { terminalId: lateHandle.terminalId, error });
+							logger.warn("ACP 终端释放失败", { terminalId: lateHandle.terminalId, error });
 						}
 					})
 					.catch((error: unknown) => {
-						logger.warn("ACP terminal create failed after cancellation", { error });
+						logger.warn("取消后创建 ACP 终端失败", { error });
 					});
 			};
 			const onAbortSignal = () => {
@@ -2594,7 +2594,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 								Bun.sleep(outputSnapshotGraceMs).then(() => lastPolledOutput),
 							]);
 						} catch (error) {
-							logger.warn("ACP terminal final output read failed", {
+							logger.warn("读取 ACP 终端最终输出失败", {
 								terminalId: handle.terminalId,
 								error,
 							});
@@ -2655,7 +2655,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 						Bun.sleep(outputSnapshotGraceMs).then(() => lastPolledOutput),
 					]);
 				} catch (error) {
-					logger.warn("ACP terminal final output read failed", {
+					logger.warn("读取 ACP 终端最终输出失败", {
 						terminalId: handle.terminalId,
 						error,
 					});
@@ -2710,7 +2710,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 					// keep the tool pending after the result is already decided.
 					await Promise.race([
 						releaseHandle.release().catch((error: unknown) => {
-							logger.warn("ACP terminal release failed", { terminalId: releaseHandle.terminalId, error });
+							logger.warn("ACP 终端释放失败", { terminalId: releaseHandle.terminalId, error });
 						}),
 						Bun.sleep(killGraceMs),
 					]);

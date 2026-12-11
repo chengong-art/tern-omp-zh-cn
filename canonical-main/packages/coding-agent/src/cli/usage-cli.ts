@@ -294,7 +294,7 @@ function describeAmount(limit: UsageLimit): string {
 		parts.push(`${formatUnitValue(amount.used, amount.unit)}${UNIT_SUFFIX[amount.unit]} used`);
 	}
 	if (fraction !== undefined) {
-		parts.push(`${(fraction * 100).toFixed(1)}% used`);
+		parts.push(`${(fraction * 100).toFixed(1)}% 已用`);
 	} else if (amount.remainingFraction !== undefined) {
 		parts.push(`${(amount.remainingFraction * 100).toFixed(1)}% left`);
 	}
@@ -376,7 +376,7 @@ function formatAccountHeader(
 	if (report.metadata?.daybreak === true) header += chalk.cyan(" · daybreak 时段");
 	const resets = summarizeUsageResetCredits(report.resetCredits, nowMs);
 	if (resets && resets.bankedCount > 0) {
-		header += chalk.cyan(` · ✦ ${resets.bankedCount} saved reset${resets.bankedCount === 1 ? "" : "s"}`);
+		header += chalk.cyan(` · ✦ ${resets.bankedCount} 个已存重置`);
 		if (resets.redeemableCount !== resets.bankedCount) {
 			header += chalk.dim(` · ${resets.redeemableCount} 现在可用`);
 		}
@@ -403,7 +403,7 @@ function formatAccountHeader(
 		}
 	}
 	if (report.fetchedAt && nowMs - report.fetchedAt > 90_000) {
-		header += chalk.dim(` · fetched ${formatDuration(nowMs - report.fetchedAt)}前`);
+		header += chalk.dim(` · 获取于 ${formatDuration(nowMs - report.fetchedAt)} 前`);
 	}
 	return header;
 }
@@ -607,14 +607,14 @@ function formatReloginDeadline(
 			: stated
 				? "refresh token expired"
 				: "授权已超过 Anthropic 约 30 天的有效期";
-		return `  ${chalk.red(`${currentTheme().symbols.symbol("status.warning")} ${label} — ${reason}; re-login now`)}`;
+		return `  ${chalk.red(`${currentTheme().symbols.symbol("status.warning")} ${label} — ${reason}；请重新登录`)}`;
 	}
 	const reason = tokenBound
-		? "access token expires"
+		? "访问令牌过期"
 		: stated
-			? "refresh token expires"
+			? "刷新令牌过期"
 			: "Anthropic 的 OAuth 授权在登录后约 30 天过期";
-	return `  ${chalk.yellow(`${currentTheme().symbols.symbol("status.warning")} ${label} — re-login within ${formatDuration(remaining)} (${reason})`)}`;
+	return `  ${chalk.yellow(`${currentTheme().symbols.symbol("status.warning")} ${label} — ${formatDuration(remaining)} 内重新登录（${reason}）`)}`;
 }
 
 /**
@@ -835,7 +835,7 @@ export function annotateUsagePolicy(
 /** `1 expires in 6h`, or `2 expire, soonest in 6h`. */
 function formatExpiringResets(warning: ResetExpiryWarning, nowMs: number): string {
 	const due = formatDuration(warning.expiresAtMs - nowMs);
-	return warning.count === 1 ? `1 expires in ${due}` : `${warning.count} expire, soonest in ${due}`;
+	return warning.count === 1 ? `1 个将在 ${due} 后过期` : `${warning.count} 个将过期，最早 ${due} 后`;
 }
 
 function formatResetSpendVerdict(verdict: ResetSpendVerdict): string {
@@ -865,7 +865,7 @@ function formatResetExpiryBanner(
 	const lost = verdicts.every(verdict => verdict.kind === "off");
 	const lines = [
 		chalk.red.bold(
-			`▲ ${count} 个已存重置${count === 1 ? " expires" : " 过期"}将在 24h 内过期${lost ? " 并将作废" : ""}`,
+			`▲ ${count} 个已存重置将在 24h 内过期${lost ? "，并将作废" : ""}`,
 		),
 	];
 	expiring.forEach(({ report, warning }, index) => {
@@ -873,7 +873,7 @@ function formatResetExpiryBanner(
 		const identity = formatReportIdentity(report, peers, peers.indexOf(report), redaction);
 		const expiry = new Date(warning.expiresAtMs);
 		const expiresAt = `${expiry.toLocaleDateString(undefined, { month: "short", day: "numeric" })} ${expiry.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`;
-		const used = `${limitTitle(warning.limit)} ${Math.round(warning.usedFraction * 100)}% used`;
+		const used = `${limitTitle(warning.limit)} ${Math.round(warning.usedFraction * 100)}% 已用`;
 		lines.push(
 			`  ${formatResetProviderName(warning.provider)} · ${identity} · ${formatExpiringResets(warning, nowMs)} (${expiresAt}) · ${used}`,
 		);
@@ -935,7 +935,7 @@ export function formatUsageBreakdown(
 
 	const lines: string[] = [];
 	const latestFetchedAt = Math.max(0, ...displayReports.map(report => report.fetchedAt ?? 0));
-	const headerSuffix = latestFetchedAt ? chalk.dim(` · fetched ${formatDuration(nowMs - latestFetchedAt)}前`) : "";
+	const headerSuffix = latestFetchedAt ? chalk.dim(` · 获取于 ${formatDuration(nowMs - latestFetchedAt)} 前`) : "";
 	lines.push(`${chalk.bold("用量")}${headerSuffix}`);
 	const expiring = displayReports.flatMap(report => {
 		const warning = classifyResetExpiry(report, nowMs);
@@ -951,7 +951,7 @@ export function formatUsageBreakdown(
 		const accountCount = providerReports.length + providerUnreported.length;
 		lines.push("");
 		lines.push(
-			`${chalk.bold.cyan(formatProviderName(provider))} ${chalk.dim(`— ${accountCount} ${accountCount === 1 ? "account" : "accounts"}`)}`,
+			`${chalk.bold.cyan(formatProviderName(provider))} ${chalk.dim(`— ${accountCount} 个账户`)}`,
 		);
 		// Provider-wide disclaimers render once per provider, not per limit.
 		const providerNotes = [...new Set(providerReports.flatMap(report => report.notes ?? []))];
@@ -995,7 +995,7 @@ export function formatUsageBreakdown(
 			lines.push(
 				rejected
 					? `  ${chalk.red(`${currentTheme().symbols.symbol("status.warning")} ${label} — ${rejected}`)}`
-					: `  ${chalk.dim("○")} ${chalk.dim(`${label} — no usage data`)}`,
+					: `  ${chalk.dim("○")} ${chalk.dim(`${label} — 无用量数据`)}`,
 			);
 			if (policyOptions && account.type === "oauth" && policyProviders.has(provider)) {
 				lines.push(
@@ -1026,9 +1026,9 @@ export function formatUsageBreakdown(
 				const model = stat.meter && limits.find(limit => !limit.scope.tier && limit.scope.modelId === stat.meter);
 				const meterLabel = stat.meter ? ` (${stat.meter.charAt(0).toUpperCase()}${stat.meter.slice(1)})` : "";
 				const name = model ? limitTitle(model) : `${stat.window}${meterLabel}`;
-				return `${name} → ${stat.usedAccounts.toFixed(2)}/${stat.accounts} ${stat.accounts === 1 ? "account" : "accounts"} used (${stat.remainingAccounts.toFixed(2)}× quota left)`;
+				return `${name} → ${stat.usedAccounts.toFixed(2)}/${stat.accounts} 个账户已用（剩余 ${stat.remainingAccounts.toFixed(2)}× 配额）`;
 			});
-			lines.push(`  ${chalk.dim(`capacity: ${parts.join(" · ")}`)}`);
+			lines.push(`  ${chalk.dim(`容量：${parts.join(" · ")}`)}`);
 		}
 	}
 
@@ -1152,7 +1152,7 @@ export function formatUsageHistory(
 		const accounts = providers.get(provider) ?? new Map<string, HistoryAccount>();
 		lines.push("");
 		lines.push(
-			`${chalk.bold.cyan(formatProviderName(provider))} ${chalk.dim(`— ${accounts.size} ${accounts.size === 1 ? "account" : "accounts"}`)}`,
+			`${chalk.bold.cyan(formatProviderName(provider))} ${chalk.dim(`— ${accounts.size} 个账户`)}`,
 		);
 		const sortedAccounts = [...accounts.values()].sort((a, b) => a.label.localeCompare(b.label));
 		const reports = provider === "openai-codex" ? sortedAccounts.map(historyIdentityReport) : undefined;
@@ -1215,7 +1215,7 @@ async function loadUsageSources(
 }
 
 interface OrgPolicyRejectedAccount extends UsageAccountIdentity {
-	status: "rejected by org policy";
+	status: "被组织策略拒绝";
 	eligible: false;
 	blockedUntilMs: number;
 }
@@ -1250,7 +1250,7 @@ function collectOrgPolicyRejectedAccounts(
 			enterpriseUrl,
 			orgId,
 			orgName,
-			status: "rejected by org policy",
+			status: "被组织策略拒绝",
 			eligible: false,
 			blockedUntilMs: block.blockedUntilMs,
 		});
@@ -1268,7 +1268,7 @@ function formatOrgPolicyRejections(
 		...rejected.map(account => {
 			const label = accountIdentityLabel(account, redaction);
 			const wait = formatDuration(account.blockedUntilMs - nowMs);
-			return `  ${formatProviderName(account.provider)} · ${label} — ${chalk.red(account.status)} ${chalk.dim(`(retry in ${wait})`)}`;
+			return `  ${formatProviderName(account.provider)} · ${label} — ${chalk.red(account.status)} ${chalk.dim(`（${wait} 后重试）`)}`;
 		}),
 	].join("\n");
 }
@@ -1595,7 +1595,7 @@ async function runUsageResetCommand(
 			return;
 		}
 		const lines = ["已存的速率限制重置：", ...accounts.map(formatResetUsageAccountLine)];
-		lines.push("", `Spend one with \`${RESET_COMMAND} <provider>/<credential id>\`.`);
+		lines.push("", `用 \`${RESET_COMMAND} <provider>/<credential id>\` 消费一次。`);
 		process.stdout.write(`${lines.join("\n")}\n`);
 		return;
 	}

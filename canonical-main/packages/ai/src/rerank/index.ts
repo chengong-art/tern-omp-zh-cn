@@ -9,5 +9,5 @@ export * from "./types";
 /** Dispatch reranking through the transport selected by the catalog model. */
 export function rerank(model: Model<Api>, request: RerankRequest, options: RerankOptions): Promise<RerankResult> {
 	if (model.api === "openrouter-rerank") return rerankOpenRouter(model, request, options);
-	throw new AIError.ConfigurationError(`Unsupported rerank API: ${model.api}`);
+	throw new AIError.ConfigurationError(`不支持的 rerank API：${model.api}`);
 }

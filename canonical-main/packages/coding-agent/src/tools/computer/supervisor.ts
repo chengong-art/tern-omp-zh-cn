@@ -344,7 +344,7 @@ export class ComputerSupervisor implements ComputerController {
 			this.#worker = worker;
 			this.#unsubscribeMessage = worker.onMessage(message => this.#handleMessage(message));
 			this.#unsubscribeError = worker.onError(error => {
-				logger.warn("Computer worker failed", { error: error.message });
+				logger.warn("Computer 工作器失败", { error: error.message });
 				void this.#terminate(error);
 			});
 		} catch (error) {

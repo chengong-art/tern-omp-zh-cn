@@ -494,7 +494,7 @@ export class HistoryProtocolHandler implements ProtocolHandler {
 		}
 		const branch = context.getSessionBranch?.();
 		if (!branch) {
-			throw new Error("history://current/full requires a bound live session branch");
+			throw new Error("history://current/full 需要已绑定的活动会话分支。");
 		}
 		// The caller reads its own branch: reasoning goes back to the model that wrote it.
 		const reader = context.session?.getActiveModel?.();

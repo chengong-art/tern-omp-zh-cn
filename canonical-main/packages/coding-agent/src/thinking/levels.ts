@@ -433,7 +433,7 @@ export function assertModelSupportsEffortCeiling(
 ): void {
 	if (modelSupportsEffortCeiling(model, maxEffort)) return;
 	throw new RangeError(
-		`${model.provider}/${model.id} has no supported thinking effort at or below ${setting}=${maxEffort}`,
+		`${model.provider}/${model.id} 没有在 ${setting}=${maxEffort} 及以下的受支持思考强度。`,
 	);
 }
 

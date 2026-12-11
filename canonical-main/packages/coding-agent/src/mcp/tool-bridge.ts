@@ -253,7 +253,7 @@ async function saveMediaBlob(
 		await Bun.write(file, Buffer.from(data, "base64"));
 	} catch (error) {
 		// The tool call succeeded; a full or read-only artifacts dir only costs the file.
-		logger.warn("Failed to save MCP media to the session artifacts", { file, error: String(error) });
+		logger.warn("未能把 MCP 媒体保存到会话产物", { file, error: String(error) });
 		return undefined;
 	}
 	return file;
@@ -858,7 +858,7 @@ export function deduplicateMCPToolsByName<T extends MCPToolOriginSource>(tools: 
 			existing.tool = tool;
 			existing.originKey = originKey;
 		}
-		logger.warn("MCP tool name collision; keeping stable winner", {
+		logger.warn("MCP 工具名冲突；保留稳定胜出者", {
 			name: tool.name,
 			keptServer: winner.mcpServerName,
 			keptTool: winner.mcpToolName,

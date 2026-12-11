@@ -111,7 +111,7 @@ export async function handleSkillList(args: string[], cwd: string, json: boolean
 	} catch (error) {
 		if (!isEnoent(error) && !isEnotdir(error)) throw error;
 	}
-	if (!isDirectory) throw new CliUsageError(`Not a directory: ${target}`);
+	if (!isDirectory) throw new CliUsageError(`不是目录：${target}`);
 	const result = await runSkillsCommand({ cwd: target });
 	if (json) {
 		process.stdout.write(`${JSON.stringify(result)}\n`);

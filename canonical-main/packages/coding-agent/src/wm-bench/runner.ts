@@ -304,7 +304,7 @@ async function runTarget(
 			const drained = await drainBenchStream(response, options.now);
 			if (!drained.ok) throw new Error(drained.error);
 			const { message } = drained;
-			if (message.stopReason === "aborted") throw new Error("request aborted");
+			if (message.stopReason === "aborted") throw new Error("请求已中止。");
 			let text = "";
 			let hasThinkingBlock = false;
 			for (const block of message.content) {

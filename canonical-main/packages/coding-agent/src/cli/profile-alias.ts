@@ -237,7 +237,7 @@ export async function readProfileAliasConfigFile(
 
 export async function installProfileAlias(options: ProfileAliasInstallOptions): Promise<ProfileAliasInstallResult> {
 	const profile = normalizeProfileName(options.profile);
-	if (!profile) throw new Error("--alias requires a named --profile value.");
+	if (!profile) throw new Error("--alias 需要一个具名的 --profile 值。");
 	const platform = options.platform ?? process.platform;
 	const homeDir = options.homeDir ?? os.homedir();
 	const env = options.env ?? process.env;

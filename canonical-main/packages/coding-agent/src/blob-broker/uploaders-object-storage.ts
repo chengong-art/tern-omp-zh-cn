@@ -192,7 +192,7 @@ function s3Defaults(destination: BlobDestinationId, config: DestinationRuntimeCo
 			};
 		}
 		default:
-			throw new Error(`Unsupported S3 destination: ${destination}`);
+			throw new Error(`不支持的 S3 目标：${destination}。`);
 	}
 }
 

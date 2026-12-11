@@ -63,7 +63,7 @@ async function readReward(vm: TrialVm, trialDir: string): Promise<number | null>
 
 function modelParts(value: string): { provider: string; model: string } {
 	const slash = value.indexOf("/");
-	if (slash <= 0 || slash === value.length - 1) throw new Error(`Model must be provider/model, got ${value}`);
+	if (slash <= 0 || slash === value.length - 1) throw new Error(`模型必须为 provider/model，收到 ${value}。`);
 	return { provider: value.slice(0, slash), model: value.slice(slash + 1) };
 }
 
@@ -99,7 +99,7 @@ export async function runTrial(opts: {
 	const checkDeadline = () => {
 		if (deadlineExpired || performance.now() - wallStartedAt >= deadlineMs) {
 			deadlineExpired = true;
-			throw new Error(`Overall trial deadline exceeded (${Math.round(deadlineMs / 1000)}s)`);
+			throw new Error(`总体试验截止时间已超出（${Math.round(deadlineMs / 1000)}s）。`);
 		}
 	};
 	const beforeDeadline = <T>(operation: Promise<T>): Promise<T> =>
@@ -108,11 +108,11 @@ export async function runTrial(opts: {
 			new Promise<T>((_, reject) => {
 				const remainingMs = deadlineMs - (performance.now() - wallStartedAt);
 				if (remainingMs <= 0) {
-					reject(new Error(`Overall trial deadline exceeded (${Math.round(deadlineMs / 1000)}s)`));
+					reject(new Error(`总体试验截止时间已超出（${Math.round(deadlineMs / 1000)}s）。`));
 					return;
 				}
 				const timer = setTimeout(
-					() => reject(new Error(`Overall trial deadline exceeded (${Math.round(deadlineMs / 1000)}s)`)),
+					() => reject(new Error(`总体试验截止时间已超出（${Math.round(deadlineMs / 1000)}s）。`)),
 					remainingMs,
 				);
 				timer.unref();
@@ -154,7 +154,7 @@ export async function runTrial(opts: {
 			),
 		);
 		const logDirs = await vm.exec("mkdir -p /logs/agent /logs/verifier");
-		if (logDirs.exitCode !== 0) throw new Error(`Could not create log directories: ${logDirs.stderr.trim()}`);
+		if (logDirs.exitCode !== 0) throw new Error(`无法创建日志目录：${logDirs.stderr.trim()}。`);
 		checkDeadline();
 
 		const { provider, model } = modelParts(opts.model);
@@ -241,9 +241,9 @@ export async function runTrial(opts: {
 		try {
 			await vm.copyDirectory(path.join(opts.task.dir, "tests"), "/tests");
 			const script = await vm.exec("test -f /tests/test.sh");
-			if (script.exitCode !== 0) throw new Error("Verifier script /tests/test.sh is missing");
+			if (script.exitCode !== 0) throw new Error("缺少验证脚本 /tests/test.sh。");
 			const chmod = await vm.exec("chmod +x /tests/test.sh");
-			if (chmod.exitCode !== 0) throw new Error(`Could not make verifier executable: ${chmod.stderr.trim()}`);
+			if (chmod.exitCode !== 0) throw new Error(`无法将验证器设为可执行：${chmod.stderr.trim()}。`);
 			const verifier = await vm.exec("bash /tests/test.sh > /logs/verifier/test-stdout.txt 2>&1", {
 				timeoutSec: opts.task.verifierTimeoutSec,
 				env: opts.task.verifierEnv,

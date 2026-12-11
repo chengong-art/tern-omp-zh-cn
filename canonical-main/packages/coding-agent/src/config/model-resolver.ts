@@ -2209,7 +2209,7 @@ export async function resolveModelScope(
 			logger.debug(`Scope pattern "${pattern}" names a non-chat model; it stays out of the chat scope`);
 			return;
 		}
-		logger.warn(`No models match pattern "${pattern}"`);
+		logger.warn(`没有模型匹配模式 "${pattern}"`);
 	};
 
 	for (const pattern of patterns) {
@@ -2242,7 +2242,7 @@ export async function resolveModelScope(
 			const resolved = resolveModelRoleValue(pattern, availableModels, { settings, matchPreferences: preferences });
 			if (resolved.warning) logger.warn(resolved.warning);
 			if (!resolved.model) {
-				logger.warn(`No models match pattern "${pattern}"`);
+				logger.warn(`没有模型匹配模式 "${pattern}"`);
 				continue;
 			}
 			if (resolved.thinkingLevel === AUTO_THINKING) {

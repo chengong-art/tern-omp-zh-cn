@@ -445,7 +445,7 @@ function parseJsonl(text: string, file: string): unknown[] {
 	try {
 		return Bun.JSONL.parse(text) as unknown[];
 	} catch (err) {
-		throw new RatchetError(`Malformed JSONL in ${file}: ${err instanceof Error ? err.message : String(err)}`);
+		throw new RatchetError(`${file} 中的 JSONL 格式有误：${err instanceof Error ? err.message : String(err)}`);
 	}
 }
 
@@ -800,7 +800,7 @@ export async function gateVariant(
 	const unmeasured = goal.hold.filter(metric => !measured(train[metric]) || !measured(test[metric]));
 	if (unmeasured.length > 0) {
 		throw new RatchetError(
-			`Guardrail ${unmeasured.join(", ")} has fewer than 2 measured cases on train or test in ${variant}${unpriced.size > 0 ? "（未定价模型；请添加 plan(prices=…)）" : ""}; the gate cannot hold a guardrail it cannot measure`,
+			`护栏 ${unmeasured.join(", ")} 在 ${variant}${unpriced.size > 0 ? "（未定价模型；请添加 plan(prices=…)）" : ""} 的训练集或测试集上实测用例少于 2 个；无法度量就无法守住该护栏`,
 		);
 	}
 

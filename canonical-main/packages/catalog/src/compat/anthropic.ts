@@ -51,7 +51,7 @@ export function resolveAnthropicApiVersion(baseUrl?: string): AnthropicApiVersio
 	if (isAnthropicApiVersion(configured)) return configured;
 	if (warnedInvalidApiVersion !== configured) {
 		warnedInvalidApiVersion = configured;
-		logger.warn("anthropic: unsupported PI_ANTHROPIC_API_VERSION; using legacy version", {
+		logger.warn("anthropic：不支持的 PI_ANTHROPIC_API_VERSION；使用旧版版本", {
 			configured,
 			supported: ANTHROPIC_API_VERSIONS,
 			using: LEGACY_ANTHROPIC_API_VERSION,

@@ -47,7 +47,7 @@ async function fetchVeniceUsage(params: UsageFetchParams, ctx: UsageFetchContext
 			signal: params.signal,
 		});
 		if (response.status === 401 || response.status === 403) {
-			throw new ProviderHttpError(`Venice rate limits endpoint returned ${response.status}`, response.status);
+			throw new ProviderHttpError(`Venice 速率限制端点返回 ${response.status}。`, response.status);
 		}
 		if (!response.ok) return null;
 		payload = await response.json();

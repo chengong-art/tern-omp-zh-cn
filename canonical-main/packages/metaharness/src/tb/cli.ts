@@ -125,7 +125,7 @@ export function parseArgs(argv: string[]): Config {
 		const take = (): string => {
 			if (inlineValue !== null) return inlineValue;
 			const value = argv[++i];
-			if (value === undefined) throw new Error(`missing value for ${arg}`);
+			if (value === undefined) throw new Error(`${arg} 缺少值。`);
 			return value;
 		};
 		switch (arg) {
@@ -176,8 +176,8 @@ export function parseArgs(argv: string[]): Config {
 				const equals = spec.indexOf("=");
 				const key = equals === -1 ? spec : spec.slice(0, equals);
 				const value = equals === -1 ? process.env[key] : spec.slice(equals + 1);
-				if (key.length === 0) throw new Error("--env requires a variable name");
-				if (value === undefined) throw new Error(`--env ${key}: variable is not set on the host`);
+				if (key.length === 0) throw new Error("--env 需要变量名");
+				if (value === undefined) throw new Error(`--env ${key}：主机上未设置该变量`);
 				config.agent.env[key] = value;
 				break;
 			}
@@ -193,7 +193,7 @@ export function parseArgs(argv: string[]): Config {
 			case "--openrouter-variant": {
 				const value = take();
 				if (!isOpenRouterVariant(value)) {
-					throw new Error("--openrouter-variant must be default, nitro, floor, online, or exacto");
+					throw new Error("--openrouter-variant 必须是 default、nitro、floor、online 或 exacto");
 				}
 				config.openrouterVariant = value;
 				break;
@@ -215,27 +215,27 @@ export function parseArgs(argv: string[]): Config {
 				config.help = true;
 				break;
 			default:
-				throw new Error(`unknown option: ${arg}`);
+				throw new Error(`未知选项：${arg}。`);
 		}
 	}
 
 	if (config.help) return config;
-	if (config.models.length === 0) throw new Error("at least one --model is required");
+	if (config.models.length === 0) throw new Error("至少需要一个 --model。");
 	for (const model of config.models) {
 		const slash = model.indexOf("/");
-		if (slash <= 0 || slash === model.length - 1) throw new Error(`invalid model ${model}; expected provider/model`);
+		if (slash <= 0 || slash === model.length - 1) throw new Error(`无效的模型 ${model}；应为 provider/model。`);
 	}
 	for (const [flag, value] of [
 		["--attempts", config.attempts],
 		["--concurrency", config.concurrency],
 		["--epochs", config.epochs],
 	] as const) {
-		if (!Number.isInteger(value) || value < 1) throw new Error(`${flag} must be a positive integer`);
+		if (!Number.isInteger(value) || value < 1) throw new Error(`${flag} 必须是正整数。`);
 	}
 	if (config.budget !== null && (!Number.isFinite(config.budget) || config.budget < 0)) {
-		throw new Error("--budget must be a non-negative number");
+		throw new Error("--budget 必须是非负数");
 	}
-	if (config.agent.tools.length === 0) throw new Error("--tools must name at least one tool");
+	if (config.agent.tools.length === 0) throw new Error("--tools 必须至少指定一个工具");
 	return config;
 }
 
@@ -363,7 +363,7 @@ export async function main(argv: string[]): Promise<void> {
 		for (const task of tasks) console.log(task.name);
 		return;
 	}
-	if (tasks.length === 0) throw new Error("no tasks matched the requested filters");
+	if (tasks.length === 0) throw new Error("没有任务匹配所请求的筛选条件。");
 
 	const providers = [...new Set(config.models.map(model => model.slice(0, model.indexOf("/"))))];
 	const served = await gatewayProviderIds(config.gatewayUrl, config.gatewayToken);

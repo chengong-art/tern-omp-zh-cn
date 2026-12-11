@@ -214,7 +214,7 @@ function runCleanup(reason: Reason, keepAlive = false): Promise<void> {
 	const expireIfDue = (): void => {
 		if (passDone || !baseDeadlineElapsed || openExtensions > 0) return;
 		passDone = true;
-		logger.error("Cleanup deadline exceeded; proceeding with exit", { reason });
+		logger.error("清理超时；继续退出", { reason });
 		settle();
 		deadline.resolve();
 	};
@@ -279,7 +279,7 @@ function runCleanup(reason: Reason, keepAlive = false): Promise<void> {
 		for (const result of results) {
 			if (result.status === "rejected") {
 				const err = toError(result.reason);
-				logger.error("Cleanup callback failed", { err, stack: err.stack });
+				logger.error("清理回调失败", { err, stack: err.stack });
 			}
 		}
 		// Join callbacks registered while this pass ran (already error-caught);
@@ -422,7 +422,7 @@ function faultWorkerIpcChannels(err: Error): void {
 		try {
 			handler(err);
 		} catch (handlerErr) {
-			logger.warn("Worker IPC fault handler threw", { err: handlerErr });
+			logger.warn("工作进程 IPC 故障处理器抛出异常", { err: handlerErr });
 		}
 	}
 }
@@ -445,7 +445,7 @@ function faultWorkerIpcChannels(err: Error): void {
  */
 function onStdoutDisconnect(err: Error): void {
 	if (classifyBrokenPipe(err) !== "stdio-write") return;
-	logger.warn("Stdout peer disconnected; shutting down gracefully", { err });
+	logger.warn("stdout 对端已断开；正在优雅关闭", { err });
 	void runQuit(0, "native", { drainStdout: false });
 }
 
@@ -572,7 +572,7 @@ function interceptRejection(reason: unknown): boolean {
 		try {
 			if (interceptor(reason)) return true;
 		} catch (interceptorErr) {
-			logger.warn("Unhandled-rejection interceptor threw; continuing with fatal path", { err: interceptorErr });
+			logger.warn("未处理拒绝拦截器抛出异常；继续走致命路径", { err: interceptorErr });
 		}
 	}
 	return false;
@@ -639,7 +639,7 @@ function formatFatalRecoveryHints(providers: Iterable<FatalRecoveryHintProvider>
 			seenCommands.add(hint.command);
 			lines.push(`  ${escapeFatalHintText(hint.label)}: ${escapeFatalHintText(hint.command)}`);
 		} catch (err) {
-			logger.warn("Fatal recovery hint provider failed", { err });
+			logger.warn("致命恢复提示提供者失败", { err });
 		}
 	}
 	return lines.length > 0 ? `\n[Recovery]\n${lines.join("\n")}\n` : "";
@@ -758,7 +758,7 @@ async function exitAfterFatal(
 /** Contain an EPIPE from an optional worker IPC `send()` (#2997, #9158). */
 function handleWorkerSendEpipe(err: Error): boolean {
 	if (!isIpcSendEpipe(err)) return false;
-	logger.warn("Ignoring EPIPE from worker IPC send; optional subsystem will self-recover", { err });
+	logger.warn("忽略工作进程 IPC 发送时的 EPIPE；可选子系统将自行恢复", { err });
 	return true;
 }
 
@@ -836,15 +836,15 @@ export function installProcessHandlers(): void {
 		.on("SIGUSR2", () => {
 			const handler = debugSignalHandler;
 			if (!handler) {
-				logger.warn("SIGUSR2 received but no debug signal handler is registered");
+				logger.warn("收到 SIGUSR2，但未注册调试信号处理器");
 				return;
 			}
-			handler().catch(err => logger.error("Debug signal handler failed", { err }));
+			handler().catch(err => logger.error("调试信号处理器失败", { err }));
 		})
 		.on("uncaughtException", async thrown => {
 			// Expected cleanup is safe globally; unrelated synchronous errors stay fatal.
 			if (hasExpectedCleanupMarker(thrown)) {
-				logger.warn("Ignoring expected cleanup exception", { err: thrown });
+				logger.warn("忽略预期的清理异常", { err: thrown });
 				return;
 			}
 			const err = toError(thrown);
@@ -862,12 +862,12 @@ export function installProcessHandlers(): void {
 			// otherwise never fire onExit and leave callers awaiting forever.
 			// See the analogous worker IPC containment in handleBrokenPipe (#9158, #2997).
 			if (isWorkerIpcDeserializeError(err)) {
-				logger.warn("Malformed worker IPC frame; faulting active worker subsystems", { err });
+				logger.warn("工作进程 IPC 帧格式有误；正在将活动工作进程子系统置为故障", { err });
 				faultWorkerIpcChannels(err);
 				return;
 			}
 			if (isInternalSocketClosedError(err)) {
-				logger.warn("Ignoring async ERR_SOCKET_CLOSED from node:net internals; socket owner recovers itself", {
+				logger.warn("忽略来自 node:net 内部的异步 ERR_SOCKET_CLOSED；套接字所有者自行恢复", {
 					err,
 				});
 				return;
@@ -878,7 +878,7 @@ export function installProcessHandlers(): void {
 			const err = toError(reason);
 			if (handleWorkerSendEpipe(err)) return;
 			if (isExpectedCleanupError(reason)) {
-				logger.warn("Ignoring expected cleanup rejection", { err });
+				logger.warn("忽略预期的清理拒绝", { err });
 				return;
 			}
 			if (interceptRejection(reason)) return;
@@ -958,7 +958,7 @@ export function register(
 			if (!pending) return;
 			const tracked = pending.catch(error => {
 				const err = toError(error);
-				logger.error("Cleanup callback failed", { err, id, stack: err.stack });
+				logger.error("清理回调失败", { err, id, stack: err.stack });
 			});
 			// Join the active pass so cleanup()/signal exits await it; after a
 			// completed exit pass there is nothing left to join.
@@ -968,7 +968,7 @@ export function register(
 			}
 		} catch (error) {
 			const err = toError(error);
-			logger.error("Cleanup callback failed", { err, id, stack: err.stack });
+			logger.error("清理回调失败", { err, id, stack: err.stack });
 		}
 	};
 

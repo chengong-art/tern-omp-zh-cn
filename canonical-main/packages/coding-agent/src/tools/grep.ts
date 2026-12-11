@@ -710,7 +710,7 @@ export class GrepTool implements AgentTool<typeof searchSchema, GrepToolDetails>
 				// An error page or a blocked fetch has no content to search; "no matches" would hide why.
 				const { method, notes } = materialized.details;
 				if (method === "failed" || method === "blocked") {
-					throw new ToolError(`Cannot search ${rawPath}: ${notes.join("; ") || "抓取失败"}`);
+					throw new ToolError(`无法搜索 ${rawPath}：${notes.join("; ") || "抓取失败"}`);
 				}
 				materializedExternalPaths.set(rawPath, materialized.path);
 				return { sourcePath: materialized.path, immutable: true };
@@ -730,7 +730,7 @@ export class GrepTool implements AgentTool<typeof searchSchema, GrepToolDetails>
 					// reason instead of a downstream "path not found" from the scope resolver.
 					throw new ToolError(
 						`无法搜索归档成员：${archiveUnreadable.join(", ")}. ` +
-							`Read the member with \`read <archive>:<member>\` and inspect the returned text, ` +
+							`用 \`read <archive>:<member>\` 读取该成员并检查返回的文本，` +
 							`或传一个 UTF-8 文本成员。`,
 					);
 				}

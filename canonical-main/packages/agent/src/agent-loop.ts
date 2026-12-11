@@ -2099,7 +2099,7 @@ class RequestPreparation {
 		if (this.#ended) return;
 		this.#ended = true;
 		const fields = { outcome, inputMessages, ...this.laps.record() };
-		if (fields.totalMs >= SLOW_REQUEST_PREPARATION_MS) logger.warn("Slow model request preparation", fields);
+		if (fields.totalMs >= SLOW_REQUEST_PREPARATION_MS) logger.warn("模型请求准备缓慢", fields);
 		else logger.debug("Model request preparation", fields);
 	}
 }

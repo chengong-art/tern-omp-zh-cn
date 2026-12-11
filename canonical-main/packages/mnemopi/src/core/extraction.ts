@@ -385,7 +385,7 @@ export async function extractFactCategories(
 		} catch (exc) {
 			diag.recordFailure("host", exc, "configured_completion_raised");
 			diag.recordCall({ succeeded: false });
-			console.warn(`extractFacts: configured completion raised: ${safeForLog(exc)}`);
+			console.warn(`extractFacts：配置的补全调用抛错：${safeForLog(exc)}`);
 			return emptyFactCategories();
 		}
 		return localFallback(prompt, input, diag);
@@ -406,7 +406,7 @@ export async function extractFactCategories(
 		diag.recordAttempt("host");
 		diag.recordFailure("host", exc, "host_adapter_raised");
 		diag.recordCall({ succeeded: false });
-		console.warn(`extractFacts: host LLM adapter raised: ${safeForLog(exc)}`);
+		console.warn(`extractFacts：宿主 LLM 适配器抛错：${safeForLog(exc)}`);
 		return emptyFactCategories();
 	}
 
@@ -429,7 +429,7 @@ export async function extractFactCategories(
 		diag.recordNoOutput("remote");
 	} catch (exc) {
 		diag.recordFailure("remote", exc, "remote_call_raised");
-		console.warn(`extractFacts: remote LLM raised: ${safeForLog(exc)}`);
+		console.warn(`extractFacts：远程 LLM 抛错：${safeForLog(exc)}`);
 	}
 
 	return localFallback(prompt, input, diag);
@@ -443,7 +443,7 @@ export async function extractFactCategoriesSafe(text: string | null | undefined)
 		const diag = getDiagnostics();
 		diag.recordFailure("wrapper", exc, "outer_wrapper_caught");
 		diag.recordCall({ succeeded: false });
-		console.warn(`extractFactsSafe: extractFacts() raised: ${safeForLog(exc)}`);
+		console.warn(`extractFactsSafe：extractFacts() 抛错：${safeForLog(exc)}`);
 		return emptyFactCategories();
 	}
 }

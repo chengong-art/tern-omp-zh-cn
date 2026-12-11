@@ -138,7 +138,7 @@ export async function runAuthGatewayStdio(): Promise<void> {
 			response = await router.route(attempt, STDIO_PEER);
 			// 400 is the request's own fault and 499 its caller's: another model would fare no better.
 			if (response.status <= 400 || response.status === 499) return response;
-			logger.warn("auth-gateway stdio attempt failed", { selector, model: key, status: response.status });
+			logger.warn("auth-gateway stdio 尝试失败", { selector, model: key, status: response.status });
 		}
 		return response;
 	};

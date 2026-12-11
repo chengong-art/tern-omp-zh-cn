@@ -236,7 +236,7 @@ export class WorkPool {
 			.then(() => this.#dispatch(item))
 			.catch(error => {
 				if (item.status === "queued") item.status = "failed";
-				logger.warn("workpool: item dispatch failed", {
+				logger.warn("workpool：条目派发失败", {
 					pool: this.name,
 					item: item.id,
 					error: error instanceof Error ? error.message : String(error),
@@ -467,7 +467,7 @@ export class WorkPool {
 			await ref?.session?.setWorkPoolYieldItems([]);
 		} catch (error) {
 			yieldCleared = false;
-			logger.warn("workpool: failed to clear yield contract", {
+			logger.warn("workpool：清除 yield 契约失败", {
 				pool: this.name,
 				agent: agent.id,
 				batch: batch.id,
@@ -485,7 +485,7 @@ export class WorkPool {
 				try {
 					await AgentLifecycleManager.global().release(agent.id, ref, { tombstone: true });
 				} catch (releaseError) {
-					logger.warn("workpool: failed to release worker after yield clear failure", {
+					logger.warn("workpool：yield 清除失败后释放 worker 失败", {
 						pool: this.name,
 						agent: agent.id,
 						batch: batch.id,

@@ -74,7 +74,7 @@ export async function loadAnnotationDrafts(session: DraftSession): Promise<Annot
 			}
 			drafts.push(draft);
 		} catch (error) {
-			logger.warn("Ignoring unreadable annotation draft", { name, error: toError(error).message });
+			logger.warn("忽略无法读取的标注草稿", { name, error: toError(error).message });
 		}
 	}
 	return drafts.sort((a, b) => b.updatedAt - a.updatedAt);

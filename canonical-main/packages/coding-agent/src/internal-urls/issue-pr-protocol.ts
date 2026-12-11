@@ -91,7 +91,7 @@ function parseListOptions(url: InternalUrl, scheme: Scheme, repo: string | undef
 				? ` ${scheme}:// lists do not paginate. ${listNarrowingHint(scheme)}`
 				: "";
 		throw new Error(
-			`Unsupported ${scheme}:// list parameter '${key}'. Supported: ${LIST_PARAMS.join(", ")}.${pagination}`,
+			`不支持的 ${scheme}:// 列表参数「${key}」。支持：${LIST_PARAMS.join(", ")}。${pagination}`,
 		);
 	}
 	const stateRaw = url.searchParams.get("state");
@@ -141,7 +141,7 @@ function parseUrl(url: InternalUrl, scheme: Scheme): Parsed {
 	const dottedHost = host.includes(".");
 	if (dottedHost && parts.length < 2) {
 		throw new Error(
-			`Invalid ${scheme}:// URL. Expected ${scheme}://<host>/<owner>/<repo> or ${scheme}://<host>/<owner>/<repo>/<number>`,
+			`${scheme}:// URL 无效。应为 ${scheme}://<host>/<owner>/<repo> 或 ${scheme}://<host>/<owner>/<repo>/<number>。`,
 		);
 	}
 	const hostPrefixed = dottedHost
@@ -189,7 +189,7 @@ function parseUrl(url: InternalUrl, scheme: Scheme): Parsed {
 		diffParts = parts.slice(2);
 	} else {
 		throw new Error(
-			`Invalid ${scheme}:// URL. Expected ${scheme}://, ${scheme}://<number>, ${scheme}://<owner>/<repo>, or ${scheme}://<owner>/<repo>/<number>`,
+			`${scheme}:// URL 无效。应为 ${scheme}://、${scheme}://<number>、${scheme}://<owner>/<repo> 或 ${scheme}://<owner>/<repo>/<number>。`,
 		);
 	}
 
@@ -204,14 +204,14 @@ function parseUrl(url: InternalUrl, scheme: Scheme): Parsed {
 		}
 		if (diffParts[0] !== "diff" || diffParts.length > 2) {
 			throw new Error(
-				`Invalid pr:// URL. Expected pr://<n>, pr://<n>/diff, pr://<n>/diff/all, or pr://<n>/diff/<i>`,
+				`pr:// URL 无效。应为 pr://<n>、pr://<n>/diff、pr://<n>/diff/all 或 pr://<n>/diff/<i>。`,
 			);
 		}
 	}
 
 	const num = parsePositiveDecimalInt(numberPart);
 	if (num === undefined) {
-		throw new Error(`Invalid ${scheme}:// number: ${numberPart ?? "(missing)"}`);
+		throw new Error(`${scheme}:// 编号无效：${numberPart ?? "(missing)"}。`);
 	}
 
 	if (diffParts.length === 0) {
@@ -232,7 +232,7 @@ function parseUrl(url: InternalUrl, scheme: Scheme): Parsed {
 	}
 	const idx = parsePositiveDecimalInt(sub);
 	if (idx === undefined) {
-		throw new Error(`Invalid pr:// diff sub-path '${sub}'. Use 'all' or a 1-indexed file number.`);
+		throw new Error(`pr:// diff 子路径「${sub}」无效。应使用 "all" 或从 1 开始的文件编号。`);
 	}
 	return { kind: "pr-diff", repo, number: num, mode: "slice", index: idx, fetchedAt };
 }
@@ -242,7 +242,7 @@ function parsePinnedDiffGeneration(url: InternalUrl): number | undefined {
 	if (raw === null) return undefined;
 	const parsed = parsePositiveDecimalInt(raw);
 	if (parsed === undefined) {
-		throw new Error(`Invalid pr:// diff snapshot '${raw}'. Expected a positive integer cache generation.`);
+		throw new Error(`pr:// diff 快照「${raw}」无效。应为正整数缓存代次。`);
 	}
 	return parsed;
 }
@@ -416,7 +416,7 @@ function loadPinnedPrDiff(repo: string, number: number, fetchedAt: number, setti
 	const pinned = getPinnedPrDiff({ repo, number, fetchedAt, settings });
 	if (!pinned) {
 		throw new Error(
-			`pr://${repo}/${number}/diff?at=${fetchedAt} is not available: the pinned snapshot expired, the GitHub cache is disabled, or it was saved under another GitHub account. Run /review again.`,
+			`pr://${repo}/${number}/diff?at=${fetchedAt} 不可用：固定的快照已过期、GitHub 缓存已禁用，或它是在另一个 GitHub 账号下保存的。请重新运行 /review。`,
 		);
 	}
 	return pinned;
@@ -435,7 +435,8 @@ async function fetchAndRenderPrDiff(
 		} catch (err) {
 			const message = err instanceof Error ? err.message : String(err);
 			throw new Error(
-				`pr://${parsed.number}/diff could not resolve a default repo from the current session: ${message}\nUse pr://<owner>/<repo>/${parsed.number}/diff.`,
+				`pr://${parsed.number}/diff 无法从当前会话解析默认仓库：${message}
+请使用 pr://<owner>/<repo>/${parsed.number}/diff。`,
 			);
 		}
 	}
@@ -483,13 +484,13 @@ export class IssueProtocolHandler implements ProtocolHandler {
 				return await fetchAndRenderList("issue", parsed, url, context);
 			} catch (err) {
 				const message = err instanceof Error ? err.message : String(err);
-				throw new Error(`issue:// listing failed: ${message}`);
+				throw new Error(`issue:// 列表获取失败：${message}。`);
 			}
 		}
 		// parseUrl already rejects `issue://.../diff`; this guard is a belt-and-
 		// suspenders catch in case the union grows.
 		if (parsed.kind !== "single") {
-			throw new Error(`Invalid issue:// URL: unexpected variant '${parsed.kind}'`);
+			throw new Error(`issue:// URL 无效：意外的变体「${parsed.kind}」。`);
 		}
 		try {
 			const lookup = await getOrFetchIssue({
@@ -510,7 +511,7 @@ export class IssueProtocolHandler implements ProtocolHandler {
 			});
 		} catch (err) {
 			const message = err instanceof Error ? err.message : String(err);
-			throw new Error(`issue:// resolution failed: ${message}`);
+			throw new Error(`issue:// 解析失败：${message}。`);
 		}
 	}
 }
@@ -532,7 +533,7 @@ export class PrProtocolHandler implements ProtocolHandler {
 				return await fetchAndRenderList("pr", parsed, url, context);
 			} catch (err) {
 				const message = err instanceof Error ? err.message : String(err);
-				throw new Error(`pr:// listing failed: ${message}`);
+				throw new Error(`pr:// 列表获取失败：${message}。`);
 			}
 		}
 		if (parsed.kind === "pr-diff") {
@@ -540,7 +541,7 @@ export class PrProtocolHandler implements ProtocolHandler {
 				return await fetchAndRenderPrDiff(url, parsed, context);
 			} catch (err) {
 				const message = err instanceof Error ? err.message : String(err);
-				throw new Error(`pr:// diff resolution failed: ${message}`);
+				throw new Error(`pr:// diff 解析失败：${message}。`);
 			}
 		}
 		const cwd = resolveCwd(context, parsed.repo);
@@ -551,7 +552,8 @@ export class PrProtocolHandler implements ProtocolHandler {
 			} catch (err) {
 				const message = err instanceof Error ? err.message : String(err);
 				throw new Error(
-					`pr://${parsed.number} could not resolve a default repo from the current session: ${message}\nUse pr://<owner>/<repo>/${parsed.number}.`,
+					`pr://${parsed.number} 无法从当前会话解析默认仓库：${message}
+请使用 pr://<owner>/<repo>/${parsed.number}。`,
 				);
 			}
 		}
@@ -575,7 +577,7 @@ export class PrProtocolHandler implements ProtocolHandler {
 			});
 		} catch (err) {
 			const message = err instanceof Error ? err.message : String(err);
-			throw new Error(`pr:// resolution failed: ${message}`);
+			throw new Error(`pr:// 解析失败：${message}。`);
 		}
 	}
 }

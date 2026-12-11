@@ -45,7 +45,7 @@ function loadKernel32(): Kernel32 | null {
 			},
 		};
 	} catch (err) {
-		logger.warn("Failed to load kernel32 for Python kernel interrupts", {
+		logger.warn("为 Python 内核中断加载 kernel32 失败", {
 			error: err instanceof Error ? err.message : String(err),
 		});
 	}
@@ -71,7 +71,7 @@ export class WindowsInterruptEvent {
 		const lib = loadKernel32();
 		const handle = lib?.createEvent(name) ?? 0n;
 		if (!lib || handle === 0n) {
-			logger.warn("Failed to create Python kernel interrupt event; interrupted cells will end the kernel", {
+			logger.warn("创建 Python 内核中断事件失败；被中断的单元将结束内核", {
 				name,
 			});
 			return null;
@@ -83,7 +83,7 @@ export class WindowsInterruptEvent {
 	set(): void {
 		if (this.#closed) return;
 		if (!this.#kernel32.setEvent(this.#handle)) {
-			logger.warn("Failed to set Python kernel interrupt event", { name: this.name });
+			logger.warn("设置 Python 内核中断事件失败", { name: this.name });
 		}
 	}
 

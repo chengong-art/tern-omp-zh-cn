@@ -332,7 +332,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 			void this.interrupt();
 			const escalation = setTimeout(() => {
 				if (pending.settled) return;
-				logger.warn(`${this.#options.languageName} runner did not respond to SIGINT; terminating subprocess`, {
+				logger.warn(`${this.#options.languageName} 运行器未响应 SIGINT；正在终止子进程`, {
 					kernelId: this.id,
 				});
 				pending.kernelKilled = true;
@@ -412,7 +412,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 		try {
 			this.#proc.kill("SIGINT");
 		} catch (err) {
-			logger.warn(`Failed to interrupt ${this.#options.languageName.toLowerCase()} runner`, {
+			logger.warn(`未能中断 ${this.#options.languageName.toLowerCase()} 运行器`, {
 				error: err instanceof Error ? err.message : String(err),
 			});
 		}
@@ -483,7 +483,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 		if (!confirmed) {
 			// Nothing acknowledged the exit. Record the pid so an operator can find
 			// the survivor; the group SIGKILL above is our last automatic recourse.
-			logger.warn(`${this.#options.languageName} kernel did not confirm exit after SIGKILL`, {
+			logger.warn(`${this.#options.languageName} 内核在 SIGKILL 后未确认退出`, {
 				kernelId: this.id,
 				pid: proc.pid,
 			});
@@ -544,7 +544,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 					try {
 						frame = JSON.parse(line) as Frame;
 					} catch (err) {
-						logger.warn(`${this.#options.languageName} runner emitted invalid JSON`, {
+						logger.warn(`${this.#options.languageName} 运行器输出了无效 JSON`, {
 							line: line.slice(0, 200),
 							error: err instanceof Error ? err.message : String(err),
 						});
@@ -556,7 +556,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 					await this.#handleFrame(frame);
 				}
 			} catch (err) {
-				logger.warn(`${this.#options.languageName} kernel reader failed`, {
+				logger.warn(`${this.#options.languageName} 内核读取器失败`, {
 					error: err instanceof Error ? err.message : String(err),
 				});
 			}
@@ -574,7 +574,7 @@ export abstract class BaseKernel<TExecuteOptions extends KernelExecuteOptions = 
 					if (done) break;
 					const text = decoder.decode(value, { stream: true });
 					if (text.trim()) {
-						logger.warn(`${this.#options.languageName} runner stderr`, { text });
+						logger.warn(`${this.#options.languageName} 运行器 stderr`, { text });
 						this.#stderrTail = (this.#stderrTail + text).slice(-STDERR_TAIL_CHARS);
 					}
 				}

@@ -516,7 +516,7 @@ function wrapNetworkError(error: unknown): Error {
 			// `fetch failed` (often through an AggregateError), and
 			// classifyNetworkCause (packages/ai/src/error/network-cause.ts) walks
 			// `cause`/`errors` off this error. Flattening to text alone loses it.
-			return new Error(`Network error: ${error.cause.message}`, { cause: error });
+			return new Error(`网络错误：${error.cause.message}。`, { cause: error });
 		}
 		return error;
 	}

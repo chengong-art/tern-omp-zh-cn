@@ -138,7 +138,7 @@ function appendRule(map: Map<string, IndexedRule[]>, key: string, rule: IndexedR
 function indexCompiledRule(compiled: CompiledRule, order: number, layer: number): IndexedRule {
 	const revision = compiled.revision?.map(term => {
 		const parsed = parseRevision(term.revision);
-		if (!parsed) throw new Error(`invalid compiled revision term in ${compiled.source}`);
+		if (!parsed) throw new Error(`${compiled.source} 中的已编译修订项无效`);
 		return { op: term.op, revision: parsed } satisfies RevisionTerm;
 	});
 	const priority = compiled.priority ?? 0;

@@ -432,7 +432,7 @@ function embeddableRows(rows: readonly LiveMemoryRow[]): EmbedItem[] {
 		}
 		skipped += 1;
 		if (skipped > SKIPPED_ROWS_LOGGED) continue;
-		logger.warn("mnemopi: embedding rebuild skipped a memory row that has no text id or no text", {
+		logger.warn("mnemopi：嵌入重建跳过了没有文本 id 或没有文本的记忆行", {
 			table: tableName,
 			rowid,
 			id: typeof memoryId === "string" ? memoryId : null,
@@ -441,7 +441,7 @@ function embeddableRows(rows: readonly LiveMemoryRow[]): EmbedItem[] {
 		});
 	}
 	if (skipped > SKIPPED_ROWS_LOGGED) {
-		logger.warn("mnemopi: embedding rebuild skipped more memory rows that have no text id or no text", {
+		logger.warn("mnemopi：嵌入重建跳过了更多没有文本 id 或没有文本的记忆行", {
 			skipped,
 			logged: SKIPPED_ROWS_LOGGED,
 		});
@@ -504,7 +504,7 @@ export function reconcileEmbeddingModel(beam: BeamMemoryState): void {
 			try {
 				const probe = await embed([EMBEDDING_PROBE_TEXT]);
 				if (probe?.length !== 1 || probe[0] === null) {
-					logger.warn("mnemopi: embedding provider did not answer; keeping stored embeddings", { to: active });
+					logger.warn("mnemopi：嵌入服务商未应答；保留已存储的嵌入", { to: active });
 					return;
 				}
 				const staleModels = beam.db
@@ -532,7 +532,7 @@ export function reconcileEmbeddingModel(beam: BeamMemoryState): void {
 					const chunk = toEmbed.slice(offset, offset + EMBED_REBUILD_BATCH);
 					const vectors = await embed(chunk.map(item => item.content));
 					if (vectors === null || vectors.length !== chunk.length) {
-						logger.warn("mnemopi: embedding rebuild incomplete; keeping stored embeddings", {
+						logger.warn("mnemopi：嵌入重建未完成；保留已存储的嵌入", {
 							to: active,
 							embedded: staged.length,
 							total: toEmbed.length,
@@ -570,7 +570,7 @@ export function reconcileEmbeddingModel(beam: BeamMemoryState): void {
 				});
 				beam.caches.queryCache?.invalidate();
 
-				logger.info("mnemopi: embedding model changed, rebuilt", {
+				logger.info("mnemopi：嵌入模型已变更，已重建", {
 					from: staleModels.map(row => row.model ?? "(unstamped)"),
 					to: active,
 					count: staged.length,
@@ -620,7 +620,7 @@ export function reconcileEmbeddingModel(beam: BeamMemoryState): void {
 			? unembedded
 			: unembedded.filter(row => refusals.get(row.memoryId) !== embeddedTextDigest(row.content));
 	if (missing.length === 0) return;
-	logger.info("mnemopi: resuming interrupted embedding rebuild", { to: active, count: missing.length });
+	logger.info("mnemopi：正在恢复被中断的嵌入重建", { to: active, count: missing.length });
 	rebuild(missing);
 }
 

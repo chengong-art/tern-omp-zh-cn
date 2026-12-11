@@ -38,7 +38,7 @@ function portFromEnv(name: string | undefined, provider: string, min: number): n
 	if (!raw) return undefined;
 	const port = /^\d+$/.test(raw) ? Number(raw) : Number.NaN;
 	if (!(port >= min && port <= 65535)) {
-		throw new AIError.OAuthError(`${name} must be a port number between ${min} and 65535, got: ${raw}`, {
+		throw new AIError.OAuthError(`${name} 必须是 ${min} 到 65535 之间的端口号，实际为：${raw}。`, {
 			kind: "configuration",
 			provider,
 		});

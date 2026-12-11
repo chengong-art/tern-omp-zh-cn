@@ -573,7 +573,7 @@ export function withThinkingLoopGuard<
 				outer.push({ type: "error", reason: "error", error: prior.failed });
 				return;
 			}
-			logger.warn("Loop guard cut the reasoning; continuing from the progress before it.", {
+			logger.warn("循环守卫截断了推理；将从截断前的进展继续。", {
 				model: model.id,
 				provider: model.provider,
 				detail: cut.detail,
@@ -581,7 +581,7 @@ export function withThinkingLoopGuard<
 			const next = launch(continuationContext(model, context, cut), options);
 			const again = await pumpAttempt(next.events, outer, config, prior);
 			if (!again) return;
-			logger.warn("Thinking loop detected again after continuing; failing the stream for retry.", {
+			logger.warn("继续后再次检测到思考循环；使该流失败以便重试。", {
 				model: model.id,
 				provider: model.provider,
 				detail: again.detail,

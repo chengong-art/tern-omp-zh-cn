@@ -357,7 +357,7 @@ export async function fetchDevinModels(
 	if (models.length === 0) {
 		// The backend gates the native catalog on the pinned client identity;
 		// an empty-but-200 response is the failure signature of a stale pin.
-		logger.warn("Devin returned an empty model catalog; the pinned client identity may be stale", {
+		logger.warn("Devin 返回了空的模型目录；固定的客户端标识可能已过期。", {
 			metadata: devinDiscoveryMetadata(undefined),
 		});
 		return null;

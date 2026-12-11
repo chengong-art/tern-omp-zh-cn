@@ -328,7 +328,16 @@ const CODEX_WS_RESPONSES_LITE_CLIENT_METADATA_KEY = "ws_request_header_x_openai_
 /** `response.metadata` payload key carrying ChatGPT moderation metadata. */
 const CODEX_MODERATION_METADATA_KEY = "openai_chatgpt_moderation_metadata";
 /** Connection-level websocket failures that should immediately fall back to SSE without retrying. */
-const CODEX_WEBSOCKET_FATAL_PATTERNS = ["websocket error:", "websocket 在打开前关闭", "连接超时"];
+// Library-produced failures stay English; our own messages travel translated — match both.
+const CODEX_WEBSOCKET_FATAL_PATTERNS = [
+	"websocket error:",
+	"websocket closed before open",
+	"connection timeout",
+	"websocket 在打开前关闭",
+	"websocket 错误",
+	"websocket 升级被拒",
+	"连接超时",
+];
 /** Max total time to spend retrying 429s with server-provided delays (5 minutes). */
 const CODEX_RATE_LIMIT_BUDGET_MS = 5 * 60 * 1000;
 // Provider/model failure mode: Codex can keep a response alive by streaming
@@ -934,7 +943,7 @@ class CodexStreamRuntime {
 		const sequenceLabel =
 			state.firstSequenceNumber === undefined || state.lastSequenceNumber === undefined
 				? ""
-				: `, sequence ${state.firstSequenceNumber}..${state.lastSequenceNumber}`;
+				: `，sequence ${state.firstSequenceNumber}..${state.lastSequenceNumber}`;
 		return {
 			message: `连续 ${state.consecutiveEvents} 个仅空白的工具调用参数 delta 事件（${state.consecutiveChars} 字符${sequenceLabel}）${itemLabel}。`,
 		};
@@ -1019,8 +1028,8 @@ function isCodexWebSocketRetryableStreamError(error: unknown): boolean {
 		message.includes("websocket 发送失败") ||
 		message.includes("websocket ping 失败") ||
 		message.includes("websocket pong 超时") ||
-		message.includes("websocket 消息队列已超限") ||
-		message.includes("已有 websocket 请求在进行中") ||
+		message.includes("websocket 消息队列超过") ||
+		message.includes("已有 websocket 请求在进行") ||
 		message.includes("等待 websocket 空闲超时") ||
 		message.includes("等待首个 websocket 事件超时") ||
 		message.includes("syntaxerror") ||

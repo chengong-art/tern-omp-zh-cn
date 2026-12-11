@@ -239,7 +239,7 @@ export class SkillshareClient {
 		try {
 			return (await response.json()) as T;
 		} catch {
-			throw new SkillshareError(response.status, `unexpected non-JSON response from ${this.registryUrl}`);
+			throw new SkillshareError(response.status, `来自 ${this.registryUrl} 的意外非 JSON 响应`);
 		}
 	}
 

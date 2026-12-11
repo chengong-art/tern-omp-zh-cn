@@ -131,7 +131,7 @@ function extractKagiErrorMessage(payload: unknown): string | null {
 
 function createKagiApiError(statusCode: number, detail?: string): KagiApiError {
 	return new KagiApiError(
-		detail ? `Kagi API error (${statusCode}): ${detail}` : `Kagi API error (${statusCode})`,
+		detail ? `Kagi API 错误（${statusCode}）：${detail}` : `Kagi API 错误（${statusCode}）`,
 		statusCode,
 	);
 }

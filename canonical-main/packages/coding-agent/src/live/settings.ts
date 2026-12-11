@@ -24,10 +24,10 @@ function validateLiveEndpoint(raw: unknown): void {
 	try {
 		protocol = new URL(raw.trim()).protocol;
 	} catch {
-		throw new Error(`live.endpoint must be an http(s) URL, got ${JSON.stringify(raw)}`);
+		throw new Error(`live.endpoint 必须是 http(s) URL，收到 ${JSON.stringify(raw)}。`);
 	}
 	if (protocol !== "http:" && protocol !== "https:") {
-		throw new Error(`live.endpoint must be an http(s) URL, got ${JSON.stringify(raw)}`);
+		throw new Error(`live.endpoint 必须是 http(s) URL，收到 ${JSON.stringify(raw)}。`);
 	}
 }
 

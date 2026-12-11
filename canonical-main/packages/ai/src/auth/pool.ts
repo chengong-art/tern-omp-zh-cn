@@ -561,7 +561,7 @@ export class CredentialPool implements CredentialsApi {
 	emitDisabled(event: CredentialDisabledEvent): void {
 		// Every automatic disable leaves a log line, with or without subscribers: the event
 		// alone left nothing on disk once a session had moved on to a sibling account.
-		logger.warn("Auth credential disabled", { ...event });
+		logger.warn("认证凭据已禁用", { ...event });
 		if (this.#credentialDisabledListeners.size === 0) {
 			// No subscribers — buffer for later replay. Cap the backlog so a process that runs
 			// without subscribers for a long time can't grow memory unboundedly; drop oldest
@@ -585,7 +585,7 @@ export class CredentialPool implements CredentialsApi {
 		event: CredentialDisabledEvent,
 	): void {
 		const logListenerError = (error: unknown): void => {
-			logger.warn("onCredentialDisabled listener threw", {
+			logger.warn("onCredentialDisabled 监听器抛出异常", {
 				provider: event.provider,
 				error: String(error),
 			});

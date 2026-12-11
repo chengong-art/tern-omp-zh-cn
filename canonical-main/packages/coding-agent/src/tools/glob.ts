@@ -506,7 +506,7 @@ ${partition.missing.map(missing => `- ${missing}`).join("\n")}`,
 						// A URL failure carries its handler's diagnosis (a missing `local://` file, a `skill://` URL without a name).
 						stat = await urlFilesystem.stat(target.searchPath).catch((err: unknown) => {
 							throw new ToolError(
-								`Cannot glob ${target.searchPath}: ${err instanceof Error ? err.message : String(err)}`,
+								`无法对 ${target.searchPath} 执行 glob：${err instanceof Error ? err.message : String(err)}`,
 							);
 						});
 					} else {

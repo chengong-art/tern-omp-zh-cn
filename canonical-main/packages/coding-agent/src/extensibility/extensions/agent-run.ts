@@ -153,7 +153,7 @@ export async function startExtensionAgent(
 	);
 	if (!ref) {
 		await discardTranscript();
-		throw new Error(`Agent id "${id}" is already registered.`);
+		throw new Error(`代理 id "${id}" 已注册。`);
 	}
 
 	/** Time spent in turns, not idle between them: what `durationMs` reports. */
@@ -278,10 +278,10 @@ export async function startExtensionAgent(
 			try {
 				await transcript.flush();
 			} catch (error) {
-				logger.warn("Extension agent transcript flush failed", { id, error: String(error) });
+				logger.warn("扩展代理对话记录冲刷失败", { id, error: String(error) });
 			}
 			await transcript.close().catch(error => {
-				logger.warn("Extension agent transcript close failed", { id, error: String(error) });
+				logger.warn("扩展代理对话记录关闭失败", { id, error: String(error) });
 			});
 			try {
 				const current = ownRef();
@@ -292,7 +292,7 @@ export async function startExtensionAgent(
 						try {
 							released = (await host.lifecycle?.().release(id, ref, { tombstone: true })) ?? false;
 						} catch (error) {
-							logger.warn("Extension agent tombstone release failed", { id, error: String(error) });
+							logger.warn("扩展代理墓碑释放失败", { id, error: String(error) });
 						}
 						if (!released) registry.setStatus(id, "aborted", ref);
 					} else {
@@ -301,14 +301,14 @@ export async function startExtensionAgent(
 					}
 				}
 			} catch (error) {
-				logger.warn("Extension agent registry update failed", { id, error: String(error) });
+				logger.warn("扩展代理注册表更新失败", { id, error: String(error) });
 			}
 			// Last: until the status change, the receiver refuses messages where a detached one would let an
 			// `agent://` write park a message for a "starting" agent that never takes it.
 			safeDetachReceiver();
 		})()
 			.catch(error => {
-				logger.warn("Extension agent close failed", { id, error: String(error) });
+				logger.warn("扩展代理关闭失败", { id, error: String(error) });
 				safeDetachReceiver();
 			})
 			.finally(() => closed.resolve());
@@ -338,7 +338,7 @@ export async function startExtensionAgent(
 						await Bun.write(candidate, end.text);
 						outputPath = candidate;
 					} catch (error) {
-						logger.warn("Failed to persist extension agent output", {
+						logger.warn("持久化扩展代理输出失败", {
 							id,
 							path: candidate,
 							error: String(error),
@@ -375,7 +375,7 @@ export async function startExtensionAgent(
 						);
 					}
 				} catch (error) {
-					logger.warn("Extension agent history update failed", { id, error: String(error) });
+					logger.warn("扩展代理历史更新失败", { id, error: String(error) });
 				}
 				const aborted = end.kind === "cancelled" || end.kind === "shutdown";
 				if (aborted || killed || sessionEnded || closedByExtension || !spec.onFollowUp || !ownRef()) {
@@ -392,7 +392,7 @@ export async function startExtensionAgent(
 					try {
 						await transcript.flush();
 					} catch (error) {
-						logger.warn("Extension agent transcript flush failed", { id, error: String(error) });
+						logger.warn("扩展代理对话记录冲刷失败", { id, error: String(error) });
 					}
 					// Idle only once this turn's job row settled (the body returns after this), so a message never
 					// starts a turn beside it and a cancel never lands on a turn that already ended.
@@ -414,7 +414,7 @@ export async function startExtensionAgent(
 							try {
 								registry.setStatus(id, "idle", ref);
 							} catch (error) {
-								logger.warn("Extension agent registry update failed", { id, error: String(error) });
+								logger.warn("扩展代理注册表更新失败", { id, error: String(error) });
 							}
 						}
 					};
@@ -423,7 +423,7 @@ export async function startExtensionAgent(
 				if (end.kind !== "shutdown") lifecycleFrame(reported);
 				return outputPath !== undefined;
 			})().catch(error => {
-				logger.warn("Extension agent turn end failed", { id, error: String(error) });
+				logger.warn("扩展代理轮次结束处理失败", { id, error: String(error) });
 				return false;
 			});
 			return ending;
@@ -434,7 +434,7 @@ export async function startExtensionAgent(
 			const aborted = Promise.withResolvers<never>();
 			const onAbort = (): void => {
 				void endTurn({ kind: isShutdownAbort(signal) ? "shutdown" : "cancelled" }, jobId);
-				aborted.reject(signal.reason ?? new Error("Turn aborted"));
+				aborted.reject(signal.reason ?? new Error("轮次已中止。"));
 			};
 			// Observed so a turn that ends any other way leaves no unhandled rejection behind.
 			aborted.promise.catch(() => {});
@@ -453,7 +453,7 @@ export async function startExtensionAgent(
 					for (const message of list) {
 						const role = (message as { role?: unknown } | null)?.role;
 						if (typeof role !== "string" || !Object.hasOwn(MESSAGE_ROLES, role)) {
-							throw new TypeError("append takes user, assistant and tool-result messages only.");
+							throw new TypeError("append 只接受 user、assistant 和 tool-result 消息。");
 						}
 					}
 					if (turnEnded) return;
@@ -533,8 +533,8 @@ export async function startExtensionAgent(
 				if (!spec.onMessage) {
 					throw new Error(
 						spec.onFollowUp
-							? `Agent "${id}" takes no messages mid-turn; message it once its turn ends.`
-							: `Agent "${id}" does not accept messages.`,
+							? `代理 "${id}" 在轮次进行中不接受消息；请在其轮次结束后再发送。`
+							: `代理 "${id}" 不接受消息。`,
 					);
 				}
 				await spec.onMessage(incoming);
@@ -543,18 +543,18 @@ export async function startExtensionAgent(
 			case "settling":
 				throw new Error(
 					spec.onFollowUp
-						? `Agent "${id}" is finishing its turn; retry.`
-						: `Agent "${id}" has finished; start a new agent to continue.`,
+						? `代理 "${id}" 正在结束轮次；请重试。`
+						: `代理 "${id}" 已结束；请启动新代理以继续。`,
 				);
 			case "idle": {
 				const onFollowUp = spec.onFollowUp;
-				if (!onFollowUp) throw new Error(`Agent "${id}" does not accept messages.`);
+				if (!onFollowUp) throw new Error(`代理 "${id}" 不接受消息。`);
 				// Recorded as the turn starts, ahead of anything its run appends.
 				startTurn(turn => onFollowUp(incoming, turn), record);
 				return;
 			}
 			case "closed":
-				throw new Error(`Agent "${id}" has finished; start a new agent to continue.`);
+				throw new Error(`代理 "${id}" 已结束；请启动新代理以继续。`);
 		}
 	};
 

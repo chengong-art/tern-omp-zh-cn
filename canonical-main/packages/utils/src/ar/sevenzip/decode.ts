@@ -120,7 +120,7 @@ export class SevenZipFolderSource {
 		}
 		let bytes = await this.#source.read(packOffset, packOffset + packSize);
 		if (folder.packCrcs[0] !== undefined && crc32(bytes) !== folder.packCrcs[0]) {
-			throw new ArchiveError("Invalid 7z packed-stream CRC32 mismatch");
+			throw new ArchiveError("无效的 7z 打包流：CRC32 不匹配。");
 		}
 		let inputIndex = folder.packedIndices[0]!;
 		const visited = new Set<number>();
@@ -165,11 +165,11 @@ export class SevenZipFolderSource {
 					break;
 				}
 				case 0x30401n:
-					throw new ArchiveError("Unsupported 7z coder PPMd");
+					throw new ArchiveError("不支持的 7z 编码器 PPMd。");
 				case 0x6f10701n:
 					throw new ArchiveError("加密 7z 归档使用了不支持的 coder 7zAES");
 				default:
-					throw new ArchiveError(`Unsupported 7z coder ${methodName(coder.id)}`);
+					throw new ArchiveError(`不支持的 7z 编码器 ${methodName(coder.id)}。`);
 			}
 			const binding = folder.bindPairs.find(pair => pair.output === coder.outputStart);
 			if (!binding) break;
@@ -178,7 +178,7 @@ export class SevenZipFolderSource {
 		if (visited.size !== folder.coders.length)
 			throw new ArchiveError("不支持的 7z folder 图：coder 不相连");
 		if (folder.crc !== undefined && crc32(bytes) !== folder.crc)
-			throw new ArchiveError("Invalid 7z folder CRC32 mismatch");
+			throw new ArchiveError("7z 文件夹无效：CRC32 不匹配。");
 		return bytes;
 	}
 }

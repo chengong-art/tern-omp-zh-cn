@@ -20,7 +20,7 @@ import type {
 
 function callerSession(context: ResolveContext | WriteContext | undefined): ToolSession {
 	const session = context?.session;
-	if (!session) throw new Error("conflict:// requires a calling session.");
+	if (!session) throw new Error("conflict:// 需要一个调用方会话。");
 	return session;
 }
 

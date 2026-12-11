@@ -142,7 +142,7 @@ export class AbortError extends Exception {
 /** Exception for process timeout. */
 export class TimeoutError extends AbortError {
 	constructor(timeout: number, stderr: string) {
-		super(new Error(`Timed out after ${Math.round(timeout / 1000)}s`), stderr);
+		super(new Error(`在 ${Math.round(timeout / 1000)}s 后超时。`), stderr);
 	}
 }
 

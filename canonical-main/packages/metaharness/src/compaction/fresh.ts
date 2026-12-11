@@ -136,7 +136,7 @@ export class FreshStart {
 		const modelChange = entries.find(entry => entry.type === "model_change");
 		const thinking = entries.find(entry => entry.type === "thinking_level_change");
 		const task = entries.find(entry => entry.type === "message" && entry.message?.role === "user");
-		if (!task?.id) throw new Error("session has no task message");
+		if (!task?.id) throw new Error("会话没有任务消息。");
 
 		// Conversation after the task, minus earlier pointers and injected reminders.
 		const items = closedPrefix(
@@ -148,7 +148,7 @@ export class FreshStart {
 			),
 		);
 		const tailStart = this.#tailStart(items);
-		if (tailStart >= items.length) throw new Error("session has no complete turn to keep");
+		if (tailStart >= items.length) throw new Error("会话没有可保留的完整轮次。");
 		const tail = items.slice(tailStart);
 		const groups = groupTurns(items.slice(0, tailStart));
 		const { selected, slim } = await this.#select(groups, textOf(task.message?.content), tail);

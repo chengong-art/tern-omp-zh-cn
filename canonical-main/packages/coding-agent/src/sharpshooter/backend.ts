@@ -114,7 +114,7 @@ export const sharpshooterBackend: MemoryBackend = {
 				throw error;
 			}
 		} catch (error) {
-			logger.warn("Sharpshooter: backend startup failed; memory backend inert.", { error: String(error) });
+			logger.warn("Sharpshooter：后端启动失败；记忆后端已停用。", { error: String(error) });
 		}
 	},
 

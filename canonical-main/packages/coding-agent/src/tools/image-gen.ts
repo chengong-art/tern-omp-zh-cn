@@ -191,7 +191,7 @@ async function buildToolResult(
 	const ranModel = generated.model ?? model.id;
 	if (generated.images.length === 0) {
 		throw new ToolError(
-			`${model.provider}/${ranModel} returned no image.${generated.text ? `\n\n${generated.text}` : ""}`,
+			`${model.provider}/${ranModel} 未返回图像。${generated.text ? `\n\n${generated.text}` : ""}`,
 		);
 	}
 	const result = {
@@ -265,7 +265,7 @@ export const imageGenTool: CustomTool<typeof imageGenSchema, ImageGenToolDetails
 					continue;
 				}
 				if (!isImageGenerationApi(model.api)) {
-					logger.warn("Skipping unsupported image model API", {
+					logger.warn("跳过不支持的图像模型 API", {
 						provider: model.provider,
 						model: model.id,
 						api: model.api,

@@ -16,13 +16,13 @@ export function indexPreludeSnippets<P extends PreludeSnippet>(
 	const desired = new Map<string, P>();
 	const exportOwners = new Map<string, string>();
 	for (const prelude of preludes) {
-		if (desired.has(prelude.name)) throw new Error(`Duplicate eval prelude name: ${prelude.name}`);
+		if (desired.has(prelude.name)) throw new Error(`重复的 eval prelude 名称：${prelude.name}。`);
 		for (const name of prelude.exports) {
 			if (isReserved(name)) {
-				throw new Error(`Eval prelude ${prelude.name} cannot replace reserved global ${name}`);
+				throw new Error(`Eval prelude ${prelude.name} 不能替换保留的全局 ${name}。`);
 			}
 			const owner = exportOwners.get(name);
-			if (owner) throw new Error(`Eval preludes ${owner} and ${prelude.name} both export ${name}`);
+			if (owner) throw new Error(`Eval prelude ${owner} 和 ${prelude.name} 都导出了 ${name}。`);
 			exportOwners.set(name, prelude.name);
 		}
 		desired.set(prelude.name, prelude);

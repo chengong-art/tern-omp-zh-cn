@@ -278,7 +278,7 @@ async function reclaimStatsPort(port: number, probe: "replaceable" | "occupied")
 	try {
 		await terminatePortHolder(holder);
 	} catch (error) {
-		logger.warn("Failed to stop stale stats dashboard", { port, pid: holder.pid, error: String(error) });
+		logger.warn("停止残留的统计仪表盘失败", { port, pid: holder.pid, error: String(error) });
 		return "fallback";
 	}
 	return "bind";

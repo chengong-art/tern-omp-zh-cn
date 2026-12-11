@@ -112,7 +112,7 @@ function normalizeServerConfig(name: string, config: RawServerConfig): ServerCon
 		typeof config.languageId === "string" && config.languageId.length > 0 ? config.languageId : undefined;
 
 	if (!command || !fileTypes || !rootMarkers) {
-		logger.warn("Ignoring invalid LSP server config (missing required fields).", { name });
+		logger.warn("忽略无效的 LSP 服务器配置（缺少必填字段）。", { name });
 		return null;
 	}
 
@@ -162,7 +162,7 @@ function mergeServers(
 			if (normalized) {
 				merged[name] = normalized;
 			} else {
-				logger.warn("Ignoring invalid LSP overrides (keeping previous config).", { name });
+				logger.warn("忽略无效的 LSP 覆盖项（保留先前配置）。", { name });
 			}
 		} else {
 			const normalized = normalizeServerConfig(name, config);
@@ -212,7 +212,7 @@ export function hasRootMarkers(cwd: string, markers: string[]): boolean {
 					entries = fs.readdirSync(cwd);
 				} catch {
 					entries = [];
-					logger.warn("Failed to list directory for glob root marker.", { marker, cwd });
+					logger.warn("未能列出 glob 根标记所需目录。", { marker, cwd });
 				}
 			}
 			const glob = new Bun.Glob(marker);

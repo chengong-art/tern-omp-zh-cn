@@ -242,7 +242,7 @@ export class WhisperLanguageDetector {
 		const buildPrompt = this.#model._retrieve_init_tokens?.bind(this.#model);
 		if (!buildPrompt) {
 			throw new Error(
-				"stt: the installed transformers.js lacks the Whisper prompt builder language detection relies on; set stt.language",
+				"stt：已安装的 transformers.js 缺少语言检测所依赖的 Whisper 提示词构建器；请设置 stt.language。",
 			);
 		}
 		const config = this.#model.generation_config;
@@ -252,7 +252,7 @@ export class WhisperLanguageDetector {
 		const firstSpecial = config?.eos_token_id;
 		const languages = transcribableLanguages(config, buildPrompt);
 		if (start == null || transcribe == null || noTimestamps == null || firstSpecial == null || languages.size === 0) {
-			throw new Error("stt: this Whisper checkpoint cannot detect languages; set stt.language");
+			throw new Error("stt：该 Whisper 检查点无法检测语言；请设置 stt.language。");
 		}
 		return {
 			start,

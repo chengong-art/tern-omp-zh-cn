@@ -26,16 +26,16 @@ async function validateTasksDir(tasksDir: string): Promise<string> {
 			if (await Bun.file(path.join(absolute, entry.name, "task.toml")).exists()) return absolute;
 		}
 	} catch (error) {
-		if (isEnoent(error)) throw new Error(`Terminal-Bench tasks directory does not exist: ${absolute}`);
+		if (isEnoent(error)) throw new Error(`Terminal-Bench 任务目录不存在：${absolute}`);
 		throw error;
 	}
-	throw new Error(`Terminal-Bench tasks directory contains no task.toml files: ${absolute}`);
+	throw new Error(`Terminal-Bench 任务目录不含任何 task.toml 文件：${absolute}`);
 }
 
 function repositoryName(source: string): string {
 	const trimmed = source.replace(/\/+$/, "");
 	const basename = trimmed.slice(trimmed.lastIndexOf("/") + 1).replace(/\.git$/, "");
-	if (!basename) throw new Error(`Cannot determine repository name from dataset source: ${source}`);
+	if (!basename) throw new Error(`无法从数据集来源确定仓库名：${source}`);
 	return basename;
 }
 
@@ -52,10 +52,10 @@ export async function resolveDataset(source: string, cacheDir: string): Promise<
 		const tasksDir = (await directoryStat(nestedTasks)) === "directory" ? nestedTasks : absoluteSource;
 		return validateTasksDir(tasksDir);
 	}
-	if (sourceKind === "other") throw new Error(`Terminal-Bench dataset source is not a directory: ${source}`);
+	if (sourceKind === "other") throw new Error(`Terminal-Bench 数据集来源不是目录：${source}`);
 
 	const isGitUrl = source.startsWith("http://") || source.startsWith("https://") || source.startsWith("git@");
-	if (!isGitUrl) throw new Error(`Terminal-Bench dataset source does not exist: ${source}`);
+	if (!isGitUrl) throw new Error(`Terminal-Bench 数据集来源不存在：${source}`);
 
 	const absoluteCache = path.resolve(cacheDir);
 	await fs.mkdir(absoluteCache, { recursive: true });

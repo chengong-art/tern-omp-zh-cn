@@ -58,7 +58,7 @@ async function callOllamaSearch(
 		const errorText = await readLimitedText(response, "ollama", MAX_ERROR_BYTES, true);
 		const classified = classifyProviderHttpError("ollama", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("ollama", `Ollama API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("ollama", `Ollama API 错误（${response.status}）：${errorText}`, response.status);
 	}
 
 	const raw = await readLimitedText(response, "ollama", MAX_RESPONSE_BYTES, false);

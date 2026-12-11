@@ -139,7 +139,7 @@ class ProgramBuilder {
 	}
 
 	add(op: number, next: number, x = 0, y = 0, z = 0): number {
-		if (this.op.length >= MAX_NODES) throw new RangeError(`more than ${MAX_NODES} instructions`);
+		if (this.op.length >= MAX_NODES) throw new RangeError(`超过 ${MAX_NODES} 条指令`);
 		this.op.push(op);
 		this.next.push(next);
 		this.x.push(x);
@@ -207,7 +207,7 @@ class ProgramBuilder {
 
 	#repeat(body: RegexNode, min: number, max: number, greedy: boolean, next: number, backward: boolean): number {
 		if (min > MAX_NODES || (max !== Infinity && max > MAX_NODES)) {
-			throw new RangeError(`quantifier bound past ${MAX_NODES}`);
+			throw new RangeError(`量词上界超过 ${MAX_NODES}`);
 		}
 		if (greedy && !backward && body.type === "unit") {
 			// One instruction instead of a split per code unit; its retry sits right before it.
@@ -221,7 +221,7 @@ class ProgramBuilder {
 			const checked = optional && emptyFails;
 			const bit = this.#depth;
 			if (checked) {
-				if (bit >= MAX_NULLABLE_DEPTH) throw new RangeError(`nullable loops nested past ${MAX_NULLABLE_DEPTH}`);
+				if (bit >= MAX_NULLABLE_DEPTH) throw new RangeError(`可空循环嵌套超过 ${MAX_NULLABLE_DEPTH}`);
 				this.#depth++;
 			}
 			try {

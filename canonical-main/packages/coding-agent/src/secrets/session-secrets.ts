@@ -35,7 +35,7 @@ export class SessionSecrets {
 
 	/** Open the local vault on demand, sharing its connection across this session's UI and prompt paths. */
 	get store(): Promise<UserSecretStore> {
-		if (this.#closed) throw new Error("This session is closed");
+		if (this.#closed) throw new Error("此会话已关闭。");
 		return (this.#store ??= UserSecretStore.open(this.agentDir).catch(error => {
 			this.#store = undefined;
 			throw error;
@@ -83,7 +83,7 @@ export class SessionSecrets {
 						if (value !== undefined) named.set(id, { id, value, ephemeral: false });
 					}
 				} catch {
-					logger.warn("Saved secrets could not be opened for this session");
+					logger.warn("无法为此会话打开已保存的机密");
 				}
 			}
 			this.restore(await this.#build([...named.values()]));
@@ -130,7 +130,7 @@ export class SessionSecrets {
 		value: string,
 		ephemeral: boolean,
 	): Promise<{ id: string; n?: number; placeholder: string }> {
-		if (!this.enabled) throw new Error("Secret protection is disabled");
+		if (!this.enabled) throw new Error("机密保护已禁用。");
 		const existing = this.atom(id);
 		const n = ephemeral ? (existing?.n ?? ++this.#ephemeralIndex) : undefined;
 		const entry = { id, value, ephemeral, n };
@@ -143,7 +143,7 @@ export class SessionSecrets {
 			await getSecretPlaceholderKey(this.keyDir);
 		}
 		const obfuscator = this.#obfuscator;
-		if (!obfuscator || this.#closed) throw new Error("Secret protection could not be initialized");
+		if (!obfuscator || this.#closed) throw new Error("无法初始化机密保护。");
 		const placeholder = obfuscator.registerNamedSecret(id, value, entry);
 		return { id, n, placeholder };
 	}
@@ -193,7 +193,7 @@ export class SessionSecrets {
 
 	#serialize<T>(operation: () => Promise<T>): Promise<T> {
 		const result = this.#pending.then(() => {
-			if (this.#closed) throw new Error("This session is closed");
+			if (this.#closed) throw new Error("此会话已关闭。");
 			return operation();
 		});
 		this.#pending = result.then(

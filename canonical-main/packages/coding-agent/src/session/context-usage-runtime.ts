@@ -56,7 +56,7 @@ export function estimateSessionSnapcompactSavings(
 	}).catch(err => {
 		// Savings are advisory, and a malformed prompt section must not sink the
 		// whole breakdown (issue #9331).
-		logger.warn("snapcompact savings estimate failed", { error: err });
+		logger.warn("snapcompact 节省量估算失败", { error: err });
 		return undefined;
 	});
 }

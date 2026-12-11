@@ -76,7 +76,7 @@ function parseParams(params: unknown): SpeechUnitParams {
 		typeof value.cwd !== "string" ||
 		!isStringRecord(value.env)
 	) {
-		throw new Error("speech: open requires { command, cwd, env } params");
+		throw new Error("speech：open 需要 { command, cwd, env } 参数。");
 	}
 	return value as SpeechUnitParams;
 }

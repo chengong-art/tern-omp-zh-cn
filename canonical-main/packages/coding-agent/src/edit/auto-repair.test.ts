@@ -28,7 +28,7 @@ describe("computeRepairRegion", () => {
 	test("isolates the breaking hunk of a multi-hunk edit and its reference restores the parse", () => {
 		const next = broken.replace("return a + 1;", "return a + 2;");
 		const region = computeRepairRegion({ path: PATH, prev: BASE, next });
-		if (!region) throw new Error("Expected a repair region");
+		if (!region) throw new Error("期望一个修复区域");
 		expect(region.brokenText).not.toContain("return a + 2;");
 		expect(region.brokenText).toContain("(b * 2;");
 		expect(region.language).toBe("typescript");
@@ -115,7 +115,7 @@ describe("repairParseRegression", () => {
 				.map(line => line.trimStart())
 				.join("\n"),
 		);
-		if (!repair) throw new Error("Expected a repair");
+		if (!repair) throw new Error("期望一个修复");
 		expect(sourceParses(repair.content)).toBe(true);
 		// Realignment restored original bytes for echoed context; only the changed line keeps the model's shape.
 		expect(repair.content).toContain("\treturn doubled;");

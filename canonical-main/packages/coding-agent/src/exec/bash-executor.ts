@@ -262,7 +262,7 @@ function pollRunTrace(trace: RunTrace, onTrace: (trace: ShellTrace) => void): { 
 		last = version;
 		const snapshot: unknown = JSON.parse(trace.snapshot());
 		if (!isShellTrace(snapshot)) {
-			if (!warned) logger.warn("Native shell returned an invalid execution trace", { version });
+			if (!warned) logger.warn("原生 shell 返回了无效的执行跟踪", { version });
 			warned = true;
 			return;
 		}

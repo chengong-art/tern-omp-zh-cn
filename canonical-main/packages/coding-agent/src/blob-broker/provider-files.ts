@@ -89,7 +89,7 @@ export class ProviderFileManager {
 		try {
 			credential = await this.#resolveCredential(model);
 		} catch (error) {
-			logger.warn("blob-broker: provider-file credential resolution failed; trying next image backend", {
+			logger.warn("blob-broker：provider-file 凭据解析失败；正在尝试下一个图片后端", {
 				provider: model.provider,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -100,7 +100,7 @@ export class ProviderFileManager {
 		try {
 			client = this.#clientFor(model, credential);
 		} catch (error) {
-			logger.warn("blob-broker: provider-file client unavailable; trying next image backend", {
+			logger.warn("blob-broker：provider-file 客户端不可用；正在尝试下一个图片后端", {
 				provider: model.provider,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -140,7 +140,7 @@ export class ProviderFileManager {
 					const reference = toProviderFileReference(handle);
 					for (const block of group.blocks) referenceByBlock.set(block, reference);
 				} catch (error) {
-					logger.warn("blob-broker: provider-file upload failed; trying next image backend", {
+					logger.warn("blob-broker：provider-file 上传失败；正在尝试下一个图片后端", {
 						provider: model.provider,
 						error: error instanceof Error ? error.message : String(error),
 					});

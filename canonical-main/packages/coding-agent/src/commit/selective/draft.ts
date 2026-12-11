@@ -270,7 +270,7 @@ export async function assertNotColocatedJj(gitRoot: string): Promise<void> {
 	const jjRoot = vcs.jj(gitRoot)?.root();
 	if (jjRoot && (await fs.realpath(jjRoot)) === (await fs.realpath(gitRoot))) {
 		throw new Error(
-			"Selective commits would leave a duplicate of Jujutsu's working-copy change in this colocated workspace; commit with `jj` instead (`jj commit`, `jj split`).",
+			"选择性提交会在该共置工作区中留下 Jujutsu 工作副本变更的重复；请改用 `jj` 提交（`jj commit`、`jj split`）。",
 		);
 	}
 }
@@ -773,7 +773,7 @@ export class Draft {
 			for (const file of matched) keep.add(file);
 		}
 		if (keep.size === 0) {
-			throw new Error(`No changed path matches any keep target: ${unmatched.join(", ")}.`);
+			throw new Error(`没有变更路径匹配任何保留目标：${unmatched.join(", ")}。`);
 		}
 		let dropped = 0;
 		for (const file of this.#files) {
@@ -808,7 +808,7 @@ export class Draft {
 				const foreign = this.#foreignUnits(file);
 				if (foreign.length > 0) {
 					throw new Error(
-						`${file.path}: take() without units would add lines that are not yours: ${foreign.join(", ")}. Check them with show("${file.path}"), then name the units you mean to take.`,
+						`${file.path}：不带单元的 take() 会加入不属于你的行：${foreign.join(", ")}。请用 show("${file.path}") 检查，然后指名要取的单元。`,
 					);
 				}
 			}
@@ -910,7 +910,7 @@ export class Draft {
 		}
 		const suffix = this.#files.filter(file => file.path.endsWith(`/${target}`));
 		if (suffix.length > 1) {
-			throw new Error(`"${target}" is ambiguous: ${suffix.map(file => file.path).join(", ")}`);
+			throw new Error(`"${target}" 存在歧义：${suffix.map(file => file.path).join(", ")}。`);
 		}
 		return suffix;
 	}

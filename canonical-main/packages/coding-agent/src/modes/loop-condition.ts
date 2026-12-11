@@ -146,7 +146,7 @@ export async function evaluateLoopCondition(
 	const preview = previewOutput(result.output);
 	const detail = preview ? `: ${preview}` : "";
 	const status = exitCode === undefined ? "no exit status" : `exit ${exitCode}`;
-	logger.warn("loop condition command failed", { command: condition.command, exitCode });
+	logger.warn("循环条件命令失败", { command: condition.command, exitCode });
 	return {
 		kind: "error",
 		message: `循环条件 ${quoteCommand(condition.command)} 失败（${status}）${detail}。循环模式已禁用。`,

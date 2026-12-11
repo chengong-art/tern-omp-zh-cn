@@ -84,7 +84,7 @@ export class PythonMemoryGuard {
 				try {
 					await this.#check(kernel, watch);
 				} catch (error) {
-					logger.warn("Python kernel memory check failed", { error: String(error) });
+					logger.warn("Python 内核内存检查失败", { error: String(error) });
 				}
 			}
 		} finally {

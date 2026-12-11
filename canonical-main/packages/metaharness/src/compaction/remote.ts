@@ -108,6 +108,6 @@ export class RemoteHost {
 			stderr: "pipe",
 		});
 		const [stderr, exitCode] = await Promise.all([new Response(child.stderr).text(), child.exited]);
-		if (exitCode !== 0) throw new Error(`scp ${from} ${to} exited ${exitCode}: ${stderr.trim()}`);
+		if (exitCode !== 0) throw new Error(`scp ${from} ${to} 退出码 ${exitCode}：${stderr.trim()}`);
 	}
 }

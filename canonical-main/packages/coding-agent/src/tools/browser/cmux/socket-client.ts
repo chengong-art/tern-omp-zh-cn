@@ -170,7 +170,7 @@ export class CmuxSocketClient {
 			if (relayEndpoint && relayCredentials) await this.#authenticateRelay(relayEndpoint, relayCredentials);
 			if (this.#password) {
 				const line = await this.#sendLine(`auth ${this.#password}`, DEFAULT_CONNECT_TIMEOUT_MS);
-				if (line.startsWith("ERROR:") && !line.includes("未知命令 'auth'")) throw new ToolError(line);
+				if (line.startsWith("ERROR:") && !line.includes("未知命令 'auth'") && !line.includes("unknown command 'auth'")) throw new ToolError(line);
 			}
 			this.#connected = true;
 		} catch (err) {

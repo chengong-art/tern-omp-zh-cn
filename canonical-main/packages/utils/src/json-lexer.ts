@@ -386,7 +386,7 @@ export class JsonLexer {
 		const token = s.slice(start, i);
 		const value = Number(token);
 		if (Number.isFinite(value)) return value;
-		if (this.mode === "strict") throw new SyntaxError(`Invalid number: ${token}`);
+		if (this.mode === "strict") throw new SyntaxError(`无效的数字：${token}`);
 		return undefined;
 	}
 

@@ -628,7 +628,7 @@ async function fetchLatestManifest(
 		}
 	};
 	const noCanary = () =>
-		new Error(`No canary release has been published for ${pkg} yet. Try \`${APP_NAME} update --stable\`.`);
+		new Error(`尚未为 ${pkg} 发布 canary 版本。请尝试 \`${APP_NAME} update --stable\`。`);
 
 	const fromPackument = (packument: unknown): Record<string, unknown> => {
 		const distTags = isRecord(packument) ? packument["dist-tags"] : undefined;
@@ -1409,7 +1409,7 @@ async function runInstaller(
 	env: Record<string, string | undefined> = process.env,
 ): Promise<number> {
 	const bin = $which(name);
-	if (!bin) throw new Error(`${name} not found in PATH`);
+	if (!bin) throw new Error(`PATH 中找不到 ${name}。`);
 	const child = Bun.spawn({ cmd: [bin, ...args], env, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
 	return await child.exited;
 }
@@ -1519,7 +1519,7 @@ export async function migrateRenamedInstall(release: ReleaseInfo, steps: RenameM
 	}
 	if (!verification.ok) {
 		throw new Error(
-			`${formatVerificationFailure(verification, release.version)}; reinstall with: ${installerHint()}`,
+			`${formatVerificationFailure(verification, release.version)}；请重新安装：${installerHint()}。`,
 		);
 	}
 	await finishVerifiedUpdate(verification, release.version);

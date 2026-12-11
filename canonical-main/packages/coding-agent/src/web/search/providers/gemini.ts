@@ -453,7 +453,7 @@ async function parseInteractionsSearchStream(
 			const code = event.error?.code;
 			throw new SearchProviderError(
 				"gemini",
-				`Gemini stream error${code === undefined ? "" : ` (${code})`}: ${event.error?.message ?? "未知错误"}`,
+				`Gemini 流错误${code === undefined ? "" : ` (${code})`}：${event.error?.message ?? "未知错误"}`,
 				typeof code === "number" ? code : 502,
 			);
 		}

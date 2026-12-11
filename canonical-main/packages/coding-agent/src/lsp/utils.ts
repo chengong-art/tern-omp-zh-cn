@@ -438,7 +438,7 @@ export async function applyCodeAction(
 	if (edits.length === 0 && executedCommands.length === 0) {
 		if (resolveError !== undefined) {
 			const reason = resolveError instanceof Error ? resolveError.message : String(resolveError);
-			throw new Error(`codeAction/resolve failed for "${action.title}": ${reason}`);
+			throw new Error(`「${action.title}」的 codeAction/resolve 失败：${reason}。`);
 		}
 		return null;
 	}

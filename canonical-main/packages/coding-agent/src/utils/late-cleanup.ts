@@ -6,7 +6,7 @@ const pendingCleanups = new Set<Promise<void>>();
 export function trackLateCleanup(work: Promise<void>, context: Record<string, unknown>): void {
 	const tracked = work
 		.catch(error => {
-			logger.warn("Deferred cleanup failed", {
+			logger.warn("延迟清理失败", {
 				...context,
 				error: error instanceof Error ? error.message : String(error),
 			});

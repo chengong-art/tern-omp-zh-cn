@@ -507,7 +507,7 @@ export class DapSessionManager {
 							signal,
 						);
 					} catch (error) {
-						logger.warn("Failed to synchronize breakpoint request with child debug session", {
+						logger.warn("未能把断点请求与子调试会话同步", {
 							debugSessionId: session.id,
 							command,
 							error: toErrorMessage(error),
@@ -967,7 +967,7 @@ export class DapSessionManager {
 				// Caller cancellation is not an adapter failure: propagate it instead
 				// of degrading a cancelled call into a successful partial result.
 				if (signal?.aborted) throw error;
-				logger.warn("Failed to list threads for debug session", {
+				logger.warn("未能列出调试会话的线程", {
 					debugSessionId: target.id,
 					error: toErrorMessage(error),
 				});
@@ -1124,7 +1124,7 @@ export class DapSessionManager {
 			try {
 				this.#cleanupIdleSessions();
 			} catch (error) {
-				logger.error("DAP idle session cleanup failed", { error: toErrorMessage(error) });
+				logger.error("DAP 空闲会话清理失败", { error: toErrorMessage(error) });
 			}
 		}
 	}
@@ -1213,7 +1213,7 @@ export class DapSessionManager {
 				);
 				session.breakpoints.set(sourcePath, this.#mapSourceBreakpoints(entries, response?.breakpoints));
 			} catch (error) {
-				logger.warn("Failed to bind source breakpoints in child debug session", {
+				logger.warn("未能绑定子调试会话中的源码断点", {
 					debugSessionId: session.id,
 					sourcePath,
 					error: toErrorMessage(error),
@@ -1235,7 +1235,7 @@ export class DapSessionManager {
 				);
 				session.functionBreakpoints = this.#mapFunctionBreakpoints(root.functionBreakpoints, response?.breakpoints);
 			} catch (error) {
-				logger.warn("Failed to bind function breakpoints in child debug session", {
+				logger.warn("无法在子调试会话中绑定函数断点", {
 					debugSessionId: session.id,
 					error: toErrorMessage(error),
 				});
@@ -1251,7 +1251,7 @@ export class DapSessionManager {
 				);
 				session.instructionBreakpoints = root.instructionBreakpoints.map(entry => ({ ...entry }));
 			} catch (error) {
-				logger.warn("Failed to bind instruction breakpoints in child debug session", {
+				logger.warn("未能绑定子调试会话中的指令断点", {
 					debugSessionId: session.id,
 					error: toErrorMessage(error),
 				});

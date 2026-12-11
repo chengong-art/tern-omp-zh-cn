@@ -112,7 +112,7 @@ function unionCodexModels(
 	for (const { accountId, result } of results) {
 		if (!result) return null;
 		if (result.rejectedStatus !== undefined) {
-			logger.warn("Codex model discovery skipped an account denied by the backend", {
+			logger.warn("Codex 模型发现跳过了一个被后端拒绝的账户", {
 				accountId,
 				status: result.rejectedStatus,
 			});

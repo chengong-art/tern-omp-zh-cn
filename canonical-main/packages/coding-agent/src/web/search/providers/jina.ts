@@ -74,7 +74,7 @@ async function callJinaSearch(
 		const errorText = await response.text();
 		const classified = classifyProviderHttpError("jina", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("jina", `Jina API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("jina", `Jina API 错误（${response.status}）：${errorText}。`, response.status);
 	}
 
 	const payload = (await response.json()) as JinaSearchEnvelope | JinaSearchResponse | null;

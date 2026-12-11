@@ -29,6 +29,6 @@ export function transcribeAudio(
 		case "xai-stt":
 			return transcribeXai(model, request, options);
 		default:
-			throw new AIError.ConfigurationError(`Unsupported transcription API: ${model.api}`);
+			throw new AIError.ConfigurationError(`不支持的转写 API：${model.api}。`);
 	}
 }

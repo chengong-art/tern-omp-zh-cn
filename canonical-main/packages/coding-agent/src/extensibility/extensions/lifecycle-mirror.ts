@@ -278,7 +278,7 @@ export class GuestLifecycleEmitter {
 			.then(
 				() => {},
 				err => {
-					logger.warn("collab guest extension event emit failed", { type: event.type, error: String(err) });
+					logger.warn("协作访客扩展事件发出失败", { type: event.type, error: String(err) });
 				},
 			);
 	}

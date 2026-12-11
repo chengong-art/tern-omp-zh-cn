@@ -43,7 +43,7 @@ function migrateJsonToYml(jsonPath: string, ymlPath: string) {
 		const content = fs.readFileSync(jsonPath, "utf-8");
 		const parsed = JSONC.parse(content);
 		if (!parsed) {
-			logger.warn("migrateJsonToYml: invalid json structure", { path: jsonPath });
+			logger.warn("migrateJsonToYml：json 结构无效", { path: jsonPath });
 			migratedPaths.add(key);
 			return;
 		}
@@ -52,7 +52,7 @@ function migrateJsonToYml(jsonPath: string, ymlPath: string) {
 		writeFileAtomicallySync(ymlPath, stringifyYamlConfig(parsed));
 		migratedPaths.add(key);
 	} catch (error) {
-		logger.warn("migrateJsonToYml: migration failed", { error: String(error) });
+		logger.warn("migrateJsonToYml：迁移失败", { error: String(error) });
 	}
 }
 
@@ -291,7 +291,7 @@ export class ConfigFile<T> implements IConfigFile<T> {
 					message: error.problem,
 				}));
 				const error = new ConfigError(this.id, schemaErrors);
-				logger.warn("Failed to parse config file", { path: this.path(), error });
+				logger.warn("解析配置文件失败", { path: this.path(), error });
 				return this.#storeCache({ error, status: "error" });
 			}
 			const value = checked as T;
@@ -306,7 +306,7 @@ export class ConfigFile<T> implements IConfigFile<T> {
 			}
 			return this.#storeCache({ value, warnings, status: "ok" });
 		} catch (error) {
-			logger.warn("Failed to parse config file", { path: this.path(), error });
+			logger.warn("解析配置文件失败", { path: this.path(), error });
 			return this.#storeCache({
 				error: new ConfigError(this.id, undefined, { err: error, stage: "Unexpected" }),
 				status: "error",
@@ -325,7 +325,7 @@ export class ConfigFile<T> implements IConfigFile<T> {
 			if (isEnoent(error)) {
 				return this.#storeCache({ status: "not-found" });
 			}
-			logger.warn("Failed to read config file", { path: this.path(), error });
+			logger.warn("读取配置文件失败", { path: this.path(), error });
 			return this.#storeCache({
 				error: new ConfigError(this.id, undefined, { err: error, stage: "Read" }),
 				status: "error",

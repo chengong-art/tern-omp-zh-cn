@@ -440,7 +440,7 @@ export function parseConflictUri(raw: string): ParsedConflictUri | null {
 
 	if (!/^\d+$/.test(idPart)) {
 		throw new ToolError(
-			`Invalid conflict URI '${raw}': must be 'conflict://<N>', 'conflict://<N>/<scope>', or 'conflict://*' where N is a positive integer surfaced by a prior \`read\`.`,
+			`无效的冲突 URI '${raw}'：必须是 'conflict://<N>'、'conflict://<N>/<scope>' 或 'conflict://*'，其中 N 是此前 \`read\` 暴露的正整数。`,
 		);
 	}
 	const id = Number.parseInt(idPart, 10);

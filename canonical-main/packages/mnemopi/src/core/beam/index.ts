@@ -123,7 +123,7 @@ function autoMigrateAnnotations(db: Database, dbPath: string | undefined): void 
 			)
 			.get() as { count: number };
 		console.warn(
-			`MNEMOPI_AUTO_MIGRATE=0: ${row.count} annotation rows pending; run scripts/migrate_triplestore_split.py manually.`,
+			`MNEMOPI_AUTO_MIGRATE=0：${row.count} 条注解行待处理；请手动运行 scripts/migrate_triplestore_split.py。`,
 		);
 		return;
 	}

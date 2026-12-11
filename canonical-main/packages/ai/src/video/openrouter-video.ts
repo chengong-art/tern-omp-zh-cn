@@ -42,7 +42,7 @@ function videoBaseUrl(model: Model<Api>): string {
 async function responseError(response: Response, model: Model<Api>): Promise<VideoApiError> {
 	const { detail, code } = await readOpenAIErrorEnvelope(response);
 	return new VideoApiError(
-		`${model.provider}/${model.id} video API error (${response.status}): ${detail || response.statusText}`,
+		`${model.provider}/${model.id} 视频 API 错误（${response.status}）：${detail || response.statusText}。`,
 		response.status,
 		{ headers: response.headers, code },
 	);

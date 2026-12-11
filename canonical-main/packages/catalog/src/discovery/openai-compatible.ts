@@ -27,7 +27,7 @@ export async function withOpenAICompatibleDiscoveryTimeout<T>(
 ): Promise<T> {
 	const controller = new AbortController();
 	const timer = setTimeout(
-		() => controller.abort(new DOMException("The operation timed out.", "TimeoutError")),
+		() => controller.abort(new DOMException("操作超时。", "TimeoutError")),
 		timeoutMs,
 	);
 	try {

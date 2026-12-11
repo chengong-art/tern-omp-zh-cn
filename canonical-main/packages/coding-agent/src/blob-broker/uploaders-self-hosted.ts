@@ -268,7 +268,7 @@ function createFtpUploader(config: DestinationRuntimeConfig): BlobUploader {
 					clearTimeout(timer);
 				}
 				if (timedOut) {
-					throw new Error(`${protocol.toUpperCase()} upload command timed out after ${timeoutMs}ms`);
+					throw new Error(`${protocol.toUpperCase()} 上传命令在 ${timeoutMs}ms 后超时`);
 				}
 				if (exitCode !== 0) {
 					throw new Error(

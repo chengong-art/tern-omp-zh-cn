@@ -293,7 +293,7 @@ async function callSearch(
 		if (classified) throw classified;
 		throw new SearchProviderError(
 			"anthropic",
-			`Anthropic API error (${response.status}): ${errorText}`,
+			`Anthropic API 错误（${response.status}）：${errorText}。`,
 			response.status,
 		);
 	}
@@ -410,7 +410,7 @@ function parseResponse(response: AnthropicApiResponse): SearchResponse {
 		answer = `${refusal} The results it found before declining follow.`;
 		citations.length = 0;
 	} else if (sources.length === 0 && toolErrors.size > 0) {
-		throw new SearchProviderError("anthropic", `Anthropic web search failed: ${[...toolErrors].join(", ")}.`);
+		throw new SearchProviderError("anthropic", `Anthropic 网络搜索失败：${[...toolErrors].join(", ")}。`);
 	}
 
 	// Top-level usage counts only the attempt that served the turn; a refusal

@@ -199,7 +199,7 @@ export class STTController {
 			if (signal.aborted) return null;
 			const msg = err instanceof Error ? err.message : "STT 依赖设置失败";
 			options.showWarning(msg);
-			logger.error("STT dependency setup failed", { error: msg });
+			logger.error("STT 依赖安装失败", { error: msg });
 			return null;
 		}
 	}
@@ -305,7 +305,7 @@ export class STTController {
 			this.#streamRecorder = this.#createCapture((error, samples) => {
 				if (this.#disposed || this.#cloudModel !== model || this.#state !== "recording") return;
 				if (error) {
-					logger.error("Native microphone capture failed", { error: error.message });
+					logger.error("原生麦克风采集失败", { error: error.message });
 					const recorder = this.#streamRecorder;
 					this.#streamRecorder = null;
 					try {
@@ -330,7 +330,7 @@ export class STTController {
 			this.#cleanupCloud();
 			const msg = err instanceof Error ? err.message : "启动麦克风采集失败";
 			options.showWarning(msg);
-			logger.error("STT recording failed to start", { error: msg });
+			logger.error("STT 录音启动失败", { error: msg });
 			return;
 		}
 
@@ -406,7 +406,7 @@ export class STTController {
 			if (!this.#disposed) {
 				const msg = err instanceof Error ? err.message : "Transcription failed";
 				options.showWarning(msg);
-				logger.error(`STT ${kind} transcription failed`, { error: msg });
+				logger.error(`STT ${kind} 转写失败`, { error: msg });
 			}
 		}
 		if (this.#disposed) {
@@ -478,7 +478,7 @@ export class STTController {
 			recorder = this.#createCapture((error, samples) => {
 				if (this.#disposed || this.#stream !== stream || this.#state !== "recording") return;
 				if (error) {
-					logger.error("Native microphone capture failed", { error: error.message });
+					logger.error("原生麦克风采集失败", { error: error.message });
 					const activeRecorder = this.#streamRecorder;
 					this.#streamRecorder = null;
 					try {
@@ -504,7 +504,7 @@ export class STTController {
 			this.#cleanupStream();
 			const msg = err instanceof Error ? err.message : "启动麦克风采集失败";
 			options.showWarning(msg);
-			logger.error("STT recording failed to start", { error: msg });
+			logger.error("STT 录音启动失败", { error: msg });
 			return;
 		}
 		this.#streamRecorder = recorder;

@@ -204,7 +204,7 @@ async function installOnnxRuntimeCudaProviders(packageDir: string, runtimeDir: s
 	});
 	if (exitCode !== 0) {
 		throw new Error(
-			`Failed to install ONNX Runtime CUDA provider binaries into ${binDir} with ${process.execPath} ${script} (exit ${exitCode}). Remove the tiny-model side runtime cache at ${runtimeDir} and retry with network access. ${output}`,
+			`未能用 ${process.execPath} ${script} 将 ONNX Runtime CUDA provider 二进制文件安装到 ${binDir}（退出码 ${exitCode}）。请删除 ${runtimeDir} 处的 tiny-model 侧运行时缓存，并在有网络访问的情况下重试。${output}`,
 		);
 	}
 }

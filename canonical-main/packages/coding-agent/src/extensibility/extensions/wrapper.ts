@@ -405,7 +405,7 @@ export class ExtensionToolWrapper<TParameters extends TSchema = TSchema, TDetail
 				if (err instanceof Error) {
 					throw err;
 				}
-				throw new Error(`Extension failed, blocking execution: ${String(err)}`);
+				throw new Error(`扩展失败，阻止执行：${String(err)}。`);
 			}
 		}
 		if (!loopDispatchedToolCall) {
@@ -583,21 +583,25 @@ export class ExtensionToolWrapper<TParameters extends TSchema = TSchema, TDetail
 				cancelPreflight();
 				if (safetyChecks) {
 					throw new Error(
-						`Tool "${this.tool.name}" has pending provider safety checks but no interactive UI is available.`,
+						`工具「${this.tool.name}」有待处理的服务商安全检查，但没有可用的交互式 UI。`,
 					);
 				}
 				if (resolved.source === "restriction") {
 					throw new Error(
-						`Tool "${this.tool.name}" requires approval but no interactive UI available.\n` +
+						`工具「${this.tool.name}」需要批准，但没有可用的交互式 UI。
+` +
 							`Reason: ${resolved.reason}\n` +
 							`受限文件夹（tools.restrictedFolders）在所有审批模式下都会询问。`,
 					);
 				}
 				throw new Error(
-					`Tool "${this.tool.name}" requires approval but no interactive UI available.\n` +
+					`工具「${this.tool.name}」需要批准，但没有可用的交互式 UI。
+` +
 						`Options:\n` +
-						`  1. Set tools.approvalMode: yolo in /settings\n` +
-						`  2. Add tools.approval.${this.tool.name}: allow to config\n` +
+						`  1. 在 /settings 中设置 tools.approvalMode: yolo
+` +
+						`  2. 在配置中添加 tools.approval.${this.tool.name}: allow
+` +
 						`  3. Use an interactive UI to approve the tool call`,
 				);
 			}

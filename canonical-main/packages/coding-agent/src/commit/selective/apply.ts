@@ -62,8 +62,8 @@ export interface CommitOutcome {
  */
 export function composeMessage(request: CommitRequest): string {
 	const subject = request.subject.trim();
-	if (!subject) throw new Error("Commit subject is empty.");
-	if (subject.includes("\n")) throw new Error("Commit subject must be one line; put details in `body`.");
+	if (!subject) throw new Error("提交主题为空。");
+	if (subject.includes("\n")) throw new Error("提交主题必须是一行；详情请放入 `body`。");
 	const body = (typeof request.body === "string" ? request.body : (request.body ?? []).join("\n")).trim();
 	const references = request.fixes === undefined ? [] : Array.isArray(request.fixes) ? request.fixes : [request.fixes];
 	const fixes = references.map(reference => `Fixes ${/^\d+$/.test(String(reference)) ? `#${reference}` : reference}`);
@@ -82,7 +82,7 @@ async function patchFor(repo: VcsGitRepo, change: SelectedChange, signal?: Abort
 			const module = vcs.git(absolute);
 			const sameRoot = module && (await fs.realpath(module.info().repoRoot)) === (await fs.realpath(absolute));
 			if (!sameRoot || `Subproject commit ${await module.headSha()}\n` !== change.after.text) {
-				throw new Error(`${change.path}: submodule HEAD changed since the draft; build a new draft.`);
+				throw new Error(`${change.path}：自草稿以来子模块 HEAD 已变化；请重新生成草稿。`);
 			}
 		}
 		return formatTextPatch(change.path, change.before, change.after);
@@ -121,8 +121,8 @@ export async function commitSelection(
 		if (draft.paths.length > 0) throw new Error("未选择任何内容；请先 take()。");
 		throw new Error(
 			draft.skipped.length > 0
-				? `Nothing to commit: only ${draft.skipped.join(", ")} changed (submodule or nested repository), which selective commits skip.`
-				: `Nothing to commit: ${shortenPath(draft.root)} has no changes against HEAD.`,
+				? `没有可提交的内容：只有 ${draft.skipped.join(", ")} 发生变更（子模块或嵌套仓库），选择性提交会跳过它。`
+				: `没有可提交的内容：${shortenPath(draft.root)} 相对 HEAD 没有变更。`,
 		);
 	}
 	const repo = vcs.requireGit(draft.root);
@@ -133,7 +133,7 @@ export async function commitSelection(
 	}
 	if (operation) {
 		throw new Error(
-			`A ${operation === "am" ? "git am" : operation} is in progress; finish or abort it before using commit(). Use plain \`git commit\` for commits within that operation.`,
+			`正在进行 ${operation === "am" ? "git am" : operation}；请先完成或中止，再使用 commit()。该操作内的提交请直接使用 \`git commit\`。`,
 		);
 	}
 	const gitDir = repo.info().gitDir;
@@ -144,7 +144,7 @@ export async function commitSelection(
 		if (patch) patches.push({ path: change.path, patch });
 	}
 	if (patches.length === 0 && !request.allowEmpty) throw new Error("选择与 HEAD 一致；无可提交内容。");
-	if (request.amend && draft.head === null) throw new Error("Nothing to amend: the branch has no commits yet.");
+	if (request.amend && draft.head === null) throw new Error("没有可修正的内容：该分支还没有提交。");
 	const joined = vcs.joinPatches(patches.map(entry => entry.patch));
 	const indexPath = path.join(
 		gitDir,
@@ -165,7 +165,7 @@ export async function commitSelection(
 			}
 			if (patches.length === 0 && head === null) {
 				throw new Error(
-					"allowEmpty needs an existing HEAD; make the branch's first commit with plain `git commit`.",
+					"allowEmpty 需要已存在的 HEAD；请用普通的 `git commit` 完成该分支的首次提交。",
 				);
 			}
 			// Hooks see this index; preserve HEAD's sparse exclusions from the shared index.
@@ -180,7 +180,7 @@ export async function commitSelection(
 					if (!(await repo.canApplyPatch(entry.patch, { cached: true, indexPath }))) blocked.push(entry.path);
 				}
 				throw new Error(
-					`HEAD moved from ${shortSha(draft.head)} to ${shortSha(head)}, which changed ${blocked.join(", ") || "已选路径"}; build a new draft.`,
+					`HEAD 从 ${shortSha(draft.head)} 变为 ${shortSha(head)}，${blocked.join(", ") || "已选路径"} 随之改变；请重新生成草稿。`,
 				);
 			}
 			try {

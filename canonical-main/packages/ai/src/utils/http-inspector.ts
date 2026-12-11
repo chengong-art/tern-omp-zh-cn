@@ -93,7 +93,7 @@ export async function appendRawHttpRequestDumpFor400(
 		await Bun.write(filePath, `${JSON.stringify(payload, null, 2)}\n`);
 		// Dumps are rare; bound the directory right after adding to it.
 		pruneHttpRequestDumps(dumpDir, { keep: fileName }).catch(err => {
-			logger.warn("Failed to prune HTTP request dumps", { dir: dumpDir, err });
+			logger.warn("清理 HTTP 请求转储失败", { dir: dumpDir, err });
 		});
 		return `${message}\n${RAW_HTTP_REQUEST_LINE}${filePath}`;
 	} catch (writeError) {

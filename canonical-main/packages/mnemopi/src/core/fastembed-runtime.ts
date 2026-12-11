@@ -119,7 +119,7 @@ export async function prepareWindowsFastembedRuntime({
 }: WindowsFastembedRuntimeOptions): Promise<WindowsFastembedRuntime> {
 	const { ortEntry, ortPackageDir } = resolveFastembedOrt(fastembedPackageDir);
 	if (!ortEntry) {
-		throw new Error(`Cannot find module onnxruntime-node beside ${fastembedEntry}`);
+		throw new Error(`在 ${fastembedEntry} 旁找不到模块 onnxruntime-node。`);
 	}
 	const dllGlob = new Bun.Glob(`bin/napi-*/win32/${arch}/onnxruntime.dll`);
 	let dllDir: string | undefined;
@@ -128,7 +128,7 @@ export async function prepareWindowsFastembedRuntime({
 		break;
 	}
 	if (!dllDir) {
-		throw new Error(`Cannot find module onnxruntime-node Windows DLL for ${arch} beside ${ortEntry}`);
+		throw new Error(`在 ${ortEntry} 旁找不到 ${arch} 的 onnxruntime-node Windows DLL。`);
 	}
 
 	const currentPath = env.PATH;
@@ -273,9 +273,9 @@ export function applyEmbedSessionBudget(ort: OrtModule, parallelism: number, cac
 /** The ORT module paired with the fastembed {@link loadFastembed} resolved. */
 function pairedFastembedOrt(): OrtModule {
 	const loaded = loadedFastembed;
-	if (loaded === null) throw new Error("fastembed is not loaded");
+	if (loaded === null) throw new Error("fastembed 未加载。");
 	const { ortEntry } = resolveFastembedOrt(loaded.fastembedPackageDir);
-	if (ortEntry === null) throw new Error(`Cannot find module onnxruntime-node beside ${loaded.entry}`);
+	if (ortEntry === null) throw new Error(`在 ${loaded.entry} 旁找不到模块 onnxruntime-node。`);
 	return loaded.require(ortEntry);
 }
 
@@ -320,7 +320,7 @@ async function loadFastembedOnce(): Promise<FastembedModule> {
 		const manifestPath = requireDirect.resolve("fastembed/package.json");
 		const manifest: { version?: unknown } = requireDirect(manifestPath);
 		if (manifest.version !== FASTEMBED_SPEC) {
-			throw new Error(`Cannot find package fastembed@${FASTEMBED_SPEC}; resolved ${String(manifest.version)}`);
+			throw new Error(`找不到包 fastembed@${FASTEMBED_SPEC}；解析结果为 ${String(manifest.version)}。`);
 		}
 		return await loadResolvedFastembed(requireDirect.resolve("fastembed"), path.dirname(manifestPath));
 	} catch (error) {
@@ -357,7 +357,7 @@ async function loadFromRuntimeInstall(): Promise<FastembedModule> {
 			probePackage: ["fastembed", "onnxruntime-node"],
 		});
 	} catch (error) {
-		logger.warn("mnemopi: fastembed runtime install failed; local embeddings unavailable", {
+		logger.warn("mnemopi：fastembed 运行时安装失败；本地嵌入不可用。", {
 			error: String(error),
 		});
 		throw error;
@@ -369,7 +369,7 @@ async function loadFromRuntimeInstall(): Promise<FastembedModule> {
 	// the runtime cache.
 	installRuntimeModuleResolver({ runtimeNodeModules: nodeModules });
 	const entry = resolveRuntimeModule(nodeModules, "fastembed");
-	if (!entry) throw new Error(`fastembed runtime install at ${runtimeDir} has no loadable entry`);
+	if (!entry) throw new Error(`${runtimeDir} 处的 fastembed 运行时安装没有可加载的入口。`);
 	return loadResolvedFastembed(entry, path.join(nodeModules, "fastembed"));
 }
 

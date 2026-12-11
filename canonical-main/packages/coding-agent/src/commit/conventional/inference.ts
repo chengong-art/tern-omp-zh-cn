@@ -177,7 +177,7 @@ export class OmpCommitInference implements CommitInference {
 				}
 			}
 		}
-		throw lastError ?? new Error(`Max retries exceeded for ${request.operation}`);
+		throw lastError ?? new Error(`${request.operation} 已超过最大重试次数`);
 	}
 
 	/** Release the cache and auth-storage handles after generation completes. */

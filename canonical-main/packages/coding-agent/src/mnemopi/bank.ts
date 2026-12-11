@@ -120,7 +120,7 @@ class MnemopiStoreWorker {
 
 	async open(options: MnemopiOptions): Promise<RemoteMnemopiBank> {
 		const bank = await this.hold(() => this.link.call("open", options));
-		if (!(bank instanceof RemoteMnemopiBank)) throw new Error("Mnemopi store worker answered open without a bank");
+		if (!(bank instanceof RemoteMnemopiBank)) throw new Error("Mnemopi 存储 worker 应答了 open 但没有 bank。");
 		return bank;
 	}
 
@@ -132,7 +132,7 @@ class MnemopiStoreWorker {
 	#die(reason: string): void {
 		if (this.#exitReason !== undefined) return;
 		this.#exitReason = reason;
-		if (reason !== "terminated") logger.error("Mnemopi store worker died", { reason });
+		if (reason !== "terminated") logger.error("Mnemopi 存储 worker 已死亡", { reason });
 		this.link.close(`Mnemopi store worker ${reason}`);
 	}
 }
@@ -250,7 +250,7 @@ export class MnemopiBank {
 	}
 
 	async #run<T>(operation: (bank: RemoteMnemopiBank) => Promise<T>): Promise<T> {
-		if (this.#closed) throw new Error("Mnemopi bank is closed.");
+		if (this.#closed) throw new Error("Mnemopi bank 已关闭。");
 		const { worker, bank } = this.#open();
 		const remote = await bank;
 		return worker.hold(() => operation(remote));
@@ -266,12 +266,12 @@ export async function smokeTestMnemopiStoreWorker({
 	const worker = new MnemopiStoreWorker();
 	const timeout = Promise.withResolvers<never>();
 	const timer = setTimeout(
-		() => timeout.reject(new Error(`mnemopi store worker did not pong within ${timeoutMs}ms`)),
+		() => timeout.reject(new Error(`mnemopi 存储 worker 未在 ${timeoutMs}ms 内返回 pong。`)),
 		timeoutMs,
 	);
 	try {
 		const answer = await Promise.race([worker.hold(() => worker.link.call("ping")), timeout.promise]);
-		if (answer !== "pong") throw new Error(`mnemopi store worker: expected pong, got ${JSON.stringify(answer)}`);
+		if (answer !== "pong") throw new Error(`mnemopi 存储 worker：应为 pong，实际收到 ${JSON.stringify(answer)}。`);
 	} finally {
 		clearTimeout(timer);
 		worker.terminate();

@@ -151,7 +151,7 @@ async function callBraveSearch(
 		const errorText = await readLimitedText(response, "brave", MAX_ERROR_BYTES, true);
 		const classified = classifyProviderHttpError("brave", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("brave", `Brave API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("brave", `Brave API 错误（${response.status}）：${errorText}`, response.status);
 	}
 
 	const raw = await readLimitedText(response, "brave", MAX_RESPONSE_BYTES);

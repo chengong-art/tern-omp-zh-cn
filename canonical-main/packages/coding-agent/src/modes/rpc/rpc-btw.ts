@@ -171,7 +171,7 @@ export class RpcBtwController {
 					continue;
 				}
 				throw new Error(
-					`/btw history could not be saved: ${toError(error).message}. Fix the storage and retry; unsaved answers remain in this session.`,
+					`/btw 历史无法保存：${toError(error).message}。请修复存储后重试；未保存的答案仍保留在本会话中。`,
 					{ cause: error },
 				);
 			}

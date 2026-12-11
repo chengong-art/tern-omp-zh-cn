@@ -279,9 +279,9 @@ function parseBulkDirectives(content: string, registeredIds: ReadonlySet<number>
 			? `按 id 批量只接受 @ours/@theirs/@base/@both 标记——每个 id 一方，单行。`
 			: "";
 		throw new ToolError(
-			`Malformed \`conflict://*\` per-id block: ${stray.length} line(s) are not \`<id>: @side\` directives (first: \`${truncateDirectiveLine(sample)}\`). ` +
+			`\`conflict://*\` 的逐 id 块格式错误：有 ${stray.length} 行不是 \`<id>: @side\` 指令（第一行：\`${truncateDirectiveLine(sample)}\`）。` +
 				tokenHint +
-				`Literal or multi-line replacement content isn't supported in a per-id block — resolve those blocks with individual \`write({ path: "conflict://<N>", content })\` calls (you can issue several at once). ` +
+				`逐 id 块中不支持字面量或多行替换内容 —— 请用单独的 \`write({ path: "conflict://<N>", content })\` 调用解决这些块（可一次发起多个）。` +
 				`若只是选边，请让每个非空行写成 \`<id>: @ours\`（或 @theirs/@base/@both）。`,
 		);
 	}

@@ -13,7 +13,7 @@ function envTimeoutMs(): number | undefined {
 	if (!raw) return undefined;
 	const value = Number(raw);
 	if (Number.isFinite(value) && value >= 0) return value;
-	logger.warn("Ignoring invalid OMP_MCP_TIMEOUT_MS env value; expected a non-negative number", {
+	logger.warn("忽略无效的 OMP_MCP_TIMEOUT_MS 环境变量值；应为非负数", {
 		value: raw,
 	});
 	return undefined;
@@ -82,7 +82,7 @@ export function resolveMCPStartupTimeoutMs(configTimeout?: number): number {
 	if (raw) {
 		const value = Number(raw);
 		if (Number.isFinite(value) && value >= 0) return value;
-		logger.warn("Ignoring invalid OMP_MCP_STARTUP_TIMEOUT_MS env value; expected a non-negative number", {
+		logger.warn("忽略无效的 OMP_MCP_STARTUP_TIMEOUT_MS 环境变量值；应为非负数", {
 			value: raw,
 		});
 	}

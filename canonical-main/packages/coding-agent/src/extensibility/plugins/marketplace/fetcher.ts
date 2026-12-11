@@ -212,7 +212,7 @@ export function parseMarketplaceCatalog(content: string, filePath: string): Mark
 				typeof plugins[i] === "object" && plugins[i] !== null
 					? ((plugins[i] as Record<string, unknown>).name ?? `[${i}]`)
 					: `[${i}]`;
-			logger.warn(`Skipping invalid plugin ${name}: ${(err as Error).message}`);
+			logger.warn(`跳过无效插件 ${name}：${(err as Error).message}`);
 		}
 	}
 	// Replace the plugins array with only valid entries
@@ -248,7 +248,7 @@ async function readMarketplaceCatalog(
 		}
 	}
 	throw new Error(
-		`Marketplace catalog not found at ${tried.map(p => `"${p}"`).join(" or ")}. ` +
+		`在 ${tried.map(p => `"${p}"`).join(" or ")} 处未找到市场目录。` +
 			`确保目录存在且包含以下之一：${CATALOG_RELATIVE_PATHS.join(", ")}。`,
 	);
 }

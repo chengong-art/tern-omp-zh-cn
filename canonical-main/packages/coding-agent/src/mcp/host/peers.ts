@@ -141,7 +141,7 @@ function legacyRequestHandler(deps: McpPeerDeps): (method: string) => Promise<un
 	return async method => {
 		if (method === "ping") return {};
 		if (method === "roots/list") return { roots: deps.roots() };
-		throw Object.assign(new Error(`Unsupported server request: ${method}`), { code: MCPErrorCode.MethodNotFound });
+		throw Object.assign(new Error(`不支持的服务器请求：${method}`), { code: MCPErrorCode.MethodNotFound });
 	};
 }
 
@@ -221,7 +221,7 @@ class PeerWire {
 					transport: this.kind,
 					stage: "decode",
 					failure: "malformed_response",
-					message: `MCP server answered ${method} with a result that is not an object`,
+					message: `MCP 服务器对 ${method} 的应答结果不是对象。`,
 					retryable: false,
 				});
 			}
@@ -1050,7 +1050,7 @@ export const mcpUpstreams: McpUpstreams = {
 					transport: kind,
 					stage: "connect",
 					failure: "timeout",
-					message: `MCP server did not answer within ${timeoutMs}ms${stderr ? `\n${stderr}` : ""}`,
+					message: `MCP 服务器未在 ${timeoutMs}ms 内应答${stderr ? `\n${stderr}` : ""}`,
 					retryable: false,
 					cause: error,
 				});

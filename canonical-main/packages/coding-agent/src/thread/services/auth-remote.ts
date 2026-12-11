@@ -134,7 +134,7 @@ class RemoteAuthAvailability {
 			return entry;
 		}
 		const entry = this.#fetch().get(provider);
-		if (!entry) throw new Error(`keys.availability omitted the requested provider ${provider}`);
+		if (!entry) throw new Error(`keys.availability 未包含所请求的服务商 ${provider}。`);
 		return entry;
 	}
 
@@ -563,7 +563,7 @@ export class RemoteAuthStorageBackend
 	async replaceStore(store: AuthCredentialStore): Promise<void> {
 		// Contract on failure: the offered store is closed, the current one stays active.
 		store.close();
-		throw new Error("AuthStorage.replaceStore must run on the main thread, which owns the credential store");
+		throw new Error("AuthStorage.replaceStore 必须在拥有凭据存储的主线程上运行。");
 	}
 
 	close(): void {

@@ -325,7 +325,7 @@ export async function lzmaDecompress(props: Uint8Array, bytes: Uint8Array, outSi
 		return output;
 	} catch (error) {
 		if (error instanceof ArchiveError) throw error;
-		throw new ArchiveError(`Invalid LZMA stream: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ArchiveError(`LZMA 流无效：${error instanceof Error ? error.message : String(error)}。`);
 	}
 }
 
@@ -411,7 +411,7 @@ export async function lzma2Decompress(dictSizeProp: number, bytes: Uint8Array, m
 				throw new ArchiveError("无效的 LZMA2 流：属性未初始化");
 			if (setsProperties) {
 				let property = takeByte();
-				if (property >= 9 * 5 * 5) throw new ArchiveError("Invalid LZMA2 properties");
+				if (property >= 9 * 5 * 5) throw new ArchiveError("LZMA2 属性无效。");
 				const lc = property % 9;
 				property = Math.floor(property / 9);
 				const lp = property % 5;
@@ -432,6 +432,6 @@ export async function lzma2Decompress(dictSizeProp: number, bytes: Uint8Array, m
 		return output.subarray(0, decoder.outputPos);
 	} catch (error) {
 		if (error instanceof ArchiveError) throw error;
-		throw new ArchiveError(`Invalid LZMA2 stream: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ArchiveError(`LZMA2 流无效：${error instanceof Error ? error.message : String(error)}。`);
 	}
 }

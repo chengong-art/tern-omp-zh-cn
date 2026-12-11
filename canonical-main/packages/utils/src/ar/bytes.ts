@@ -12,7 +12,7 @@ export function assertByteRange(bytes: Uint8Array, start: number, end: number, w
 		end < start ||
 		end > bytes.byteLength
 	) {
-		throw new ArchiveError(`Invalid ${format} archive: truncated ${what}`);
+		throw new ArchiveError(`无效的 ${format} 归档：${what} 被截断。`);
 	}
 }
 

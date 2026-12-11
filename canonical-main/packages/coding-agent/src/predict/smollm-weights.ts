@@ -138,7 +138,7 @@ export function prefetchSmolLmWeights(): void {
 			},
 			(error: unknown) => {
 				prefetchRetryAt = Date.now() + PREFETCH_RETRY_MS;
-				logger.warn("smollm weights: download failed; word completion stays on n-gram", {
+				logger.warn("smollm 权重：下载失败；词语补全仍使用 n-gram", {
 					error: String(error),
 				});
 			},

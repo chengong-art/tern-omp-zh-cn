@@ -168,7 +168,7 @@ export async function runRenderCommand(args: RenderCommandArgs): Promise<number>
 				const max = Math.max(...times);
 				const bytesPer = repaints[0]!.bytes;
 				report.push(
-					`repaint  ${formatMs(avg)} avg over ${repaints.length} (min ${formatMs(min)}, max ${formatMs(max)}), ${formatBytes(bytesPer)}/frame`,
+					`repaint  平均 ${formatMs(avg)}（共 ${repaints.length} 次，最小 ${formatMs(min)}，最大 ${formatMs(max)}），每帧 ${formatBytes(bytesPer)}`,
 				);
 			}
 			process.stderr.write(`${report.join("\n")}\n`);

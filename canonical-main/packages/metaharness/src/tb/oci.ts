@@ -118,7 +118,7 @@ export async function fetchImageConfig(image: string, arch: GuestArch): Promise<
 			return field(p, "os") === "linux" && field(p, "architecture") === platform;
 		});
 		const digest = field(match, "digest");
-		if (typeof digest !== "string") throw new Error(`${image} has no linux/${platform} manifest`);
+		if (typeof digest !== "string") throw new Error(`${image} 没有 linux/${platform} 清单。`);
 		manifest = await registry.json("manifests", digest);
 	}
 	const digest = field(field(manifest, "config"), "digest");

@@ -32,7 +32,7 @@ function jsonBodyError(label: string, text: string, headers: Headers): SpeechApi
 	const detail =
 		typeof body.error === "string" ? body.error : typeof error.message === "string" ? error.message : text;
 	return new SpeechApiError(
-		`${label} speech API returned an error body: ${detail.slice(0, 300)}`,
+		`${label} 语音 API 返回了错误响应体：${detail.slice(0, 300)}`,
 		status ?? UNREPORTED_ERROR_BODY_STATUS,
 		{ headers },
 	);
@@ -67,7 +67,7 @@ export async function postSpeechRequest(
 			if (!response.ok) {
 				const detail = await response.text();
 				throw new SpeechApiError(
-					`${label} speech API failed (${response.status}): ${detail.slice(0, 300)}`,
+					`${label} 语音 API 失败（${response.status}）：${detail.slice(0, 300)}`,
 					response.status,
 					{
 						headers: response.headers,

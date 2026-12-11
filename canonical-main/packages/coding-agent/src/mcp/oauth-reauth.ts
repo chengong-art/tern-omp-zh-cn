@@ -530,7 +530,9 @@ export async function runMcpOAuthFlow(opts: McpOAuthFlowRunOptions): Promise<OAu
 		new URL(opts.tokenUrl);
 	} catch {
 		throw new Error(
-			`Invalid OAuth URLs. Please check:\n  Authorization URL: ${opts.authUrl}\n  Token URL: ${opts.tokenUrl}`,
+			`无效的 OAuth URL。请检查：
+  授权 URL：${opts.authUrl}
+  令牌 URL：${opts.tokenUrl}。`,
 		);
 	}
 
@@ -660,7 +662,7 @@ export async function runMcpOAuthFlow(opts: McpOAuthFlowRunOptions): Promise<OAu
 		} else if (errorMsg.includes("ECONNREFUSED") || errorMsg.includes("fetch failed")) {
 			throw new Error("无法连接 OAuth 服务器。请检查 URL 与网络连接。");
 		} else {
-			throw new Error(`OAuth authentication failed: ${errorMsg}`);
+			throw new Error(`OAuth 认证失败：${errorMsg}。`);
 		}
 	} finally {
 		opts.releaseManualInput?.();

@@ -292,7 +292,7 @@ function answerOf(product: string, label: string, answer: unknown): unknown {
 			);
 		}
 	}
-	throw new TernError("protocol", `${product} answered ${label} without "ok" or "error"`);
+	throw new TernError("protocol", `${product} 对 ${label} 的应答既无 "ok" 也无 "error"`);
 }
 
 /**
@@ -392,7 +392,7 @@ export class TernSocketClient {
 	}
 
 	#throwIfClosed(): void {
-		if (this.#closed) throw this.#closeError ?? new TernError("closed", `${this.product} connection closed`);
+		if (this.#closed) throw this.#closeError ?? new TernError("closed", `${this.product} 连接已关闭`);
 	}
 
 	async #send(channel: TernChannel, body: object, label: string, opts: TernRequestOptions): Promise<unknown> {
@@ -424,14 +424,14 @@ export class TernSocketClient {
 		try {
 			this.#transport.write(frameBytes);
 		} catch (error) {
-			this.#take(id)?.reject(new TernError("closed", `${this.product} connection failed: ${errorMessage(error)}`));
+			this.#take(id)?.reject(new TernError("closed", `${this.product} 连接失败：${errorMessage(error)}`));
 		}
 		return await promise;
 	}
 
 	/** Close the connection; every pending op rejects. */
 	close(): void {
-		this.#fail(new TernError("closed", `${this.product} connection closed`));
+		this.#fail(new TernError("closed", `${this.product} 连接已关闭`));
 	}
 
 	async #open(): Promise<void> {

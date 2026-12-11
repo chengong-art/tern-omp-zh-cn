@@ -640,7 +640,7 @@ export class TtsrCoordinator {
 		for (const output of this.#inspector.outputs(message)) {
 			const pending: Promise<void> = this.#judgeOutput(output, generation)
 				.catch(error => {
-					logger.warn("TTSR judged rule check failed", {
+					logger.warn("TTSR 裁判规则检查失败", {
 						subject: output.subject,
 						error: error instanceof Error ? error.message : String(error),
 					});

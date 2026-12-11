@@ -208,7 +208,7 @@ const streamAzureOpenAIResponsesOnce = (
 
 			if (!sawTerminalResponseEvent) {
 				throw new AIError.ProviderResponseError(
-					"Azure OpenAI responses stream closed before a terminal response event was received",
+					"Azure OpenAI responses 流在收到终止响应事件之前关闭。",
 					{ provider: model.provider, kind: "incomplete-stream" },
 				);
 			}

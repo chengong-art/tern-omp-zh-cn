@@ -55,7 +55,7 @@ export async function runCleanse(
 	signal: AbortSignal,
 ): Promise<CleanseCommandResult> {
 	const maxAgents = options.maxAgents ?? 32;
-	if (!Number.isInteger(maxAgents) || maxAgents <= 0) throw new Error("--agents must be a positive integer");
+	if (!Number.isInteger(maxAgents) || maxAgents <= 0) throw new Error("--agents 必须是正整数");
 	const model = options.model?.trim() || DEFAULT_MODEL;
 	const cwd = getProjectDir();
 	let runtime: CleanseAgentRuntime | undefined;

@@ -286,7 +286,7 @@ export async function syncRelayInstalls(options: RelayInstallSyncOptions = {}): 
 					changed = true;
 				}
 			} catch (error) {
-				logger.warn("browser relay native host refresh failed", { error: String(error) });
+				logger.warn("浏览器中继原生宿主刷新失败", { error: String(error) });
 			}
 		}
 		if (changed) await saveRegistry(registryFile, registry);
@@ -302,8 +302,8 @@ export function syncRelayInstallsOnStartup(): void {
 	void syncRelayInstalls({ mode: "startup" })
 		.then(results => {
 			for (const result of results) {
-				if (result.status === "failed") logger.warn("browser relay install sync failed", result);
+				if (result.status === "failed") logger.warn("浏览器中继安装同步失败", result);
 			}
 		})
-		.catch(error => logger.warn("browser relay install sync failed", { error: String(error) }));
+		.catch(error => logger.warn("浏览器中继安装同步失败", { error: String(error) }));
 }

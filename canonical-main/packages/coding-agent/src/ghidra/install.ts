@@ -42,7 +42,7 @@ export function ghidraInstallStatus(): string | undefined {
 function unavailable(label: string, error: unknown): DisasmUnavailableError {
 	if (error instanceof DisasmUnavailableError) return error;
 	return new DisasmUnavailableError(
-		`${label} installation failed: ${error instanceof Error ? error.message : String(error)}`,
+		`${label} 安装失败：${error instanceof Error ? error.message : String(error)}`,
 	);
 }
 
@@ -83,7 +83,7 @@ async function verifyChecksum(file: string, expected: string, label: string): Pr
 	for await (const chunk of Bun.file(file).stream()) hasher.update(chunk);
 	if (hasher.digest("hex") !== expected.toLowerCase()) {
 		await fs.rm(file, { force: true });
-		throw new DisasmUnavailableError(`${label} download checksum mismatch`);
+		throw new DisasmUnavailableError(`${label} 下载校验和不匹配`);
 	}
 }
 
@@ -148,7 +148,7 @@ async function ensureManagedNatives(installDir: string, javaHome: string, root: 
 		exitCode = result.exitCode;
 		stderr = result.stderr.toString().slice(-2000);
 		if (exitCode !== 0 || !(await hasDecompilerNatives(installDir))) {
-			throw new Error(`Ghidra natives build did not produce a decompiler (exit ${exitCode})`);
+			throw new Error(`Ghidra natives 构建未产出反编译器（退出码 ${exitCode}）`);
 		}
 		tracker.done();
 	} catch (error) {
@@ -172,7 +172,7 @@ export async function ensureGhidraInstall(configured: string | undefined, javaHo
 		if (explicit) {
 			const dir = path.resolve(explicit);
 			if (await isGhidraInstall(dir)) return dir;
-			throw new DisasmUnavailableError(`ghidra.installDir ${dir} is not a Ghidra 12+ install with PyGhidra`);
+			throw new DisasmUnavailableError(`ghidra.installDir ${dir} 不是带 PyGhidra 的 Ghidra 12+ 安装`);
 		}
 		const environment = $env.GHIDRA_INSTALL_DIR?.trim();
 		if (environment && (await isGhidraInstall(environment))) return path.resolve(environment);
@@ -181,7 +181,7 @@ export async function ensureGhidraInstall(configured: string | undefined, javaHo
 			if (await isGhidraInstall(dir)) return dir;
 		}
 		if (!ghidraHostSupported())
-			throw new DisasmUnavailableError(`Ghidra does not support ${process.platform}/${process.arch}`);
+			throw new DisasmUnavailableError(`Ghidra 不支持 ${process.platform}/${process.arch}`);
 		const root = getGhidraDir();
 		const installDir = path.join(root, GHIDRA_RELEASE.dirName);
 		await fs.mkdir(root, { recursive: true });
@@ -248,7 +248,7 @@ async function latestJdkRelease(): Promise<JdkRelease> {
 		`https://api.adoptium.net/v3/assets/latest/25/hotspot?architecture=${arch}&image_type=jdk&os=${os}&vendor=eclipse`,
 		{ headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(30_000) },
 	);
-	if (!response.ok) throw new DisasmUnavailableError(`JDK download metadata request failed: ${response.status}`);
+	if (!response.ok) throw new DisasmUnavailableError(`JDK 下载元数据请求失败：${response.status}`);
 	const data: unknown = await response.json();
 	const release: unknown = Array.isArray(data) ? data[0] : undefined;
 	const binary = isRecord(release) ? release.binary : undefined;
@@ -277,7 +277,7 @@ export async function ensureJdk(): Promise<string> {
 		const environment = $env.JAVA_HOME?.trim();
 		if (environment && (await isSuitableJdk(environment))) return path.resolve(environment);
 		if (!ghidraHostSupported())
-			throw new DisasmUnavailableError(`Ghidra does not support ${process.platform}/${process.arch}`);
+			throw new DisasmUnavailableError(`Ghidra 不支持 ${process.platform}/${process.arch}`);
 		const root = getGhidraDir();
 		const jdkRoot = path.join(root, "jdk");
 		await fs.mkdir(jdkRoot, { recursive: true });
@@ -344,11 +344,11 @@ export async function ensurePyGhidraVenv(installDir: string): Promise<string> {
 			wheels = await fs.readdir(dist);
 		} catch (error) {
 			if (!isEnoent(error) && !isEnotdir(error)) throw error;
-			throw new DisasmUnavailableError(`PyGhidra bundled wheels are missing: ${dist}`);
+			throw new DisasmUnavailableError(`PyGhidra 自带的 wheel 缺失：${dist}`);
 		}
 		const wheel = wheels.find(name => /^pyghidra-(.+)-py3-none-any\.whl$/.test(name));
 		const version = wheel?.match(/^pyghidra-(.+)-py3-none-any\.whl$/)?.[1];
-		if (!version) throw new DisasmUnavailableError(`PyGhidra bundled wheel is missing: ${dist}`);
+		if (!version) throw new DisasmUnavailableError(`PyGhidra 自带的 wheel 缺失：${dist}`);
 		status = "正在安装 PyGhidra（等待安装锁）";
 		const python = await withDownload(
 			"PyGhidra",

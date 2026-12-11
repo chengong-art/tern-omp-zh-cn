@@ -28,17 +28,17 @@ export async function readConfigOverlay(filePath: string): Promise<Record<string
 	} catch (error) {
 		throw new Error(
 			isEnoent(error)
-				? `Config overlay not found: ${filePath}`
-				: `Failed to read config overlay ${filePath}: ${String(error)}`,
+				? `找不到配置覆盖层：${filePath}。`
+				: `读取配置覆盖层 ${filePath} 失败：${String(error)}。`,
 		);
 	}
 	let parsed: unknown;
 	try {
 		parsed = YAML.parse(content);
 	} catch (error) {
-		throw new Error(`Failed to parse config overlay ${filePath}: ${String(error)}`);
+		throw new Error(`解析配置覆盖层 ${filePath} 失败：${String(error)}。`);
 	}
 	if (parsed === null || parsed === undefined) return {};
-	if (!isRecord(parsed)) throw new Error(`Config overlay must be a YAML mapping: ${filePath}`);
+	if (!isRecord(parsed)) throw new Error(`配置覆盖层必须是 YAML 映射：${filePath}。`);
 	return parsed;
 }

@@ -127,9 +127,9 @@ export async function mcpFetch(
 		if (!location) return response;
 		await response.body?.cancel();
 		if (init.method !== "GET" && response.status !== 307 && response.status !== 308) {
-			throw new Error(`HTTP ${response.status}: server redirected a ${init.method} request; refusing to follow`);
+			throw new Error(`HTTP ${response.status}：服务端重定向了一个 ${init.method} 请求；拒绝跟随。`);
 		}
 		currentUrl = new URL(location, currentUrl).href;
 	}
-	throw new Error(`Too many redirects (> ${MAX_REDIRECT_HOPS}) fetching ${url}`);
+	throw new Error(`获取 ${url} 时重定向过多（> ${MAX_REDIRECT_HOPS}）。`);
 }

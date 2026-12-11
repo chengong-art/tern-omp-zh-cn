@@ -101,7 +101,7 @@ function lengthLimit<Out>(schema: Decoratable<Out>, kind: "min" | "max", bound: 
 	const checkAfterSteps = ir.k === "morph" && (schema.hasSteps || ir.out === undefined);
 	if (ir.k !== "string" && ir.k !== "array" && !morphOut && !checkAfterSteps) return undefined;
 	if (!Number.isSafeInteger(bound) || bound < 0) {
-		throw new OmpTypeError(`${kind} length must be a nonnegative safe integer`);
+		throw new OmpTypeError(`${kind} 长度必须是非负安全整数。`);
 	}
 	const tighten = <T extends { min?: number; max?: number }>(target: T): T => {
 		if (kind === "min") return { ...target, min: target.min === undefined ? bound : Math.max(target.min, bound) };
@@ -142,7 +142,7 @@ function isStringKeyIR(ir: IR): boolean {
 function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchema<Out> {
 	const next = (inner: Decoratable<Out>, nextOptional = optional): ZodLikeSchema<Out> => decorate(inner, nextOptional);
 	const withObjectExtras = (extras: "keep" | "reject" | "delete"): ZodLikeSchema<Out> => {
-		if (schema.ir.k !== "object") throw new OmpTypeError("object mode requires an object schema");
+		if (schema.ir.k !== "object") throw new OmpTypeError("对象模式需要对象 schema。");
 		return next(restrictBase(schema, { ...schema.ir, extras }));
 	};
 	Object.defineProperty(schema, "isOptional", { value: optional, enumerable: false });
@@ -167,37 +167,37 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 		min(bound: number): ZodLikeSchema<Out> {
 			const ir = schema.ir;
 			if (ir.k === "number") {
-				if (Number.isNaN(bound)) throw new OmpTypeError("number min must not be NaN");
+				if (Number.isNaN(bound)) throw new OmpTypeError("number 的 min 不能为 NaN。");
 				if (ir.min !== undefined && ir.min >= bound) return next(restrictBase(schema, ir));
 				return next(restrictBase(schema, { ...ir, min: bound, xmin: false }));
 			}
 			const limited = lengthLimit(schema, "min", bound);
 			if (limited) return next(limited);
-			throw new OmpTypeError(`cannot apply min to ${ir.k}`);
+			throw new OmpTypeError(`无法对 ${ir.k} 应用 min。`);
 		},
 		max(bound: number): ZodLikeSchema<Out> {
 			const ir = schema.ir;
 			if (ir.k === "number") {
-				if (Number.isNaN(bound)) throw new OmpTypeError("number max must not be NaN");
+				if (Number.isNaN(bound)) throw new OmpTypeError("number 的 max 不能为 NaN。");
 				if (ir.max !== undefined && ir.max <= bound) return next(restrictBase(schema, ir));
 				return next(restrictBase(schema, { ...ir, max: bound, xmax: false }));
 			}
 			const limited = lengthLimit(schema, "max", bound);
 			if (limited) return next(limited);
-			throw new OmpTypeError(`cannot apply max to ${ir.k}`);
+			throw new OmpTypeError(`无法对 ${ir.k} 应用 max。`);
 		},
 		int(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply int to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new OmpTypeError(`无法对 ${schema.ir.k} 应用 int。`);
 			return next(restrictBase(schema, { ...schema.ir, int: true }));
 		},
 		positive(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply positive to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new OmpTypeError(`无法对 ${schema.ir.k} 应用 positive。`);
 			const ir = schema.ir;
 			if (ir.min !== undefined && ir.min > 0) return next(restrictBase(schema, ir));
 			return next(restrictBase(schema, { ...ir, min: 0, xmin: true }));
 		},
 		nonnegative(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply nonnegative to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new OmpTypeError(`无法对 ${schema.ir.k} 应用 nonnegative。`);
 			return this.min(0);
 		},
 		regex(expression: RegExp, message?: string): ZodLikeSchema<Out> {
@@ -205,7 +205,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 			const isStringLike =
 				ir.k === "string" ||
 				(ir.k === "morph" && (ir.out?.k === "string" || (ir.out === undefined && ir.input.k === "string")));
-			if (!isStringLike) throw new OmpTypeError(`cannot apply regex to ${ir.k}`);
+			if (!isStringLike) throw new OmpTypeError(`无法对 ${ir.k} 应用 regex。`);
 			const expectation = message ?? `matching ${expression}`;
 			const narrowed = schema.narrow((value, ctx) => {
 				if (typeof value !== "string") return ctx.mustBe("a string");
@@ -235,7 +235,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 					}),
 				);
 			}
-			throw new OmpTypeError(`cannot apply url to ${ir.k}`);
+			throw new OmpTypeError(`无法对 ${ir.k} 应用 url。`);
 		},
 		optional(): ZodLikeSchema<Out | undefined> & OptionalSchemaMarker {
 			const widened = schema.or(type.raw("undefined")) as Decoratable<Out | undefined>;
@@ -298,7 +298,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 					fn: v => {
 						const r = schema(v);
 						if (r instanceof type.errors) return r;
-						if (typeof r !== "string") throw new OmpTypeError("trim requires a string output");
+						if (typeof r !== "string") throw new OmpTypeError("trim 需要字符串输出。");
 						return r.trim();
 					},
 					out: { k: "string" },
@@ -306,7 +306,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 				if (schema.hasDefault) trimmed = trimmed.default(schema.defaultValue as Out | (() => Out));
 				return next(trimmed);
 			}
-			throw new OmpTypeError(`cannot apply trim to ${ir.k}`);
+			throw new OmpTypeError(`无法对 ${ir.k} 应用 trim。`);
 		},
 		transform<Next>(transformer: (value: Out) => Next): ZodLikeSchema<Next> {
 			return decorate(
@@ -336,7 +336,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 			return withObjectExtras("delete");
 		},
 		partial(): Out extends object ? ZodLikeSchema<Partial<Out>> : ZodLikeSchema<Out> {
-			if (schema.ir.k !== "object") throw new OmpTypeError(`cannot apply partial to ${schema.ir.k}`);
+			if (schema.ir.k !== "object") throw new OmpTypeError(`无法对 ${schema.ir.k} 应用 partial。`);
 			const props = schema.ir.props.map(prop => ({ ...prop, opt: true }));
 			return next(restrictBase(schema, { ...schema.ir, props })) as Out extends object
 				? ZodLikeSchema<Partial<Out>>
@@ -386,7 +386,7 @@ export const literal = <const Value>(value: Value): ZodLikeSchema<Value> =>
 const enumSchema = <const Values extends readonly [string, ...string[]]>(
 	values: Values,
 ): ZodLikeSchema<Values[number]> => {
-	if (values.length === 0) throw new OmpTypeError("enum requires at least one value");
+	if (values.length === 0) throw new OmpTypeError("enum 至少需要一个值。");
 	return decorate(schemaFromIR<Values[number]>(type.enumerated(...values).ir));
 };
 
@@ -412,7 +412,7 @@ export function record<Key extends string, Value>(
 ): ZodLikeSchema<Record<string, Value>> {
 	const keySchema = (valueSchema === undefined ? string() : keyOrValueSchema) as ZodLikeSchema<Key>;
 	const valSchema = (valueSchema === undefined ? keyOrValueSchema : valueSchema) as ZodLikeSchema<Value>;
-	if (!isStringKeyIR(keySchema.ir)) throw new OmpTypeError("record keys must use a string schema");
+	if (!isStringKeyIR(keySchema.ir)) throw new OmpTypeError("record 的键必须使用字符串 schema。");
 	const base = schemaFromIR<Record<string, Value>>({
 		k: "object",
 		props: [],

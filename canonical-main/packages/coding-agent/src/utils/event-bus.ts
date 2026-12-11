@@ -16,7 +16,7 @@ export class EventBus {
 			try {
 				watcher(present);
 			} catch (err) {
-				logger.error("Event listener presence watcher error", { channel, error: String(err) });
+				logger.error("事件监听器存在性监视器错误", { channel, error: String(err) });
 			}
 		}
 	}
@@ -40,7 +40,7 @@ export class EventBus {
 			try {
 				await handler(data);
 			} catch (err) {
-				logger.error("Event handler error", { channel, error: String(err) });
+				logger.error("事件处理程序错误", { channel, error: String(err) });
 			}
 		};
 		handlers.add(safeHandler);

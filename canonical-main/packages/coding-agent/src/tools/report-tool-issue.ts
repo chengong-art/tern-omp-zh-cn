@@ -182,7 +182,7 @@ function normalizeGrievance(rawTool: string, rawReport: string): { tool: string;
 function parseReportIssueBody(text: string): { tool: string; report: string } {
 	const body = text.trim();
 	if (!body) {
-		throw new ToolError(`Empty report. ${REPORT_ISSUE_USAGE}`);
+		throw new ToolError(`报告为空。${REPORT_ISSUE_USAGE}`);
 	}
 	const firstNewline = body.indexOf("\n");
 	if (firstNewline >= 0) {
@@ -637,7 +637,7 @@ async function performFlush(db: Database, config: PushConfig, options: FlushOpti
 			if (!row) return true;
 			db.prepare("UPDATE grievances SET pushed = -1, push_error = ? WHERE id = ?").run(outcome.error, row.id);
 			totalRejected += 1;
-			logger.warn("autoqa grievance rejected", {
+			logger.warn("autoqa 申诉被拒绝", {
 				endpoint: config.endpoint,
 				id: row.id,
 				tool: row.tool,
@@ -655,7 +655,7 @@ async function performFlush(db: Database, config: PushConfig, options: FlushOpti
 		if (rows.length === 0) break;
 		if (!(await shipBatch(rows))) {
 			lastFailureAt = Date.now();
-			logger.warn("autoqa push failed", {
+			logger.warn("autoqa 推送失败", {
 				endpoint: config.endpoint,
 				error: lastError,
 				batchSize: rows.length,
@@ -699,7 +699,7 @@ export async function flushGrievances(
 			return await performFlush(handle, config, options);
 		} catch (error) {
 			lastFailureAt = Date.now();
-			logger.warn("autoqa push failed", { endpoint: config.endpoint, error: String(error) });
+			logger.warn("autoqa 推送失败", { endpoint: config.endpoint, error: String(error) });
 			return { pushed: 0, ok: false };
 		}
 	})();

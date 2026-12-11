@@ -138,7 +138,7 @@ export class EvalRunner {
 		try {
 			options?.onRecorded?.(message);
 		} catch (error) {
-			logger.error("python onRecorded callback failed", { error: String(error) });
+			logger.error("python onRecorded 回调失败", { error: String(error) });
 		}
 	}
 

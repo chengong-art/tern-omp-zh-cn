@@ -1005,7 +1005,7 @@ export async function runSmolscanCompaction(options: RunSmolscanOptions): Promis
 		try {
 			artifactId = await options.saveArtifact(renderSmolscanArtifact(compacted));
 		} catch (error) {
-			logger.warn("smolscan failed to save recovery artifact", {
+			logger.warn("smolscan 保存恢复产物失败。", {
 				error: error instanceof Error ? error.message : String(error),
 			});
 		}

@@ -79,7 +79,7 @@ export async function prepareEvalSource(
 	try {
 		code = await Bun.file(filename).text();
 	} catch (error) {
-		throw new ToolError(`Cannot load eval script ${file}: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ToolError(`无法加载 eval 脚本 ${file}：${error instanceof Error ? error.message : String(error)}`);
 	}
 	throwIfAborted(signal);
 	return { code, filename };

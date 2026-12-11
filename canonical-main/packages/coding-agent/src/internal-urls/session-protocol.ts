@@ -57,7 +57,7 @@ function parseDetail(text: string): TranscriptDetailRequest {
 		const kind = TRANSCRIPT_KINDS.find(candidate => candidate === name);
 		const level = TRANSCRIPT_LEVELS.find(candidate => candidate === value);
 		if (!kind || !level) {
-			throw new Error(`Invalid session:// detail "${text}". Use brief|normal|full or kind:level pairs.`);
+			throw new Error(`session:// 的 detail「${text}」无效。请使用 brief|normal|full 或 kind:level 对。`);
 		}
 		if (level !== "auto") request[kind] = level;
 	}
@@ -67,7 +67,7 @@ function parseDetail(text: string): TranscriptDetailRequest {
 function parseBudget(text: string): number {
 	const value = /^\d+$/.test(text) ? Number(text) : Number.NaN;
 	if (!(value >= MIN_BUDGET)) {
-		throw new Error(`Invalid session:// budget "${text}". Expected a whole number >= ${MIN_BUDGET}.`);
+		throw new Error(`session:// 的 budget「${text}」无效。应为不小于 ${MIN_BUDGET} 的整数。`);
 	}
 	return value;
 }
@@ -76,7 +76,7 @@ function parseBudget(text: string): number {
 function parseTurns(text: string): number | [number, number] {
 	const match = /^(-?\d+)(?:,(-?\d+))?$/.exec(text.trim());
 	if (!match) {
-		throw new Error(`Invalid session:// turns "${text}". Expected a turn or range like 3,5 or -3,-1.`);
+		throw new Error(`session:// 的 turns「${text}」无效。应为单个轮次或类似 3,5、-3,-1 的范围。`);
 	}
 	return match[2] === undefined ? Number(match[1]) : [Number(match[1]), Number(match[2])];
 }
@@ -168,7 +168,7 @@ export class SessionProtocolHandler implements ProtocolHandler {
 			found = matchSession(allListing.sessions, targetId) ?? matchSession(await allListing.complete, targetId);
 		}
 		if (!found) {
-			throw new Error(`Session not found: ${targetId}. List recent project sessions with session://`);
+			throw new Error(`找不到会话：${targetId}。用 session:// 列出最近的会话`);
 		}
 
 		const messages = await loadSessionMessagesReadOnly(found.path);

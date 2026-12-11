@@ -140,7 +140,7 @@ export class FrameDecoder {
 		while (this.#length - offset >= 4) {
 			const size = view.getUint32(offset, true);
 			if (size < 1) throw new Error("speech 帧：空帧");
-			if (size > MAX_FRAME_BYTES) throw new Error(`speech frame: ${size} bytes exceeds the frame limit`);
+			if (size > MAX_FRAME_BYTES) throw new Error(`语音帧：${size} 字节超出帧上限。`);
 			if (this.#length - offset - 4 < size) break;
 			const type = this.#buffer[offset + 4];
 			const body = this.#buffer.subarray(offset + FRAME_PREFIX_BYTES, offset + 4 + size);
@@ -167,7 +167,7 @@ export class FrameDecoder {
 
 function parseBody(type: number | undefined, body: Uint8Array): SpeechFrame {
 	if (type === FRAME_JSON) return { header: parseHeader(body) };
-	if (type !== FRAME_PCM) throw new Error(`speech frame: unknown type ${type}`);
+	if (type !== FRAME_PCM) throw new Error(`语音帧：未知类型 ${type}。`);
 	if (body.length < 4) throw new Error("speech 帧：PCM 头被截断");
 	const headerLength = new DataView(body.buffer, body.byteOffset, 4).getUint32(0, true);
 	if (4 + headerLength > body.length) throw new Error("speech 帧：PCM 头超出帧边界");

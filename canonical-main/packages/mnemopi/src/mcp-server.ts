@@ -116,7 +116,7 @@ export function runMcpServer(
 	options: { port?: number; bank?: string; host?: string } = {},
 ): Promise<void> {
 	if (options.bank !== undefined && options.bank.length > 0) process.env.MNEMOPI_MCP_BANK = options.bank;
-	if (transport !== "stdio") throw new Error("Only stdio transport is implemented in the TypeScript port");
+	if (transport !== "stdio") throw new Error("TypeScript 移植版仅实现了 stdio 传输。");
 	return runStdio();
 }
 

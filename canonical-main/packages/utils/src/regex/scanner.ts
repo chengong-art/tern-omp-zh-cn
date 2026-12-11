@@ -241,7 +241,7 @@ class Generator {
 
 	emit(line: string): void {
 		this.#size += line.length;
-		if (this.#size > MAX_SOURCE) throw new NotScannable("generated scanner too large");
+		if (this.#size > MAX_SOURCE) throw new NotScannable("生成的扫描器过大");
 		this.#code.push(line);
 	}
 
@@ -520,7 +520,7 @@ class Generator {
 		then: Continuation,
 	): void {
 		const { body, min, max, greedy } = node;
-		if (max === Infinity || max > MAX_COPIES) throw new NotScannable("loop over a group");
+		if (max === Infinity || max > MAX_COPIES) throw new NotScannable("循环作用于一个分组");
 		const inside = capturesWithin(body);
 		const cleared = (known: Captures): Captures => {
 			if (!inside) return known;

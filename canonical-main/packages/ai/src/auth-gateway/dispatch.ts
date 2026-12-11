@@ -162,7 +162,7 @@ export async function resolveGatewayProviderKey(
 		);
 	} catch (error) {
 		const classified = classifyGatewayError(error);
-		logger.warn("auth-gateway getApiKey threw", { provider, peer, error: classified.message });
+		logger.warn("auth-gateway getApiKey 抛出异常", { provider, peer, error: classified.message });
 		return classified;
 	}
 	if (apiKey) return apiKey;

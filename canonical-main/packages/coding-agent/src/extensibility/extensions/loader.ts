@@ -378,26 +378,26 @@ class ConcreteExtensionAPI implements ExtensionAPI, IExtensionRuntime {
 		const id = definition.id;
 		if (typeof id !== "string" || !TODO_BACKEND_ID_PATTERN.test(id)) {
 			throw new TypeError(
-				'Todo backend id 只能由字母、数字、"."、"_" 或 "-" 组成，且必须以字母或数字开头',
+				'待办后端 id 只能由字母、数字、"."、"_" 或 "-" 组成，且必须以字母或数字开头',
 			);
 		}
 		if (id === NATIVE_TODO_BACKEND) {
-			throw new Error(`Todo backend id "${id}" 为 omp 自带待办列表保留`);
+			throw new Error(`待办后端 id "${id}" 为 omp 自带待办列表保留`);
 		}
 		for (const field of ["label", "description"] as const) {
 			const text = definition[field];
 			// Blank once sanitized: a label of escape codes alone would draw as an empty row.
 			if (text !== undefined && (typeof text !== "string" || sanitizeDisplayLine(text).length === 0)) {
 				throw new TypeError(
-					`Todo backend "${id}" ${field} 必须是去掉控制序列后非空的文本`,
+					`待办后端 "${id}" ${field} 必须是去掉控制序列后非空的文本`,
 				);
 			}
 		}
 		if (typeof definition.replace !== "function") {
-			throw new TypeError(`Todo backend "${id}" 必须提供 replace 函数`);
+			throw new TypeError(`待办后端 "${id}" 必须提供 replace 函数`);
 		}
 		if (definition.apply !== undefined && typeof definition.apply !== "function") {
-			throw new TypeError(`Todo backend "${id}" apply must be a function`);
+			throw new TypeError(`待办后端 "${id}" apply must be a function`);
 		}
 		(this.extension.todoBackends ??= new Map()).set(id, definition);
 	}
@@ -460,7 +460,7 @@ class ConcreteExtensionAPI implements ExtensionAPI, IExtensionRuntime {
 
 	setServiceTier(family: ServiceTierFamily, tier: ServiceTier | undefined): void {
 		if (!isServiceTierFamily(family) || (tier !== undefined && !isServiceTierForFamily(family, tier))) {
-			throw new TypeError(`Invalid service tier "${String(tier)}" 的服务档 "${String(family)}"`);
+			throw new TypeError(`服务档 "${String(tier)}" 无效（服务档族 "${String(family)}"）`);
 		}
 		this.runtime.setServiceTier(family, tier);
 	}
@@ -550,7 +550,7 @@ export async function importExtensionModule(extensionPath: string, cwd: string):
 		return { path: extensionPath, factory, resolvedPath, error: null };
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		return { path: extensionPath, factory: null, resolvedPath, error: `Failed to load extension: ${message}` };
+		return { path: extensionPath, factory: null, resolvedPath, error: `加载扩展失败：${message}` };
 	}
 }
 
@@ -573,7 +573,7 @@ async function bindExtension(
 		return { extension, error: null };
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		return { extension: null, error: `Failed to load extension: ${message}` };
+		return { extension: null, error: `加载扩展失败：${message}` };
 	}
 }
 
@@ -657,7 +657,7 @@ const CONFIGURED_EXTENSION_DIRECTORY_OPTIONS = {
 	isScanFile: isExtensionFile,
 	throwUnexpectedStatErrors: true,
 	onReadError: (filePath: string, error: unknown) => {
-		logger.warn("Failed to resolve extension directory", { path: filePath, error: String(error) });
+		logger.warn("解析扩展目录失败", { path: filePath, error: String(error) });
 	},
 };
 

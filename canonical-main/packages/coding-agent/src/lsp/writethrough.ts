@@ -787,7 +787,7 @@ export function createLspWritethrough(cwd: string, options?: WritethroughOptions
 							getDeferred,
 						);
 					} catch (flushError) {
-						logger.warn("Failed to flush pending LSP batch after final write failure", {
+						logger.warn("最终写入失败后未能刷写挂起的 LSP 批次", {
 							batchId: batch.id,
 							error: flushError instanceof Error ? flushError.message : String(flushError),
 						});

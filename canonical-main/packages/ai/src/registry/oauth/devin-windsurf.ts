@@ -78,7 +78,7 @@ export async function exchangeWindsurfCode(
 	});
 	if (!response.ok) {
 		const detail = await response.text().catch(() => "");
-		throw new AIError.OAuthError(`Windsurf code exchange failed: ${response.status} ${detail}`.trim(), {
+		throw new AIError.OAuthError(`Windsurf 代码交换失败：${response.status} ${detail}。`.trim(), {
 			kind: "token-exchange",
 			provider: "devin-windsurf",
 			status: response.status,

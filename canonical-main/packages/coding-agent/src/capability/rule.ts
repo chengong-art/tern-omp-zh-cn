@@ -410,7 +410,7 @@ function notifyActiveRulesListeners(): void {
 		try {
 			listener();
 		} catch (error) {
-			logger.warn("Rules: active-rules listener failed", { error: String(error) });
+			logger.warn("Rules：活动规则监听器失败", { error: String(error) });
 		}
 	}
 }

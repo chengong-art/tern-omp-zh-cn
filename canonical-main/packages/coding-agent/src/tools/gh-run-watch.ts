@@ -899,7 +899,7 @@ export async function executeRunWatch(
 		const cwdRepo = await tryResolveCurrentRepoFresh(session.cwd, signal);
 		if (!githubRepoSlugEquals(cwdRepo, repo)) {
 			throw new ToolError(
-				`Cannot infer the watched commit for ${repo}: current checkout is ${cwdRepo ?? "不是 GitHub 仓库"}. Pass \`branch\` or \`run\` to scope the watch.`,
+				`无法推断 ${repo} 的监视提交：当前检出为 ${cwdRepo ?? "不是 GitHub 仓库"}。请传入 \`branch\` 或 \`run\` 以限定监视范围。`,
 			);
 		}
 		branch = await requireCurrentGitBranch(session.cwd, signal);

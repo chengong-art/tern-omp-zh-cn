@@ -29,11 +29,11 @@ export async function runAnonymizeCommand(args: AnonymizeCommandArgs): Promise<v
 	const outDir = path.resolve(args.out ?? `${path.basename(sourcePath, ".jsonl")}.anon`);
 	// Subagent transcripts sit next to the real file, not next to a symlink pointing at it.
 	const sourceReal = await fs.realpath(sourcePath);
-	if (!(await fs.stat(sourceReal)).isFile()) throw new CliUsageError(`${sourcePath} is not a session file`);
+	if (!(await fs.stat(sourceReal)).isFile()) throw new CliUsageError(`${sourcePath} 不是会话文件。`);
 	const { entries: records, malformedRecords } = await loadSessionFile(sourceReal);
 	// The loader returns [] for a file without a valid session header.
 	const header = records.find((record): record is SessionHeader => record.type === "session");
-	if (!header) throw new CliUsageError(`${sourcePath} is not a valid session file`);
+	if (!header) throw new CliUsageError(`${sourcePath} 不是有效的会话文件。`);
 	const result = await anonymizeSessionTranscripts({
 		header,
 		entries: records.filter((record): record is SessionEntry => record.type !== "session"),
@@ -53,7 +53,7 @@ export async function runAnonymizeCommand(args: AnonymizeCommandArgs): Promise<v
 	} catch (err) {
 		// `-o report.zip` (an existing file) or a file somewhere in the path is an input mistake.
 		if ((err as NodeJS.ErrnoException).code === "ENOTDIR") {
-			throw new CliUsageError(`--out ${outDir} is not a directory`);
+			throw new CliUsageError(`--out ${outDir} 不是目录。`);
 		}
 		throw err;
 	}
@@ -62,12 +62,12 @@ export async function runAnonymizeCommand(args: AnonymizeCommandArgs): Promise<v
 		pathIsWithin(sourceReal.slice(0, -".jsonl".length), outReal)
 	) {
 		throw new CliUsageError(
-			`--out ${outDir} would mix the export with raw session transcripts; choose another directory`,
+			`--out ${outDir} 会使导出内容与原始会话记录混在一起；请选择另一个目录。`,
 		);
 	}
 	// Merging into an existing directory would leave stale or unrelated files beside the export.
 	if (existing.length > 0) {
-		throw new CliUsageError(`--out ${outDir} is not empty; choose a new or empty directory`);
+		throw new CliUsageError(`--out ${outDir} 不是空目录；请选择一个新目录或空目录。`);
 	}
 	for (const [name, content] of result.files) await Bun.write(path.join(outDir, name), content);
 

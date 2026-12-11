@@ -33,7 +33,7 @@ export async function releaseOvnfsCheckout(dir: string): Promise<boolean> {
 		typeof record.checkout !== "string" ||
 		(record.start !== undefined && typeof record.start !== "string")
 	) {
-		throw new Error(`Invalid ovnfs isolation record in ${dir}`);
+		throw new Error(`${dir} 中的 ovnfs 隔离记录无效。`);
 	}
 	if (record.start) await removeCheckout(record.command, record.start);
 	await removeCheckout(record.command, record.checkout);

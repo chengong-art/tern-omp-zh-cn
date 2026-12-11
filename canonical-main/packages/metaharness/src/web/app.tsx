@@ -259,7 +259,7 @@ async function putExperimentMeta(
 	});
 	if (!res.ok) {
 		const out = (await res.json().catch(() => null)) as { error?: string } | null;
-		throw new Error(out?.error ?? `save failed (${res.status})`);
+		throw new Error(out?.error ?? `保存失败（${res.status}）。`);
 	}
 }
 

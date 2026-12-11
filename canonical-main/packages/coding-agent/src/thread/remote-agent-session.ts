@@ -942,7 +942,7 @@ export class RemoteAgentSession implements AgentViewSession {
 			try {
 				listener();
 			} catch (error) {
-				logger.warn("RemoteAgentSession speculation listener threw", {
+				logger.warn("RemoteAgentSession 推测监听器抛出异常", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1017,7 +1017,7 @@ export class RemoteAgentSession implements AgentViewSession {
 			try {
 				listener(event);
 			} catch (error) {
-				logger.warn("RemoteAgentSession listener threw", {
+				logger.warn("RemoteAgentSession 监听器抛出异常", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1047,7 +1047,7 @@ export class RemoteAgentSession implements AgentViewSession {
 			try {
 				listener(state);
 			} catch (error) {
-				logger.warn("RemoteAgentSession run-state listener threw", {
+				logger.warn("RemoteAgentSession 运行状态监听器抛出异常", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1197,7 +1197,7 @@ export class RemoteAgentSession implements AgentViewSession {
 
 	#goneError(): RpcClosedError {
 		return new RpcClosedError(
-			`Agent session ${this.agentId ?? this.instanceKey} on worker ${this.home} is gone: ${this.#closed ?? "worker 连接已关闭"}`,
+			`工作器 ${this.home} 上的代理会话 ${this.agentId ?? this.instanceKey} 已消失：${this.#closed ?? "worker 连接已关闭"}`,
 		);
 	}
 
@@ -1222,7 +1222,7 @@ export class RemoteAgentSession implements AgentViewSession {
 			() => this.#settle(id),
 			(error: unknown) => {
 				if (error instanceof RpcClosedError) return;
-				logger.warn("RemoteAgentSession failed to withdraw a queued message", {
+				logger.warn("RemoteAgentSession 撤回排队消息失败", {
 					key: this.instanceKey,
 					error: error instanceof Error ? error.message : String(error),
 				});

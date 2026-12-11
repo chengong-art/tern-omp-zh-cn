@@ -319,7 +319,7 @@ export class HostLink implements MCPTransport {
 			transport: this.#kind,
 			stage: "receive",
 			failure: "timeout",
-			message: `请求超时（${limitMs}m）s`,
+			message: `请求超时（${limitMs}ms）`,
 			retryable: false,
 		});
 	}
@@ -723,7 +723,7 @@ export class HostLink implements MCPTransport {
 				transport: this.#kind,
 				stage: "send",
 				failure: "unknown",
-				message: `MCP request could not be serialized: ${error instanceof Error ? error.message : String(error)}`,
+				message: `MCP 请求无法序列化：${error instanceof Error ? error.message : String(error)}`,
 				retryable: false,
 				cause: error,
 			});
@@ -813,7 +813,7 @@ export class HostLink implements MCPTransport {
 					transport: this.#kind,
 					stage: "send",
 					failure: "closed",
-					message: `MCP host tunnel rejected the request: ${error instanceof Error ? error.message : String(error)}`,
+					message: `MCP 主机隧道拒绝了该请求：${error instanceof Error ? error.message : String(error)}`,
 					retryable: true,
 					cause: error,
 				}),

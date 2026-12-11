@@ -1856,7 +1856,7 @@ function sliceChunksTail(entry: MemoryFileEntry, maxBytes: number): string {
 
 /** A missing in-memory file, coded `ENOENT` like the file backend so callers' `isEnoent` checks agree. */
 function memoryFileNotFound(path: string): FsError {
-	return Object.assign(new Error(`File not found: ${path}`), { code: "ENOENT" });
+	return Object.assign(new Error(`未找到文件：${path}`), { code: "ENOENT" });
 }
 
 export class MemorySessionStorage implements SessionStorage {

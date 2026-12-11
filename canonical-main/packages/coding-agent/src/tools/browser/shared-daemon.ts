@@ -181,11 +181,11 @@ export async function ensureSharedBrowser(opts: {
 		const holder = started.exited ? await findProfileLockOwner(userDataDir) : null;
 		if (holder) {
 			throw new ToolError(
-				`Shared browser daemon unavailable: ${reason ? `${reason}, and ` : ""}its profile ${userDataDir} is held by ${holder.executable} (pid ${holder.owner.pid}), which the omp daemon does not manage: the shared browser of an older omp version, or another process. Close it, or end the older omp sessions in this project, then retry.`,
+				`共享浏览器守护进程不可用：${reason ? `${reason}, and ` : ""}其配置目录 ${userDataDir} 被 ${holder.executable}（pid ${holder.owner.pid}）占用，而 omp 守护进程并不管理它：可能来自旧版 omp 的共享浏览器，或另一进程。请关闭它，或结束本项目中较旧的 omp 会话后重试。`,
 			);
 		}
 		throw new ToolError(
-			`Shared browser daemon unavailable: ${reason ? `${reason}; its replacement failed: ` : ""}${started.reason}. \`omp ps\` lists the ${name} unit.`,
+			`共享浏览器守护进程不可用：${reason ? `${reason}；其替换失败：` : ""}${started.reason}。\`omp ps\` 会列出 ${name} 单元。`,
 		);
 	} finally {
 		claim?.release();
@@ -272,7 +272,7 @@ async function claimProfile(userDataDir: string, signal?: AbortSignal): Promise<
 		});
 	} catch (error) {
 		throwIfAborted(signal);
-		logger.warn("Shared browser profile stayed claimed", { userDataDir, error: errorMessage(error) });
+		logger.warn("共享浏览器配置目录仍被占用", { userDataDir, error: errorMessage(error) });
 		return null;
 	}
 }
@@ -414,7 +414,7 @@ async function checkSharedBrowserReachable(scope: SharedTargetScope, deps: Share
 		logger.warn("清理失败后已停止项目共享浏览器", {
 			daemon: scope.daemonName,
 			projectDir: scope.projectDir,
-			reason: "its CDP endpoint stopped answering",
+			reason: "其 CDP 端点停止响应",
 		});
 		return true;
 	} catch (error) {

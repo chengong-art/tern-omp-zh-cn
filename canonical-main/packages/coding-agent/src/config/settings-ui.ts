@@ -83,7 +83,7 @@ export function createSettingsHost(): SettingsHost {
 	}
 	const resolve = (path: string): AnySetting => {
 		const setting = lookup(path);
-		if (!setting) throw new Error(`Unknown setting: ${path}`);
+		if (!setting) throw new Error(`未知设置：${path}`);
 		return setting;
 	};
 	return {

@@ -351,7 +351,7 @@ async function runJob(
 		// Only non-judge failures (e.g. a SQLite write) reach here.
 		tripped = true;
 		lastError = errorMessage(error);
-		logger.error("frustration judge run crashed", { error: lastError });
+		logger.error("frustration 评判运行崩溃", { error: lastError });
 		controller.abort(error);
 	};
 	const record = (verdict: FrustrationVerdict) => {
@@ -400,13 +400,13 @@ async function runJob(
 				if (signal.aborted) return;
 				limit.failed();
 				lastError = errorMessage(error);
-				logger.warn("frustration judge attempt failed", { hash: item.hash, attempt, error: lastError });
+				logger.warn("frustration 评判尝试失败", { hash: item.hash, attempt, error: lastError });
 			}
 		}
 		job.failed++;
 		if (job.failed >= CIRCUIT_BREAKER_FAILURES && job.done === 0 && !tripped) {
 			tripped = true;
-			logger.error("frustration judge run stopped: no text succeeded", { failed: job.failed, error: lastError });
+			logger.error("frustration 评判运行已停止：没有文本成功", { failed: job.failed, error: lastError });
 			controller.abort(new Error("frustration 评判熔断器已跳闸"));
 		}
 	};

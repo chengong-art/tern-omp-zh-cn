@@ -284,7 +284,7 @@ function validateDeclaredModel(
 	if (!providerApi && !modelDef.api) {
 		throw new Error(
 			mode === "runtime-register"
-				? `Provider ${providerName}, model ${modelDef.id}: no "api" specified.`
+				? `服务商 ${providerName}、模型 ${modelDef.id}：未指定 "api"。`
 				: `服务商 ${providerName}，模型 ${modelDef.id}：未指定 "api"。请在服务商或模型级设置。`,
 		);
 	}

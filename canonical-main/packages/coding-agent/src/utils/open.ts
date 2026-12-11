@@ -108,7 +108,7 @@ export function openPath(urlOrPath: string): void {
 		// Spawn threw synchronously (missing binary, denied exec, sandbox
 		// restriction, …). Best-effort: log so the failure isn't invisible while
 		// still letting the caller advertise a copy-URL fallback.
-		logger.warn("Failed to open external URL/path", {
+		logger.warn("打开外部 URL/路径失败", {
 			command: cmd[0],
 			target: logTarget(urlOrPath),
 			// Spawn errors can echo argv, including an encoded URL on Windows.
@@ -123,7 +123,7 @@ export function openPath(urlOrPath: string): void {
 	child.exited.then(
 		exitCode => {
 			if (typeof exitCode === "number" && exitCode !== 0) {
-				logger.warn("External opener exited with non-zero status", {
+				logger.warn("外部打开器以非零状态退出", {
 					command: cmd[0],
 					target: logTarget(urlOrPath),
 					exitCode,

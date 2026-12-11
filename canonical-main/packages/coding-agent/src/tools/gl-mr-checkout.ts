@@ -112,7 +112,7 @@ async function ensureMrRemoteWithRepo(
 
 	if (!sourceProject) {
 		throw new ToolError(
-			`No local git remote matches ${expectedProjectFull ?? "MR 源项目"} and source project clone metadata is unavailable.`,
+			`没有本地 git 远程匹配 ${expectedProjectFull ?? "MR 源项目"}，且源项目的克隆元数据不可用。`,
 		);
 	}
 	const remoteUrl = selectPrCloneUrl(originUrl, {
@@ -251,7 +251,7 @@ async function checkoutMergeRequest(
 			const recordedProject = (await repository.configGet(`${configPrefix}ompMrProject`, signal))?.toLowerCase();
 			if (recordedProject && recordedProject !== projectKey) {
 				throw new ToolError(
-					`Local branch ${localBranch} belongs to ${recordedProject}, not ${projectKey}; refusing to overwrite its MR metadata.`,
+					`本地分支 ${localBranch} 属于 ${recordedProject}，而不是 ${projectKey}；拒绝覆盖其 MR 元数据。`,
 				);
 			}
 
@@ -273,7 +273,7 @@ async function checkoutMergeRequest(
 			const fetchedOid = (await repository.resolveRef(remoteTrackingRef, signal)) ?? undefined;
 			if (headSha && fetchedOid && fetchedOid !== headSha) {
 				throw new ToolError(
-					`Fetched ${remote.name}/${sourceBranch} (${formatShortSha(fetchedOid)}) does not match MR !${mrIid} head commit (${formatShortSha(headSha)}).`,
+					`获取到的 ${remote.name}/${sourceBranch}（${formatShortSha(fetchedOid)}）与 MR !${mrIid} 的头提交（${formatShortSha(headSha)}）不匹配。`,
 				);
 			}
 
@@ -450,7 +450,7 @@ export async function executeMrPush(
 		recordedProject?.toLowerCase() ?? parseGitlabMrUrl(mrUrl ?? undefined).project?.toLowerCase();
 	if (expectedProjectKey && branchProjectKey && expectedProjectKey !== branchProjectKey) {
 		throw new ToolError(
-			`Branch ${localBranch} is linked to ${branchProjectKey}, not ${expectedProjectKey}; refusing to push.`,
+			`分支 ${localBranch} 关联的是 ${branchProjectKey}，而不是 ${expectedProjectKey}；拒绝推送。`,
 		);
 	}
 

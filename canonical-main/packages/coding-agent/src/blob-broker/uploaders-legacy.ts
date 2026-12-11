@@ -203,7 +203,7 @@ function createSulUploader(config: DestinationRuntimeConfig): BlobUploader {
 				await expectOk(response, destination);
 				const data = await jsonObject(destination, response);
 				const upstreamError = firstString(data, ["error"]);
-				if (upstreamError) throw new LegacyDestinationError(destination, `upload rejected: ${upstreamError}`);
+				if (upstreamError) throw new LegacyDestinationError(destination, `上传被拒绝：${upstreamError}`);
 				const protocol = firstString(data, ["protocol"]);
 				const domain = firstString(data, ["domain"]);
 				const filename = firstString(data, ["filename"]);

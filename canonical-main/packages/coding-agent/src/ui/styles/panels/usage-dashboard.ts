@@ -84,7 +84,7 @@ function cardLines(
 		lines.push(indented(resets.redeemableCount > 0 ? "success" : "warning", text));
 		if (resets.redeemableCount === 0 && resets.unavailableReasons.length > 0) {
 			const reason = resets.unavailableReasons.join(" • ").replace(/[\r\n\t]+/g, " ");
-			lines.push(indented("dim", `unavailable: ${reason}`));
+			lines.push(indented("dim", `不可用：${reason}`));
 		}
 	}
 	for (const account of card.unavailableAccounts) {

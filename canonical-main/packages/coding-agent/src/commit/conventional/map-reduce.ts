@@ -123,7 +123,7 @@ async function mapPhase(
 			batchFiles,
 			headers.headerForFiles(batchFiles.map(file => file.filename)),
 			inference,
-			`正在映射批次 ${batchIndex + 1}/${batches.length} (${batchFiles.length} 个文件）…`,
+			`正在映射批次 ${batchIndex + 1}/${batches.length}（${batchFiles.length} 个文件）…`,
 			budget,
 		);
 		return batch.map((fileIndex, index) => ({ fileIndex, observation: mapped[index] }));

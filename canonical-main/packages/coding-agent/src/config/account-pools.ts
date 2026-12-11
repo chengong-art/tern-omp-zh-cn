@@ -23,7 +23,7 @@ export function validateAgentAccountPools(value: unknown): Record<string, OAuthA
 	if (value === undefined || value === null) return {};
 	if (!isRecord(value)) {
 		throw new Error(
-			`Invalid task.agentAccountPools: expected a map of agent name to provider account pools, got ${Array.isArray(value) ? "an array" : `a ${typeof value}`}.`,
+			`task.agentAccountPools 无效：应为代理名到服务商账号池的映射，收到 ${Array.isArray(value) ? "an array" : `a ${typeof value}`}。`,
 		);
 	}
 	const pools: Record<string, OAuthAccountPools> = Object.create(null);
@@ -31,7 +31,7 @@ export function validateAgentAccountPools(value: unknown): Record<string, OAuthA
 		if (providers === null) continue;
 		if (!isRecord(providers)) {
 			throw new Error(
-				`Invalid task.agentAccountPools.${agentName}: expected a map of provider to OAuth identity keys, got ${Array.isArray(providers) ? "an array" : `a ${typeof providers}`}.`,
+				`task.agentAccountPools.${agentName} 无效：应为服务商到 OAuth 身份键的映射，收到 ${Array.isArray(providers) ? "an array" : `a ${typeof providers}`}。`,
 			);
 		}
 		const agentPools: Record<string, readonly string[]> = Object.create(null);

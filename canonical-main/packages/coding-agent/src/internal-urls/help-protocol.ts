@@ -31,9 +31,9 @@ export class HelpProtocolHandler implements ProtocolHandler {
 		const session = context?.session;
 		if (!session) throw new ToolError("help:// 需要工具会话。");
 		const target = parseHelpUrl(url.href);
-		if (!target) throw new ToolError(`Invalid help:// URL: ${url.href}. Use help://<tool-name>/<topic>.`);
+		if (!target) throw new ToolError(`help:// URL 无效：${url.href}。请使用 help://<tool-name>/<topic>。`);
 		const { tool, topic } = target;
-		if (!tool) throw new ToolError("help:// needs a tool and topic: use help://<tool>/<topic>.");
+		if (!tool) throw new ToolError("help:// 需要工具和主题：请使用 help://<tool>/<topic>。");
 		const content = topic === null ? this.#listTopics(session, tool) : this.#topic(session, tool, topic);
 		return { url: url.href, content, contentType: "text/plain", size: Buffer.byteLength(content) };
 	}
@@ -67,7 +67,7 @@ export class HelpProtocolHandler implements ProtocolHandler {
 				? getEvalDocTopics({ preludes: getEnabledEvalPreludes(session.getEvalPreludes?.() ?? []) })
 				: undefined);
 		if (!topics) {
-			throw new ToolError(tool ? `工具 '${name}' 没有文档主题。` : `No tool '${name}' in this session.`);
+			throw new ToolError(tool ? `工具 '${name}' 没有文档主题。` : `当前会话中没有工具「${name}」。`);
 		}
 		return topics;
 	}

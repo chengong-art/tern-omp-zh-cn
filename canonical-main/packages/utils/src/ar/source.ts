@@ -77,10 +77,10 @@ export async function readWholeArchive(source: ByteSource, limits: ArchiveLimits
 	} catch (error) {
 		if (error instanceof ArchiveError) throw error;
 		throw new ArchiveError(
-			`Unable to read ${format} archive: ${error instanceof Error ? error.message : String(error)}`,
+			`无法读取 ${format} 归档：${error instanceof Error ? error.message : String(error)}`,
 		);
 	}
-	if (bytes.byteLength !== source.size) throw new ArchiveError(`Invalid ${format} archive: truncated data`);
+	if (bytes.byteLength !== source.size) throw new ArchiveError(`无效的 ${format} 归档：数据被截断。`);
 	return bytes;
 }
 

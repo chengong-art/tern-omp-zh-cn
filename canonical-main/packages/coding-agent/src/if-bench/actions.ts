@@ -38,10 +38,10 @@ export type Action =
  */
 export function initialArray(length: number): string {
 	if (!Number.isInteger(length) || length < MIN_ARRAY_LENGTH || length > MAX_ARRAY_LENGTH) {
-		throw new Error(`Array length must be an integer in [${MIN_ARRAY_LENGTH}, ${MAX_ARRAY_LENGTH}], got ${length}`);
+		throw new Error(`数组长度必须是 [${MIN_ARRAY_LENGTH}, ${MAX_ARRAY_LENGTH}] 内的整数，实际为 ${length}。`);
 	}
 	if (length % 2 !== 0)
-		throw new Error(`Array length must be even (the weave action splits it in half), got ${length}`);
+		throw new Error(`数组长度必须为偶数（weave 动作会将其对半分），实际为 ${length}。`);
 	const chars = ALPHABET.slice(0, length).split("");
 	let seed = 0x9e3779b9;
 	for (let i = chars.length - 1; i > 0; i -= 1) {

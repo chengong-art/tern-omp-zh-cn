@@ -90,9 +90,9 @@ function mergeAdapters(
 		if (normalized) {
 			merged[name] = normalized;
 		} else if (merged[name]) {
-			logger.warn("Ignoring invalid DAP adapter override (keeping previous config).", { name });
+			logger.warn("忽略无效的 DAP 适配器覆盖（保留原配置）。", { name });
 		} else {
-			logger.warn("Ignoring invalid DAP adapter config.", { name });
+			logger.warn("忽略无效的 DAP 适配器配置。", { name });
 		}
 	}
 	return merged;

@@ -395,7 +395,7 @@ export class RequestTrace {
 			try {
 				listener();
 			} catch (error) {
-				logger.warn("Request trace listener threw", { error: String(error) });
+				logger.warn("请求跟踪监听器抛出异常", { error: String(error) });
 			}
 		}
 	}
@@ -431,7 +431,7 @@ export class RequestMonitor {
 			try {
 				listener(trace);
 			} catch (error) {
-				logger.warn("Request monitor listener threw", { error: String(error) });
+				logger.warn("请求监视器监听器抛出异常", { error: String(error) });
 			}
 		}
 		return trace;
@@ -482,7 +482,7 @@ export class RequestMonitor {
 			try {
 				listener(trace);
 			} catch (error) {
-				logger.warn("Request monitor listener threw", { error: String(error) });
+				logger.warn("请求监视器监听器抛出异常", { error: String(error) });
 			}
 		}
 	}

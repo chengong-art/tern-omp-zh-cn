@@ -205,7 +205,7 @@ export async function readBinaryMetadata(file: string, arch?: string): Promise<B
 						state = end;
 					}
 				} else if (cmd === 0x80000028) {
-					if (length < 24) throw new ToolError("Malformed Mach-O: truncated LC_MAIN");
+					if (length < 24) throw new ToolError("Mach-O 格式错误：LC_MAIN 被截断。");
 					entry = little ? b.readBigUInt64LE(8) : b.readBigUInt64BE(8);
 				}
 				at += length;

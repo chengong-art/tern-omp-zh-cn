@@ -42,7 +42,7 @@ export class CleanseCommandController {
 		const run = this.#active;
 		if (!run) return false;
 		if (!run.settled && !run.abortController.signal.aborted) {
-			run.abortController.abort(new Error("Cleanse interrupted"));
+			run.abortController.abort(new Error("Cleanse 已中断。"));
 			return true;
 		}
 		this.#close(run);
@@ -52,7 +52,7 @@ export class CleanseCommandController {
 	dispose(): void {
 		const run = this.#active;
 		if (!run) return;
-		run.abortController.abort(new Error("Cleanse interrupted"));
+		run.abortController.abort(new Error("Cleanse 已中断。"));
 		this.#close(run);
 	}
 

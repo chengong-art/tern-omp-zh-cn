@@ -71,7 +71,7 @@ interface UrlSkill {
 function findUrlSkill(url: InternalUrl, skills: readonly Skill[]): UrlSkill {
 	const skillName = url.rawHost || url.hostname;
 	if (!skillName) {
-		throw new Error("skill:// URL requires a skill name: skill://<name>");
+		throw new Error("skill:// URL 需要技能名：skill://<name>");
 	}
 
 	let urlPath = url.pathname;
@@ -267,7 +267,7 @@ async function locateSkillTarget(
 		// Not an UnknownSkillError: when an upgrade dropped the skill, another plugin's colliding skill
 		// can own its name now, and neither an MCP server nor a second lookup (`resolve` after `locate`
 		// defers) may answer for the dropped one with it.
-		if (!rediscovered) throw new Error(`Unknown skill: ${named.skill.name}`);
+		if (!rediscovered) throw new Error(`未知技能：${named.skill.name}`);
 		target = await skillTargetPath(url, { skill: rediscovered, urlPath: named.urlPath }, directory, create, contain);
 		stats = await statIfExists(target.path);
 	}
@@ -283,7 +283,7 @@ async function readSkillTarget(url: InternalUrl, target: LocatedSkillTarget): Pr
 		return buildDirectoryResource(url.href, targetPath);
 	}
 	if (!stats.isFile()) {
-		throw new Error(`skill:// URL must resolve to a file or directory: ${url.href}`);
+		throw new Error(`skill:// URL 必须解析为文件或目录：${url.href}`);
 	}
 
 	const content = await Bun.file(targetPath).text();

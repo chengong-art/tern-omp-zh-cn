@@ -59,7 +59,7 @@ export function wrapStreamFnWithBlobUrlFallback(
 						);
 						const fallbackSource = imageSource(fallback);
 						if (source !== "inline" && fallbackSource !== source) {
-							logger.warn("blob-broker: provider rejected image source; retrying with fallback", {
+							logger.warn("blob-broker：服务商拒绝了图片来源；正在用回退方案重试", {
 								provider: model.provider,
 								model: model.id,
 								source,

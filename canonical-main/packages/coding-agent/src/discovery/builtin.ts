@@ -149,11 +149,11 @@ async function loadMCPServers(ctx: LoadContext): Promise<LoadResult<MCPServer>> 
 				if (lower === "false" || lower === "0") enabled = false;
 				else if (lower === "true" || lower === "1") enabled = true;
 				else {
-					logger.warn(`MCP server "${serverName}": invalid enabled value "${serverConfig.enabled}", ignoring`);
+					logger.warn(`MCP 服务器「${serverName}」：enabled 值「${serverConfig.enabled}」无效，已忽略`);
 					enabled = undefined;
 				}
 			} else {
-				logger.warn(`MCP server "${serverName}": invalid enabled type ${typeof serverConfig.enabled}, ignoring`);
+				logger.warn(`MCP 服务器「${serverName}」：enabled 类型 ${typeof serverConfig.enabled} 无效，已忽略`);
 				enabled = undefined;
 			}
 
@@ -165,7 +165,7 @@ async function loadMCPServers(ctx: LoadContext): Promise<LoadResult<MCPServer>> 
 				if (Number.isFinite(serverConfig.timeout) && serverConfig.timeout >= 0) {
 					timeout = serverConfig.timeout;
 				} else {
-					logger.warn(`MCP server "${serverName}": invalid timeout ${serverConfig.timeout}, ignoring`);
+					logger.warn(`MCP 服务器「${serverName}」：timeout ${serverConfig.timeout} 无效，已忽略`);
 					timeout = undefined;
 				}
 			} else if (typeof serverConfig.timeout === "string") {
@@ -173,11 +173,11 @@ async function loadMCPServers(ctx: LoadContext): Promise<LoadResult<MCPServer>> 
 				if (Number.isFinite(parsed) && parsed >= 0) {
 					timeout = parsed;
 				} else {
-					logger.warn(`MCP server "${serverName}": invalid timeout "${serverConfig.timeout}", ignoring`);
+					logger.warn(`MCP 服务器「${serverName}」：timeout「${serverConfig.timeout}」无效，已忽略`);
 					timeout = undefined;
 				}
 			} else {
-				logger.warn(`MCP server "${serverName}": invalid timeout type ${typeof serverConfig.timeout}, ignoring`);
+				logger.warn(`MCP 服务器「${serverName}」：timeout 类型 ${typeof serverConfig.timeout} 无效，已忽略`);
 				timeout = undefined;
 			}
 
@@ -185,21 +185,21 @@ async function loadMCPServers(ctx: LoadContext): Promise<LoadResult<MCPServer>> 
 			const requestIdFormat = parseRequestIdFormat(serverConfig.requestIdFormat);
 			if (requestIdFormat === undefined && serverConfig.requestIdFormat != null) {
 				logger.warn(
-					`MCP server "${serverName}": invalid requestIdFormat ${JSON.stringify(serverConfig.requestIdFormat)}, ignoring`,
+					`MCP 服务器「${serverName}」：requestIdFormat ${JSON.stringify(serverConfig.requestIdFormat)} 无效，已忽略`,
 				);
 			}
 
 			const instructions = typeof serverConfig.instructions === "boolean" ? serverConfig.instructions : undefined;
 			if (instructions === undefined && serverConfig.instructions != null) {
 				logger.warn(
-					`MCP server "${serverName}": invalid instructions ${JSON.stringify(serverConfig.instructions)}, ignoring`,
+					`MCP 服务器「${serverName}」：instructions ${JSON.stringify(serverConfig.instructions)} 无效，已忽略`,
 				);
 			}
 
 			const platforms = parseMcpPlatforms(serverConfig.platforms);
 			if (platforms === undefined && serverConfig.platforms != null) {
 				logger.warn(
-					`MCP server "${serverName}": invalid platforms ${JSON.stringify(serverConfig.platforms)}, ignoring`,
+					`MCP 服务器「${serverName}」：platforms ${JSON.stringify(serverConfig.platforms)} 无效，已忽略`,
 				);
 			}
 

@@ -702,7 +702,7 @@ export async function executeWithKernelBase<
 			});
 		}
 		const error = toError(err);
-		logger.error(`${errorLogLabel} execution failed`, { error: error.message });
+		logger.error(`${errorLogLabel} 执行失败。`, { error: error.message });
 		// The notice was claimed for this cell; a thrown error drops streamed output, so carry it here.
 		if (restartNotice) error.message = `${restartNotice}\n${error.message}`;
 		throw error;

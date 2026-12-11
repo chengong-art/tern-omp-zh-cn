@@ -150,7 +150,7 @@ function settlePush(result: unknown, stop: () => void): void {
 		},
 		(error: unknown) => {
 			if (error instanceof RpcClosedError) stop();
-			else logger.warn("Settings thread push failed", { error: String(error) });
+			else logger.warn("Settings 线程推送失败", { error: String(error) });
 		},
 	);
 }
@@ -168,7 +168,7 @@ function subscribe(subscriptions: Set<() => void>, watchers: Set<() => void>, wa
 
 function settingById(id: string): AnySetting {
 	const setting = lookupSetting(id);
-	if (!setting) throw new Error(`Unknown setting ${id}`);
+	if (!setting) throw new Error(`未知设置 ${id}`);
 	return setting;
 }
 

@@ -147,9 +147,9 @@ export function computeFactId(subject: string, predicate: string, object: string
 		["object", object],
 	] as const) {
 		if (typeof value !== "string") {
-			throw new TypeError(`compute_fact_id: ${name} must be a str, got ${typeof value}`);
+			throw new TypeError(`compute_fact_id：${name} 必须是 str，收到 ${typeof value}。`);
 		}
-		if (value === "") throw new RangeError(`compute_fact_id: ${name} must be non-empty`);
+		if (value === "") throw new RangeError(`compute_fact_id：${name} 不能为空。`);
 	}
 
 	const hash = new Bun.SHA256();
@@ -169,7 +169,7 @@ export function clampVeracity(raw: unknown, context = "veracity"): Veracity {
 		rawString.length > VERACITY_WARN_VALUE_CAP
 			? `${rawString.slice(0, VERACITY_WARN_VALUE_CAP)}...[truncated]`
 			: rawString;
-	console.warn(`${context} received unknown veracity ${JSON.stringify(rawForLog)}; clamping to 'unknown'`);
+	console.warn(`${context} 收到未知的 veracity ${JSON.stringify(rawForLog)}；已钳制为 "unknown"。`);
 	return "unknown";
 }
 export class VeracityConsolidator {
@@ -349,7 +349,7 @@ export class VeracityConsolidator {
 			if (conflict === null) return;
 			if (conflict.resolution !== null) {
 				console.warn(
-					`resolve_conflict: conflict ${conflictId} already resolved (resolution=${JSON.stringify(conflict.resolution)}); ignoring re-resolution attempt with winning_fact_id=${JSON.stringify(winningFactId)}`,
+					`resolve_conflict：冲突 ${conflictId} 已解决（resolution=${JSON.stringify(conflict.resolution)}）；忽略使用 winning_fact_id=${JSON.stringify(winningFactId)} 的再次解决尝试。`,
 				);
 				return;
 			}
@@ -358,7 +358,7 @@ export class VeracityConsolidator {
 			else if (winningFactId === conflict.fact_b_id) losingId = conflict.fact_a_id;
 			else {
 				console.warn(
-					`resolve_conflict: winning_fact_id ${JSON.stringify(winningFactId)} matches neither fact_a_id ${JSON.stringify(conflict.fact_a_id)} nor fact_b_id ${JSON.stringify(conflict.fact_b_id)}; declining to resolve`,
+					`resolve_conflict：winning_fact_id ${JSON.stringify(winningFactId)} 既不匹配 fact_a_id ${JSON.stringify(conflict.fact_a_id)} 也不匹配 fact_b_id ${JSON.stringify(conflict.fact_b_id)}；拒绝解决。`,
 				);
 				return;
 			}

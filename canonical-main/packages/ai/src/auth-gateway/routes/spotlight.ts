@@ -71,7 +71,7 @@ export async function handleSpotlight(
 	);
 	if (controller.signal.aborted) return aborted();
 	if ("status" in apiKey) return spotlightError(apiKey.status, apiKey.type, apiKey.message);
-	logger.info("auth-gateway request", {
+	logger.info("auth-gateway 请求", {
 		requestId,
 		format: "spotlight",
 		peer,
@@ -94,7 +94,7 @@ export async function handleSpotlight(
 		});
 	} catch (error) {
 		if (controller.signal.aborted) return aborted();
-		logger.warn("auth-gateway spotlight failed", { requestId, peer, error: String(error) });
+		logger.warn("auth-gateway spotlight 失败", { requestId, peer, error: String(error) });
 		return deadline.aborted
 			? spotlightError(504, "gateway_timeout", `Stencil Cloud 未在 ${UPSTREAM_TIMEOUT_MS} 毫秒内响应`)
 			: spotlightError(502, "bad_gateway", "Stencil Cloud 无法访问");

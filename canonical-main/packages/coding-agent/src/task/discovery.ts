@@ -100,7 +100,7 @@ async function loadAgentsFromDir(
 				try {
 					return await cache.load(filePath, source);
 				} catch (error) {
-					logger.warn("Failed to read agent file", { filePath, error });
+					logger.warn("读取代理文件失败", { filePath, error });
 					return null;
 				}
 			}),

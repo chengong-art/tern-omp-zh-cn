@@ -45,7 +45,7 @@ export function extensionJobResultCap(
 			try {
 				return await host.sessionManager.saveArtifact(full);
 			} catch (error) {
-				logger.warn("Failed to persist extension job output artifact", {
+				logger.warn("持久化扩展作业输出产物失败。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 				return undefined;

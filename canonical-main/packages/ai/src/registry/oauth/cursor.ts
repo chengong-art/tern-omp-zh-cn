@@ -74,7 +74,7 @@ export async function pollCursorAuth(
 				};
 			}
 
-			throw new AIError.OAuthError(`Poll failed: ${response.status}`, {
+			throw new AIError.OAuthError(`轮询失败：${response.status}。`, {
 				kind: "polling",
 				provider: "cursor",
 				status: response.status,

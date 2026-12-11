@@ -39,7 +39,7 @@ async function jsonResponse(response: Response, destination: BlobDestinationId):
 	try {
 		value = await response.json();
 	} catch {
-		throw new Error(`${destination} returned invalid JSON`);
+		throw new Error(`${destination} 返回了无效 JSON。`);
 	}
 	return responseRecord(value, destination);
 }

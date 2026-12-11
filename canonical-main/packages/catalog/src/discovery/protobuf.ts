@@ -635,7 +635,7 @@ function requireBoolean(value: unknown): boolean {
 
 function requireBytes(value: unknown): Uint8Array {
 	if (value instanceof Uint8Array) return value;
-	throw new Error("Expected Uint8Array");
+	throw new Error("需要 Uint8Array。");
 }
 
 function requireNumber(value: unknown): number {

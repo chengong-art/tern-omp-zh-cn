@@ -343,7 +343,7 @@ async function runSplitCommit(
 				abortOnGitFailure(
 					`Commit ${position + 1} of ${order.length} failed`,
 					error,
-					`${position} of ${order.length} 个提交；仍有 ${stagedNow.length} 个文件暂存。没有更改丢失。`,
+					`第 ${position}/${order.length} 个提交；仍有 ${stagedNow.length} 个文件暂存。没有更改丢失。`,
 				);
 			}
 			throw error;

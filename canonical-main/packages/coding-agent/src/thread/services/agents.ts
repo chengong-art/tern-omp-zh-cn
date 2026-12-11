@@ -394,7 +394,7 @@ function mainGlobals(peer: WorkerPeer): AgentsThreadGlobals {
 	const registry = AgentRegistry.global();
 	const lifecycle = AgentLifecycleManager.global();
 	const bus = IrcBus.global();
-	if (!bridge) throw new Error(`No agent session bridge for ${peer.threadId}`);
+	if (!bridge) throw new Error(`${peer.threadId} 没有代理会话桥接`);
 	if (
 		!(registry instanceof AgentRegistry) ||
 		!(lifecycle instanceof AgentLifecycleManager) ||

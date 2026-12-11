@@ -70,7 +70,7 @@ export function createCloudSpeechStream(options: CloudSpeechStreamOptions): TtsS
 				speed: options.localSpeed,
 				signal,
 			});
-			if (!audio) throw new Error("local synthesis returned no audio");
+			if (!audio) throw new Error("本地合成未返回音频。");
 			return audio;
 		}
 		const { audio } = await synthesizeSpeech(
@@ -95,13 +95,13 @@ export function createCloudSpeechStream(options: CloudSpeechStreamOptions): TtsS
 				const message = error instanceof Error ? error.message : String(error);
 				if (model.api !== "local-inference" && isPermanentSpeechFailure(error)) {
 					options.onPermanentFailure(model);
-					logger.warn("vocalizer: speech model failed permanently", { model: modelLabel(model), error: message });
+					logger.warn("vocalizer：语音模型永久失败", { model: modelLabel(model), error: message });
 				} else {
 					logger.debug("vocalizer: speech candidate failed", { model: modelLabel(model), error: message });
 				}
 			}
 		}
-		logger.warn("vocalizer: every speech model failed; the rest of the utterance is silent", {
+		logger.warn("vocalizer：所有语音模型均失败；该语句剩余部分静音", {
 			chain: chain.map(modelLabel),
 		});
 		return null;

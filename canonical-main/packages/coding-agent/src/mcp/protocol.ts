@@ -246,7 +246,7 @@ export function resultTypeOf(result: unknown): "complete" | "input_required" {
 	const type = result.resultType;
 	if (type === undefined || type === "complete") return "complete";
 	if (type === "input_required") return "input_required";
-	throw new Error(`Unsupported MCP result type: ${String(type)}`);
+	throw new Error(`不支持的 MCP 结果类型：${String(type)}`);
 }
 
 /** The subscription a listen-stream notification belongs to: the id of its `subscriptions/listen` request. */

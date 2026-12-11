@@ -200,7 +200,7 @@ async function sessionPinReply(arg: string, session: AgentSession): Promise<stri
 	if (!selector) {
 		return [
 			`OAuth accounts for ${providerName}:`,
-			...accounts.map(account => `${account.position + 1}. ${account.label}${account.active ? " (active)" : ""}`),
+			...accounts.map(account => `${account.position + 1}. ${account.label}${account.active ? "（活跃）" : ""}`),
 			"",
 			"用 `/session pin <number|email|account id>` 固定一个。",
 		].join("\n");

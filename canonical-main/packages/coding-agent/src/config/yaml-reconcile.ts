@@ -60,7 +60,7 @@ function reconcileMap(
 		if (Bun.deepEquals(before, value)) continue;
 		const childPath = [...path, key];
 		if (Object.hasOwn(base, key) && !doc.hasIn(childPath)) {
-			throw new Error(`key "${childPath.join(".")}" is not a string key in the document`);
+			throw new Error(`文档中的键 "${childPath.join(".")}" 不是字符串键。`);
 		}
 		if (value === undefined) {
 			doc.deleteIn(childPath);
@@ -105,6 +105,6 @@ export function reconcileYamlConfig(filePath: string, source: string, target: Re
 	} catch (error) {
 		reason = String(error);
 	}
-	logger.warn("Settings: rewrote config without preserving its comments", { path: filePath, reason });
+	logger.warn("Settings：重写配置时未保留其注释", { path: filePath, reason });
 	return stringifyYamlConfig(target);
 }

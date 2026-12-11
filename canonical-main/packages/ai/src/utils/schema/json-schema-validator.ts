@@ -495,7 +495,7 @@ function validateSchemaNode(
 	if (("unevaluatedProperties" in schema || "unevaluatedItems" in schema) && !seenUnevaluatedWarning) {
 		seenUnevaluatedWarning = true;
 		logger.warn(
-			"JSON Schema unevaluatedProperties/unevaluatedItems are not enforced by the in-tree validator; treating as permissive",
+			"树内验证器未强制执行 JSON Schema 的 unevaluatedProperties/unevaluatedItems；按宽松处理。",
 		);
 	}
 

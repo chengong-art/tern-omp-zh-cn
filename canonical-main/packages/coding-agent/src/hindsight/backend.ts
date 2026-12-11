@@ -70,7 +70,7 @@ export const hindsightBackend: MemoryBackend = {
 
 		const config = loadHindsightConfig(settings);
 		if (!isHindsightConfigured(config)) {
-			logger.warn("Hindsight: memory.backend=hindsight but hindsight.apiUrl is unset; backend inert.");
+			logger.warn("Hindsight：memory.backend=hindsight 但 hindsight.apiUrl 未设置；后端处于惰性状态。");
 			return;
 		}
 
@@ -121,8 +121,8 @@ export const hindsightBackend: MemoryBackend = {
 		const previous = session?.setHindsightSessionState(undefined);
 		previous?.dispose();
 		logger.warn(
-			"Hindsight memory is server-side; only the local recall cache was cleared. " +
-				"Delete the Hindsight bank from the UI to wipe upstream state.",
+			"Hindsight 记忆在服务端；仅清空了本地回忆缓存。" +
+				"要清除上游状态，请从 UI 删除 Hindsight bank。",
 		);
 	},
 
@@ -191,7 +191,7 @@ function schedulePrimaryStateRebuild(session: AgentSession): PrimaryRebuildTask 
 					if (await reconcilePrimaryState(session)) nextTask.error = undefined;
 				} catch (err) {
 					nextTask.error = err;
-					logger.warn("Hindsight: state rebuild failed", { error: String(err) });
+					logger.warn("Hindsight：状态重建失败", { error: String(err) });
 				}
 			}
 		} finally {

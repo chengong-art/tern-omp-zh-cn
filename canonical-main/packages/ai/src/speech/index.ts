@@ -39,6 +39,6 @@ export function synthesizeSpeech(
 		case "openai-speech":
 			return synthesizeOpenAiSpeech(model, request, options);
 		default:
-			throw new AIError.ConfigurationError(`Unsupported speech API: ${model.api}`);
+			throw new AIError.ConfigurationError(`不支持的 speech API：${model.api}`);
 	}
 }

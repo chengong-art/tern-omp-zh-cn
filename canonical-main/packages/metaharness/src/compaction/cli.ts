@@ -100,7 +100,7 @@ function freshFor(
 		});
 	}
 	const apiKey = process.env.TYPESAFE_API_KEY;
-	if (!apiKey) throw new Error("jev needs TYPESAFE_API_KEY");
+	if (!apiKey) throw new Error("jev 需要 TYPESAFE_API_KEY。");
 	return new FreshStart({
 		threshold,
 		tailChars: half,
@@ -193,18 +193,18 @@ async function main(argv: string[]): Promise<void> {
 		const from = values.from;
 		const method = values.method as Method | undefined;
 		if (!from || !method || !METHODS.includes(method))
-			throw new Error(`arm needs --from and --method (${METHODS.join("|")})`);
+			throw new Error(`arm 需要 --from 和 --method（${METHODS.join("|")}）。`);
 		const baselineDir = path.join(jobsDir, from);
 		const baselineTurns = (await Bun.file(path.join(baselineDir, "turns.json")).json()) as TurnRecord[];
 		const forkTokens = Number(values["fork-tokens"]);
 		const fork = baselineTurns.find(record => record.promptTokens >= forkTokens);
-		if (!fork) throw new Error(`${from} has no turn at ≥${forkTokens} tokens in turns.json`);
+		if (!fork) throw new Error(`${from} 在 turns.json 中没有达到 ≥${forkTokens} 词元的轮次。`);
 		const image = `cbench-fork:${from}`;
 		const resumeSession = (
 			await host.sh(`docker run --rm --entrypoint sh ${shq(image)} -c ${shq(`ls ${SESSION_DIR}/*.jsonl`)}`)
 		).stdout.trim();
 		if (!resumeSession || resumeSession.includes("\n"))
-			throw new Error(`${image}: expected one session, found ${resumeSession || "none"}`);
+			throw new Error(`${image}：应为单个会话，实际找到 ${resumeSession || "none"}。`);
 		// Equal work: stop at the baseline's final turn count once its summary exists.
 		let cap: number | null = null;
 		const refreshCap = async (): Promise<void> => {

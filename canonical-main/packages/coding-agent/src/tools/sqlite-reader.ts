@@ -204,7 +204,7 @@ function parsePage(params: URLSearchParams): { limit: number; offset: number } {
 		const parsed = Number.parseInt(value, 10);
 		if (Number.isFinite(parsed) && parsed >= min) return parsed;
 		const kind = min > 0 ? "a positive" : "a non-negative";
-		throw new ToolError(`SQLite ${name} must be ${kind} integer; got '${value}'`);
+		throw new ToolError(`SQLite ${name} 必须是 ${kind} 整数；得到 '${value}'`);
 	};
 	return { limit: Math.min(parse("limit", 1, DEFAULT_QUERY_LIMIT), MAX_QUERY_LIMIT), offset: parse("offset", 0, 0) };
 }

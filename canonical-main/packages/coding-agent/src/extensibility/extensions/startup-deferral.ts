@@ -133,7 +133,7 @@ export async function recordStartupVerdicts(storage: AgentStorageApi, extensions
 			try {
 				storage.setCache(`${CACHE_PREFIX}${extension.resolvedPath}`, JSON.stringify(verdict), expiresAtSec);
 			} catch (error) {
-				logger.warn("Failed to record extension startup verdict", {
+				logger.warn("记录扩展启动判定失败", {
 					path: extension.resolvedPath,
 					error: String(error),
 				});

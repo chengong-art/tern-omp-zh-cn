@@ -267,7 +267,7 @@ async function loadPicture(file: string): Promise<void> {
 		failed.delete(file);
 	} catch (error) {
 		failed.add(file);
-		logger.warn("Provider icon picture unreadable", { file, error: String(error) });
+		logger.warn("服务商图标图片无法读取", { file, error: String(error) });
 	}
 	bump();
 }

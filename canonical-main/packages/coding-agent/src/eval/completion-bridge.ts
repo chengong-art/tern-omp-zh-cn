@@ -595,7 +595,7 @@ export async function runEvalCompletion(
 ): Promise<EvalCompletionHandleResult> {
 	const parsed = completionArgsSchema(args);
 	if (parsed instanceof type.errors) {
-		throw new ToolError(`completion() received invalid arguments: ${parsed.summary}`);
+		throw new ToolError(`completion() 收到无效参数：${parsed.summary}`);
 	}
 	const { prompt, model: modelArg, system, schema } = parsed;
 	const requested = modelArg ?? "default";
@@ -617,18 +617,18 @@ export async function runEvalCompletion(
 			: resolveTaggedAgentCandidates(requested, options.session);
 	if (candidates.length === 0) {
 		if (roleRequested && requested.includes(",")) {
-			throw new ToolError(`completion() takes one model role, not a list: "${requested}".`);
+			throw new ToolError(`completion() 只接受一个模型角色，不接受列表："${requested}"。`);
 		}
 		if (roleRequested) {
 			const name = role ?? splitThinkingSuffix(requested.slice(1), -1, MAX_THINKING_SUFFIX_OPTIONS).base;
 			throw new ToolError(
-				`completion() could not resolve model role "${name}". Configure modelRoles.${name} with a model that is available.`,
+				`completion() 无法解析模型角色「${name}」。请为 modelRoles.${name} 配置一个可用的模型。`,
 			);
 		}
 		throw new ToolError(
 			tier
 				? `completion() 无法为 "${tier}" 档解析模型。请配置 modelRoles.${tier === "default" ? "default" : tier} 或确保有可用服务商。`
-				: `completion() could not resolve model "${requested}". Pass a tier ("smol"|"default"|"slow"), a model role ("@role"), or the name of a user-tagged model agent ("m<N>").`,
+				: `completion() 无法解析模型「${requested}」。请传入档位（"smol"|"default"|"slow"）、模型角色（"@role"），或用户标记的模型代理名（"m<N>"）。`,
 		);
 	}
 	const journalRole = role;

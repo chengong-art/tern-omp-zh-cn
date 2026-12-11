@@ -1,0 +1,36 @@
+omp-zh-cn: clear remaining user-visible English (2026-12-11)
+Tree: ~/.omp/work/pristine-main (oh-my-pi origin/main 925afcc8, 19.4.11 dev tree)
+Binary: ~/.omp/omp-zh/19.4.11/omp-zh-darwin-arm64  sha256 b59cac32560ccc341dc61072b78bb8b8068386b704b5b38af9486aebb0c779c5
+Backup of upstream binary: ~/.omp/work/omp-zh-backup-19.4.11-upstream
+
+Translations applied (source level)
+- 1,919 user-visible strings (throw/new Error/logger.warn|error|info/CLI help contexts), 648 files
+- 276 residual throw/warn strings, 134 files (79 more live under scripts/, skipped by design)
+- hand-fixed source: Settings→设置 prefix, usage-preflight prefix, loader Todo-backend/service-tier,
+  usage-cli account/“无用量数据”/re-login/retry-in/不可用, map-reduce & extensions-dashboard & eval &
+  report-panel & btw-panel & commit-agentic punctuation, (${x}m)s → (${x}ms) ×7, cli.ts “）n”→"）\n",
+  legacy-pi-compat duplicate char + doc sentence, tts British-label detection, omptype JSON-Schema phrase
+
+Behavior fixes required by localization (message text is used as a signal)
+- turn-recovery PREMATURE_STREAM_CLOSE_ERROR_RE: Chinese branches (前关闭/之前关闭/之前就已关闭)
+- Copilot bounded-close predicate: Chinese branch
+- CODEX_WEBSOCKET_FATAL_PATTERNS: English + Chinese (library vs our own messages)
+- auth-broker 404 mapping: “没有 id=”
+- write tool: Chinese read-truncation notices recognized (native predicate is English-only);
+  payload comparison switched to line counts; columnTruncate pattern accepts “。用 :raw:…”; strip notices
+- gl-search / cmux: keep English alternatives for external text
+- stats dashboard: embedded client bundle regenerated (empty generated file made / 500 in the built binary)
+
+Coverage measure (extractor, throw/error/warn/help contexts)
+- before: 1,940 candidates → after: 20 remaining, all justified passthrough
+  (usage-syntax lines, protocol values, log prefixes like "auth-gateway ${}", issue URL, brand names)
+
+Verification
+- syntax-check: 7,905 files, 0 parse errors
+- ai 375/375, omptype 756+216, utils 5/5, catalog 61/61 affected suites green
+- coding-agent: targeted suites green (hundreds of files fixed); full-suite residual tracked below
+- binary: --smoke-test ok; --help shows 用法/命令; non-TTY error in Chinese
+
+Known residual
+- ~X test files still assert pre-translation English; each is a mechanical expectation update.
+  Tracked in .scratch/ca-final1.txt (commit counts recorded in the vault chapter).

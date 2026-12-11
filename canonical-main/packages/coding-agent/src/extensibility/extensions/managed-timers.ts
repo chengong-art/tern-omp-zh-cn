@@ -77,7 +77,7 @@ export class ManagedTimers {
 	#report(kind: "interval" | "timeout", err: unknown): void {
 		const message = err instanceof Error ? err.message : String(err);
 		const stack = err instanceof Error ? err.stack : undefined;
-		logger.warn("Extension timer callback threw", { event: `${kind}_callback`, error: message });
+		logger.warn("扩展定时器回调抛出异常", { event: `${kind}_callback`, error: message });
 		this.onError(`${kind}_callback`, message, stack);
 	}
 }

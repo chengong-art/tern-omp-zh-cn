@@ -191,7 +191,7 @@ export async function parseChangelog(changelogPath: string | undefined): Promise
 			content = await Bun.file(changelogPath).text();
 		} catch (error) {
 			if (!isEnoent(error)) {
-				logger.error(`Warning: Could not parse changelog: ${error}`);
+				logger.error(`警告：无法解析更改日志：${error}。`);
 			}
 		}
 	}
@@ -252,7 +252,7 @@ async function parseStartupChangelog(
 			return await parseStartupChangelogFile(Bun.file(changelogPath), lastVersion);
 		} catch (error) {
 			if (!isEnoent(error)) {
-				logger.error(`Warning: Could not parse changelog: ${error}`);
+				logger.error(`警告：无法解析更改日志：${error}。`);
 			}
 		}
 	}
@@ -490,7 +490,7 @@ export async function readLastChangelogVersion(agentDir?: string): Promise<strin
 		return value || undefined;
 	} catch (error) {
 		if (!isEnoent(error)) {
-			logger.warn("Failed to read last-changelog-version marker", { error: String(error) });
+			logger.warn("读取 last-changelog-version 标记失败。", { error: String(error) });
 		}
 		return undefined;
 	}
@@ -501,6 +501,6 @@ export async function writeLastChangelogVersion(version: string, agentDir?: stri
 	try {
 		await Bun.write(getLastChangelogVersionPath(agentDir), version);
 	} catch (error) {
-		logger.warn("Failed to persist last-changelog-version marker", { error: String(error) });
+		logger.warn("持久化 last-changelog-version 标记失败。", { error: String(error) });
 	}
 }

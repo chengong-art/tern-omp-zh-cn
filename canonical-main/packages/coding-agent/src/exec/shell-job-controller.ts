@@ -132,7 +132,7 @@ function transport(shell: ObservedShell): Transport {
 	// The native listener is unref'd and must not keep its Shell wrapper alive either.
 	const ref = new WeakRef(shell);
 	shell.onJobEvent((error, event) => {
-		if (error) return logger.warn("Shell job event failed", { error: error.message });
+		if (error) return logger.warn("Shell 任务事件失败", { error: error.message });
 		const listener = state.listeners.get(event.token);
 		if (listener) listener(event);
 		else if (event.kind === "settled") {
@@ -318,7 +318,7 @@ export class ShellJobController {
 								row.resultTail = { streamId: primary.id, uri: primary.uri, from: tail.from, lines: tail.lines };
 						}
 					} catch (error) {
-						logger.warn("Failed reading terminal shell job output", { jobId, error: String(error) });
+						logger.warn("读取终端 shell 任务输出失败", { jobId, error: String(error) });
 					}
 					row.endTime = exit.endedAt;
 					if (timedOut || exit.kind !== "exited" || exit.status !== 0) throw new AsyncJobError(text);
@@ -392,7 +392,7 @@ export class ShellJobController {
 					notifier.matchLines(page.lines);
 				}
 			} catch (error) {
-				logger.warn("Failed reading shell job notifications", { id, error: String(error) });
+				logger.warn("读取 shell 任务通知失败", { id, error: String(error) });
 			} finally {
 				reading = false;
 			}

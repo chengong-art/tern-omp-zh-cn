@@ -83,7 +83,7 @@ async function fetchVerified(
 	try {
 		await downloadFile(url, part, { signal, timeoutMs: DOWNLOAD_TIMEOUT_MS, onProgress: onBytes });
 		const { size } = await fs.stat(part);
-		if (size !== file.size) throw new Error(`${file.target}: expected ${file.size} bytes, received ${size}`);
+		if (size !== file.size) throw new Error(`${file.target}：应为 ${file.size} 字节，收到 ${size}。`);
 		const digest = await sha256File(part);
 		if (digest !== file.sha256) throw new Error(`${file.target}: SHA-256 mismatch (${digest})`);
 		// Rename, never rewrite in place: a running engine may have the old file mapped.

@@ -153,7 +153,7 @@ export function migrate(
 	const effectiveLog = options.logFn ?? console.log;
 	if (dbPath === ":memory:" || !existsSync(dbPath)) {
 		effectiveLog(`ERROR: database not found: ${dbPath}`);
-		throw new Error(`database not found: ${dbPath}`);
+		throw new Error(`找不到数据库：${dbPath}`);
 	}
 
 	let db = openDatabase(dbPath);

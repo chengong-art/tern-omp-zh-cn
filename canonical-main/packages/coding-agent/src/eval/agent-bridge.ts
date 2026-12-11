@@ -93,7 +93,7 @@ export interface EvalAgentResult {
 function parseAgentArgs(args: unknown, settings: Settings): EvalAgentArgs {
 	const result = agentArgsSchema(args);
 	if (result instanceof type.errors) {
-		throw new ToolError(`agent() received invalid arguments: ${result.summary}`);
+		throw new ToolError(`agent() 收到无效参数：${result.summary}。`);
 	}
 	const model = normalizeModelSelector(result.model);
 	const selectorProblem = invalidModelSelectorReason(model, "agent()", { settings, invocationKind: "eval" });
@@ -130,7 +130,7 @@ async function buildEvalAgentResult(execution: StructuredSubagentResult): Promis
 		const summary = mergeSummary.replace(/<\/?system-notification>/g, "").trim();
 		const recoveryHint = await buildStructuredSubagentRecoveryHint(result, artifactsDir);
 		throw new ToolError(
-			`agent() isolated apply failed for ${result.id}${summary ? `: ${summary}` : ""}${recoveryHint}`,
+			`agent() 对 ${result.id} 的隔离应用失败${summary ? `: ${summary}` : ""}${recoveryHint}。`,
 		);
 	}
 
@@ -139,7 +139,7 @@ async function buildEvalAgentResult(execution: StructuredSubagentResult): Promis
 	if (structured && mergeSummary.includes("<system-notification>")) {
 		const recoveryHint = await buildStructuredSubagentRecoveryHint(result, artifactsDir);
 		throw new ToolError(
-			`agent() isolated nested patch apply failed for ${result.id}: ${mergeSummary.replace(/<\/?system-notification>/g, "").trim()}${recoveryHint}`,
+			`agent() 对 ${result.id} 的隔离嵌套补丁应用失败：${mergeSummary.replace(/<\/?system-notification>/g, "").trim()}${recoveryHint}。`,
 		);
 	}
 
@@ -208,7 +208,7 @@ export async function runEvalAgent(args: unknown, options: EvalAgentBridgeOption
 		});
 		const manager = options.session.asyncJobManager;
 		if (!manager) {
-			throw new ToolError("agent() needs the session's async job manager; unavailable here");
+			throw new ToolError("agent() 需要会话的异步作业管理器；此处不可用。");
 		}
 		const id = await reserveStructuredSubagentId(options.session, { label: parsed.label });
 		const ownerId = options.session.getAgentId?.() ?? MAIN_AGENT_ID;

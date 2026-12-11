@@ -728,7 +728,7 @@ async function pumpSession(session: StreamingSession, transport: SttTransport): 
 			}
 			return;
 		}
-		if (!endpointer) throw new Error(`stt: ${session.spec.key} session started without an endpointer`);
+		if (!endpointer) throw new Error(`stt：${session.spec.key} 会话在没有端点检测器的情况下启动`);
 		// Segmentation runs here rather than on message arrival: it needs the
 		// loaded VAD, and audio that lands mid-decode is picked up on the next pass.
 		while (!session.cancelled) {

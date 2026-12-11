@@ -67,7 +67,7 @@ export async function loadSessionExtensions(
 	const result = await logger.time("loadExtensions", loadExtensions, eager, cwd, eventBus);
 	if (storage) await recordStartupVerdicts(storage, result.extensions);
 	for (const { path, error } of result.errors) {
-		logger.error("Failed to load extension", { path, error });
+		logger.error("加载扩展失败", { path, error });
 	}
 	return { ...result, deferredPaths: deferred };
 }
@@ -79,9 +79,9 @@ function requireTrustedModulePath(filePath: string, canonicalize: boolean): stri
 		if (canonicalize) resolvedPath = fs.realpathSync.native(filePath);
 		stat = fs.statSync(resolvedPath);
 	} catch {
-		throw new Error(`Trusted extension must be an existing module file: ${filePath}`);
+		throw new Error(`受信扩展必须是已存在的模块文件：${filePath}`);
 	}
-	if (!stat.isFile()) throw new Error(`Trusted extension must be a module file, not a directory: ${filePath}`);
+	if (!stat.isFile()) throw new Error(`受信扩展必须是模块文件而非目录：${filePath}`);
 	return resolvedPath;
 }
 

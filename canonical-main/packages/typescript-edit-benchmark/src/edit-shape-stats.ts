@@ -338,7 +338,7 @@ async function main(): Promise<number> {
 	await Promise.all(workers);
 
 	if (perCall.changed.length === 0) {
-		console.error("No parseable edits found.");
+		console.error("未找到可解析的编辑。");
 		return 1;
 	}
 	const parsedTotal = [...formatCounts.values()].reduce((a, b) => a + b, 0);

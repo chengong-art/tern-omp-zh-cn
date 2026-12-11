@@ -90,7 +90,7 @@ export class PeerCleanups {
 			try {
 				stop();
 			} catch (error) {
-				logger.warn("Thread service cleanup failed", { service: this.#name, threadId, error: String(error) });
+				logger.warn("线程服务清理失败。", { service: this.#name, threadId, error: String(error) });
 			}
 		}
 	}

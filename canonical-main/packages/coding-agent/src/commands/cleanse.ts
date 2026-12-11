@@ -47,7 +47,7 @@ export default class Cleanse extends Command {
 
 	async run(): Promise<void> {
 		const { args, flags } = await this.parse(Cleanse);
-		if (flags.agents <= 0) throw new CliUsageError("--agents must be a positive integer");
+		if (flags.agents <= 0) throw new CliUsageError("--agents 必须是正整数。");
 		const result = await runCleanseCommand({
 			maxAgents: flags.agents,
 			model: flags.model,

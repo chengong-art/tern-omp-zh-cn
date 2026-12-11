@@ -53,7 +53,7 @@ export interface EvalJudgmentResult {
 }
 
 function invalidImage(detail: string): ToolError {
-	return new ToolError(`invalid judgment image source: ${detail}`);
+	return new ToolError(`无效的评判图片来源：${detail}`);
 }
 
 /** Load paths and embedded image attachments into validated inline model images. */
@@ -113,7 +113,7 @@ export async function loadEvalJudgmentImages(value: unknown, cwd: string): Promi
 }
 
 function invalid(detail: string): ToolError {
-	return new ToolError(`judge() received invalid arguments: ${detail}`);
+	return new ToolError(`judge() 收到无效参数：${detail}`);
 }
 
 function isJsonValue(value: unknown): value is JsonValue {

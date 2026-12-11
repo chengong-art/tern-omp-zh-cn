@@ -189,7 +189,7 @@ export class HindsightRetainQueue {
 			result = await outbox.drain();
 		} catch (err) {
 			const errorText = err instanceof Error ? err.message : String(err);
-			logger.warn("Hindsight outbox drain failed", { bankId: this.#state.bankId, error: errorText });
+			logger.warn("Hindsight 发件箱排空失败", { bankId: this.#state.bankId, error: errorText });
 			notice(
 				`Hindsight 发件箱不可用：${memoryNoticeErrorText(errorText)}。未投递的记忆留在磁盘上。`,
 			);
@@ -208,7 +208,7 @@ export class HindsightRetainQueue {
 			if (result.busy) this.#schedule(RETAIN_FLUSH_INTERVAL_MS);
 			return;
 		}
-		logger.warn("Hindsight retain delivery failed", {
+		logger.warn("Hindsight 留存投递失败", {
 			bankId: this.#state.bankId,
 			kept: result.kept,
 			error: result.error,
@@ -399,7 +399,7 @@ export class HindsightSessionState implements HindsightSessionStateApi {
 			// A cancelled turn (Esc) is not a failure.
 			if (signal?.aborted) return { context: null, ok: false };
 			const errorText = err instanceof Error ? err.message : String(err);
-			logger.warn("Hindsight: recall failed", { bankId: this.bankId, error: errorText });
+			logger.warn("Hindsight：召回失败", { bankId: this.bankId, error: errorText });
 			// A conversation reset or session switch since the request makes its failure stale.
 			if (this.#recallGeneration === generation) {
 				this.session.emitNotice(
@@ -558,7 +558,7 @@ export class HindsightSessionState implements HindsightSessionStateApi {
 			}
 		} catch (err) {
 			if (signal?.aborted) return;
-			logger.warn("Hindsight: auto-retain failed", {
+			logger.warn("Hindsight：自动留存失败", {
 				providerSessionId: this.sessionId,
 				bankId: this.bankId,
 				error: String(err),
@@ -601,7 +601,7 @@ export class HindsightSessionState implements HindsightSessionStateApi {
 			await this.retainSession(messages);
 			this.lastRetainedTurn = messages.filter(m => m.role === "user").length;
 		} catch (err) {
-			logger.warn("Hindsight: forced retain failed", {
+			logger.warn("Hindsight：强制留存失败", {
 				providerSessionId: this.sessionId,
 				bankId: this.bankId,
 				error: String(err),

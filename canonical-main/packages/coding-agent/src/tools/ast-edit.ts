@@ -269,7 +269,7 @@ export class AstEditTool implements AgentTool<typeof astEditSchema, AstEditToolD
 		return untilAborted(signal, async () => {
 			const ops = params.ops.map((entry, index) => {
 				if (entry.pat.length === 0) {
-					throw new ToolError(`\`ops[${index}].pat\` must be a non-empty pattern`);
+					throw new ToolError(`\`ops[${index}].pat\` 必须是非空模式`);
 				}
 				return [entry.pat, entry.out] as const;
 			});

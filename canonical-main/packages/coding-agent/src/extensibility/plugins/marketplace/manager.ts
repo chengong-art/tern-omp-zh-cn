@@ -974,7 +974,7 @@ export class MarketplaceManager {
 			return normalizePluginRuntimeConfig(await Bun.file(this.#runtimeLockPath(scope)).json());
 		} catch (err) {
 			if (isEnoent(err)) return normalizePluginRuntimeConfig({});
-			logger.warn("Failed to load marketplace plugin runtime config", {
+			logger.warn("加载市场插件运行时配置失败", {
 				path: this.#runtimeLockPath(scope),
 				error: String(err),
 			});
@@ -1205,7 +1205,7 @@ export class MarketplaceManager {
 				if (Object.keys(reg.plugins).length === 0) continue;
 				registries.push(reg);
 			} catch (err) {
-				logger.warn("Unreadable project plugin registry; keeping cached plugins", {
+				logger.warn("项目插件注册表不可读；保留已缓存的插件", {
 					path: registryPath,
 					error: String(err),
 				});

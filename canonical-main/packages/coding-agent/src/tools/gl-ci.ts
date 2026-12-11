@@ -101,7 +101,7 @@ async function fetchTrace(cwd: string, host: string, jobPath: string, signal?: A
 
 /** Parses a numeric CI id from a URL id or `#123`/`123` input; rejects flag-like input. */
 function parseCiId(input: string, urlId: number | undefined, kind: string, hint: string): number | undefined {
-	if (input.startsWith("-")) throw new ToolError(`Invalid ${kind} identifier '${input}'. Pass a ${hint}.`);
+	if (input.startsWith("-")) throw new ToolError(`无效的 ${kind} 标识符 '${input}'。请传入 ${hint}。`);
 	return urlId ?? parsePositiveDecimalInt(input.replace(/^#/, ""));
 }
 

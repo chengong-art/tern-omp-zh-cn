@@ -31,7 +31,7 @@ export function ensureSqliteLockShim(): boolean {
 	if (sqliteLockShimInstalled === undefined) {
 		sqliteLockShimInstalled = installSqliteLockShim();
 		if (!sqliteLockShimInstalled && process.platform === "linux") {
-			logger.warn("SQLite OFD lock shim unavailable; in-process reads of a live store can release its locks", {
+			logger.warn("SQLite OFD 锁兼容层不可用；对活动存储的进程内读取可能会释放其锁", {
 				bun: Bun.version,
 				issue: "https://github.com/can1357/oh-my-pi/issues/15586",
 			});
@@ -103,7 +103,7 @@ function closePeerCorruptHandles(dbPath: string, own: Database | undefined): voi
 		try {
 			peer.close();
 		} catch (error) {
-			logger.warn("Failed to close a peer's corrupt SQLite handle before quarantine", {
+			logger.warn("隔离前关闭对端损坏的 SQLite 句柄失败", {
 				path: dbPath,
 				error: String(error),
 			});
@@ -185,7 +185,7 @@ function revealHiddenCorruption(db: Database | undefined, error: unknown): unkno
 		({ code, errno } = probeError as { code: unknown; errno?: unknown });
 	}
 	const original = error instanceof Error ? error.message : String(error);
-	return Object.assign(new Error(`${detail}; initialization failed: ${original}`, { cause: error }), { code, errno });
+	return Object.assign(new Error(`${detail}；初始化失败：${original}。`, { cause: error }), { code, errno });
 }
 
 async function openWithBusyRetries<T>(
@@ -278,7 +278,7 @@ function quarantineCorruptSqliteStore(dbPath: string, db: Database | undefined):
 				fs.copyFileSync(`${backupPath}${suffix}`, `${dbPath}${suffix}`, fs.constants.COPYFILE_EXCL);
 			} catch (rollbackError) {
 				restored = false;
-				logger.error("SQLite quarantine rollback failed; original preserved at backup path", {
+				logger.error("SQLite 隔离回滚失败；原始文件已保留在备份路径", {
 					path: `${dbPath}${suffix}`,
 					backupPath: `${backupPath}${suffix}`,
 					error: String(rollbackError),
@@ -292,7 +292,7 @@ function quarantineCorruptSqliteStore(dbPath: string, db: Database | undefined):
 				try {
 					fs.unlinkSync(`${backupPath}${suffix}`);
 				} catch (cleanupError) {
-					logger.warn("SQLite quarantine copy could not be removed", {
+					logger.warn("无法移除 SQLite 隔离副本", {
 						backupPath: `${backupPath}${suffix}`,
 						error: String(cleanupError),
 					});
@@ -338,7 +338,7 @@ function recoverCorruptDatabase(dbPath: string, error: unknown, options: SqliteO
 	}
 
 	if (backupPath === null) return;
-	logger.warn("SQLite database corrupt; preserved damaged store before recreating it", {
+	logger.warn("SQLite 数据库损坏；已在重建前保留受损存储", {
 		path: dbPath,
 		backupPath,
 		warning: "此数据库中存储的凭据可能需要重新登录。",

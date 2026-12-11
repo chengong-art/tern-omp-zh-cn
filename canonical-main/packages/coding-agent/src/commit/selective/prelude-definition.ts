@@ -205,7 +205,7 @@ export function createCommitPrelude(session: ToolSession): HostEvalPreludeDefini
 		},
 		invoke: async (parameters, invocation) => {
 			const parsed = paramsSchema(parameters);
-			if (parsed instanceof type.errors) throw new ToolError(`commit received invalid arguments: ${parsed.summary}`);
+			if (parsed instanceof type.errors) throw new ToolError(`commit 收到无效参数：${parsed.summary}。`);
 			try {
 				const { text, details } = await invoke(parsed, invocation);
 				return { content: [{ type: "text", text }], details };

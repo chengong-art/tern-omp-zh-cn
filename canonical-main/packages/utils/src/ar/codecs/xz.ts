@@ -83,7 +83,7 @@ function parseIndex(bytes: Uint8Array, start: number, size: number): XzRecord[] 
 	const end = start + size;
 	if (bytes[start] !== 0) throw new ArchiveError("无效的 XZ 流：缺少索引指示");
 	if (crc32(bytes.subarray(start, end - 4)) !== read32LE(bytes, end - 4))
-		throw new ArchiveError("Invalid XZ stream: index CRC32 mismatch");
+		throw new ArchiveError("无效的 XZ 流：索引 CRC32 不匹配。");
 	const cursor: Cursor = { bytes, pos: start + 1, limit: end - 4 };
 	const count = readVarInt(cursor);
 	if (count > Math.floor(size / 2)) throw new ArchiveError("无效的 XZ 流：不可能的索引记录数");
@@ -116,7 +116,7 @@ function discoverStreams(bytes: Uint8Array): XzStream[] {
 		if (bytes[footerStart + 10] !== 0x59 || bytes[footerStart + 11] !== 0x5a)
 			throw new ArchiveError("无效的 XZ 流：footer magic 不匹配");
 		if (crc32(bytes.subarray(footerStart + 4, footerStart + 10)) !== read32LE(bytes, footerStart))
-			throw new ArchiveError("Invalid XZ stream: footer CRC32 mismatch");
+			throw new ArchiveError("无效的 XZ 流：footer CRC32 不匹配。");
 		const flag0 = bytes[footerStart + 8]!;
 		const flag1 = bytes[footerStart + 9]!;
 		if (flag0 !== 0 || (flag1 & 0xf0) !== 0) throw new ArchiveError("不支持的 XZ 流标志");
@@ -139,7 +139,7 @@ function discoverStreams(bytes: Uint8Array): XzStream[] {
 		if (bytes[start + 6] !== flag0 || bytes[start + 7] !== flag1)
 			throw new ArchiveError("无效的 XZ 流：header 与 footer 标志不一致");
 		if (crc32(bytes.subarray(start + 6, start + 8)) !== read32LE(bytes, start + 8))
-			throw new ArchiveError("Invalid XZ stream: header CRC32 mismatch");
+			throw new ArchiveError("无效的 XZ 流：header CRC32 不匹配。");
 		streams.unshift({ start, indexStart, footerStart, checkId, records });
 		end = start;
 		void padding;
@@ -403,25 +403,25 @@ function applyFilter(bytes: Uint8Array, filter: XzFilter): void {
 			riscvDecode(bytes, startOffset);
 			break;
 		default:
-			throw new ArchiveError(`Unsupported XZ filter ID 0x${filter.id.toString(16)}`);
+			throw new ArchiveError(`不支持的 XZ 过滤器 ID 0x${filter.id.toString(16)}。`);
 	}
 }
 
 function verifyCheck(checkId: number, output: Uint8Array, expected: Uint8Array): void {
 	if (checkId === 0) return;
 	if (checkId === 1) {
-		if (read32LE(expected, 0) !== crc32(output)) throw new ArchiveError("Invalid XZ stream: block CRC32 mismatch");
+		if (read32LE(expected, 0) !== crc32(output)) throw new ArchiveError("无效的 XZ 流：块 CRC32 不匹配。");
 		return;
 	}
 	if (checkId === 4) {
 		const actual = crc64(output);
 		let stored = 0n;
 		for (let index = 0; index < 8; index++) stored |= BigInt(expected[index]!) << BigInt(index * 8);
-		if (actual !== stored) throw new ArchiveError("Invalid XZ stream: block CRC64 mismatch");
+		if (actual !== stored) throw new ArchiveError("无效的 XZ 流：块 CRC64 不匹配。");
 		return;
 	}
 	const actual = new Uint8Array(new Bun.CryptoHasher("sha256").update(output).digest());
-	if (!equalBytes(actual, expected)) throw new ArchiveError("Invalid XZ stream: block SHA-256 mismatch");
+	if (!equalBytes(actual, expected)) throw new ArchiveError("无效的 XZ 流：块 SHA-256 不匹配。");
 }
 
 async function decodeBlock(bytes: Uint8Array, offset: number, record: XzRecord, checkId: number): Promise<Uint8Array> {
@@ -516,6 +516,6 @@ export async function xzDecompress(bytes: Uint8Array, maxOutput: number): Promis
 		return output;
 	} catch (error) {
 		if (error instanceof ArchiveError) throw error;
-		throw new ArchiveError(`Invalid XZ stream: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ArchiveError(`无效的 XZ 流：${error instanceof Error ? error.message : String(error)}`);
 	}
 }

@@ -78,7 +78,7 @@ async function installDeclaredDependencies(dir: string, pluginName: string): Pro
 	if ((await readDeclaredDependencies(dir)).length === 0) return;
 	const { exitCode, stderr } = await runBunCli(DEPENDENCY_INSTALL_ARGS, dir);
 	if (exitCode !== 0) {
-		throw new Error(`Failed to install dependencies for ${pluginName}: ${stderr}`);
+		throw new Error(`为 ${pluginName} 安装依赖失败：${stderr}`);
 	}
 }
 
@@ -129,7 +129,7 @@ export async function cachePlugin(
 	if (movedAside) {
 		// The new copy is in place, so the install succeeded: a leftover old copy only takes disk space.
 		await fs.rm(previousPath, { recursive: true, force: true }).catch(error => {
-			logger.warn("Could not remove the previous plugin cache copy", { path: previousPath, error });
+			logger.warn("无法删除先前的插件缓存副本", { path: previousPath, error });
 		});
 	}
 

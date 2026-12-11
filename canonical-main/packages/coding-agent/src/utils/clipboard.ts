@@ -58,7 +58,7 @@ async function spawnCapture(
 		}
 		if (proc.exitCode !== 0) {
 			const detail = (await stderr).trim();
-			throw new Error(`${cmd[0]} exited with code ${proc.exitCode}${detail ? `: ${detail}` : ""}`);
+			throw new Error(`${cmd[0]} 以代码 ${proc.exitCode} 退出${detail ? `: ${detail}` : ""}。`);
 		}
 		return stdout;
 	} finally {
@@ -110,7 +110,7 @@ export async function readMacFileUrlsFromClipboard(): Promise<string[]> {
 			.map(line => line.trim())
 			.filter(line => line.length > 0);
 	} catch (error) {
-		logger.warn("clipboard: failed to read macOS file URLs", { error: String(error) });
+		logger.warn("clipboard：读取 macOS 文件 URL 失败。", { error: String(error) });
 		return [];
 	}
 }
@@ -389,7 +389,7 @@ export async function readImageFromClipboard(): Promise<ClipboardImage | null> {
 		try {
 			return (await nativeReadImageFromClipboard()) ?? null;
 		} catch (err) {
-			logger.warn("clipboard: native Windows image read failed", { error: String(err) });
+			logger.warn("clipboard：Windows 原生图像读取失败。", { error: String(err) });
 			return await readImageViaPowerShell();
 		}
 	}
@@ -419,7 +419,7 @@ export async function readImageFromClipboard(): Promise<ClipboardImage | null> {
 		// (arboard: "Unknown error ... incorrect type received from clipboard").
 		// Treat a failed image read as "no image" so the caller's smart-paste
 		// text fallback still delivers the clipboard content.
-		logger.warn("clipboard: failed to read clipboard image", { error: String(error) });
+		logger.warn("clipboard：读取剪贴板图像失败。", { error: String(error) });
 		return null;
 	}
 }
@@ -440,7 +440,7 @@ export async function readTextFromClipboard(): Promise<string> {
 			try {
 				return ((await nativeReadTextFromClipboard()) ?? "").replaceAll("\r\n", "\n");
 			} catch (err) {
-				logger.warn("clipboard: native Windows text read failed", { error: String(err) });
+				logger.warn("clipboard：Windows 原生文本读取失败。", { error: String(err) });
 				return (await readTextViaPowerShell()) ?? "";
 			}
 		}
@@ -473,7 +473,7 @@ export async function readTextFromClipboard(): Promise<string> {
 			return await readTextFromX11Clipboard();
 		}
 	} catch (error) {
-		logger.warn("clipboard: failed to read clipboard text", { error: String(error) });
+		logger.warn("clipboard：读取剪贴板文本失败。", { error: String(error) });
 	}
 	return "";
 }

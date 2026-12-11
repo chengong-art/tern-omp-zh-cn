@@ -624,7 +624,7 @@ function matchingTab(name: string, kind: BrowserKind, opener: TabOpener): TabSes
 	}
 	claimTabName(existing, opener, "replace");
 	throw new ToolError(
-		`Tab ${JSON.stringify(name)} is bound to a different browser (${describeKind(existing.browser.kind)}, not ${describeKind(kind)}). Close it first, or reopen it with the app and headed it was opened with.`,
+		`标签页 ${JSON.stringify(name)} 绑定了另一个浏览器（${describeKind(existing.browser.kind)}，而非 ${describeKind(kind)}）。请先关闭它，或用其打开时所用的 app 与 headed 参数重新打开。`,
 	);
 }
 
@@ -702,13 +702,13 @@ async function openOnKind(
 	// Chrome's extension debugger API exposes no Security domain, so the relay cannot honor the override.
 	if (params.insecure && kind.kind === "relay") {
 		throw new ToolError(
-			'insecure is not supported through the Chrome relay: the extension debugger API does not expose the CDP Security domain. Pass app: "chromium" to use omp\'s Chromium instead.',
+			'通过 Chrome 中继不支持 insecure：扩展的调试器 API 不暴露 CDP 的 Security 域。请传入 app: "chromium" 以改用 omp 的 Chromium。',
 		);
 	}
 	// Chrome never lets an extension choose where downloads go. Refused here, before an existing tab is closed to reopen.
 	if (params.downloads !== undefined && kind.kind === "relay") {
 		throw new ToolError(
-			"The omp browser relay cannot point a tab's downloads at a folder: open the tab without `downloads`, and pass `{ dir, filename }` to tab.waitForDownload() to have each file named and moved; tab.downloads() reports where each file is.",
+			"omp 浏览器中继无法将标签页的下载指向某个文件夹：请不带 `downloads` 打开该标签页，并将 `{ dir, filename }` 传给 tab.waitForDownload() 以逐个命名并移动文件；tab.downloads() 会报告每个文件的位置。",
 		);
 	}
 
@@ -1070,7 +1070,7 @@ function resolveBrowserRunCode(params: BrowserParams): string {
 	const code = params.code?.trim();
 	const fn = params.fn?.trim();
 	if ((code === undefined || code.length === 0) === (fn === undefined || fn.length === 0)) {
-		throw new ToolError("Action 'run' requires exactly one of 'code' or 'fn'.");
+		throw new ToolError("操作 'run' 需要 'code' 或 'fn' 之一（且仅一个）。");
 	}
 	if (fn !== undefined && fn.length > 0) {
 		return renderFunctionRun(fn, BROWSER_RUN_SCOPE, params.args ?? []);

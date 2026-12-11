@@ -46,6 +46,6 @@ export class RarBits {
 	}
 
 	#fail(reason: string): never {
-		throw new ArchiveError(`Invalid ${this.#format} archive: ${reason}`);
+		throw new ArchiveError(`无效的 ${this.#format} 归档：${reason}`);
 	}
 }

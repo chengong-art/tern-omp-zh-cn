@@ -122,7 +122,7 @@ export async function discoverCustomCommands(
 			entries = await fs.promises.readdir(commandsDir, { withFileTypes: true });
 		} catch (error) {
 			if (!isEnoent(error)) {
-				logger.warn("Failed to read custom commands directory", { path: commandsDir, error: String(error) });
+				logger.warn("读取自定义命令目录失败。", { path: commandsDir, error: String(error) });
 			}
 			continue;
 		}

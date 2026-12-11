@@ -44,7 +44,7 @@ async function fetchGrammar(
 		await downloadFile(url, compressed, { timeoutMs: DOWNLOAD_TIMEOUT_MS, onProgress });
 		const wasm = Bun.zstdDecompressSync(await Bun.file(compressed).bytes());
 		if (wasm.byteLength !== info.size) {
-			throw new Error(`${info.file}: expected ${info.size} bytes, received ${wasm.byteLength}`);
+			throw new Error(`${info.file}：应为 ${info.size} 字节，实际收到 ${wasm.byteLength}`);
 		}
 		const digest = new Bun.CryptoHasher("sha256").update(wasm).digest("hex");
 		if (digest !== info.sha256.toLowerCase()) throw new Error(`${info.file}: SHA-256 mismatch (${digest})`);
@@ -77,7 +77,7 @@ async function installLocked(info: WasmGrammarInfo, dir: string, dest: string): 
 		);
 	} catch (error) {
 		failedAt.set(dest, Date.now());
-		logger.warn("grammar: install failed; files in this language are skipped", {
+		logger.warn("grammar：安装失败；此语言的文件将被跳过", {
 			language: info.language,
 			file: info.file,
 			error: String(error),

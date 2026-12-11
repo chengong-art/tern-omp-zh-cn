@@ -21,7 +21,7 @@ import { PROVIDER_ENDPOINT_TYPES } from "./provider-endpoint-type";
 function axisValues<T extends string>(axis: string): readonly T[] {
 	const values = (AXES[axis]?.values ?? []).filter((value): value is T => typeof value === "string");
 	if (values.length === 0) {
-		throw new Error(`catalog ${axis} axis declares no values`);
+		throw new Error(`目录的 ${axis} 轴未声明任何值。`);
 	}
 	return values;
 }

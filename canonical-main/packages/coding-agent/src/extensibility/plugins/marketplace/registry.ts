@@ -83,7 +83,7 @@ export async function readMarketplacesRegistry(filePath: string): Promise<Market
 		const content = await Bun.file(filePath).text();
 		const data = tryParseJson<MarketplacesRegistry>(content);
 		if (!data || typeof data !== "object" || data.version !== 1 || !Array.isArray(data.marketplaces)) {
-			logger.warn("Invalid marketplaces registry, returning empty", { path: filePath });
+			logger.warn("marketplaces 注册表无效，返回空", { path: filePath });
 			return emptyMarketplacesRegistry();
 		}
 		return data;
@@ -115,7 +115,7 @@ export async function readInstalledPluginsRegistry(filePath: string): Promise<In
 			typeof data.plugins !== "object" ||
 			Array.isArray(data.plugins)
 		) {
-			logger.warn("Invalid installed plugins registry, returning empty", { path: filePath });
+			logger.warn("已安装插件注册表无效，返回空", { path: filePath });
 			return emptyInstalledPluginsRegistry();
 		}
 		// Accept any numeric version — forward compatible reads
@@ -147,7 +147,7 @@ export async function readProjectRegistriesIndex(filePath: string): Promise<stri
 		const data = tryParseJson<{ registries?: unknown }>(await Bun.file(filePath).text());
 		const registries = data?.registries;
 		if (!Array.isArray(registries)) {
-			logger.warn("Invalid project registries index, returning empty", { path: filePath });
+			logger.warn("项目注册表索引无效，返回空", { path: filePath });
 			return [];
 		}
 		return registries.filter((r): r is string => typeof r === "string");

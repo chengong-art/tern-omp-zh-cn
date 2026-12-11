@@ -130,7 +130,7 @@ export function reconcileGuestIdleHostState(
 function reconcileHostViewRows(ctx: GuestIdleReconcilerCtx, running: boolean, activity: GuestHostActivity): void {
 	if (activity.isCompacting !== false && activity.isRetrying !== false) return;
 	ctx.eventController.reconcileHostViewActivity(running, activity).catch(err => {
-		logger.warn("collab guest activity reconcile failed", { error: String(err) });
+		logger.warn("协作访客活动调和失败", { error: String(err) });
 	});
 }
 
@@ -439,7 +439,7 @@ export class CollabGuestLink {
 					this.#applyFrame(frame);
 				})
 				.catch(err => {
-					logger.warn("collab guest frame apply failed", { type: frame.t, error: String(err) });
+					logger.warn("协作访客帧应用失败", { type: frame.t, error: String(err) });
 					if (frame.t === "welcome" || frame.t === "snapshot-chunk") {
 						if (!joined) firstWelcome.reject(toError(err));
 						else this.#restoreAfterDisconnect();
@@ -473,7 +473,7 @@ export class CollabGuestLink {
 			try {
 				await this.#restoreLocalSession();
 			} catch (restoreError) {
-				throw new AggregateError([err, restoreError], `${err}; local restoration failed: ${restoreError}`);
+				throw new AggregateError([err, restoreError], `${err}；本地恢复失败：${restoreError}`);
 			}
 			throw err;
 		} finally {
@@ -802,7 +802,7 @@ export class CollabGuestLink {
 	 */
 	#dispatchEvent(event: AgentSessionEvent): void {
 		this.#ctx.eventController.dispatchMainEvent(event).catch(err => {
-			logger.warn("collab guest event dispatch failed", { type: event.type, error: String(err) });
+			logger.warn("协作访客事件分发失败", { type: event.type, error: String(err) });
 		});
 	}
 
@@ -941,7 +941,7 @@ export class CollabGuestLink {
 				if (this.#pendingUiRequests.get(request.reqId) === abort) {
 					this.#pendingUiRequests.delete(request.reqId);
 				}
-				logger.warn("collab guest ui-request presentation failed", {
+				logger.warn("协作访客 UI 请求呈现失败", {
 					reqId: request.reqId,
 					error: String(err),
 				});
@@ -981,7 +981,7 @@ export class CollabGuestLink {
 
 	#restoreAfterDisconnect(): void {
 		void this.#restoreLocalSession().catch(err => {
-			logger.warn("Collab local restoration failed", { error: String(err) });
+			logger.warn("协作本地恢复失败", { error: String(err) });
 			this.#ctx.showError(`恢复本地会话失败：${err instanceof Error ? err.message : String(err)}`);
 		});
 	}

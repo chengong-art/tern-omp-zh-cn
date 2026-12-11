@@ -160,7 +160,7 @@ export class RpcSessionSettleWatcher {
 		if (this.#armedWaits.has(wait)) return;
 		this.#armedWaits.add(wait);
 		void this.#session[wait]()
-			.catch(error => logger.warn("RPC session settle wait failed", { wait, error: String(error) }))
+			.catch(error => logger.warn("RPC 会话结算等待失败", { wait, error: String(error) }))
 			.finally(() => {
 				this.#armedWaits.delete(wait);
 				void this.check();
@@ -200,7 +200,7 @@ export class RpcSessionSettleWatcher {
 			this.#active = false;
 			this.#output({ type: "session_settled" });
 		} catch (error) {
-			logger.warn("RPC session settle check failed", { error: String(error) });
+			logger.warn("RPC 会话结算检查失败", { error: String(error) });
 		} finally {
 			this.#checking = false;
 		}

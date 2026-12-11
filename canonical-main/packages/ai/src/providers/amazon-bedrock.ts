@@ -651,7 +651,7 @@ function sanitizeRequestMetadata(raw: unknown): Record<string, string> | undefin
 		out[key] = value;
 		kept++;
 	}
-	if (dropped.length > 0) logger.warn("Bedrock requestMetadata entries dropped", { keys: dropped });
+	if (dropped.length > 0) logger.warn("已丢弃 Bedrock requestMetadata 条目", { keys: dropped });
 	return kept > 0 ? out : undefined;
 }
 

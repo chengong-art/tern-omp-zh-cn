@@ -54,7 +54,7 @@ export function percentUsageAmount(usedPercent: number): UsageAmount {
 export function throwOnUsageAuthFailure(response: Response, endpointName: string): void {
 	if (response.status === 401 || response.status === 403) {
 		throw new ProviderHttpError(
-			`${endpointName} usage endpoint returned ${response.status} ${response.statusText}`.trim(),
+			`${endpointName} 用量端点返回 ${response.status} ${response.statusText}。`.trim(),
 			response.status,
 		);
 	}

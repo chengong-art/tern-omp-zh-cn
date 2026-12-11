@@ -475,7 +475,7 @@ function recencyDecay(timestamp: unknown, halfLifeHours = 72): number {
 export function parseQueryTime(value: RecallOptionsInternal["queryTime"]): Date {
 	if (value == null) return new Date();
 	if (value instanceof Date) {
-		if (!Number.isFinite(value.getTime())) throw new RangeError("Invalid query time");
+		if (!Number.isFinite(value.getTime())) throw new RangeError("查询时间无效。");
 		return value;
 	}
 	if (typeof value === "string") {
@@ -487,7 +487,7 @@ export function parseQueryTime(value: RecallOptionsInternal["queryTime"]): Date 
 		const parsed = new Date(normalized);
 		if (Number.isFinite(parsed.getTime())) return parsed;
 	}
-	throw new TypeError("queryTime must be null, an ISO date string, or a valid Date");
+	throw new TypeError("queryTime 必须是 null、ISO 日期字符串或有效的 Date。");
 }
 
 export function temporalBoost(timestamp: unknown, queryTime: Date, halfLifeHours: number): number {

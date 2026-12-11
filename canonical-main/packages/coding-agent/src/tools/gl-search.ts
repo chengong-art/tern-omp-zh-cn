@@ -96,7 +96,7 @@ async function resolveSearchScope(
 			const isNoGitlabProject =
 				msg.includes("不是 git 仓库") ||
 				msg.includes("no git remotes") ||
-				msg.includes("没有任何 git 远程") ||
+				msg.includes("no git remotes found") ||
 				msg.includes("no remotes") ||
 				msg.includes("not a gitlab");
 			if (!isNoGitlabProject) throw err;
@@ -170,7 +170,7 @@ async function resolveListSearch(
 	);
 	const state = normalizeOptionalString(params.state) ?? "all";
 	if (!allowedStates.has(state)) {
-		throw new ToolError(`Invalid ${kind} search state '${state}'. Expected ${expectedStates}.`);
+		throw new ToolError(`无效的 ${kind} 搜索状态 '${state}'。应为 ${expectedStates}。`);
 	}
 	return { scope, state, limit: resolveSearchLimit(params.limit), query: normalizeOptionalString(params.query) };
 }

@@ -66,7 +66,7 @@ export function bunStubPathEntry(PATH: string | undefined, options: BunStubOptio
 		if (existing !== script) publishStub(stubDir, stub, script);
 	} catch (error) {
 		if (existing !== undefined) return stubDir;
-		logger.warn("JS eval kernel starts without its bun stub", { stubDir, error: errorMessage(error) });
+		logger.warn("JS eval 内核启动时缺少其 bun 桩", { stubDir, error: errorMessage(error) });
 		return undefined;
 	}
 	return stubDir;

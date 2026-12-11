@@ -153,7 +153,7 @@ export class CodexSteerPump {
 				});
 			}
 		} catch (error) {
-			logger.warn("Codex steering pump failed", {
+			logger.warn("Codex steering pump 失败。", {
 				responseId,
 				error: error instanceof Error ? error.message : String(error),
 			});

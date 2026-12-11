@@ -197,7 +197,7 @@ export class CharClasses {
 		}
 		if (usesUnicodeWord) {
 			// The JSC Unicode fold table currently adds only BMP letters to ASCII words.
-			if (supplementaryRanges("\\w", "iu").length) throw new OracleMismatchError("supplementary Unicode word");
+			if (supplementaryRanges("\\w", "iu").length) throw new OracleMismatchError("补充平面 Unicode 词字符。");
 			flagSets.push([UNICODE_WORD_CLASS, wordUnitSet(true)]);
 		}
 		this.positionFlags = usesUnicodeWord ? UNICODE_WORD_CLASS << 2 : usesBoundary ? TRAIL_CLASS << 2 : 8;
@@ -296,7 +296,7 @@ class NfaBuilder {
 	}
 
 	#add(kind: number, out1: number, out2: number): number {
-		if (this.#kind.length >= MAX_NODES) throw new RangeError(`more than ${MAX_NODES} NFA nodes`);
+		if (this.#kind.length >= MAX_NODES) throw new RangeError(`NFA 节点超过 ${MAX_NODES} 个。`);
 		this.#kind.push(kind);
 		this.#out1.push(out1);
 		this.#out2.push(out2);
@@ -357,7 +357,7 @@ class NfaBuilder {
 	/** Existence does not depend on greediness, so every split prefers the body. */
 	#repeat(body: RegexNode, min: number, max: number, next: number): number {
 		if (min > MAX_NODES || (max !== Infinity && max > MAX_NODES)) {
-			throw new RangeError(`quantifier bound past ${MAX_NODES}`);
+			throw new RangeError(`量词边界超过 ${MAX_NODES}。`);
 		}
 		let entry = next;
 		if (max === Infinity) {

@@ -166,7 +166,7 @@ export class BlobRegistry {
 			parsed = JSON.parse(fs.readFileSync(indexPath, "utf8")) as PersistedIndex;
 		} catch (error) {
 			if (!isEnoent(error)) {
-				logger.warn("blob-broker: unreadable url index; starting fresh", {
+				logger.warn("blob-broker：URL 索引不可读；从头开始。", {
 					indexPath,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -562,7 +562,7 @@ export class BlobRegistry {
 				return bytes;
 			})
 			.catch(error => {
-				logger.warn("blob-broker: lazy blob fetch failed", {
+				logger.warn("blob-broker：延迟 blob 获取失败。", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 				return null;

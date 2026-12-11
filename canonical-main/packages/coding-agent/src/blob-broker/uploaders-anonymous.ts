@@ -241,7 +241,7 @@ function createPomfUploader(config: DestinationRuntimeConfig): BlobUploader {
 			);
 			const result: unknown = await response.json();
 			const extracted = stringAtPath(result, urlPath);
-			if (!extracted) throw new Error(`pomf upload response did not contain a URL at ${urlPath}`);
+			if (!extracted) throw new Error(`pomf 上传响应在 ${urlPath} 处不含 URL`);
 			const url = absolutePomfUrl(extracted, optionString(config, "resultBaseUrl"));
 			return publication("pomf", request, url, { remoteId: remoteName(url) });
 		},

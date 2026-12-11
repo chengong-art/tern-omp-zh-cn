@@ -141,7 +141,7 @@ async function callEcosiaHtml(params: SearchParams): Promise<string> {
 	if (page.status < 200 || page.status >= 300) {
 		const classified = classifyProviderHttpError("ecosia", page.status, page.html);
 		if (classified) throw classified;
-		throw new SearchProviderError("ecosia", `Ecosia HTML error (${page.status})`, page.status);
+		throw new SearchProviderError("ecosia", `Ecosia HTML 错误（${page.status}）。`, page.status);
 	}
 	return page.html;
 }

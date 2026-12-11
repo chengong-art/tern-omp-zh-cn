@@ -77,7 +77,7 @@ function defaultInstallDirs(): string[] {
 export function locateIdaInstall(configured: string | undefined): string | undefined {
 	if (configured) {
 		if (hasIdalib(configured)) return configured;
-		logger.warn("ida.installDir has no idalib; IDA features stay hidden", { installDir: configured });
+		logger.warn("ida.installDir 中没有 idalib；IDA 功能将保持隐藏", { installDir: configured });
 		return undefined;
 	}
 	const candidates = [$env.IDADIR, ...configuredInstallDirs(), ...defaultInstallDirs()];

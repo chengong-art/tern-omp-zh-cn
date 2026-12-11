@@ -53,8 +53,9 @@ export class Markit {
 		}
 		if (errors.length > 0) {
 			const details = errors.map(e => `  ${e.converter}: ${e.error.message}`).join("\n");
-			throw new Error(`Conversion failed:\n${details}`);
+			throw new Error(`转换失败：
+${details}`);
 		}
-		throw new Error(`Unsupported format: ${streamInfo.extension || streamInfo.mimetype || "unknown"}`);
+		throw new Error(`不支持的格式：${streamInfo.extension || streamInfo.mimetype || "unknown"}`);
 	}
 }

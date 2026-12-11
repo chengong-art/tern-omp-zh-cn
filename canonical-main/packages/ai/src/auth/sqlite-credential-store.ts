@@ -1159,7 +1159,7 @@ export class SqliteAuthCredentialStore implements AuthCredentialStore {
 		const recordedVersion = this.#readAuthSchemaVersion();
 		const schemaVersion = recordedVersion ?? this.#inferAuthSchemaVersion();
 		if (schemaVersion > AUTH_SCHEMA_VERSION) {
-			logger.warn("SqliteAuthCredentialStore schema version mismatch", {
+			logger.warn("SqliteAuthCredentialStore schema 版本不匹配", {
 				current: schemaVersion,
 				expected: AUTH_SCHEMA_VERSION,
 			});

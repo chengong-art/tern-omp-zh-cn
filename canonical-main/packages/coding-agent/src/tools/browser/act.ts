@@ -117,7 +117,7 @@ async function revealMenuItem(
 			if (await shows(next)) continue;
 		}
 		throw new ToolError(
-			`tab.act(${JSON.stringify(intent)}) picked ${item.role} ${JSON.stringify(item.label)} in menu ${item.path.join(MENU_SEPARATOR)}, but hovering ${JSON.stringify(opener.label)} did not show it; open the menu yourself and act on it.`,
+			`tab.act(${JSON.stringify(intent)}) 在菜单 ${item.path.join(MENU_SEPARATOR)} 中选中了 ${item.role} ${JSON.stringify(item.label)}，但悬停 ${JSON.stringify(opener.label)} 并未显示它；请自行打开菜单并在其上操作。`,
 		);
 	}
 }

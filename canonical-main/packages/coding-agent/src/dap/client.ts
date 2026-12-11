@@ -565,7 +565,7 @@ export class DapClient {
 	async dispose(): Promise<void> {
 		if (this.#disposed) return;
 		this.#disposed = true;
-		this.#rejectPendingRequests(new Error(`DAP adapter ${this.adapter.name} disposed`));
+		this.#rejectPendingRequests(new Error(`DAP 适配器 ${this.adapter.name} 已释放。`));
 		try {
 			this.#socket?.end();
 		} catch {
@@ -603,7 +603,7 @@ export class DapClient {
 					// Non-protocol bytes (e.g. an adapter printing to stdout).
 					// Drop past the bogus terminator and resync instead of
 					// stalling on the same junk header forever.
-					logger.warn("DAP framing resync: header block without Content-Length", {
+					logger.warn("DAP 帧重新同步：头部块缺少 Content-Length。", {
 						adapter: this.adapter.name,
 						header: headerText.slice(0, 200),
 					});
@@ -622,7 +622,7 @@ export class DapClient {
 							await this.#handleAdapterRequest(message);
 						}
 					} catch (error) {
-						logger.warn("DAP message handling failed", {
+						logger.warn("DAP 消息处理失败", {
 							adapter: this.adapter.name,
 							error: toErrorMessage(error),
 						});
@@ -631,7 +631,7 @@ export class DapClient {
 			}
 		} catch (error) {
 			framingFailed = error instanceof MessageFramingError;
-			closeError = new Error(`DAP connection closed: ${toErrorMessage(error)}`);
+			closeError = new Error(`DAP 连接已关闭：${toErrorMessage(error)}。`);
 		} finally {
 			reader.releaseLock();
 			this.#isReading = false;
@@ -649,7 +649,7 @@ export class DapClient {
 		this.#failConnection(closeError ?? new Error(`DAP 连接关闭：${this.adapter.name} 传输已结束`));
 		if (framingFailed) {
 			await this.dispose().catch(error => {
-				logger.warn("Failed to dispose DAP adapter after invalid framing", {
+				logger.warn("帧格式无效后释放 DAP 适配器失败。", {
 					adapter: this.adapter.name,
 					error: toErrorMessage(error),
 				});
@@ -678,7 +678,7 @@ export class DapClient {
 			try {
 				await handler(message.body, message);
 			} catch (error) {
-				logger.warn("DAP event handler failed", {
+				logger.warn("DAP 事件处理程序失败", {
 					adapter: this.adapter.name,
 					event: message.event,
 					error: toErrorMessage(error),
@@ -723,7 +723,7 @@ export class DapClient {
 				errorMessage,
 			);
 		} catch (error) {
-			logger.warn("Failed to answer DAP adapter request", {
+			logger.warn("应答 DAP 适配器请求失败。", {
 				adapter: this.adapter.name,
 				command: message.command,
 				error: toErrorMessage(error),
@@ -787,7 +787,7 @@ async function waitForCondition(
 		}
 		await Bun.sleep(50);
 	}
-	throw new Error(`Socket not ready after ${timeoutMs}ms`);
+	throw new Error(`套接字在 ${timeoutMs}ms 后仍未就绪。`);
 }
 
 /** Connect once to a TCP DAP server. */

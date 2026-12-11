@@ -282,7 +282,7 @@ async function postXAIResponses(
 function throwXAIResponsesError(status: number, errorText: string): never {
 	const classified = classifyProviderHttpError("xai", status, errorText);
 	if (classified) throw classified;
-	throw new SearchProviderError("xai", `xAI Responses API error (${status}): ${errorText}`, status);
+	throw new SearchProviderError("xai", `xAI Responses API 错误（${status}）：${errorText}`, status);
 }
 
 async function callXAIResponses(

@@ -186,7 +186,7 @@ function openTranscriptIndex(dbPath?: string): Database | undefined {
 		return db;
 	} catch (error) {
 		failedPaths.add(store);
-		logger.warn("Transcript index unavailable", { dbPath: store, error: String(error) });
+		logger.warn("对话记录索引不可用", { dbPath: store, error: String(error) });
 		return undefined;
 	}
 }

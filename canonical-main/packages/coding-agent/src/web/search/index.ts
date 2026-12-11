@@ -342,7 +342,7 @@ async function executeSearch(
 				const minutes = RATE_LIMIT_COOLDOWN_MS / 60_000;
 				failures.push({
 					provider: candidateMeta,
-					error: new Error(`skipped: rate-limited (429) within the last ${minutes} minutes`),
+					error: new Error(`已跳过：最近 ${minutes} 分钟内被限流（429）。`),
 				});
 				continue;
 			}
@@ -440,7 +440,7 @@ async function executeSearch(
 					if (filtered.sources.length === 0 && !citations?.length) {
 						const miss = {
 							provider,
-							error: new SearchProviderError(provider.id, `no results inside \`${scope.label}\``, 204),
+							error: new SearchProviderError(provider.id, `\`${scope.label}\` 内没有结果。`, 204),
 						};
 						failures.push(miss);
 						scopeMisses.push(miss);

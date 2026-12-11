@@ -337,7 +337,7 @@ export class DisasmWorker {
 			fs.promises.rm(state.endpoint, { force: true }),
 			state.aliasDir ? fs.promises.rm(state.aliasDir, { recursive: true, force: true }) : undefined,
 		]).catch(error =>
-			logger.warn("Disassembler worker cleanup failed", { pid: state.pid, error: errorMessage(error) }),
+			logger.warn("反汇编器工作进程清理失败", { pid: state.pid, error: errorMessage(error) }),
 		);
 	}
 
@@ -376,7 +376,7 @@ export class DisasmWorker {
 		const status = await this.request<StatusResult>("status", {});
 		if (!status.open) {
 			await this.kill();
-			throw new ToolError(`${this.#backend.label} worker for ${this.id} lost its database across a daemon restart`);
+			throw new ToolError(`${this.#backend.label} 工作进程（用于 ${this.id}）在守护进程重启后丢失了数据库`);
 		}
 		this.#execSinceSave = true;
 		this.#markOpen(status);
@@ -531,8 +531,8 @@ export class DisasmWorker {
 		const running = this.#current;
 		throw new ToolError(
 			running
-				? `${this.#backend.label} ${this.id} busy: ${running.method} running for ${Math.round((Date.now() - running.startedAt) / 1000)}s; retry later or raise timeout`
-				: `${this.#backend.label} ${this.id} busy: queued requests did not finish within ${Math.round(timeoutMs / 1000)}s`,
+				? `${this.#backend.label} ${this.id} 繁忙：${running.method} 已运行 ${Math.round((Date.now() - running.startedAt) / 1000)}s；稍后重试或提高超时`
+				: `${this.#backend.label} ${this.id} 繁忙：排队请求未在 ${Math.round(timeoutMs / 1000)}s 内完成`,
 		);
 	}
 
@@ -543,7 +543,7 @@ export class DisasmWorker {
 		this.#autosaveTimer = setTimeout(() => {
 			if (this.#active > 0 || this.#closing) return;
 			this.request("save", {}, { timeoutMs: CLOSE_TIMEOUT_MS }).catch(error => {
-				logger.warn(`${this.#backend.label} autosave failed`, { id: this.id, error: errorMessage(error) });
+				logger.warn(`${this.#backend.label} 自动保存失败`, { id: this.id, error: errorMessage(error) });
 			});
 		}, AUTOSAVE_IDLE_MS);
 		this.#autosaveTimer.unref();
@@ -590,7 +590,7 @@ export class DisasmWorker {
 			if (Date.now() > deadline) {
 				await this.kill();
 				throw new ToolError(
-					`${this.#backend.label} worker for ${this.id} did not accept a connection within ${CONNECT_TIMEOUT_MS / 1000}s; see ${this.#logPath}`,
+					`${this.#backend.label} 工作进程（用于 ${this.id}）未在 ${CONNECT_TIMEOUT_MS / 1000}s 内接受连接；参见 ${this.#logPath}`,
 				);
 			}
 			await Bun.sleep(CONNECT_RETRY_MS);
@@ -607,8 +607,8 @@ export class DisasmWorker {
 				if (this.#gone) return;
 				// The worker keeps its database across a dropped connection: fail what was in flight
 				// (its answers are lost) and reconnect.
-				logger.warn(`${this.#backend.label} worker connection dropped`, { id: this.id, reason });
-				const error = new ToolError(`${this.#backend.label} worker connection for ${this.id} dropped`);
+				logger.warn(`${this.#backend.label} 工作进程连接已断开`, { id: this.id, reason });
+				const error = new ToolError(`${this.#backend.label} 的工作进程连接（用于 ${this.id}）已断开。`);
 				for (const entry of this.#pending.values()) entry.reject(error);
 				this.#pending.clear();
 				this.#connection = this.#connect();
@@ -638,7 +638,7 @@ export class DisasmWorker {
 				if (this.#gone) throw this.#exitError();
 				this.#pending.delete(id);
 				throw new ToolError(
-					`Failed to send ${method} to the ${this.#backend.label} worker for ${this.id}: ${errorMessage(error)}`,
+					`未能把 ${method} 发送给 ${this.id} 的 ${this.#backend.label} 工作进程：${errorMessage(error)}`,
 				);
 			}
 
@@ -683,7 +683,7 @@ export class DisasmWorker {
 			this.#pending.delete(id);
 			await this.kill();
 			throw new ToolError(
-				`${this.#backend.label} ${method} did not stop after interrupt; worker killed, changes since the last save are lost`,
+				`${this.#backend.label} ${method} 在中断后未停止；工作进程已被杀死，上次保存之后的改动已丢失。`,
 			);
 		} finally {
 			this.#pending.delete(id);
@@ -696,7 +696,7 @@ export class DisasmWorker {
 		try {
 			frame = JSON.parse(line);
 		} catch {
-			logger.warn(`${this.#backend.label} worker wrote non-JSON to its protocol socket`, {
+			logger.warn(`${this.#backend.label} 工作进程向其协议套接字写入了非 JSON 内容`, {
 				id: this.id,
 				line: line.slice(0, 200),
 			});
@@ -742,14 +742,14 @@ export class DisasmWorker {
 			fs.promises.rm(this.#endpoint, { force: true }),
 			this.#aliasDir ? fs.promises.rm(this.#aliasDir, { recursive: true, force: true }) : undefined,
 		]).catch(error => {
-			logger.warn(`${this.#backend.label} worker cleanup failed`, { id: this.id, error: errorMessage(error) });
+			logger.warn(`${this.#backend.label} 工作进程清理失败`, { id: this.id, error: errorMessage(error) });
 		});
 	}
 
 	#exitError(): ToolError {
 		const tail = this.#logTail;
 		const code = this.#exitCode === null ? "unknown code" : `code ${this.#exitCode}`;
-		return new ToolError(`${this.#backend.label} worker for ${this.id} exited (${code})${tail ? `: ${tail}` : ""}`);
+		return new ToolError(`${this.#backend.label} 的工作进程（用于 ${this.id}）已退出（${code}）${tail ? `: ${tail}` : ""}`);
 	}
 
 	/** SIGKILL the worker's session and wait for it to exit. */
@@ -781,7 +781,7 @@ async function removeCreationLeftovers(backend: DisasmBackend, loc: DatabaseLoca
 				.map(entry => fs.promises.rm(path.join(loc.dir, entry), { recursive: true, force: true })),
 		);
 	} catch (error) {
-		logger.warn(`${backend.label} cleanup after failed database creation failed`, {
+		logger.warn(`${backend.label} 在数据库创建失败后的清理失败`, {
 			id: loc.id,
 			error: errorMessage(error),
 		});

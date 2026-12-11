@@ -39,7 +39,7 @@ export default class BrowserRelay extends Command {
 	async run(): Promise<void> {
 		const { args, flags } = await this.parse(BrowserRelay);
 		const action = BROWSER_RELAY_ACTIONS.find(candidate => candidate === args.action);
-		if (action === undefined) throw new Error(`Unknown action: ${args.action}`);
+		if (action === undefined) throw new Error(`未知操作：${args.action}。`);
 		await runBrowserRelayCommand({
 			action,
 			dir: flags.dir,

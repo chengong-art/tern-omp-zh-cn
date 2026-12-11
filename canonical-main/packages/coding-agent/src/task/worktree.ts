@@ -83,7 +83,7 @@ export async function getRepoRoot(cwd: string): Promise<string> {
 				? `Start the session in one of its work trees: ${worktrees.join(", ")}`
 				: "用 `git worktree add` 添加一个工作树并在其中启动会话";
 		throw new Error(
-			`Isolated task execution requires a Git work tree, but ${repoRoot} holds the bare repository ${gitDir} (core.bare=true). ${remedy}, or set \`task.isolation.enabled: false\` to disable task isolation.`,
+			`隔离任务执行需要 Git 工作树，但 ${repoRoot} 保存的是裸仓库 ${gitDir}（core.bare=true）。${remedy}；或设置 \`task.isolation.enabled: false\` 以禁用任务隔离。`,
 		);
 	}
 	return repoRoot;
@@ -572,7 +572,7 @@ export async function applyNestedPatches(
 				if (stashed) {
 					const restored = await repository.stashTryPop(true).catch(() => false);
 					if (!restored) {
-						logger.warn("Pre-existing nested-repo dirty state could not be auto-restored", {
+						logger.warn("未能自动恢复先前存在的嵌套仓库脏状态", {
 							nestedDir,
 						});
 						warnings.push(
@@ -773,7 +773,7 @@ export async function cleanupIsolation(handle: IsolationHandle): Promise<void> {
 		await natives.isoStop(handle.backend, handle.mergedDir);
 	} catch (err) {
 		const retain = needsNativeTeardown(handle.backend);
-		logger.warn("isolation backend stop failed during cleanup", {
+		logger.warn("清理时停止隔离后端失败", {
 			backend: handle.backend,
 			mergedDir: handle.mergedDir,
 			error: err instanceof Error ? err.message : String(err),
@@ -783,7 +783,7 @@ export async function cleanupIsolation(handle: IsolationHandle): Promise<void> {
 			try {
 				await writeRetainedBackend(baseDir, handle.backend);
 			} catch (writeErr) {
-				logger.warn("retained-backend record write failed; unmount the workspace manually", {
+				logger.warn("写入保留后端记录失败；请手动卸载工作区", {
 					mergedDir: handle.mergedDir,
 					error: writeErr instanceof Error ? writeErr.message : String(writeErr),
 				});
@@ -892,8 +892,8 @@ async function patchTree(
 		patchHead: patchText.slice(0, 500),
 	};
 	if (wipPatches.length === 0) {
-		logger.error("commitToBranch: git apply --3way failed", logContext);
-		throw new Error(`git apply --3way failed for task ${taskId}: ${logContext.threeWayStderr}`);
+		logger.error("commitToBranch：git apply --3way 失败", logContext);
+		throw new Error(`任务 ${taskId} 的 git apply --3way 失败：${logContext.threeWayStderr}`);
 	}
 	try {
 		const withWip = await writeSyntheticTree(repoDir, parentSha, wipPatches);
@@ -909,8 +909,8 @@ async function patchTree(
 	} catch (wipErr) {
 		if (!vcs.isVcsError(wipErr)) throw wipErr;
 		const stderr = wipErr.stderr.slice(0, 2000);
-		logger.error("commitToBranch: git apply with baseline WIP failed", { ...logContext, stderr });
-		throw new Error(`git apply with baseline WIP failed for task ${taskId}: ${stderr}`);
+		logger.error("commitToBranch：应用基线 WIP 的 git apply 失败", { ...logContext, stderr });
+		throw new Error(`任务 ${taskId} 应用基线 WIP 的 git apply 失败：${stderr}`);
 	}
 }
 

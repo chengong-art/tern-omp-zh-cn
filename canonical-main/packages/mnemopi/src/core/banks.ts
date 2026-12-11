@@ -33,7 +33,7 @@ export class BankManager {
 	createBank(name: string): string {
 		this.validateName(name);
 		const bankDir = join(this.banksDir, name);
-		if (existsSync(bankDir)) throw new ValueError(`Bank '${name}' already exists`);
+		if (existsSync(bankDir)) throw new ValueError(`存储库 '${name}' 已存在。`);
 		mkdirSync(bankDir, { recursive: true });
 		const dbPath = join(bankDir, DB_FILENAME);
 		const db = openDatabase(dbPath);
@@ -42,7 +42,7 @@ export class BankManager {
 	}
 	deleteBank(name: string, force = false): boolean {
 		this.validateName(name);
-		if (name === "default" && !force) throw new ValueError("Cannot delete 'default' bank without force=True");
+		if (name === "default" && !force) throw new ValueError("未指定 force=True 时不能删除 'default' 存储库。");
 		const bankDir = join(this.banksDir, name);
 		if (!existsSync(bankDir)) return false;
 		rmSync(bankDir, { recursive: true, force: true });
@@ -67,12 +67,12 @@ export class BankManager {
 		return join(this.banksDir, name, DB_FILENAME);
 	}
 	renameBank(oldName: string, newName: string): string {
-		if (oldName === "default") throw new ValueError("Cannot rename 'default' bank");
+		if (oldName === "default") throw new ValueError("不能重命名 'default' 存储库。");
 		this.validateName(newName);
 		const oldDir = join(this.banksDir, oldName);
 		const newDir = join(this.banksDir, newName);
-		if (!existsSync(oldDir)) throw new ValueError(`Bank '${oldName}' does not exist`);
-		if (existsSync(newDir)) throw new ValueError(`Bank '${newName}' already exists`);
+		if (!existsSync(oldDir)) throw new ValueError(`存储库 '${oldName}' 不存在。`);
+		if (existsSync(newDir)) throw new ValueError(`存储库 '${newName}' 已存在。`);
 		renameSync(oldDir, newDir);
 		return join(newDir, DB_FILENAME);
 	}
@@ -83,9 +83,9 @@ export class BankManager {
 		return { name, exists: present, db_path: dbPath, dbSizeBytes: size, db_size_bytes: size };
 	}
 	private validateName(name: string): void {
-		if (name.length === 0) throw new ValueError("Bank name cannot be empty");
+		if (name.length === 0) throw new ValueError("存储库名称不能为空。");
 		if (name === "default") return;
-		if (name.length > 64) throw new ValueError(`Bank name '${name}' exceeds 64 characters`);
+		if (name.length > 64) throw new ValueError(`存储库名称 '${name}' 超过 64 个字符。`);
 		for (let i = 0; i < name.length; i++) {
 			const code = name.charCodeAt(i);
 			const ok =
@@ -94,7 +94,7 @@ export class BankManager {
 				(code >= 97 && code <= 122) ||
 				code === 45 ||
 				code === 95;
-			if (!ok) throw new ValueError(`Invalid bank name '${name}'. Use alphanumeric, hyphens, underscores only.`);
+			if (!ok) throw new ValueError(`无效的存储库名称 '${name}'。只能使用字母、数字、连字符和下划线。`);
 		}
 	}
 }

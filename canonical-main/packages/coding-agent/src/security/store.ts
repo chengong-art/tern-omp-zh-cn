@@ -310,7 +310,7 @@ export class SecurityStore {
 		const scan = await this.getScan(scanId);
 		if (!scan) return null;
 		const rawFindings = await readJsonFile(path.join(this.#scanDirectory(scanId), "findings.json"));
-		if (!Array.isArray(rawFindings)) throw new Error(`Invalid findings list for ${scanId}`);
+		if (!Array.isArray(rawFindings)) throw new Error(`${scanId} 的发现列表无效。`);
 		const findings = rawFindings.map(parseSecurityFinding);
 		const report = await readOptionalText(path.join(this.#scanDirectory(scanId), "report.md"));
 		const sarifText = await readOptionalText(path.join(this.#scanDirectory(scanId), "results.sarif"));

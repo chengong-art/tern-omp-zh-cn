@@ -199,7 +199,7 @@ function withJsonSchemaKeywords<T>(schema: CompatRuntime<T>, keywords: Record<st
 }
 
 function checkFiniteOption(name: string, value: number | undefined): void {
-	if (value !== undefined && !Number.isFinite(value)) throw new OmpTypeError(`${name} must be finite`);
+	if (value !== undefined && !Number.isFinite(value)) throw new OmpTypeError(`${name} 必须是有限值。`);
 }
 
 function tString(opts?: StringOpts): TString {
@@ -213,7 +213,7 @@ function tString(opts?: StringOpts): TString {
 		try {
 			regex = new RegExp(opts.pattern);
 		} catch {
-			throw new OmpTypeError(`invalid regular expression pattern ${JSON.stringify(opts.pattern)}`);
+			throw new OmpTypeError(`无效的正则表达式模式 ${JSON.stringify(opts.pattern)}。`);
 		}
 		schema = schema.narrow((value, ctx) => regex.test(value) || ctx.mustBe(`a string matching ${opts.pattern}`));
 	}
@@ -261,7 +261,7 @@ function tNumber(opts?: NumberOpts, integer = false): TNumber {
 		checkFiniteOption(key, opts?.[key]);
 	}
 	if (opts?.multipleOf !== undefined && opts.multipleOf <= 0)
-		throw new OmpTypeError("multipleOf must be greater than zero");
+		throw new OmpTypeError("multipleOf 必须大于零。");
 	let lower: { value: number; exclusive: boolean } | undefined;
 	if (opts?.minimum !== undefined) lower = { value: opts.minimum, exclusive: false };
 	if (opts?.exclusiveMinimum !== undefined && (!lower || opts.exclusiveMinimum >= lower.value)) {
@@ -278,7 +278,7 @@ function tNumber(opts?: NumberOpts, integer = false): TNumber {
 		upper &&
 		(lower.value > upper.value || (lower.value === upper.value && (lower.exclusive || upper.exclusive)))
 	) {
-		throw new OmpTypeError("numeric range is unsatisfiable");
+		throw new OmpTypeError("数值范围无法满足。");
 	}
 	// Fluent bounds write min/max straight into the IR, so decimal and
 	// exponent-form bounds share one path that renders the same structured
@@ -457,7 +457,7 @@ function tNullable<E extends AnySchema>(schema: E, opts?: Meta): TTyped<Static<E
 
 function requireObject(schema: AnySchema, operation: string): ObjectInfo {
 	const info = asRuntime<unknown>(schema)[OBJECT_INFO];
-	if (!info) throw new OmpTypeError(`Type.${operation} requires a schema created by Type.Object`);
+	if (!info) throw new OmpTypeError(`Type.${operation} 需要由 Type.Object 创建的 schema。`);
 	return info;
 }
 

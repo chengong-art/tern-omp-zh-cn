@@ -315,7 +315,7 @@ export class ExtensionUiController {
 								try {
 									listener(state);
 								} catch (error) {
-									logger.warn("Extension Vim listener failed", { error: String(error) });
+									logger.warn("扩展 Vim 监听器失败。", { error: String(error) });
 								}
 							});
 						});

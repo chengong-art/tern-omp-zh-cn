@@ -55,7 +55,7 @@ export interface ResetSpendAttempt {
  */
 export function logResetSpend(attempt: ResetSpendAttempt): void {
 	const { target, creditId, ...rest } = attempt;
-	logger.info("reset spend", {
+	logger.info("重置消耗", {
 		provider: target.provider,
 		credentialId: target.credentialId,
 		creditId: creditId ?? target.creditId,
@@ -103,7 +103,7 @@ export async function withResetFence<T>(
 						await Bun.write(lockPath, "");
 					}
 				} catch (error) {
-					logger.warn("reset marker write failed after redeem", {
+					logger.warn("兑换后写入重置标记失败", {
 						lockPath,
 						code: outcome.code,
 						error: String(error),

@@ -39,12 +39,12 @@ async function ensurePosixRemote(target: SSHConnectionTarget): Promise<"sh" | "b
 	const info = await ensureHostInfo(target);
 	if (info.os === "windows") {
 		throw new Error(
-			`ssh://: ${target.name} is a Windows host; ssh:// supports POSIX remotes only (head/cat/mv) — use \`bash\` with a remote SSH command for Windows hosts`,
+			`ssh://：${target.name} 是 Windows 主机；ssh:// 仅支持 POSIX 远端（head/cat/mv）——Windows 主机请改用 \`bash\` 执行远程 SSH 命令。`,
 		);
 	}
 	if (!info.transferShell) {
 		throw new Error(
-			`ssh://: ${target.name} has no verified POSIX shell for ssh:// read/write — none of sh/bash/zsh round-tripped a capability probe (use \`bash\` with a remote SSH command for this host)`,
+			`ssh://：${target.name} 没有可用于 ssh:// 读写的、经确认的 POSIX shell —— sh/bash/zsh 均未通过能力探测（此主机请改用 \`bash\` 执行远程 SSH 命令）。`,
 		);
 	}
 	return info.transferShell;
@@ -111,7 +111,7 @@ export async function remoteHomeDirectory(
 	const home = new TextDecoder("utf-8", { fatal: true }).decode(await child.bytes());
 	await child.exitedCleanly;
 	if (!home.startsWith("/") || home.includes("\0")) {
-		throw new Error(`ssh://: ${target.name} did not return an absolute remote HOME`);
+		throw new Error(`ssh://：${target.name} 未返回绝对的远端 HOME。`);
 	}
 	remoteHomes.set(key, home);
 	return home;
@@ -312,7 +312,7 @@ export async function writeRemoteFile(
 ): Promise<void> {
 	const shell = await ensurePosixRemote(target);
 	if (remotePath.endsWith("/")) {
-		throw new Error("ssh://: destination is a directory path (trailing '/'); ssh:// write requires a file path");
+		throw new Error("ssh://：目标是目录路径（末尾为 '/'）；ssh:// 写入需要文件路径。");
 	}
 	const dest = quotePosixArgument(remotePath);
 	const tmp = quotePosixArgument(`${remotePath}.omp-tmp.${crypto.randomUUID()}`);
@@ -391,21 +391,21 @@ export async function listRemoteDir(
 	for await (const chunk of child.proc.stdout) {
 		size += chunk.length;
 		if (size > DIRECTORY_MAX_BYTES) {
-			throw new Error("ssh://: directory listing exceeds the 1 MiB limit; use a narrower directory scope");
+			throw new Error("ssh://：目录列表超过 1 MiB 上限；请缩小目录范围。");
 		}
 		buffer.append(chunk);
 	}
 	await child.exitedCleanly;
 	const fields = new TextDecoder("utf-8", { fatal: true }).decode(buffer.flush()).split("\0");
 	if (fields.pop() !== "" || fields.length % 2 !== 0) {
-		throw new Error("ssh://: malformed directory listing (expected NUL-delimited type/name pairs)");
+		throw new Error("ssh://：目录列表格式错误（应为以 NUL 分隔的类型/名称对）。");
 	}
 	const entries: ShellFsDirEntry[] = [];
 	for (let index = 0; index < fields.length; index += 2) {
 		const fileType = fields[index];
 		const name = fields[index + 1];
 		if (!REMOTE_FILE_TYPES.has(fileType) || !name || name.includes("/") || name === "." || name === "..") {
-			throw new Error("ssh://: invalid directory entry");
+			throw new Error("ssh://：无效的目录项。");
 		}
 		entries.push({ name, fileType: fileType as ShellFsFileType });
 	}

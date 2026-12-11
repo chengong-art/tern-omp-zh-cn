@@ -1417,7 +1417,7 @@ function parseFormText(field: TextField, value: unknown): HtmlFormValue {
 	if (typeof value === "string" || (numeric && typeof value === "number" && Number.isFinite(value))) {
 		return textValue(field, String(value));
 	}
-	throw new Error(`Form field ${JSON.stringify(field.name)} must carry a string${numeric ? " 或一个数字" : ""}`);
+	throw new Error(`表单字段 ${JSON.stringify(field.name)} 必须携带字符串${numeric ? " 或一个数字" : ""}。`);
 }
 
 /** Validates submitted `form` data against the parsed form; any mismatch throws instead of guessing. */

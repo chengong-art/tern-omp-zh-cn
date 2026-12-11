@@ -47,7 +47,7 @@ async function fetchCharmHyperUsage(params: UsageFetchParams, ctx: UsageFetchCon
 			// purges it, while `null` is the transient-failure path.
 			if (response.status === 401 || response.status === 403) {
 				throw new ProviderHttpError(
-					`Charm Hyper credits endpoint returned ${response.status} ${response.statusText}`.trim(),
+					`Charm Hyper 额度端点返回 ${response.status} ${response.statusText}`.trim(),
 					response.status,
 				);
 			}

@@ -642,7 +642,7 @@ async function startContainer(
 	for (let attempt = 0; ; attempt++) {
 		const result = await host.sh(`docker exec ${shq(container)} python3 -c ${shq(probe)}`, { nothrow: true });
 		if (result.exitCode === 0) return;
-		if (attempt >= 30) throw new Error(`gateway unreachable from ${container}: ${result.stderr.trim().slice(-500)}`);
+		if (attempt >= 30) throw new Error(`从 ${container} 无法访问网关：${result.stderr.trim().slice(-500)}。`);
 		await Bun.sleep(1_000);
 	}
 }

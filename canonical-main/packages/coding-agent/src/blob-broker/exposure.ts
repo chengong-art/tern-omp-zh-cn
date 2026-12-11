@@ -347,7 +347,7 @@ function restartingPinggyExposure(
 				proc = restarted.proc;
 				proc.unref();
 			} catch {
-				logger.warn("blob-broker: authenticated Pinggy tunnel failed to reconnect");
+				logger.warn("blob-broker：经认证的 Pinggy 隧道重连失败。");
 				return;
 			}
 		}

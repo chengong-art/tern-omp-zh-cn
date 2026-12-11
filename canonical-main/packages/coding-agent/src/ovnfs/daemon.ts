@@ -44,7 +44,7 @@ async function start(command: string): Promise<Daemon> {
 		new Response(child.stderr).text(),
 		child.exited,
 	]);
-	if (code !== 0) throw new Error(`${command} start failed: ${stderr.trim() || `exit status ${code}`}`);
+	if (code !== 0) throw new Error(`${command} 启动失败：${stderr.trim() || `退出状态 ${code}。`}。`);
 	const status: unknown = JSON.parse(stdout);
 	const version = isRecord(status) ? status.version : undefined;
 	if (!isRecord(status) || version !== PROTOCOL_VERSION || typeof status.socket !== "string") {
@@ -69,11 +69,11 @@ export async function runningDaemon(command: string): Promise<Daemon | undefined
 	]);
 	if (code !== 0) {
 		if (stderr.trim() === "not running") return undefined;
-		throw new Error(`${command} status failed: ${stderr.trim() || `exit status ${code}`}`);
+		throw new Error(`${command} 状态查询失败：${stderr.trim() || `退出状态 ${code}。`}。`);
 	}
 	const status: unknown = JSON.parse(stdout);
 	if (!isRecord(status) || status.version !== PROTOCOL_VERSION || typeof status.socket !== "string") {
-		throw new Error(`${command} returned an incompatible daemon status`);
+		throw new Error(`${command} 返回了不兼容的守护进程状态。`);
 	}
 	return { socket: status.socket };
 }

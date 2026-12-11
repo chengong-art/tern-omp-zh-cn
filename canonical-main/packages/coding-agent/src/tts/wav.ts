@@ -96,7 +96,7 @@ export function decodeWav(bytes: Uint8Array): DecodedWav {
 			const { tag, channels, sampleRate, bits } = format;
 			const width = bits / 8;
 			const read = wavSampleReader(view, tag, bits);
-			if (!read || channels === 0) throw new Error(`Unsupported WAVE sample format (tag ${tag}, ${bits}-bit)`);
+			if (!read || channels === 0) throw new Error(`不支持的 WAVE 采样格式（标签 ${tag}，${bits} 位）`);
 			const frames = Math.floor((end - body) / (width * channels));
 			const pcm = new Float32Array(frames);
 			for (let frame = 0; frame < frames; frame += 1) {

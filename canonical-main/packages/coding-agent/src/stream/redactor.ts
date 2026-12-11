@@ -45,7 +45,7 @@ export class StreamRedactor {
 			try {
 				patterns.push(new RegExp(source, "g"));
 			} catch (error) {
-				logger.warn("Skipping invalid stream redaction pattern", { source, error: String(error) });
+				logger.warn("跳过无效的流脱敏模式。", { source, error: String(error) });
 			}
 		}
 

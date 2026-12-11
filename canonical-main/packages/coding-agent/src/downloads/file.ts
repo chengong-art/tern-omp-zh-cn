@@ -81,7 +81,7 @@ export async function downloadFile(url: string, dest: string, options: DownloadF
 	try {
 		response = await fetchWithRetry(url, { signal: downloadSignal, maxAttempts: 4, maxDelayMs: 8_000 });
 		if (!response.ok) {
-			throw new Error(`Failed to download: ${response.status}`);
+			throw new Error(`下载失败：${response.status}。`);
 		} else if (!response.body) {
 			throw new Error("无响应体");
 		}
@@ -100,7 +100,7 @@ export async function downloadFile(url: string, dest: string, options: DownloadF
 		);
 	} catch (err) {
 		if (isAbortLikeError(err) || downloadSignal?.aborted) {
-			throw new Error(`Download timed out: ${url}`);
+			throw new Error(`下载超时：${url}。`);
 		}
 		throw err;
 	}

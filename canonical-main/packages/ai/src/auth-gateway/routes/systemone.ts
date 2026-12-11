@@ -83,7 +83,7 @@ export async function handleSystemOne(
 		fetch: bootOpts.fetch,
 	});
 
-	logger.info("auth-gateway request", {
+	logger.info("auth-gateway 请求", {
 		requestId,
 		format: "systemone",
 		model: parsed.modelId,
@@ -118,7 +118,7 @@ export async function handleSystemOne(
 			error instanceof AIError.ValidationError
 				? { status: 422, type: "invalid_request_error", message }
 				: classifyGatewayError(error);
-		logger.warn("auth-gateway judgment failed", { format: "systemone", error: classified.message, peer });
+		logger.warn("auth-gateway 判定失败", { format: "systemone", error: classified.message, peer });
 		return noStoreErrorResponse(classified.status, classified.type, classified.message);
 	}
 }

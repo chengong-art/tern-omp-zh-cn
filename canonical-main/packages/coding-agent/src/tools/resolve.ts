@@ -117,7 +117,7 @@ export function queueResolveHandler(session: ToolSession, options: StagedAction)
 					// Requeue failure must not mask the original apply failure.
 				}
 				if (error instanceof ToolError) throw error;
-				throw new ToolError(`Apply failed: ${errorMessage(error)}`);
+				throw new ToolError(`应用失败：${errorMessage(error)}。`);
 			}
 		} else {
 			result = await options.reject?.(reason);

@@ -161,7 +161,7 @@ export async function readMcpResource(
 ): Promise<InternalResource<string | Buffer> | undefined> {
 	const { exact = false, waitMs, signal, elicit } = options ?? {};
 	const uri = extractResourceUri(url);
-	if (!uri) throw new Error("mcp:// URL requires a resource URI: mcp://<resource-uri>");
+	if (!uri) throw new Error("mcp:// URL 需要资源 URI：mcp://<resource-uri>");
 	let targetServer = resolveTargetServer(mcpManager, uri, exact);
 	if (!targetServer) {
 		// A server may already be connected but have an unloaded catalog, while another is still
@@ -183,7 +183,7 @@ export async function readMcpResource(
 	} catch (error) {
 		if (signal?.aborted) throw error;
 		const message = error instanceof Error ? error.message : String(error);
-		throw new Error(`MCP resource read error: ${message}`);
+		throw new Error(`MCP 资源读取错误：${message}`);
 	}
 
 	if (!result) {
@@ -254,7 +254,7 @@ export class McpProtocolHandler implements ProtocolHandler {
 	async resolve(url: InternalUrl, context?: ResolveContext): Promise<InternalResource<string | Buffer>> {
 		const scope = context?.session?.mcpServers;
 		// Not found, not an error: `read` takes an opaque `name:rest` that no server serves as a plain path.
-		if (scope?.length === 0) throw new McpResourceNotFoundError("This agent has no MCP servers (`mcp: none`).");
+		if (scope?.length === 0) throw new McpResourceNotFoundError("此代理没有 MCP 服务器（`mcp: none`）。");
 		const loaded = await MCPManager.load();
 		// A caller limited by its agent's `mcp:` reads only its own servers' resources.
 		const mcpManager = loaded && scopeMCPManager(loaded, scope);

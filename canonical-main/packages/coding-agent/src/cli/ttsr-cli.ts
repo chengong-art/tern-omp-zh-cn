@@ -182,7 +182,7 @@ async function readSnippet(opts: { snippet?: string; file?: string }): Promise<s
 		const resolved = path.resolve(opts.file);
 		const file = Bun.file(resolved);
 		if (!(await file.exists())) {
-			throw new Error(`Snippet file not found: ${resolved}`);
+			throw new Error(`片段文件不存在：${resolved}。`);
 		}
 		return await file.text();
 	}
@@ -331,7 +331,7 @@ async function readIsolatedRule(rulePath: string): Promise<Rule> {
 	const resolved = path.resolve(rulePath);
 	const file = Bun.file(resolved);
 	if (!(await file.exists())) {
-		throw new Error(`Rule file not found: ${resolved}`);
+		throw new Error(`规则文件不存在：${resolved}。`);
 	}
 	const content = await file.text();
 	const name = path.basename(resolved).replace(/\.(md|mdc)$/, "");
@@ -375,7 +375,7 @@ async function loadIsolatedScanRule(rulePath: string): Promise<Rule[]> {
 
 async function runTest(args: TtsrTestArgs, json: boolean, cwd: string): Promise<void> {
 	if (args.source && !TTSR_SOURCES.includes(args.source)) {
-		throw new Error(`Invalid --source: ${args.source}. Expected one of: ${TTSR_SOURCES.join(", ")}`);
+		throw new Error(`--source 无效：${args.source}。应为以下之一：${TTSR_SOURCES.join(", ")}。`);
 	}
 
 	const snippet = await readSnippet(args);

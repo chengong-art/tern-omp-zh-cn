@@ -85,7 +85,7 @@ function isReusableStagedPath(target: string, files?: Record<string, string>): b
 		} catch (err) {
 			// ENOENT is the ordinary sweep case; anything else is a rejected dir.
 			if ((err as NodeJS.ErrnoException).code !== "ENOENT") {
-				logger.warn("Memoized runner staging dir rejected; re-staging", { dir, error: String(err) });
+				logger.warn("已记忆的 runner 暂存目录被拒绝；重新暂存。", { dir, error: String(err) });
 			}
 			return false;
 		}
@@ -111,7 +111,7 @@ async function resolveStagingDir(dirName: string): Promise<string> {
 		assertOwnerPrivateDir(dir, "Runner staging directory");
 		return dir;
 	} catch (err) {
-		logger.warn("Runner staging dir unusable; staging in a fresh private dir", { dir, error: String(err) });
+		logger.warn("runner 暂存目录不可用；改在全新的私有目录中暂存。", { dir, error: String(err) });
 		return await fs.promises.mkdtemp(`${dir}-`);
 	}
 }

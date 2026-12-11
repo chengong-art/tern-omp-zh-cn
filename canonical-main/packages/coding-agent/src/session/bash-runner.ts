@@ -382,7 +382,7 @@ export class BashRunner {
 		try {
 			options?.onRecorded?.(message);
 		} catch (error) {
-			logger.error("bash onRecorded callback failed", { error: String(error) });
+			logger.error("bash onRecorded 回调失败", { error: String(error) });
 		}
 	}
 }

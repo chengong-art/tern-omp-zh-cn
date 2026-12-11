@@ -207,7 +207,7 @@ export async function runAutoUpdate(check: Promise<string | undefined>, sinks: A
 		});
 		await follow(file, sinks, { target, worker: proc });
 	} catch (err) {
-		logger.warn("auto-update: stopped", { error: err instanceof Error ? err.message : String(err) });
+		logger.warn("auto-update：已停止", { error: err instanceof Error ? err.message : String(err) });
 	}
 }
 
@@ -318,7 +318,7 @@ export async function runAutoUpdateWorker(): Promise<never> {
 			.then(() => Bun.write(file, text))
 			.then(
 				() => {},
-				err => logger.warn("auto-update: status write failed", { error: String(err) }),
+				err => logger.warn("auto-update：状态写入失败", { error: String(err) }),
 			);
 		return queue;
 	};

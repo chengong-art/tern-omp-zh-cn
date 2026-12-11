@@ -119,7 +119,7 @@ export class AccountPolicies {
 			);
 			if (policyIndex !== -1) {
 				throw new AIError.ConfigurationError(
-					`auth.accountPolicies[${policyIndex}].${field} requires a usage provider for ${provider}`,
+					`auth.accountPolicies[${policyIndex}].${field} 需要为 ${provider} 指定用量服务商。`,
 				);
 			}
 		}
@@ -161,7 +161,7 @@ export class AccountPolicies {
 			const previousPolicyIndex = claimedCredentials.get(credentialIndex);
 			if (previousPolicyIndex !== undefined) {
 				throw new AIError.ConfigurationError(
-					`auth.accountPolicies[${previousPolicyIndex}] and auth.accountPolicies[${index}] match the same stored OAuth account for ${provider}`,
+					`auth.accountPolicies[${previousPolicyIndex}] 与 auth.accountPolicies[${index}] 匹配到 ${provider} 的同一已存 OAuth 账号。`,
 				);
 			}
 			claimedCredentials.set(credentialIndex, index);

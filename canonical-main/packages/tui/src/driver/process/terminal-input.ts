@@ -133,7 +133,7 @@ const nativeConsoleMode: ConsoleMode = {
 		const reader = startConsoleInputReader((error, chunk) => {
 			if (stopped) return;
 			if (error) {
-				logger.warn("console input read failed", { error: String(error) });
+				logger.warn("控制台输入读取失败", { error: String(error) });
 				onFail(String(error));
 				return;
 			}

@@ -148,7 +148,7 @@ export function scraperFetchError(
 	callerSignal: AbortSignal | undefined,
 ): unknown {
 	if (error instanceof SearchProviderError || callerSignal?.aborted) return error;
-	if (signal.aborted) return new SearchProviderError(provider, `${label} timed out.`, 504);
+	if (signal.aborted) return new SearchProviderError(provider, `${label} 超时。`, 504);
 	const message = error instanceof Error ? error.message : String(error);
 	return new SearchProviderError(provider, `${label} failed: ${message}`, 503);
 }
@@ -171,10 +171,10 @@ export function classifyProviderHttpError(
 	body: string,
 ): SearchProviderError | null {
 	if (CREDIT_BODY_PATTERN.test(body)) {
-		return new SearchProviderError(provider, `${provider}: credits exhausted`, status);
+		return new SearchProviderError(provider, `${provider}：额度已用尽。`, status);
 	}
 	if (status === 402) {
-		return new SearchProviderError(provider, `${provider}: 402 credits exhausted`, status);
+		return new SearchProviderError(provider, `${provider}：402 额度已用尽。`, status);
 	}
 	if (status === 401) {
 		return new SearchProviderError(provider, `${provider}: 401 unauthorized`, status);

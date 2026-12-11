@@ -508,7 +508,7 @@ export class VibeSessionRegistry {
 		if (!record || !matchesScope(record, scope)) {
 			const roster = this.#listIds(scope);
 			throw new ToolError(
-				`Unknown vibe session "${id}".${roster.length > 0 ? ` Active sessions: ${roster.join(", ")}` : " 无会话 —— 用 vibe_spawn 创建一个。"}`,
+				`未知的 vibe 会话 "${id}"。${roster.length > 0 ? ` 活动会话：${roster.join(", ")}` : " 无会话 —— 用 vibe_spawn 创建一个。"}`,
 			);
 		}
 		return record;
@@ -616,7 +616,7 @@ export class VibeSessionRegistry {
 
 	#trackAgentRelease(id: string, ref: AgentRef, action: "detach" | "release"): TrackedVibeTeardown {
 		return trackVibeTeardown(AgentLifecycleManager.global().release(id, ref), error => {
-			logger.warn(`vibe: failed to ${action} worker session`, {
+			logger.warn(`vibe：未能${action}工作器会话`, {
 				id,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -626,7 +626,7 @@ export class VibeSessionRegistry {
 	#finishAgentRelease(id: string, ref: AgentRef, task: TrackedVibeTeardown, action: "detach" | "release"): void {
 		if (task.status() === "settled") return;
 		if (task.status() === "pending") {
-			logger.warn(`vibe: timed out waiting to ${action} worker session; detaching registry ref`, { id });
+			logger.warn(`vibe：等待${action}工作器会话超时；正在解除注册表引用`, { id });
 		}
 		AgentRegistry.global().unregister(id, ref);
 	}
@@ -644,7 +644,7 @@ export class VibeSessionRegistry {
 
 	#trackJobSettlement(record: VibeRecord, job: AsyncJob): TrackedVibeTeardown {
 		return trackVibeTeardown(job.promise, error => {
-			logger.warn("vibe: cancelled worker turn cleanup failed", {
+			logger.warn("vibe：清理已取消的工作器轮次失败", {
 				id: record.id,
 				jobId: job.id,
 				error: error instanceof Error ? error.message : String(error),
@@ -1104,7 +1104,7 @@ export class VibeSessionRegistry {
 		for (const { record, ref, releaseTask, job, jobTask } of cleanup) {
 			if (ref && releaseTask) this.#finishAgentRelease(record.id, ref, releaseTask, "detach");
 			if (job && jobTask?.status() === "pending") {
-				logger.warn("vibe: timed out waiting for cancelled worker turn; cleanup continues in the background", {
+				logger.warn("vibe：等待已取消的工作器轮次超时；清理将在后台继续", {
 					id: record.id,
 					jobId: job.id,
 				});
@@ -1128,7 +1128,7 @@ export class VibeSessionRegistry {
 				await this.#releaseRefWithinDeadline(record.id, lateRef, Date.now() + this.#teardownGraceMs, "detach");
 			})
 			.catch(error => {
-				logger.warn("vibe: failed to finish suspended worker cleanup", {
+				logger.warn("vibe：完成挂起工作器的清理失败", {
 					id: record.id,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1249,7 +1249,7 @@ export class VibeSessionRegistry {
 		if (registered && releaseTask) this.#finishAgentRelease(record.id, registered, releaseTask, "release");
 		const pendingJobs = jobCleanup.filter(entry => entry.task.status() === "pending");
 		for (const { job } of pendingJobs) {
-			logger.warn("vibe: timed out waiting for cancelled worker turn; cleanup continues in the background", {
+			logger.warn("vibe：等待已取消的工作器轮次超时；清理将在后台继续", {
 				id: record.id,
 				jobId: job.id,
 			});
@@ -1279,7 +1279,7 @@ export class VibeSessionRegistry {
 					if (recoveryError instanceof SessionPersistenceIndeterminateError) {
 						finalPersistenceError = recoveryError;
 					}
-					logger.warn("vibe: failed to reconcile explicit tombstone persistence", {
+					logger.warn("vibe：协调显式墓碑的持久化失败", {
 						id: record.id,
 						error: recoveryError instanceof Error ? recoveryError.message : String(recoveryError),
 					});
@@ -1309,7 +1309,7 @@ export class VibeSessionRegistry {
 				);
 			}
 		} catch (error) {
-			logger.warn("vibe: failed to retain terminal worker transcript", {
+			logger.warn("vibe：保留已终止工作器的对话记录失败", {
 				id: record.id,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -1324,7 +1324,7 @@ export class VibeSessionRegistry {
 		void Promise.allSettled(jobTasks.map(task => task.promise))
 			.then(() => this.#markTerminalRecord(record, expected, Date.now() + this.#teardownGraceMs))
 			.catch(error => {
-				logger.warn("vibe: failed to finish killed worker cleanup", {
+				logger.warn("vibe：完成已终止工作器的清理失败", {
 					id: record.id,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1558,7 +1558,7 @@ export class VibeSessionRegistry {
 		} catch (error) {
 			// Leave the messages recoverable: a later vibe_send flushes again.
 			record.queue.unshift(nextMessage);
-			logger.warn("vibe: failed to start queued follow-up turn", {
+			logger.warn("vibe：启动排队的后续轮次失败", {
 				id: record.id,
 				error: error instanceof Error ? error.message : String(error),
 			});
@@ -1620,7 +1620,7 @@ export class VibeSessionRegistry {
 		} catch (error) {
 			// A formatting bug must never turn a finished worker turn into a false
 			// failure — the work is done; degrade to a plain-text assembly.
-			logger.warn("vibe: turn-result template render failed; using plain fallback", {
+			logger.warn("vibe：轮次结果模板渲染失败；改用纯文本回退", {
 				id: record.id,
 				error: error instanceof Error ? error.message : String(error),
 			});

@@ -67,7 +67,7 @@ async function replaceAfterWindowsRenameFailure(
 		await fs.promises.rm(backupPath);
 	} catch (error) {
 		if (!isEnoent(error)) {
-			logger.warn("Failed to remove atomic replacement backup", {
+			logger.warn("移除原子替换备份失败", {
 				path: targetPath,
 				backupPath,
 				error: toError(error).message,
@@ -170,7 +170,7 @@ export async function moveFileAcrossDevices(source: string, destination: string)
 	} finally {
 		await fs.promises.unlink(staging).catch(error => {
 			if (!isEnoent(error))
-				logger.warn("Failed to remove staged move copy", { staging, error: toError(error).message });
+				logger.warn("移除暂存移动副本失败", { staging, error: toError(error).message });
 		});
 	}
 }
@@ -196,6 +196,6 @@ export async function replaceFileAcrossDevices(source: string, destination: stri
 		throw error;
 	}
 	await fs.promises.unlink(source).catch(error => {
-		logger.warn("Failed to remove moved file's source", { source, error: toError(error).message });
+		logger.warn("移除被移动文件的源文件失败", { source, error: toError(error).message });
 	});
 }

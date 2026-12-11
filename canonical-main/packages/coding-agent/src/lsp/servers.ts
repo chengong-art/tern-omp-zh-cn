@@ -109,7 +109,7 @@ export async function warmupLspServers(
 			});
 		} else {
 			const errorMsg = result.reason?.message ?? String(result.reason);
-			logger.warn("LSP server failed to start", { server: name, error: errorMsg });
+			logger.warn("LSP 服务器启动失败", { server: name, error: errorMsg });
 			servers.push({
 				name,
 				status: "error",

@@ -86,7 +86,7 @@ async function fetchHits(params: SearchParams, url: string): Promise<HNHit[]> {
 			classifyProviderHttpError("hackernews", response.status, errorText) ??
 			new SearchProviderError(
 				"hackernews",
-				`Hacker News search error (${response.status}): ${errorText}`,
+				`Hacker News 搜索错误（${response.status}）：${errorText}`,
 				response.status,
 			)
 		);

@@ -569,7 +569,7 @@ export async function revivePersistedSubagent(spec: PersistedReviveSpec, expecte
 			const identity = session.model ? formatModelStringWithRouting(session.model) : undefined;
 			if (identity !== saved) {
 				throw new PerCallModelError(
-					`Cannot revive subagent "${ref.id}": its per-call model ${saved} is no longer available${identity ? ` (resolution found ${identity})` : ""}. A per-call worker revives only on its exact saved model.`,
+					`无法恢复子代理「${ref.id}」：其按次调用的模型 ${saved} 已不可用${identity ? ` （解析结果为 ${identity}）` : ""}。按次调用的工作进程只能用它被保存时的确切模型恢复。`,
 				);
 			}
 			// An explicit unset selector must not inherit a new default while reviving.
@@ -606,8 +606,8 @@ export async function revivePersistedSubagent(spec: PersistedReviveSpec, expecte
 	// agent. `session_start` also re-runs so extensions restore per-session
 	// state (issue #8824).
 	await initializeExtensions(session, {
-		reportSendError: (action, err) => logger.error("Extension send failed", { action, error: err.message }),
-		reportRuntimeError: err => logger.error("Extension error", { path: err.extensionPath, error: err.error }),
+		reportSendError: (action, err) => logger.error("扩展发送失败", { action, error: err.message }),
+		reportRuntimeError: err => logger.error("扩展错误", { path: err.extensionPath, error: err.error }),
 	});
 	await replayRevivedAgentStart(session);
 	// Cold revives must drive registry status themselves — createAgentSession

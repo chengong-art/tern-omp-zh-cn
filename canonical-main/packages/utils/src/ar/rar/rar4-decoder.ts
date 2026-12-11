@@ -120,7 +120,7 @@ export class Rar4Decoder {
 		solid: boolean,
 		version: number,
 	): Uint8Array {
-		if (version < 29) throw new ArchiveError(`Unsupported RAR4 compression algorithm version ${version}`);
+		if (version < 29) throw new ArchiveError(`不支持的 RAR4 压缩算法版本 ${version}。`);
 		if (!solid) this.reset();
 		const prior =
 			this.#history.byteLength > dictionarySize
@@ -413,5 +413,5 @@ function readLengthTable(bits: RarBits, previous: Uint8Array, size: number): Uin
 }
 
 function corrupt(reason: string): never {
-	throw new ArchiveError(`Invalid RAR4 archive: ${reason}`);
+	throw new ArchiveError(`无效的 RAR4 归档：${reason}`);
 }

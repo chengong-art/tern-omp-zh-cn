@@ -137,7 +137,7 @@ export class HindsightOutbox {
 					fresh.length > 0 &&
 					(!isSequence(sequence) || sequence > Number.MAX_SAFE_INTEGER - (fresh.length - 1))
 				) {
-					throw new Error("no safe integer sequence is left for this call's events");
+					throw new Error("此次调用的事件已没有剩余的安全整数序列");
 				}
 				for (const event of fresh) {
 					const file = path.join(this.#dir, eventFile(event.id));
@@ -185,7 +185,7 @@ export class HindsightOutbox {
 		try {
 			await this.#pruneQuarantine();
 		} catch (error) {
-			logger.warn("Hindsight quarantine cleanup failed", {
+			logger.warn("Hindsight 隔离区清理失败", {
 				error: error instanceof Error ? error.message : String(error),
 			});
 		}

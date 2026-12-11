@@ -139,7 +139,7 @@ export class StreamingEditGuard {
 		}
 		this.#recoveryCount++;
 		if (this.#recoveryCount > STREAMING_EDIT_RECOVERY_LIMIT) {
-			logger.warn("Streaming edit recovery budget exhausted", {
+			logger.warn("流式编辑恢复预算已耗尽。", {
 				sequence,
 				recoveries: this.#recoveryCount - 1,
 			});
@@ -177,7 +177,7 @@ export class StreamingEditGuard {
 			try {
 				await this.#host.agent.continue();
 			} catch (error) {
-				logger.warn("streaming edit recovery continue failed", { error: String(error) });
+				logger.warn("流式编辑恢复的继续操作失败。", { error: String(error) });
 			}
 		});
 	}
@@ -199,7 +199,7 @@ export class LoopGuards {
 	}
 
 	#injectToolCallLoopRedirect(messages: AgentMessage[], detection: RepeatedToolCallDetection): void {
-		logger.warn("cross-turn tool-call loop detected", {
+		logger.warn("检测到跨轮次的工具调用循环。", {
 			kind: detection.kind,
 			toolName: detection.toolName,
 			count: detection.count,

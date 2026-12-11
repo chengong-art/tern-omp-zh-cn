@@ -1048,13 +1048,13 @@ const streamOpenAIResponsesOnce = (
 					idleTimeoutMs,
 					firstItemTimeoutMs,
 					firstItemErrorMessage: OPENAI_RESPONSES_FIRST_EVENT_TIMEOUT_MESSAGE,
-					errorMessage: "OpenAI responses stream stalled while waiting for the next event",
+					errorMessage: "OpenAI responses 流在等待下一个事件时停滞。",
 					onFirstItemTimeout: () => abortTracker.abortLocally(firstEventTimeoutAbortError),
 					onIdle: () =>
 						useWebSocket
 							? abortTracker.abortLocally(
 									new AIError.StreamTimeoutError(
-										"OpenAI responses stream stalled while waiting for the next event",
+										"OpenAI responses 流在等待下一个事件时停滞。",
 									),
 								)
 							: requestAbortController.abort(),
@@ -1288,7 +1288,7 @@ const streamOpenAIResponsesOnce = (
 					// provider sending a recognized terminal response event.
 					if (!sawTerminalResponseEvent) {
 						throw new AIError.ProviderResponseError(
-							"OpenAI responses stream closed before a terminal response event was received",
+							"OpenAI responses 流在收到终止响应事件之前就已关闭。",
 							{ provider: model.provider, kind: "incomplete-stream" },
 						);
 					}
@@ -1572,7 +1572,7 @@ const streamOpenAIResponsesOnce = (
 					failure.reason === "send" ||
 					failure.reason === "unavailable")
 					? new AIError.ProviderResponseError(
-							"OpenAI responses stream closed before a terminal response event was received",
+							"OpenAI responses 流在收到终止响应事件之前就已关闭。",
 							{ provider: model.provider, kind: "incomplete-stream", cause: failure },
 						)
 					: failure;
@@ -2034,7 +2034,7 @@ export function convertTools(
 	model: Model<"openai-responses" | "azure-openai-responses" | "openai-codex-responses">,
 	onQuarantine: (toolName: string, schemaPath: string) => void = (toolName, schemaPath) =>
 		logger.warn(
-			`Tool "${toolName}" omitted from the openai-responses request: its parameter schema is invalid for this provider at ${schemaPath} (an enum/const value cannot match its declared type). Other tools are unaffected.`,
+			`工具 "${toolName}" 已从 openai-responses 请求中省略：其参数 schema 在 ${schemaPath} 处对此服务商无效（enum/const 值无法匹配其声明的类型）。其他工具不受影响。`,
 		),
 	/** Filled with the source tool of each returned entry, index-aligned with the result. */
 	emittedTools?: Tool[],

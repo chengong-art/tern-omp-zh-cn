@@ -97,7 +97,7 @@ function notifySwitchListeners(): void {
 		try {
 			listener();
 		} catch (error) {
-			logger.warn("Capability: provider-switch listener failed", { error: String(error) });
+			logger.warn("能力：provider-switch 监听器失败。", { error: String(error) });
 		}
 	}
 }
@@ -368,7 +368,7 @@ export async function loadCapability<T>(
 ): Promise<CapabilityResult<T>> {
 	const capability = capabilities.get(capabilityId) as Capability<T> | undefined;
 	if (!capability) {
-		throw new Error(`Unknown capability: "${capabilityId}"`);
+		throw new Error(`未知能力：「${capabilityId}」。`);
 	}
 
 	const cwd = options.cwd ?? getProjectDir();

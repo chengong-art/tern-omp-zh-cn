@@ -254,7 +254,7 @@ effect(cfgWorktreeBase, value => {
 	// Always applied, so an unset/empty value clears a previous override. setWorktreesDir expands `~`,
 	// rejects relative paths, and returns the applied absolute path (undefined when cleared/rejected).
 	if (!setWorktreesDir(dir) && dir) {
-		logger.warn("Settings: worktree.base must be an absolute or ~-relative path; ignoring", { value: dir });
+		logger.warn("设置：worktree.base 必须是绝对路径或 ~ 相对路径；已忽略。", { value: dir });
 	}
 });
 
@@ -815,14 +815,14 @@ export const cfgTaskAgentMcp = register({
 	default: {} as Record<string, string | boolean | string[]>,
 	validate: raw => {
 		if (raw === undefined || raw === null) return;
-		if (!isRecord(raw)) throw new Error("Invalid task.agentMcp: expected a map of agent name to MCP servers.");
+		if (!isRecord(raw)) throw new Error("task.agentMcp 无效：应为代理名到 MCP 服务器的映射。");
 		for (const [agentName, value] of Object.entries(raw)) {
 			const valid =
 				typeof value === "string" ||
 				typeof value === "boolean" ||
 				(Array.isArray(value) && value.every(item => typeof item === "string"));
 			if (!valid) {
-				throw new Error(`Invalid task.agentMcp.${agentName}: expected "*", "none", or a list of MCP server names.`);
+				throw new Error(`task.agentMcp.${agentName} 无效：应为 "*"、"none" 或 MCP 服务器名列表。`);
 			}
 		}
 	},

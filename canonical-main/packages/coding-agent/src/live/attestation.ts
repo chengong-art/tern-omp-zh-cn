@@ -10,7 +10,7 @@ type DeviceCheckResult = {
 };
 
 function cborHeader(major: number, value: number): Buffer {
-	if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Invalid CBOR length: ${value}`);
+	if (!Number.isSafeInteger(value) || value < 0) throw new Error(`无效的 CBOR 长度：${value}。`);
 	if (value < 24) return Buffer.from([major + value]);
 	if (value <= 0xff) return Buffer.from([major + 24, value]);
 	if (value <= 0xffff) {

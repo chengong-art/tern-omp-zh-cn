@@ -645,7 +645,7 @@ function invalidDefault(label: string, errors: OmpErrors): never {
 
 function rejectMutableStaticDefault(value: unknown): void {
 	if (value !== null && typeof value === "object" && !(value instanceof Date)) {
-		throw new OmpTypeError("ParseError: A mutable default value must be specified as a factory");
+		throw new OmpTypeError("ParseError：可变默认值必须以工厂函数形式给出。");
 	}
 }
 
@@ -852,8 +852,8 @@ const typeMethods = {
 	},
 
 	divisibleBy(this: InternalType, divisor: number): InternalType {
-		if (this.ir.k !== "number") throw new OmpTypeError(`cannot apply divisibility to ${this.ir.k}`);
-		if (!Number.isFinite(divisor) || divisor === 0) throw new OmpTypeError("divisor must be non-zero");
+		if (this.ir.k !== "number") throw new OmpTypeError(`无法对 ${this.ir.k} 应用整除约束。`);
+		if (!Number.isFinite(divisor) || divisor === 0) throw new OmpTypeError("除数必须非零。");
 		return makeType({ ...this.ir, divisor }, this[kSteps], metaOf(this));
 	},
 
@@ -997,7 +997,9 @@ const typeMethods = {
 						const leftExpression = expressionOf(objects[left]).replace(/ }$/, ", + (undeclared): delete }");
 						const rightExpression = expressionOf(objects[right]).replace(/ }$/, ", + (undeclared): delete }");
 						throw new OmpTypeError(
-							`ParseError: An unordered union of a type including a morph and a type with overlapping input is indeterminate:\nLeft: ${leftExpression}\nRight: ${rightExpression}`,
+							`ParseError：包含变形（morph）类型的无序联合与输入重叠的类型组合时结果不确定：
+左侧：${leftExpression}
+右侧：${rightExpression}。`,
 						);
 					}
 				}
@@ -1084,7 +1086,7 @@ Object.defineProperty(typeMethods, "~standard", {
 		const jsonSchema = (io: "input" | "output", options: StandardJsonSchemaOptions) => {
 			if (options.target !== "draft-2020-12" && options.target !== "draft-07") {
 				throw new OmpTypeError(
-					`JSONSchema target '${options.target}' is not supported (must be "draft-2020-12" or "draft-07")`,
+					`不支持 JSONSchema 目标「${options.target}」（必须是 "draft-2020-12" 或 "draft-07"）。`,
 				);
 			}
 			return this.toJsonSchema({ ...options.libraryOptions, target: options.target, io });
@@ -1347,7 +1349,7 @@ function appendPipes(
 			);
 			continue;
 		}
-		if (typeof candidate !== "function") throw new OmpTypeError("pipe operands must be functions or Types");
+		if (typeof candidate !== "function") throw new OmpTypeError("pipe 的操作数必须是函数或 Types。");
 		schema = makeType(
 			schema.ir,
 			[...schema[kSteps], { kind: "pipe", fn: candidate as Step["fn"], try: catchErrors }],
@@ -1501,7 +1503,7 @@ function assertDeterminateMorphUnions(ir: IR, seen = new Set<IR>()): void {
 					if (error instanceof OmpTypeError) continue;
 					throw error;
 				}
-				throw new OmpTypeError("an unordered union with overlapping morph inputs is indeterminate");
+				throw new OmpTypeError("包含重叠变形输入的无序联合结果不确定。");
 			}
 		}
 	}
@@ -1550,13 +1552,13 @@ function getPathIR(ir: IR, requestedKey: unknown): IR {
 			if (keySchema === arrayIndex) key = 0;
 			else {
 				throw new OmpTypeError(
-					`${keySchema.expression} is not allowed as an array or object index; use a concrete property key`,
+					`不允许将 ${keySchema.expression} 用作数组或对象索引；应使用具体的属性键。`,
 				);
 			}
 		}
 	}
 	if (typeof key !== "string" && typeof key !== "number" && typeof key !== "symbol") {
-		throw new OmpTypeError(`get keys must be strings, numbers, or symbols`);
+		throw new OmpTypeError(`get 的键必须是字符串、数字或 symbol。`);
 	}
 	if (ir.k === "alias") return getPathIR(ir.resolve(), key);
 	if (ir.k === "sub") return getPathIR(ir.schema.ir, key);
@@ -1565,21 +1567,21 @@ function getPathIR(ir: IR, requestedKey: unknown): IR {
 	}
 	if (ir.k === "array") {
 		const index = typeof key === "number" ? key : typeof key === "string" && /^\d+$/.test(key) ? Number(key) : -1;
-		if (!Number.isSafeInteger(index) || index < 0) throw new OmpTypeError(`key ${String(key)} is not declared`);
+		if (!Number.isSafeInteger(index) || index < 0) throw new OmpTypeError(`键 ${String(key)} 未声明。`);
 		return unionOf([ir.el, { k: "undefined" }]);
 	}
 	if (ir.k === "tuple") {
 		const index = typeof key === "number" ? key : typeof key === "string" && /^\d+$/.test(key) ? Number(key) : -1;
-		if (!Number.isSafeInteger(index) || index < 0) throw new OmpTypeError(`key ${String(key)} is not declared`);
+		if (!Number.isSafeInteger(index) || index < 0) throw new OmpTypeError(`键 ${String(key)} 未声明。`);
 		if (index < ir.prefix.length) {
 			const item = ir.prefix[index];
 			return item.opt ? unionOf([{ k: "undefined" }, item.val]) : item.val;
 		}
-		if (ir.variadic === undefined) throw new OmpTypeError(`key ${String(key)} is not declared`);
+		if (ir.variadic === undefined) throw new OmpTypeError(`键 ${String(key)} 未声明。`);
 		return unionOf([{ k: "undefined" }, ir.variadic, ...ir.postfix]);
 	}
 	if (ir.k === "undefined") return ir;
-	if (ir.k !== "object") throw new OmpTypeError("get requires an object schema");
+	if (ir.k !== "object") throw new OmpTypeError("get 需要对象 schema。");
 
 	const matches: IR[] = [];
 	const prop = ir.props.find(candidate => candidate.key === String(key));
@@ -1592,7 +1594,7 @@ function getPathIR(ir: IR, requestedKey: unknown): IR {
 	} else if (typeof key === "symbol" && ir.symbolIndex !== undefined) {
 		matches.push(ir.symbolIndex);
 	}
-	if (matches.length === 0) throw new OmpTypeError(`key ${String(key)} is not declared`);
+	if (matches.length === 0) throw new OmpTypeError(`键 ${String(key)} 未声明。`);
 	const value = matches.reduce((left, right) => intersect(left, right));
 	return prop !== undefined && !prop.opt ? value : unionOf([value, { k: "undefined" }]);
 }
@@ -1730,14 +1732,14 @@ function arkJsonOf(ir: IR, ancestors = new Set<IR>()): unknown {
 }
 
 function requireObject(ir: IR, operation: string): ObjectIR {
-	if (ir.k !== "object") throw new OmpTypeError(`${operation} requires an object schema`);
+	if (ir.k !== "object") throw new OmpTypeError(`${operation} 需要对象 schema。`);
 	return ir;
 }
 function selectObjectProps(ir: IR, keys: readonly PropertyKey[], keepSelected: boolean, operation: string): ObjectIR {
 	const object = requireObject(ir, operation);
 	const selected = new Set(keys);
 	for (const key of selected) {
-		if (!object.props.some(prop => prop.key === key)) throw new OmpTypeError(`key ${String(key)} does not exist`);
+		if (!object.props.some(prop => prop.key === key)) throw new OmpTypeError(`键 ${String(key)} 不存在。`);
 	}
 	return { ...object, props: object.props.filter(prop => selected.has(prop.key) === keepSelected) };
 }
@@ -1763,10 +1765,10 @@ function propertyFromIR(prop: PropIR): TypeProperty {
 
 function propertyToIR(property: TypeProperty): PropIR {
 	if (property.kind !== "required" && property.kind !== "optional") {
-		throw new OmpTypeError(`mapped property ${String(property.key)} has invalid kind`);
+		throw new OmpTypeError(`映射属性 ${String(property.key)} 的 kind 无效。`);
 	}
 	if (!(IR_BRAND in property.value)) {
-		throw new OmpTypeError(`mapped property ${String(property.key)} must contain a schema value`);
+		throw new OmpTypeError(`映射属性 ${String(property.key)} 必须包含 schema 值。`);
 	}
 	const hasDefault = Object.hasOwn(property, "default");
 	return {
@@ -1792,8 +1794,8 @@ function dateRefinement(
 	relation: string,
 	predicate: (value: number) => boolean,
 ): InternalType {
-	if (!Number.isFinite(timestamp)) throw new OmpTypeError("date bound must be valid");
-	if (!acceptsDateIR(schema.ir)) throw new OmpTypeError("date bounds require a Date type");
+	if (!Number.isFinite(timestamp)) throw new OmpTypeError("日期边界必须有效。");
+	if (!acceptsDateIR(schema.ir)) throw new OmpTypeError("日期边界需要 Date 类型。");
 	const bound = new Date(timestamp);
 	return makeType(
 		{
@@ -1863,7 +1865,7 @@ function withShallowExtras(ir: IR, extras: ObjectIR["extras"]): IR {
 	if (ir.k === "object") return { ...ir, extras };
 	if (ir.k === "union") return { ...ir, members: ir.members.map(member => withShallowExtras(member, extras)) };
 	if (ir.k === "alias") return withShallowExtras(ir.resolve(), extras);
-	throw new OmpTypeError("onUndeclaredKey requires an object schema");
+	throw new OmpTypeError("onUndeclaredKey 需要对象 schema。");
 }
 
 function withDeepExtras(ir: IR, extras: ObjectIR["extras"]): IR {
@@ -1932,7 +1934,7 @@ function intersectTuples(left: TupleIR, right: TupleIR): IR {
 	const leftMaximum = left.variadic === undefined ? left.prefix.length : Number.POSITIVE_INFINITY;
 	const rightMaximum = right.variadic === undefined ? right.prefix.length : Number.POSITIVE_INFINITY;
 	const maximum = Math.min(leftMaximum, rightMaximum);
-	if (minimum > maximum) throw new OmpTypeError("tuple length intersection is unsatisfiable");
+	if (minimum > maximum) throw new OmpTypeError("元组长度交集无法满足。");
 
 	const prefixLength = Number.isFinite(maximum) ? maximum : Math.max(left.prefix.length, right.prefix.length);
 	const prefix: TupleIR["prefix"] = [];
@@ -1989,13 +1991,13 @@ function intersect(a: IR, b: IR): IR {
 }
 
 function intersectResolved(a: IR, b: IR): IR {
-	if (a.k === "never" || b.k === "never") throw new OmpTypeError("intersection with never is unsatisfiable");
+	if (a.k === "never" || b.k === "never") throw new OmpTypeError("与 never 的交集无法满足。");
 	if (a.k === "unknown") return b;
 	if (b.k === "unknown") return a;
 	if (a === b) return a;
 	if (a.k === "morph" && b.k === "morph") {
 		if (a.fn !== b.fn || a.out !== b.out) {
-			throw new OmpTypeError("intersection of distinct morphs is indeterminate");
+			throw new OmpTypeError("不同变形的交集结果不确定。");
 		}
 		return { ...a, input: intersect(a.input, b.input) };
 	}
@@ -2004,7 +2006,7 @@ function intersectResolved(a: IR, b: IR): IR {
 	if (a.k === "sub" && a.schema.hasSteps) {
 		if (b.k === "sub" && b.schema.hasSteps) {
 			if (a.schema === b.schema) return a;
-			throw new OmpTypeError("intersection of distinct morphs is indeterminate");
+			throw new OmpTypeError("不同变形的交集结果不确定。");
 		}
 		const schema = a.schema as InternalType;
 		return embed(makeType(intersect(schema.ir, b), schema[kSteps], metaOf(schema)));
@@ -2012,7 +2014,7 @@ function intersectResolved(a: IR, b: IR): IR {
 	if (b.k === "sub" && b.schema.hasSteps) return intersect(b, a);
 	if (a.k === "union" || b.k === "union") {
 		const union = a.k === "union" ? a : b.k === "union" ? b : undefined;
-		if (union === undefined) throw new OmpTypeError("union intersection invariant failed");
+		if (union === undefined) throw new OmpTypeError("联合交集不变量校验失败。");
 		const branches = union.members;
 		const other = a.k === "union" ? b : a;
 		const members: IR[] = [];
@@ -2023,11 +2025,11 @@ function intersectResolved(a: IR, b: IR): IR {
 				if (!(error instanceof OmpTypeError)) throw error;
 			}
 		}
-		if (members.length === 0) throw new OmpTypeError("intersection has no satisfiable branches");
+		if (members.length === 0) throw new OmpTypeError("交集没有可满足的分支。");
 		return members.length === 1 ? members[0] : { k: "union", members };
 	}
 	if (a.k === "lit") {
-		if (walk(b, a.v) instanceof OmpErrors) throw new OmpTypeError("literal is excluded by the intersection");
+		if (walk(b, a.v) instanceof OmpErrors) throw new OmpTypeError("字面量被交集排除。");
 		return a;
 	}
 	if (b.k === "lit") return intersect(b, a);
@@ -2041,7 +2043,7 @@ function intersectResolved(a: IR, b: IR): IR {
 				const required = (!ap.opt && !ap.hasDefault) || (!bp.opt && !bp.hasDefault);
 				if (ap.hasDefault && bp.hasDefault && !Object.is(ap.def, bp.def)) {
 					throw new OmpTypeError(
-						`ParseError: Invalid intersection of default values ${String(ap.def)} & ${String(bp.def)}`,
+						`ParseError：默认值 ${String(ap.def)} 与 ${String(bp.def)} 的交集无效。`,
 					);
 				}
 				const defaulted = required ? undefined : ap.hasDefault ? ap : bp.hasDefault ? bp : undefined;
@@ -2079,7 +2081,7 @@ function intersectResolved(a: IR, b: IR): IR {
 		const xmin = min !== undefined && ((a.min === min && a.xmin === true) || (b.min === min && b.xmin === true));
 		const xmax = max !== undefined && ((a.max === max && a.xmax === true) || (b.max === max && b.xmax === true));
 		if (min !== undefined && max !== undefined && (min > max || (min === max && (xmin || xmax)))) {
-			throw new OmpTypeError("numeric range intersection is unsatisfiable");
+			throw new OmpTypeError("数值范围交集无法满足。");
 		}
 		if (a.divisor !== undefined && b.divisor !== undefined && a.divisor !== b.divisor) {
 			return { k: "intersection", members: [a, b] };
@@ -2104,7 +2106,7 @@ function intersectResolved(a: IR, b: IR): IR {
 	if (a.k === "instance" && b.k === "instance") {
 		if (a.ctor === b.ctor || a.ctor.prototype instanceof b.ctor) return a;
 		if (b.ctor.prototype instanceof a.ctor) return b;
-		throw new OmpTypeError(`intersection of ${a.expected} and ${b.expected} is unsatisfiable`);
+		throw new OmpTypeError(`${a.expected} 与 ${b.expected} 的交集无法满足。`);
 	}
 	if (a.k === b.k && ["null", "undefined", "boolean", "bigint", "symbol", "anyobject"].includes(a.k)) return a;
 	if (
@@ -2116,7 +2118,7 @@ function intersectResolved(a: IR, b: IR): IR {
 	const leftDomain = domainOf(a);
 	const rightDomain = domainOf(b);
 	if (leftDomain !== undefined && rightDomain !== undefined && leftDomain !== rightDomain) {
-		throw new OmpTypeError(`intersection of ${leftDomain} and ${rightDomain} is unsatisfiable`);
+		throw new OmpTypeError(`${leftDomain} 与 ${rightDomain} 的交集无法满足。`);
 	}
 	if (a.k === "anyobject" && rightDomain === "object") return b;
 	if (b.k === "anyobject" && leftDomain === "object") return a;
@@ -2471,7 +2473,7 @@ function intersectLengthBounds(
 	const min = maxOf(a.min, b.min);
 	const max = minOf(a.max, b.max);
 	if (min !== undefined && max !== undefined && min > max) {
-		throw new OmpTypeError(`${kind} length intersection is unsatisfiable`);
+		throw new OmpTypeError(`${kind} 的长度交集无法满足。`);
 	}
 	return { min, max };
 }
@@ -2492,18 +2494,18 @@ function withLengthBound(ir: IR, side: "min" | "max", bound: number): IR {
 	if (ir.k === "array" || ir.k === "string") {
 		return side === "min" ? { ...ir, min: bound } : { ...ir, max: bound };
 	}
-	throw new OmpTypeError(`cannot apply length bound to ${ir.k}`);
+	throw new OmpTypeError(`无法对 ${ir.k} 应用长度边界。`);
 }
 
 function withNumericBound(ir: IR, side: "min" | "max", bound: number, exclusive = false): IR {
-	if (!Number.isFinite(bound)) throw new OmpTypeError("numeric bound must be finite");
+	if (!Number.isFinite(bound)) throw new OmpTypeError("数值边界必须是有限值。");
 	if (ir.k === "number") {
 		return side === "min" ? { ...ir, min: bound, xmin: exclusive } : { ...ir, max: bound, xmax: exclusive };
 	}
 	if (ir.k === "union") {
 		return { ...ir, members: ir.members.map(member => withNumericBound(member, side, bound, exclusive)) };
 	}
-	throw new OmpTypeError(`cannot apply numeric bound to ${ir.k}`);
+	throw new OmpTypeError(`无法对 ${ir.k} 应用数值边界。`);
 }
 interface GenericParameter {
 	readonly name: string;
@@ -2538,12 +2540,12 @@ function validateGenericParameters(parameters: readonly GenericParameter[]): voi
 	const names = new Set<string>();
 	for (const parameter of parameters) {
 		if (!/^[A-Za-z_$]\w*$/.test(parameter.name)) {
-			throw new OmpTypeError(`invalid generic parameter "${parameter.name}"`);
+			throw new OmpTypeError(`泛型参数「${parameter.name}」无效。`);
 		}
-		if (names.has(parameter.name)) throw new OmpTypeError(`duplicate generic parameter "${parameter.name}"`);
+		if (names.has(parameter.name)) throw new OmpTypeError(`泛型参数「${parameter.name}」重复。`);
 		names.add(parameter.name);
 	}
-	if (parameters.length === 0) throw new OmpTypeError("generic declarations require at least one parameter");
+	if (parameters.length === 0) throw new OmpTypeError("泛型声明至少需要一个参数。");
 }
 
 function parseGenericParameters(source: string): GenericParameter[] {
@@ -2604,7 +2606,7 @@ function parseGenericArgument(definition: unknown, outer?: AliasResolver): IR {
 		try {
 			return parseDef(definition);
 		} catch (error) {
-			if (!(error instanceof OmpTypeError) || !error.message.includes('unknown keyword "this"')) throw error;
+			if (!(error instanceof OmpTypeError) || !error.message.includes('未知关键字')) throw error;
 		}
 	}
 	const root: { current?: IR } = {};
@@ -2613,7 +2615,7 @@ function parseGenericArgument(definition: unknown, outer?: AliasResolver): IR {
 		name: "this",
 		resolve: () => {
 			if (root.current === undefined || root.current === self)
-				throw new OmpTypeError('"this" cannot be used as a root definition');
+				throw new OmpTypeError('"this" 不能用作根定义。');
 			return root.current;
 		},
 	};
@@ -2627,7 +2629,7 @@ function parseGenericArgument(definition: unknown, outer?: AliasResolver): IR {
 		markThisOnlyResolver(resolve);
 	}
 	root.current = parseDef(definition, resolve);
-	if (root.current === self) throw new OmpTypeError('"this" cannot be used as a root definition');
+	if (root.current === self) throw new OmpTypeError('"this" 不能用作根定义。');
 	return root.current;
 }
 
@@ -2672,14 +2674,14 @@ function createRuntimeGeneric(
 		parameters,
 		instantiateIR(arguments_) {
 			if (arguments_.length !== parameters.length) {
-				throw new OmpTypeError(`generic expects ${parameters.length} arguments (received ${arguments_.length})`);
+				throw new OmpTypeError(`泛型需要 ${parameters.length} 个参数（收到 ${arguments_.length} 个）。`);
 			}
 			for (let index = 0; index < parameters.length; index++) {
 				const parameter = parameters[index];
 				if (parameter.constraintDef === undefined) continue;
 				const constraint = parseDef(parameter.constraintDef, constraintResolve);
 				if (!isSubtype(arguments_[index], constraint)) {
-					throw new OmpTypeError(`${parameter.name} must be assignable to its constraint`);
+					throw new OmpTypeError(`${parameter.name} 必须可赋值给其约束。`);
 				}
 			}
 			return genericBodyIR(parameters, definition, arguments_, outer);
@@ -2822,7 +2824,7 @@ type Constructed<ctor> = ctor extends abstract new (...args: never[]) => infer i
 
 function keywordSchema<output = string, input = output>(name: string): FluentType<output, input> {
 	const ir = keywordIR(name);
-	if (ir === undefined) throw new OmpTypeError(`missing built-in keyword ${name}`);
+	if (ir === undefined) throw new OmpTypeError(`缺少内置关键字 ${name}。`);
 	return makeType<output, input>(ir, [], {});
 }
 
@@ -2891,7 +2893,7 @@ interface MatchState {
 }
 
 function caseResolver(value: unknown): (input: unknown, ...args: readonly unknown[]) => unknown {
-	if (typeof value !== "function") throw new OmpTypeError("match case values must be functions");
+	if (typeof value !== "function") throw new OmpTypeError("match 的 case 值必须是函数。");
 	return (input, ...args) => Reflect.apply(value, undefined, [input, ...args]);
 }
 
@@ -2916,13 +2918,13 @@ function publicMatcher<input, output>(
 				: state.parse({ [state.key]: "never" });
 	} else {
 		const first = state.branches[0].schema.ir;
-		if (first.k !== "object") throw new OmpTypeError("match.at cases must define object schemas");
+		if (first.k !== "object") throw new OmpTypeError("match.at 的 case 必须定义对象 schema。");
 		const propertyKey = String(state.key);
 		const values: IR[] = [];
 		for (const branch of state.branches) {
-			if (branch.schema.ir.k !== "object") throw new OmpTypeError("match.at cases must define object schemas");
+			if (branch.schema.ir.k !== "object") throw new OmpTypeError("match.at 的 case 必须定义对象 schema。");
 			const property = branch.schema.ir.props.find(candidate => candidate.key === propertyKey);
-			if (property === undefined) throw new OmpTypeError(`match.at case is missing ${propertyKey}`);
+			if (property === undefined) throw new OmpTypeError(`match.at 的 case 缺少 ${propertyKey}。`);
 			values.push(property.val);
 		}
 		const value = values.length === 1 ? values[0] : { k: "union" as const, members: values };
@@ -3010,13 +3012,13 @@ function createMatchParser(state: MatchState): MatchParser {
 		cases: cases,
 	): MatchParser<unknown, MatchCaseOutput<cases>> | Matcher<unknown, MatchCaseOutput<cases>>;
 	function at(key: PropertyKey, cases?: Record<PropertyKey, unknown>): unknown {
-		if (state.key !== undefined) throw new OmpTypeError("match.at may only be specified once");
+		if (state.key !== undefined) throw new OmpTypeError("match.at 只能指定一次。");
 		const next = createMatchParser({ ...state, key });
 		return cases === undefined ? next : next.match(cases);
 	}
 	parser.at = at;
 	parser.strings = cases => {
-		if (state.key === undefined) throw new OmpTypeError("match.strings requires match.at(key)");
+		if (state.key === undefined) throw new OmpTypeError("match.strings 需要 match.at(key)。");
 		const definitions: Record<PropertyKey, unknown> = {};
 		for (const key of Reflect.ownKeys(cases)) {
 			definitions[key === "default" ? key : JSON.stringify(String(key))] = Reflect.get(cases, key);
@@ -3024,7 +3026,7 @@ function createMatchParser(state: MatchState): MatchParser {
 		return addMatchCases(state, definitions);
 	};
 	parser.in = (...args: unknown[]) => {
-		if (state.input !== undefined) throw new OmpTypeError("match.in may only be specified once");
+		if (state.input !== undefined) throw new OmpTypeError("match.in 只能指定一次。");
 		return createMatchParser({
 			...state,
 			...(args.length === 0 ? {} : { input: state.parse(args[0]) }),
@@ -3140,16 +3142,16 @@ function makeFn(resolve?: AliasResolver): FnParser {
 					element => typeof element === "string" && (element.endsWith("?") || element.includes("=")),
 				)
 			) {
-				throw new OmpTypeError("An optional element may not follow a variadic element");
+				throw new OmpTypeError("可选元素不能位于可变参数元素之后。");
 			}
-			throw new OmpTypeError("A tuple may have at most one variadic element");
+			throw new OmpTypeError("元组最多只能有一个可变参数元素。");
 		}
 		if (spreadIndexes.length === 1 && spreadIndexes[0] + 2 < (marker === -1 ? definitions.length : marker)) {
 			const preceding = definitions.slice(0, spreadIndexes[0]);
 			if (
 				preceding.some(element => typeof element === "string" && (element.endsWith("?") || /\s=\s/.test(element)))
 			) {
-				throw new OmpTypeError("A postfix required element cannot follow an optional or defaultable element");
+				throw new OmpTypeError("后缀必需元素不能位于可选元素或可默认元素之后。");
 			}
 		}
 		const parameterDefinitions = (marker === -1 ? definitions : definitions.slice(0, marker)).map(
@@ -3163,7 +3165,7 @@ function makeFn(resolve?: AliasResolver): FnParser {
 		const parameterExpression = fnExpression(params.ir);
 		const returnsExpression = fnExpression(returns.ir);
 		return (implementation: (...arguments_: readonly unknown[]) => unknown) => {
-			if (typeof implementation !== "function") throw new OmpTypeError("type.fn requires a function implementation");
+			if (typeof implementation !== "function") throw new OmpTypeError("type.fn 需要函数实现。");
 			const raw = (...arguments_: readonly unknown[]): unknown => {
 				const validatedArguments = params.assert(arguments_);
 				const result = Reflect.apply(implementation, undefined, validatedArguments);
@@ -3272,7 +3274,7 @@ function buildAnd(definitions: readonly unknown[], resolve?: AliasResolver): Int
 
 function requireNaryObject(ir: IR): ObjectIR {
 	const resolved = resolveAlias(ir);
-	if (resolved.k !== "object") throw new OmpTypeError("merge requires an object schema");
+	if (resolved.k !== "object") throw new OmpTypeError("merge 需要对象 schema。");
 	return resolved;
 }
 
@@ -3521,7 +3523,7 @@ export namespace type {
 		> {
 			const keyIR = parseDef(key);
 			if (keyIR.k !== "string" && keyIR.k !== "symbol") {
-				throw new OmpTypeError("Record key must be assignable to string or symbol");
+				throw new OmpTypeError("Record 的键必须可赋值给 string 或 symbol。");
 			}
 			const valueIR = parseDef(value);
 			const ir: IR =
@@ -3601,7 +3603,7 @@ export namespace type {
 	/** Validate instances of `ctor`. */
 	export function instanceOf<const ctor extends Constructor>(ctor: ctor): FluentType<Constructed<ctor>> {
 		if (typeof ctor !== "function" || ctor.prototype === undefined) {
-			throw new OmpTypeError("instanceof operands must be constructors");
+			throw new OmpTypeError("instanceof 的操作数必须是构造函数。");
 		}
 		const name = Reflect.get(ctor, "name");
 		const expected =
@@ -3691,7 +3693,7 @@ export namespace type {
 			if (Array.isArray(parameter) && typeof parameter[0] === "string") {
 				return { name: parameter[0].trim(), constraintDef: parameter[1] };
 			}
-			throw new OmpTypeError("generic parameters must be names or [name, constraint] pairs");
+			throw new OmpTypeError("泛型参数必须是名称或 [name, constraint] 对。");
 		});
 		validateGenericParameters(parameters);
 		return (definition: unknown) => createRuntimeGeneric(parameters, definition);
@@ -3720,7 +3722,7 @@ export namespace type {
 	export function withJsonSchema<t, i = t>(schema: Type<t, i>, json: Record<string, unknown>): Type<t, i> {
 		const internal = schema as unknown as InternalType;
 		if (internal.hasDefault || hasMorph(internal.ir) || internal[kSteps].some(step => step.kind === "pipe")) {
-			throw new OmpTypeError("type.withJsonSchema cannot wrap schemas with defaults or output-changing morphs");
+			throw new OmpTypeError("type.withJsonSchema 不能包装带默认值或会改变输出的变形 schema。");
 		}
 		return makeType<t, i>(
 			{
@@ -3814,7 +3816,7 @@ function buildScope(aliases: Record<string, unknown>, options?: ScopeOptions): T
 		const declaration = parseGenericDeclaration(visibleName);
 		const external = isRuntimeGeneric(aliases[sourceName]) ? aliases[sourceName] : undefined;
 		const name = declaration?.name ?? visibleName;
-		if (entries.has(name)) throw new OmpTypeError(`alias "${name}" is declared as both public and private`);
+		if (entries.has(name)) throw new OmpTypeError(`别名「${name}」同时声明为 public 和 private。`);
 		entries.set(name, {
 			name,
 			sourceName,
@@ -3888,7 +3890,7 @@ function buildScope(aliases: Record<string, unknown>, options?: ScopeOptions): T
 	const genericFor = (entry: ScopeAlias): RuntimeGeneric => {
 		if (entry.generic !== undefined) return entry.generic;
 		const parameters = entry.genericParameters;
-		if (parameters === undefined) throw new OmpTypeError(`alias "${entry.name}" is not generic`);
+		if (parameters === undefined) throw new OmpTypeError(`别名「${entry.name}」不是泛型。`);
 		entry.generic = createRuntimeGeneric(parameters, entry.definition, resolve, false);
 		return entry.generic;
 	};
@@ -3933,7 +3935,7 @@ function buildScope(aliases: Record<string, unknown>, options?: ScopeOptions): T
 
 	const targetFor = (name: string): IR => {
 		const resolved = resolve(name);
-		if (resolved === undefined) throw new OmpTypeError(`unknown alias "${name}"`);
+		if (resolved === undefined) throw new OmpTypeError(`未知别名「${name}」。`);
 		return resolved.k === "alias" ? resolved.resolve() : resolved;
 	};
 	const schemaFor = (name: string): BaseType =>
@@ -3970,7 +3972,7 @@ function buildScope(aliases: Record<string, unknown>, options?: ScopeOptions): T
 					? [...entries.values()].filter(entry => !entry.private)
 					: names.map(name => {
 							const entry = entries.get(name);
-							if (entry === undefined) throw new OmpTypeError(`unknown alias "${name}"`);
+							if (entry === undefined) throw new OmpTypeError(`未知别名「${name}」。`);
 							return entry;
 						});
 			const imported: Record<string, unknown> = {};

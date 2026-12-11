@@ -569,7 +569,7 @@ async function readBoundedSource(absolutePath: string, signal?: AbortSignal): Pr
 			const bytes = Buffer.from(chunk);
 			totalBytes += bytes.byteLength;
 			if (totalBytes > TOOL_CLI_INPUT_LIMIT_BYTES) {
-				throw new ToolCliUsageError(`argument source exceeds ${TOOL_CLI_INPUT_LIMIT_BYTES}-byte limit`);
+				throw new ToolCliUsageError(`参数来源超出 ${TOOL_CLI_INPUT_LIMIT_BYTES} 字节上限。`);
 			}
 			chunks.push(bytes);
 		}
@@ -588,7 +588,7 @@ async function readArgumentSource(
 ): Promise<{ origin: string; text: string } | undefined> {
 	if (argument === "-") {
 		if (Buffer.byteLength(options.stdin) > TOOL_CLI_INPUT_LIMIT_BYTES) {
-			throw new ToolCliUsageError(`argument source exceeds ${TOOL_CLI_INPUT_LIMIT_BYTES}-byte limit`);
+			throw new ToolCliUsageError(`参数来源超出 ${TOOL_CLI_INPUT_LIMIT_BYTES} 字节上限。`);
 		}
 		return { origin: "<stdin>", text: options.stdin };
 	}
@@ -604,7 +604,7 @@ async function readArgumentSource(
 		if (error instanceof ToolCliUsageError) throw error;
 		options.signal?.throwIfAborted();
 		throw new ToolCliUsageError(
-			`failed to read argument source \`${rawPath}\`${error instanceof Error ? `: ${error.message}` : ""}`,
+			`读取参数来源 \`${rawPath}\` 失败${error instanceof Error ? `: ${error.message}` : ""}。`,
 		);
 	}
 }
@@ -613,7 +613,7 @@ function coerce(leaf: SchemaLeaf, raw: string, source: string): unknown {
 	if (leaf.values) {
 		const match = leaf.values.find(value => (typeof value === "string" ? value : JSON.stringify(value)) === raw);
 		if (match !== undefined) return match;
-		throw new ToolCliUsageError(`invalid value for \`${source}\`; expected an enum member`);
+		throw new ToolCliUsageError(`\`${source}\` 的值无效；应为枚举成员。`);
 	}
 	const kindSchema = leaf.repeatable && isRecord(leaf.schema.items) ? leaf.schema.items : leaf.schema;
 	switch (scalarKind(kindSchema)) {
@@ -622,17 +622,17 @@ function coerce(leaf: SchemaLeaf, raw: string, source: string): unknown {
 		case "integer": {
 			const value = Number(raw);
 			if (Number.isSafeInteger(value) && /^-?(?:0|[1-9]\d*)$/.test(raw)) return value;
-			throw new ToolCliUsageError(`invalid value for \`${source}\`; expected an integer`);
+			throw new ToolCliUsageError(`\`${source}\` 的值无效；应为整数。`);
 		}
 		case "number": {
 			const value = Number(raw);
 			if (Number.isFinite(value) && raw.trim() !== "") return value;
-			throw new ToolCliUsageError(`invalid value for \`${source}\`; expected a number`);
+			throw new ToolCliUsageError(`\`${source}\` 的值无效；应为数字。`);
 		}
 		case "boolean":
 			if (raw === "true") return true;
 			if (raw === "false") return false;
-			throw new ToolCliUsageError(`invalid value for \`${source}\`; expected true or false`);
+			throw new ToolCliUsageError(`\`${source}\` 的值无效；应为 true 或 false。`);
 		case "object":
 			try {
 				const value: unknown = JSON.parse(raw);
@@ -640,7 +640,7 @@ function coerce(leaf: SchemaLeaf, raw: string, source: string): unknown {
 			} catch {
 				// The common error below carries the schema-derived expected type.
 			}
-			throw new ToolCliUsageError(`invalid value for \`${source}\`; expected a JSON object`);
+			throw new ToolCliUsageError(`\`${source}\` 的值无效；应为 JSON 对象。`);
 		case "fallback":
 			try {
 				return cloneJsonValue(JSON.parse(raw));
@@ -671,7 +671,7 @@ function bindLiteral(
 	origin: string,
 ): void {
 	const leaf = nextPositional(leaves, output, overrides);
-	if (!leaf) throw new ToolCliUsageError(`unexpected argument \`${origin}\`; every positional is already set`);
+	if (!leaf) throw new ToolCliUsageError(`意外的参数 \`${origin}\`；所有位置参数均已赋值。`);
 	insertValue(output, leaf.path, coerce(leaf, raw, origin), leaf.repeatable);
 }
 
@@ -701,7 +701,7 @@ function bindSource(
 		return;
 	}
 	if (!nextPositional(leaves, output, overrides)) {
-		throw new ToolCliUsageError(`\`${origin}\` is not a JSON object and no positional remains for its text`);
+		throw new ToolCliUsageError(`\`${origin}\` 不是 JSON 对象，且没有剩余位置参数可接收其文本。`);
 	}
 	bindLiteral(leaves, output, overrides, stripOneNewline(text), origin);
 }
@@ -711,7 +711,7 @@ function validateRequired(schema: JsonObject, value: unknown, propertyPath: stri
 	if (Array.isArray(schema.required)) {
 		for (const name of schema.required) {
 			if (typeof name === "string" && !Object.hasOwn(value, name)) {
-				throw new ToolCliUsageError(`missing required argument \`${[...propertyPath, name].join(".")}\``);
+				throw new ToolCliUsageError(`缺少必需参数 \`${[...propertyPath, name].join(".")}\`。`);
 			}
 		}
 	}
@@ -762,14 +762,14 @@ export async function parseToolArgs(
 		if (argument === "-j" || argument === "--json" || argument.startsWith("--json=")) {
 			activeArrayLeaf = undefined;
 			const raw = argument.startsWith("--json=") ? argument.slice("--json=".length) : argv[++index];
-			if (raw === undefined) throw new ToolCliUsageError(`flag \`${argument}\` requires a value`);
+			if (raw === undefined) throw new ToolCliUsageError(`旗标 \`${argument}\` 需要一个值。`);
 			const source = await readArgumentSource(raw, options);
 			let parsed: unknown;
 			try {
 				parsed = JSON.parse(source?.text ?? raw);
 			} catch (error) {
 				throw new ToolCliUsageError(
-					`invalid JSON for \`--json\`${error instanceof Error ? `: ${error.message}` : ""}`,
+					`\`--json\` 的 JSON 无效${error instanceof Error ? `: ${error.message}` : ""}。`,
 				);
 			}
 			if (!isRecord(parsed)) throw new ToolCliUsageError("`--json` 必须是 JSON 对象");
@@ -777,7 +777,7 @@ export async function parseToolArgs(
 			continue;
 		}
 		if (!argument.startsWith("--")) {
-			if (argument.startsWith("-")) throw new ToolCliUsageError(`unknown flag \`${argument}\``);
+			if (argument.startsWith("-")) throw new ToolCliUsageError(`未知旗标 \`${argument}\`。`);
 			if (activeArrayLeaf) {
 				// Still filling the preceding array flag's values.
 				insertValue(overrides, activeArrayLeaf.path, coerce(activeArrayLeaf, argument, argument), true);
@@ -796,12 +796,12 @@ export async function parseToolArgs(
 			rawFlag = rawFlag.slice(3);
 			leaf = leaves.find(candidate => flagName(candidate.path) === rawFlag);
 		}
-		if (!leaf) throw new ToolCliUsageError(`unknown flag \`${argument}\``);
+		if (!leaf) throw new ToolCliUsageError(`未知旗标 \`${argument}\`。`);
 		// Every flag ends the previous array flag's value run.
 		activeArrayLeaf = undefined;
 		if (!leaf.repeatable && leaf.kind === "boolean" && !leaf.values) {
 			if (negative && inline !== undefined) {
-				throw new ToolCliUsageError(`invalid value for \`${argument}\`; expected a flag without a value`);
+				throw new ToolCliUsageError(`\`${argument}\` 的值无效；应为不带值的旗标。`);
 			}
 			let value = inline;
 			if (value === undefined && !negative) {
@@ -814,9 +814,9 @@ export async function parseToolArgs(
 			insertValue(overrides, leaf.path, value === undefined ? !negative : coerce(leaf, value, argument), false);
 			continue;
 		}
-		if (negative) throw new ToolCliUsageError(`unknown flag \`${argument}\``);
+		if (negative) throw new ToolCliUsageError(`未知旗标 \`${argument}\`。`);
 		const raw = inline ?? argv[++index];
-		if (raw === undefined) throw new ToolCliUsageError(`flag \`${argument}\` requires a value`);
+		if (raw === undefined) throw new ToolCliUsageError(`旗标 \`${argument}\` 需要一个值。`);
 		const source = await readArgumentSource(raw, options);
 		insertValue(
 			overrides,

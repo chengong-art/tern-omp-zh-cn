@@ -2699,7 +2699,7 @@ export class WorkerCore {
 						pageErrorCount > 0 ? `; ${pageErrorCount} page error(s) since run start — see tab.errors()` : "";
 					rejectCancel(
 						new ToolError(
-							`浏览器代码执行超时（${msg.timeoutMs}ms${stalled ? ` (stalled on ${stalled})` : ""}${dialogNote}${pageErrorNote}）`,
+							`浏览器代码执行超时（${msg.timeoutMs}ms${stalled ? `（在 ${stalled} 上停滞）` : ""}${dialogNote}${pageErrorNote}）`,
 						),
 					);
 				} else {
@@ -3084,7 +3084,7 @@ export class WorkerCore {
 				if (message) {
 					const prefix = LISTED_HANDLER_PREFIX_RE.exec(selector)?.[1];
 					throw new ToolError(
-						`${label}: ${message}${prefix ? `; a ${prefix} prefix applies to the whole selector and cannot join a CSS list: try each selector in its own call` : ""}`,
+						`${label}: ${message}${prefix ? `；${prefix} 前缀作用于整个选择器，不能加入 CSS 列表：请将每个选择器分别放在各自的调用中` : ""}`,
 					);
 				}
 				// Otherwise inconclusive (mid-navigation, detached frame) — keep polling without advancing toward failure.
@@ -3331,7 +3331,7 @@ export class WorkerCore {
 					const content = format === "markdown" ? result.markdown : result.text;
 					if (!content) {
 						throw new ToolError(
-							`tab.extract(${JSON.stringify(format)}) produced empty ${format} content for ${page.url()}`,
+							`tab.extract(${JSON.stringify(format)}) 为 ${page.url()} 生成了空的 ${format} 内容。`,
 						);
 					}
 					return content;

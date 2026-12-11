@@ -212,7 +212,7 @@ function extractRelativePath(url: InternalUrl): string {
 	try {
 		decoded = decodeURIComponent(combined.replaceAll("\\", "/"));
 	} catch {
-		throw new Error(`Invalid URL encoding in local:// path: ${url.href}`);
+		throw new Error(`local:// 路径中的 URL 编码无效：${url.href}。`);
 	}
 	validateRelativePath(decoded, "local");
 	return decoded;
@@ -356,7 +356,7 @@ async function resolveLocalTarget(url: InternalUrl, opts: LocalProtocolOptions):
 		resolvedRoot = await fs.realpath(localRoot);
 	} catch (error) {
 		if (isEnoent(error)) {
-			throw new Error("Unable to initialize local:// root");
+			throw new Error("无法初始化 local:// 根目录。");
 		}
 		throw error;
 	}
@@ -371,7 +371,7 @@ async function resolveLocalTarget(url: InternalUrl, opts: LocalProtocolOptions):
 
 	const realTargetPath = await containedRealPath(targetPath, resolvedRoot, "local", url.href);
 	if (realTargetPath === undefined) {
-		throw new Error(`Local file not found: ${url.href}`);
+		throw new Error(`本地文件不存在：${url.href}。`);
 	}
 
 	const stat = await fs.stat(realTargetPath);
@@ -379,7 +379,7 @@ async function resolveLocalTarget(url: InternalUrl, opts: LocalProtocolOptions):
 		return { kind: "directory", path: realTargetPath };
 	}
 	if (!stat.isFile()) {
-		throw new Error(`local:// URL must resolve to a file or directory: ${url.href}`);
+		throw new Error(`local:// URL 必须解析到文件或目录：${url.href}。`);
 	}
 	return { kind: "file", path: realTargetPath, size: stat.size };
 }
@@ -499,7 +499,7 @@ export class LocalProtocolHandler implements ProtocolHandler {
 	async resolve(url: InternalUrl, context?: ResolveContext): Promise<InternalResource> {
 		const opts = LocalProtocolHandler.resolveOptions(context);
 		if (!opts) {
-			throw new Error("No session - local:// unavailable");
+			throw new Error("没有会话，local:// 不可用。");
 		}
 
 		const resolved = await resolveLocalTarget(url, opts);
@@ -516,7 +516,7 @@ export class LocalProtocolHandler implements ProtocolHandler {
 	async locate(url: InternalUrl, context?: ResolveContext, options?: LocateOptions): Promise<string | null> {
 		const opts = LocalProtocolHandler.resolveOptions(context);
 		if (!opts) {
-			throw new Error("No session - local:// unavailable");
+			throw new Error("没有会话，local:// 不可用。");
 		}
 		return locateLocalTarget(url, opts, options?.create === true);
 	}

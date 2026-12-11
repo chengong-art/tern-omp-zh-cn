@@ -33,10 +33,10 @@ export async function runEvalWrite(
 	},
 ): Promise<string> {
 	if (!isRecord(args) || typeof args.path !== "string" || typeof args.content !== "string") {
-		throw new ToolError("write() expects a path and string content");
+		throw new ToolError("write() 需要路径和字符串内容。");
 	}
 	const { path: file, content } = args;
-	if (!path.isAbsolute(file)) throw new ToolError(`write() bridge expects an absolute path: ${file}`);
+	if (!path.isAbsolute(file)) throw new ToolError(`write() 桥需要绝对路径：${file}`);
 	const { session, onFileChange, touchLog } = options;
 	const snapshot = touchLog
 		? await touchLog.beforeWrite(file)

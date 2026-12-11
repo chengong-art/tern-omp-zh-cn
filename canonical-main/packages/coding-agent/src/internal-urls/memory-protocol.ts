@@ -74,7 +74,7 @@ function memoryRootsForContext(context: ResolveContext | undefined, caller: Agen
 function resolveMemoryUrlToPath(url: InternalUrl, memoryRoot: string): string {
 	const namespace = url.rawHost || url.hostname;
 	if (!namespace) {
-		throw new Error("memory:// URL requires a namespace: memory://root");
+		throw new Error("memory:// URL 需要命名空间：memory://root。");
 	}
 	if (namespace !== MEMORY_NAMESPACE) {
 		throw new Error(`未知记忆命名空间：${namespace}。支持：${MEMORY_NAMESPACE}`);
@@ -134,7 +134,7 @@ async function tryResolveInRoot(url: InternalUrl, memoryRoot: string): Promise<I
 		return buildDirectoryResource(url.href, realTargetPath);
 	}
 	if (!stat.isFile()) {
-		throw new Error(`memory:// URL must resolve to a file or directory: ${url.href}`);
+		throw new Error(`memory:// URL 必须解析到文件或目录：${url.href}。`);
 	}
 
 	const content = await Bun.file(realTargetPath).text();
@@ -269,7 +269,7 @@ function fileBackedRootUnavailableError(backend: string | undefined): Error {
 				? " 用 `recall`/`reflect` 搜索 Hindsight 记忆。"
 				: "";
 	return new Error(
-		`File-backed memory artifacts only exist with memory.backend=local (active backend: ${backend}).${searchHint}`,
+		`基于文件的记忆产物仅在 memory.backend=local 时存在（当前后端：${backend}）。${searchHint}`,
 	);
 }
 
@@ -350,7 +350,7 @@ export class MemoryProtocolHandler implements ProtocolHandler {
 		if (caller.backend === "off") return null;
 		const namespace = url.rawHost || url.hostname;
 		if (!namespace) {
-			throw new Error("memory:// URL requires a namespace: memory://root or memory://<memory-id>");
+			throw new Error("memory:// URL 需要命名空间：memory://root 或 memory://<memory-id>。");
 		}
 		if (namespace !== MEMORY_NAMESPACE) return null;
 		if (caller.backend !== undefined && caller.backend !== "local") return null;
@@ -394,7 +394,7 @@ export class MemoryProtocolHandler implements ProtocolHandler {
 		}
 		const namespace = url.rawHost || url.hostname;
 		if (!namespace) {
-			throw new Error("memory:// URL requires a namespace: memory://root or memory://<memory-id>");
+			throw new Error("memory:// URL 需要命名空间：memory://root 或 memory://<memory-id>。");
 		}
 
 		// Mnemopi rows live in SQLite banks per session, keyed by memory id.

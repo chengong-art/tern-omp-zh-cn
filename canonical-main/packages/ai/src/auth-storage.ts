@@ -261,7 +261,7 @@ class LocalAuthStorageBackend implements AuthStorageBackend {
 		// Lent logins change without any store write; re-read the pool so selection and listeners see them.
 		this.#sources.onChange(() => {
 			this.#modules.pool.reload().catch(error => {
-				logger.warn("Reloading credentials after a credential source changed failed", { error: String(error) });
+				logger.warn("凭据来源变更后重新加载凭据失败", { error: String(error) });
 			});
 		});
 	}

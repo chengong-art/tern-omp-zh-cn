@@ -229,7 +229,7 @@ export function createKernelSessionRegistry<
 			return await logger.withoutContext(() => replace(session, cwd, options, context));
 		}
 		if (descriptor.logBeforeReplacement) {
-			logger.warn(`${descriptor.languageLabel} subprocess died or is unresponsive; spawning fresh process`, {
+			logger.warn(`${descriptor.languageLabel} 子进程已死亡或无响应；正在启动新进程`, {
 				sessionKey: session.sessionKey,
 			});
 		}
@@ -356,7 +356,7 @@ export function createKernelSessionRegistry<
 			const result = results[i];
 			if (result.status === "fulfilled" && result.value?.confirmed !== false) continue;
 			const reason = result.status === "rejected" ? result.reason : "not confirmed";
-			logger.warn(`${descriptor.languageLabel} kernel shutdown not confirmed`, {
+			logger.warn(`${descriptor.languageLabel} 内核关闭未确认`, {
 				kernelSessionId: session.sessionId,
 				sessionKey: id,
 				cwd: session.cwd,
@@ -412,7 +412,7 @@ export function createKernelSessionRegistry<
 				continue;
 			}
 			const reason = result.status === "rejected" ? result.reason : "not confirmed";
-			logger.warn(`${descriptor.languageLabel} kernel shutdown not confirmed`, {
+			logger.warn(`${descriptor.languageLabel} 内核关闭未确认`, {
 				kernelSessionId: session.sessionId,
 				sessionKey: session.sessionKey,
 				cwd: session.cwd,

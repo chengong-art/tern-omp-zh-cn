@@ -35,7 +35,7 @@ export async function readSSHConfigFile(filePath: string): Promise<SSHConfigFile
 			return { hosts: {} };
 		}
 		if (error instanceof SyntaxError) {
-			throw new Error(`Failed to parse SSH config file ${filePath}: ${error.message}`);
+			throw new Error(`解析 SSH 配置文件 ${filePath} 失败：${error.message}。`);
 		}
 		throw error;
 	}
@@ -99,7 +99,7 @@ export async function addSSHHost(filePath: string, name: string, hostConfig: SSH
 
 	// Check for duplicate name
 	if (existing.hosts?.[name]) {
-		throw new Error(`Host "${name}" already exists in ${filePath}`);
+		throw new Error(`主机 "${name}" 已存在于 ${filePath}。`);
 	}
 
 	// Add host
@@ -126,7 +126,7 @@ export async function removeSSHHost(filePath: string, name: string): Promise<voi
 
 	// Check if host exists
 	if (!existing.hosts?.[name]) {
-		throw new Error(`Host "${name}" not found in ${filePath}`);
+		throw new Error(`在 ${filePath} 中未找到主机 "${name}"。`);
 	}
 
 	// Remove host

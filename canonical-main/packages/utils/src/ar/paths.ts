@@ -60,7 +60,7 @@ export function formatArchivePathForError(value: string): string {
 /** Reject a member path/link target longer than `maxPathBytes`. */
 export function assertArchivePathBytes(size: number, field: string, maxPathBytes: number): void {
 	if (size > maxPathBytes) {
-		throw new ArchiveError(`Archive ${field} exceeds ${maxPathBytes} bytes`);
+		throw new ArchiveError(`归档 ${field} 超过 ${maxPathBytes} 字节。`);
 	}
 }
 

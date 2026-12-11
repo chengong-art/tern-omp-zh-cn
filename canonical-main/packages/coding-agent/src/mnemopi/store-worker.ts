@@ -30,11 +30,11 @@ import {
 // Hosted embedding and LLM requests run here; this realm has its own `fetch` to route through PI_PROXY.
 installGlobalProxyFetch();
 
-if (!parentPort) throw new Error("mnemopi store worker: missing parentPort");
+if (!parentPort) throw new Error("mnemopi 存储 worker：缺少 parentPort。");
 const port = parentPort;
 
 globalThis.addEventListener("unhandledrejection", event => {
-	logger.error("Unhandled rejection in mnemopi store worker", { err: Reflect.get(event, "reason") });
+	logger.error("mnemopi 存储 worker 中出现未处理的 rejection", { err: Reflect.get(event, "reason") });
 });
 
 /** Banks this worker opened; only these cross the link as bank proxies. */
@@ -132,7 +132,7 @@ function start(init: MnemopiStoreInit): void {
 function dispatch(message: unknown): void {
 	if (!started) {
 		if (!isInit(message)) {
-			logger.warn("Mnemopi store worker dropped a message received before init");
+			logger.warn("Mnemopi 存储 worker 丢弃了初始化前收到的消息");
 			return;
 		}
 		started = true;
@@ -140,7 +140,7 @@ function dispatch(message: unknown): void {
 		return;
 	}
 	if (isFrame(message)) frameHandler?.(message);
-	else logger.warn("Mnemopi store worker dropped a non-RPC message");
+	else logger.warn("Mnemopi 存储 worker 丢弃了非 RPC 消息");
 }
 
 // The CLI host buffered pre-spawn messages (it imports this module

@@ -60,7 +60,7 @@ import { docTopicsReadable } from "./doc-topics";
 import { isReadTruncationNotice } from "./hashline-format";
 import { unwrapHashlineHeaderPath } from "./hashline-header-path";
 import { outputMeta } from "./output-meta";
-import { hasColumnTruncationClause, isColumnTruncationNotice } from "./output-meta-format";
+import { hasColumnTruncationClause, isColumnTruncationNotice, stripGeneratedOutputNotice } from "./output-meta-format";
 import { formatPathRelativeToCwd, probeLiteralPathExists, resolveToCwd, specialFileKind } from "./path-utils";
 import { enforcePlanModeWrite, resolvePlanPath } from "./plan-mode-guard";
 import { decodeUtf8Text } from "./read-format";
@@ -152,9 +152,15 @@ function stringArg(args: unknown, key: keyof WriteToolInput): string | undefined
 	return typeof value === "string" ? value : undefined;
 }
 
+/**
+ * Chinese forms of the same notices. The native predicate reads the English wording only, while the
+ * tool now prints Chinese, so both must be recognized or a truncated projection is accepted as full.
+ */
+const READ_TRUNCATION_NOTICE_ZH = /(?:显示第?\s*\d+\s*行（部分|显示第?\s*\d+-\d+\s*行|中间.*已省略|已省略|已截断|部分行截断至|未扫描至\s*EOF|(?:使用|用)\s*:\d+\s*继续|共\s*\d+\s*行)/u;
+
 /** A `read` notice that its projection is incomplete: truncation, or the column cap cutting long lines. */
 function isReadProjectionNotice(line: string): boolean {
-	return isReadTruncationNotice(line) || isColumnTruncationNotice(line);
+	return isReadTruncationNotice(line) || isColumnTruncationNotice(line) || READ_TRUNCATION_NOTICE_ZH.test(line);
 }
 
 /** `normalizeToLF(text).length` without the copy: each CRLF collapses to one LF; a lone CR stays one char. */
@@ -231,10 +237,13 @@ async function assertCompleteReadProjection(
 	// A column-cap notice (or a truncation notice carrying the column clause) proves the page lossy
 	// at any length: a cut line ends in `…`, and a line one column past the cap renders as long as its source.
 	const columnCut = hasColumnTruncationClause(lastLine);
-	if (!columnCut) {
-		const payloadLength = writeContent === rawContent ? rawPayloadLength : lfNormalizedLength(writeContent);
-		if (payloadLength >= lfNormalizedLength(currentContent)) return;
-	}
+	// A continuation hint or an explicit partial/omitted marker proves the projection incomplete even when
+	// its payload outgrows the source (hashline numbering, byte caps); length alone cannot settle that.
+	const incompleteByNotice = /(?:部分行截断至|已省略|未扫描至 EOF|中还有 .* 行|（部分，)/u.test(lastLine);
+	// Compare line counts, not characters: a projection that outgrows its source (numbered or hashline
+	// rows, byte caps) still covers fewer lines than the file it would overwrite.
+	const payloadLines = stripGeneratedOutputNotice(rawContent).trimEnd().split("\n").length;
+	if (!columnCut && !incompleteByNotice && payloadLines >= currentContent.trimEnd().split("\n").length) return;
 	throw new ToolError(
 		columnCut
 			? `拒绝用残缺的读取投影覆盖 '${displayPath}'：内容末尾是 omp 读取列宽截断提示，其被截断的行会替换完整行。请以 raw 模式重读被截断的行并写入完整文件，或用 edit 做局部修改。`
@@ -744,7 +753,7 @@ export class WriteTool implements AgentTool<typeof writeSchema, WriteToolDetails
 				try {
 					assertNotHeldOpen(absolutePath);
 				} catch (error) {
-					throw new ToolError(`Cannot write '${path}': ${errorMessage(error)}`);
+					throw new ToolError(`无法写入 '${path}'：${errorMessage(error)}`);
 				}
 				await assertEditableFile(absolutePath, path, this.session.settings);
 			}

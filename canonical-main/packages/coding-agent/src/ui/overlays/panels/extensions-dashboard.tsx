@@ -95,7 +95,7 @@ export function inspectorPreview(
 		return [<text wrap="word" scroll={scroll} spans={[{ s: "muted", t: "Select an extension to view details" }]} />];
 	const expanded = inspector.expanded;
 	const more = (hidden: number, noun: string) => (
-		<text spans={[{ s: "dim", t: `… ${hidden} 个 ${noun} (${expandGlyph} 展开）` }]} />
+		<text spans={[{ s: "dim", t: `… ${hidden} 个 ${noun}（${expandGlyph} 展开）` }]} />
 	);
 	const shortText = (value: string | undefined, key: string) => {
 		const cleaned = sanitizeDisplayField(value);
@@ -161,7 +161,7 @@ export function inspectorPreview(
 		const spans: TspSpan[] = [{ s: "accent", t: shown.join("\n") }];
 		if (items.length > shown.length)
 			spans.push({ s: "dim", t: `
-… ${items.length - shown.length} more (${expandGlyph} 展开）` });
+… 另有 ${items.length - shown.length} 项（${expandGlyph} 展开）` });
 		return spans;
 	};
 

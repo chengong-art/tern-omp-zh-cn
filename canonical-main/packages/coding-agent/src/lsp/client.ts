@@ -179,7 +179,7 @@ function updateSharedLspHolds(mutate: () => void): void {
 		try {
 			listener(after);
 		} catch (error) {
-			logger.warn("Shared LSP mode listener threw", { error });
+			logger.warn("共享 LSP 模式监听器抛出异常", { error });
 		}
 	}
 }
@@ -683,7 +683,7 @@ async function startMessageReader(client: LspClient): Promise<void> {
 			// Non-protocol bytes on stdout (e.g. a wrapper script printing).
 			// Drop past the bogus terminator and resync instead of stalling
 			// on the same junk header forever.
-			logger.warn("LSP framing resync: header block without Content-Length", {
+			logger.warn("LSP 帧同步重试：头部块缺少 Content-Length", {
 				server: client.name,
 				header: headerText.slice(0, 200),
 			});
@@ -773,7 +773,7 @@ async function startMessageReader(client: LspClient): Promise<void> {
 								client.status = "error";
 								recordClientExit(
 									client,
-									new Error(`${params.message} Run lsp reload to restart TypeScript analysis.`),
+									new Error(`${params.message} 请运行 lsp reload 重新启动 TypeScript 分析。`),
 								);
 								client.resolveProjectLoaded();
 							}
@@ -798,7 +798,7 @@ async function startMessageReader(client: LspClient): Promise<void> {
 					}
 				}
 			} catch (err) {
-				logger.warn("LSP message handling failed", {
+				logger.warn("LSP 消息处理失败", {
 					server: client.name,
 					error: err instanceof Error ? err.message : String(err),
 				});
@@ -808,7 +808,7 @@ async function startMessageReader(client: LspClient): Promise<void> {
 		readerFailed = true;
 		// Connection closed or error - reject all pending requests
 		for (const pending of Array.from(client.pendingRequests.values())) {
-			pending.reject(new Error(`LSP connection closed: ${err}`));
+			pending.reject(new Error(`LSP 连接已关闭：${err}`));
 		}
 		client.pendingRequests.clear();
 	} finally {
@@ -1215,7 +1215,7 @@ export async function applyWorkspaceEditWithLsp(
 		try {
 			await reconcileExecutedChanges(executed, cwd, signal);
 		} catch (reconcileErr) {
-			logger.warn("LSP overlay reconciliation after failed workspace edit failed", {
+			logger.warn("工作区编辑失败后的 LSP 覆盖层协调失败", {
 				error: reconcileErr instanceof Error ? reconcileErr.message : String(reconcileErr),
 			});
 		}
@@ -1388,7 +1388,7 @@ async function sendResponse(
 	try {
 		await queueWriteMessage(client, response);
 	} catch (err) {
-		logger.error("LSP failed to respond.", { method, error: String(err) });
+		logger.error("LSP 未能应答。", { method, error: String(err) });
 	}
 }
 

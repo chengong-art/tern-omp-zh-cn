@@ -67,7 +67,7 @@ export async function resolveCompressTargets(patterns: readonly string[], cwd: s
 		}
 		const resolved = path.resolve(cwd, pattern);
 		const stat = await fs.stat(resolved).catch(() => undefined);
-		if (!stat?.isFile()) throw new Error(`Not a file: ${shortenPath(resolved)}`);
+		if (!stat?.isFile()) throw new Error(`不是文件：${shortenPath(resolved)}`);
 		found.add(resolved);
 	}
 	return [...found].sort();
@@ -77,9 +77,9 @@ export async function resolveCompressTargets(patterns: readonly string[], cwd: s
 export async function runCompressCommand(options: CompressCommandOptions): Promise<CompressResult> {
 	const maxRounds = options.maxRounds ?? DEFAULT_MAX_ROUNDS;
 	const concurrency = options.concurrency ?? DEFAULT_CONCURRENCY;
-	if (!Number.isInteger(maxRounds) || maxRounds <= 0) throw new Error("--rounds must be a positive integer");
-	if (!Number.isInteger(concurrency) || concurrency <= 0) throw new Error("--agents must be a positive integer");
-	if (options.inPlace && options.output) throw new Error("--in-place and --out are mutually exclusive");
+	if (!Number.isInteger(maxRounds) || maxRounds <= 0) throw new Error("--rounds 必须是正整数");
+	if (!Number.isInteger(concurrency) || concurrency <= 0) throw new Error("--agents 必须是正整数");
+	if (options.inPlace && options.output) throw new Error("--in-place 与 --out 互斥");
 	// Paths and patterns follow the shell's cwd, as a file-taking CLI must; the project
 	// dir only scopes settings discovery for the sessions.
 	const invocationDir = process.cwd();
@@ -98,7 +98,7 @@ export async function runCompressCommand(options: CompressCommandOptions): Promi
 	const emitToStdout = targets.length === 1 && !options.inPlace && options.output === undefined;
 
 	try {
-		console.error(`Compressing ${targets.length} file(s)${options.model ? ` with ${options.model}` : ""}`);
+		console.error(`正在压缩 ${targets.length} 个文件${options.model ? ` with ${options.model}` : ""}`);
 		progress.start(targets.length);
 		const settled = await mapWithConcurrencyLimitAllSettled(
 			targets,
@@ -281,7 +281,7 @@ function reportFile(file: CompressFileResult, emitToStdout: boolean): void {
 		? `${metrics.sourceTokens} → ${metrics.draftTokens} tok (${(metrics.ratio * 100).toFixed(1)}%)`
 		: "no draft";
 	console.error(
-		`  ${label}: ${file.status}, ${size}, ${file.rounds} draft(s), ${file.draft?.losses.length ?? 0} loss(es)`,
+		`  ${label}：${file.status}，${size}，${file.rounds} 个草稿，${file.draft?.losses.length ?? 0} 处损失`,
 	);
 	for (const loss of file.draft?.losses ?? []) {
 		const content = loss.content.length > LOSS_PREVIEW ? `${loss.content.slice(0, LOSS_PREVIEW)}…` : loss.content;
@@ -310,7 +310,7 @@ function summarize(files: CompressFileResult[], emitToStdout: boolean): Compress
 	if (files.length > 1) {
 		const percent = sourceTokens === 0 ? "0.0" : (((sourceTokens - draftTokens) / sourceTokens) * 100).toFixed(1);
 		console.error(
-			`Approved ${approved}/${files.length}: ${sourceTokens} → ${draftTokens} tokens (${percent}% smaller)`,
+			`已批准 ${approved}/${files.length}：${sourceTokens} → ${draftTokens} 个词元（缩小 ${percent}%）`,
 		);
 	}
 	if (!emitToStdout && approved === 0) console.error("Nothing written");

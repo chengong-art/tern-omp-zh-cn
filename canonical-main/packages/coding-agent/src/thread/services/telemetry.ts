@@ -131,7 +131,7 @@ function warningReporter(onTelemetryWarning: AgentTelemetryConfig["onTelemetryWa
 		try {
 			onTelemetryWarning({ code, message, error });
 		} catch (warningError) {
-			logger.warn("onTelemetryWarning threw; swallowing", { error: String(warningError) });
+			logger.warn("onTelemetryWarning 抛出异常；已吞掉", { error: String(warningError) });
 		}
 	};
 }
@@ -219,7 +219,7 @@ export function toWorkerTelemetryConfig(config: AgentTelemetryConfig): AgentTele
 					try {
 						onTelemetryWarning(warning);
 					} catch (error) {
-						logger.warn("onTelemetryWarning threw; swallowing", { error: String(error) });
+						logger.warn("onTelemetryWarning 抛出异常；已吞掉", { error: String(error) });
 					}
 				})
 			: undefined,

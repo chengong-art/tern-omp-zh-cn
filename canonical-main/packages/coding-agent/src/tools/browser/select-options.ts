@@ -56,7 +56,7 @@ export function normalizeSelectOptions(
 			}
 		}
 		throw new ToolError(
-			"select() expects strings, {label: string}, {value: string}, or {index: non-negative integer}",
+			"select() 接受字符串、{label: string}、{value: string} 或 {index: 非负整数}",
 		);
 	});
 }

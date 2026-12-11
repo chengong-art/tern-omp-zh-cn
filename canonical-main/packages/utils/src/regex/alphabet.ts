@@ -188,7 +188,7 @@ export function oracleSet(source: string, flags: string): UnitSet {
 	const set = complementOf(text.replace(new RegExp(`(?:${source})+`, `${flags}g`), ""));
 	const member = firstUnit(set);
 	if (member !== undefined && !new RegExp(`^(?:${source})$`, flags).test(String.fromCharCode(member))) {
-		throw new OracleMismatchError(`"${source}" does not match one code unit`);
+		throw new OracleMismatchError(`"${source}" 不匹配单个代码单元。`);
 	}
 	if (oracleCache.size >= ORACLE_CACHE_LIMIT) oracleCache.clear();
 	oracleCache.set(key, set);
@@ -272,7 +272,7 @@ export class Alphabet {
 			const signature = refine ? classes[first]! : signatureOf(distinct, first);
 			let id = ids.get(signature);
 			if (id === undefined) {
-				if (ids.size >= maxClasses) throw new RangeError(`more than ${maxClasses} character classes`);
+				if (ids.size >= maxClasses) throw new RangeError(`字符类多于 ${maxClasses} 个。`);
 				id = ids.size;
 				ids.set(signature, id);
 				runs.push([]);
@@ -394,7 +394,7 @@ function refineClasses(
 				// If the entire class was selected, it needs no split.
 				if (count === counts[id]) split[id] = id;
 				else {
-					if (size >= maxClasses) throw new RangeError(`more than ${maxClasses} character classes`);
+					if (size >= maxClasses) throw new RangeError(`字符类多于 ${maxClasses} 个。`);
 					counts[id]! -= count;
 					counts[size] = count;
 					split[id] = size++;

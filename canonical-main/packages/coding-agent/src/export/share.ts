@@ -648,7 +648,7 @@ async function tryCreateGist(sealed: Uint8Array): Promise<{ id: string; url: str
 		await Bun.write(file, Buffer.from(sealed).toString("base64"));
 		const result = await $`gh gist create --public=false ${file}`.quiet().nothrow();
 		if (result.exitCode !== 0) {
-			logger.warn("share: gist creation failed; falling back to share server", {
+			logger.warn("share：创建 gist 失败；回退到分享服务器", {
 				stderr: result.stderr.toString("utf-8").trim().slice(0, 500),
 			});
 			return null;
@@ -656,7 +656,7 @@ async function tryCreateGist(sealed: Uint8Array): Promise<{ id: string; url: str
 		const url = result.text().trim().split("\n").pop()?.trim() ?? "";
 		const id = url.split("/").pop() ?? "";
 		if (!GIST_ID_RE.test(id)) {
-			logger.warn("share: could not parse gist id from gh output", { url });
+			logger.warn("share：无法从 gh 输出中解析 gist id", { url });
 			return null;
 		}
 		return { id, url };

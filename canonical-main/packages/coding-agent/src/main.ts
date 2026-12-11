@@ -671,7 +671,7 @@ function rebuildScopedModelsInBackground(
 	activeSettings: Settings,
 ): void {
 	void rebuildScopedModelsAfterDiscovery(session, parsed, modelRegistry, activeSettings).catch(error =>
-		logger.warn("Scoped model rebuild after discovery failed", { error: String(error) }),
+		logger.warn("发现之后重建作用域模型失败", { error: String(error) }),
 	);
 }
 
@@ -2158,7 +2158,7 @@ export async function runRootCommand(
 		if (sessionManager && resuming) {
 			const pendingToolWarning = describePendingToolCalls(sessionManager.getBranch());
 			if (pendingToolWarning) {
-				logger.warn("Resumed session has pending tool calls", {
+				logger.warn("恢复的会话有未完成的工具调用", {
 					sessionId: sessionManager.getSessionId(),
 					sessionFile: sessionManager.getSessionFile(),
 				});
@@ -2541,7 +2541,7 @@ export async function runRootCommand(
 					changelogPath: getChangelogPath(),
 				})
 					.then(selection => selection && interactive.showStartupChangelog(selection))
-					.catch(error => logger.warn("Startup changelog failed", { error: String(error) }));
+					.catch(error => logger.warn("启动更新日志失败", { error: String(error) }));
 			}
 			void session.loadDeferredExtensions();
 			const startCatalogDependentWork = () => {

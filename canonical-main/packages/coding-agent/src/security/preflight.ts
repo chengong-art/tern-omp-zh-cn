@@ -84,7 +84,7 @@ async function hashFile(filePath: string): Promise<{ sha256: string; size: numbe
 
 function normalizeRelativePath(input: string): string {
 	const slashed = input.replaceAll("\\", "/");
-	if (slashed.includes("\0")) throw new Error(`Security scope path contains a null byte: ${input}`);
+	if (slashed.includes("\0")) throw new Error(`安全范围路径包含空字节：${input}。`);
 	const rawSegments = slashed.split("/");
 	const normalized = path.posix.normalize(slashed).replace(/^\.\//, "").replace(/\/$/, "");
 	if (!slashed) return "";
@@ -96,7 +96,7 @@ function normalizeRelativePath(input: string): string {
 		path.posix.isAbsolute(normalized) ||
 		/^[a-zA-Z]:/.test(slashed)
 	) {
-		throw new Error(`Security scope path must be repository-relative: ${input}`);
+		throw new Error(`安全范围路径必须相对于仓库：${input}。`);
 	}
 	return normalized;
 }
@@ -130,10 +130,10 @@ async function validateScopePaths(repositoryRoot: string, paths: readonly string
 	for (const relative of paths) {
 		if (!relative) continue;
 		const absolute = path.resolve(repositoryRoot, relative);
-		if (!pathIsWithin(absolute, repositoryRoot)) throw new Error(`Security scope escapes repository: ${relative}`);
+		if (!pathIsWithin(absolute, repositoryRoot)) throw new Error(`安全范围逃出仓库：${relative}。`);
 		const canonical = await fs.realpath(absolute);
 		if (!pathIsWithin(canonical, repositoryRoot)) {
-			throw new Error(`Security scope resolves outside repository: ${relative}`);
+			throw new Error(`安全范围解析到仓库之外：${relative}。`);
 		}
 	}
 }
@@ -155,7 +155,7 @@ async function digestWorkingTree(
 	for (const relativePath of files) {
 		if (signal?.aborted) throw signal.reason;
 		const absolutePath = path.resolve(repositoryRoot, relativePath);
-		if (!pathIsWithin(absolutePath, repositoryRoot)) throw new Error(`Git path escapes repository: ${relativePath}`);
+		if (!pathIsWithin(absolutePath, repositoryRoot)) throw new Error(`Git 路径逃出仓库：${relativePath}。`);
 		const stats = await fs.lstat(absolutePath).catch(() => null);
 		hasher.update(relativePath);
 		hasher.update("\0");
@@ -196,8 +196,8 @@ async function normalizeTarget(
 	if (request.kind === "ref_diff") {
 		const baseRevision = await adapter.resolveRef(repositoryRoot, request.baseRevision, signal);
 		const headRevision = await adapter.resolveRef(repositoryRoot, request.headRevision, signal);
-		if (!baseRevision) throw new Error(`Unknown security scan base revision: ${request.baseRevision}`);
-		if (!headRevision) throw new Error(`Unknown security scan head revision: ${request.headRevision}`);
+		if (!baseRevision) throw new Error(`未知的安全扫描基准版本：${request.baseRevision}。`);
+		if (!headRevision) throw new Error(`未知的安全扫描目标版本：${request.headRevision}。`);
 		const rawDiff = await adapter.diffTree(repositoryRoot, baseRevision, headRevision, signal);
 		return {
 			kind: "ref_diff",
@@ -234,7 +234,7 @@ async function normalizeKnowledgeBases(
 	for (const input of paths ?? []) {
 		const canonical = await fs.realpath(path.resolve(baseDirectory, input));
 		const stats = await fs.stat(canonical);
-		if (!stats.isFile()) throw new Error(`Security knowledge base is not a file: ${input}`);
+		if (!stats.isFile()) throw new Error(`安全知识库不是文件：${input}。`);
 		const digest = await hashFile(canonical);
 		results.push({ path: canonical, sha256: digest.sha256, size: digest.size });
 	}

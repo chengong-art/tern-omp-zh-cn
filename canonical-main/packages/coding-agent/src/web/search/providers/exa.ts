@@ -281,7 +281,7 @@ async function callExaSearch(apiKey: string, params: ExaSearchParams): Promise<E
 		const errorText = await response.text();
 		const classified = classifyProviderHttpError("exa", response.status, errorText);
 		if (classified) throw classified;
-		throw new SearchProviderError("exa", `Exa API error (${response.status}): ${errorText}`, response.status);
+		throw new SearchProviderError("exa", `Exa API 错误（${response.status}）：${errorText}`, response.status);
 	}
 
 	return response.json() as Promise<ExaSearchResponse>;

@@ -241,7 +241,7 @@ export class SpotlightClient {
 		if (!token) {
 			if (!this.#credentialMissing) {
 				this.#credentialMissing = true;
-				logger.warn("spotlight: no Stencil credential; shaping falls back to unranked rules until sign-in");
+				logger.warn("spotlight：没有 Stencil 凭据；登录前 shaping 回退到未排序的规则。");
 				this.onCredentialMissing?.();
 			}
 			throw new SpotlightError(StencilCredential.missingMessage, 0, "no_credential");

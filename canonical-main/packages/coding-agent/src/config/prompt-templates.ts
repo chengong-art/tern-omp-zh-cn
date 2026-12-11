@@ -156,14 +156,14 @@ async function loadTemplatesFromDir(
 					});
 				}
 			} catch (error) {
-				logger.warn("Failed to load prompt template", { path: fullPath, error: String(error) });
+				logger.warn("加载提示词模板失败", { path: fullPath, error: String(error) });
 			}
 		}
 	} catch (error) {
 		if (!fs.existsSync(dir)) {
 			return [];
 		}
-		logger.warn("Failed to scan prompt templates directory", { dir, error: String(error) });
+		logger.warn("扫描提示词模板目录失败", { dir, error: String(error) });
 	}
 
 	return templates;

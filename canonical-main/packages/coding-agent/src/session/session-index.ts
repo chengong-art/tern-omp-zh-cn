@@ -148,7 +148,7 @@ ON CONFLICT(session_id) DO UPDATE SET
 		// not latch the path as unusable for the rest of the session.
 		if (isSqliteBusyError(error)) return undefined;
 		failedPath = dbPath;
-		logger.warn("Session index unavailable", { dbPath, error: String(error) });
+		logger.warn("会话索引不可用", { dbPath, error: String(error) });
 		return undefined;
 	}
 }

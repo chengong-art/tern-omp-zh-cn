@@ -163,7 +163,7 @@ function parseNativeCallback(input: string, redirectUri: string, expectedState: 
 	const error = callback.searchParams.get("error");
 	if (error) {
 		const description = callback.searchParams.get("error_description") || error;
-		throw new AIError.OAuthError(`Authorization failed: ${description}`, { kind: "device-auth" });
+		throw new AIError.OAuthError(`授权失败：${description}。`, { kind: "device-auth" });
 	}
 	const code = callback.searchParams.get("code") ?? callback.searchParams.get("authCode");
 	if (!code)
@@ -373,7 +373,7 @@ export abstract class OAuthCallbackFlow {
 		try {
 			this.ctrl.onProgress?.(warning);
 		} catch (progressError) {
-			logger.warn("OAuth progress callback failed while reporting a native callback warning", {
+			logger.warn("在报告原生回调警告时，OAuth 进度回调失败。", {
 				error: progressError,
 			});
 		}
@@ -648,7 +648,7 @@ export abstract class OAuthCallbackFlow {
 		if (error) {
 			resultState = canceled
 				? { ok: false, canceled: true, error: "Sign-in canceled. You can close this window." }
-				: { ok: false, error: `Authorization failed: ${errorDescription}` };
+				: { ok: false, error: `授权失败：${errorDescription}。` };
 		} else if (!code) {
 			resultState = { ok: false, error: "Missing authorization code" };
 		} else if (!genuine) {
@@ -669,7 +669,7 @@ export abstract class OAuthCallbackFlow {
 			// the 5-minute timeout. Errors WITHOUT the expected state stay
 			// ignored — any local process can forge those (#4106).
 			const reject = this.#callbackReject;
-			const message = `Authorization failed: ${errorDescription}`;
+			const message = `授权失败：${errorDescription}。`;
 			queueMicrotask(() => {
 				reject?.(new AIError.OAuthError(message, { kind: "device-auth", code: error }));
 			});
@@ -724,7 +724,7 @@ export abstract class OAuthCallbackFlow {
 							// A pasted redirect with our state and an `error` (consent denied on a
 							// remote host) ends the login like the HTTP callback; others are ignored.
 							if (parsed.error && (!expectedState || stateMatches(parsed.state ?? "", expectedState))) {
-								throw new AIError.OAuthError(`Authorization failed: ${parsed.error}`, {
+								throw new AIError.OAuthError(`授权失败：${parsed.error}。`, {
 									kind: "device-auth",
 									code: parsed.error,
 								});

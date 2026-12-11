@@ -94,7 +94,7 @@ function backendVoices(backend: SpeechBackend): ShellSpeechVoice[] {
 		// The local model's voices are American or British English.
 		return (getTtsLocalModelSpec(backend.modelKey)?.voices ?? []).map(voice => ({
 			name: voice.id,
-			locale: voice.label.includes("British") ? "en_GB" : "en_US",
+			locale: /British|英式/.test(voice.label) ? "en_GB" : "en_US",
 			sample: voice.label,
 		}));
 	}
@@ -230,7 +230,7 @@ export class ShellSpeechHost {
 			yield chunk;
 		}
 		if (!synthesized && !signal.aborted) {
-			throw new Error(`Local TTS model "${modelKey}" produced no audio`);
+			throw new Error(`本地 TTS 模型 "${modelKey}" 未产生音频。`);
 		}
 	}
 

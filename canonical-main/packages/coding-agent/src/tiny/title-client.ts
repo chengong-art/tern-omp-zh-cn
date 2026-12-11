@@ -293,17 +293,17 @@ export class TinyTitleClient {
 				});
 			} catch (error) {
 				if (!active()) {
-					throw new Error("tiny worker terminated");
+					throw new Error("tiny 工作器已终止。");
 				}
 				mlxUnavailable = true;
 				const message = error instanceof Error ? error.message : String(error);
-				logger.warn("tiny-title: MLX worker unavailable; falling back to ONNX CPU", { modelKey, error: message });
+				logger.warn("tiny-title：MLX worker 不可用；回退到 ONNX CPU", { modelKey, error: message });
 				// Ends a visible `mlx-lm` install row; the ONNX fallback tracks its own load.
 				this.#downloads.observe({ modelKey, status: "error" }, `MLX unavailable: ${message}`);
 			}
 		}
 		if (!active()) {
-			throw new Error("tiny worker terminated");
+			throw new Error("tiny 工作器已终止。");
 		}
 		return onnxOpenSpec(modelKey, modelEnv);
 	}
@@ -441,7 +441,7 @@ export class TinyTitleClient {
 		this.#workers.clear();
 		for (const pending of this.#pending.values()) this.#fail(pending, undefined);
 		this.#pending.clear();
-		this.#downloads.failAllOpen("tiny worker terminated");
+		this.#downloads.failAllOpen("tiny 工作器已终止。");
 		await Promise.all(workers.map(worker => worker.connection.close()));
 	}
 
@@ -555,7 +555,7 @@ export class TinyTitleClient {
 		}
 		// Failed requests already surfaced through `#fail`; this covers a connect failure with nothing in flight.
 		if (failed === 0) this.#downloads.observe({ modelKey, status: "error" }, error.message);
-		logger.warn("tiny-title: worker error", { modelKey, error: error.message, failedRequests: failed });
+		logger.warn("tiny-title：worker 出错", { modelKey, error: error.message, failedRequests: failed });
 	}
 }
 

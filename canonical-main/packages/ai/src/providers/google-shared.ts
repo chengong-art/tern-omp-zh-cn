@@ -1236,7 +1236,7 @@ function streamGoogleGenAIOnce<T extends "google-generative-ai" | "google-vertex
 						}
 						const errorText = await response.text().catch(() => "");
 						throw new AIError.GoogleApiError(
-							`Google API error (${response.status}): ${extractGoogleErrorMessage(errorText, response.status, response.headers.get("content-type"))}`,
+							`Google API 错误（${response.status}）：${extractGoogleErrorMessage(errorText, response.status, response.headers.get("content-type"))}。`,
 							response.status,
 							{ headers: response.headers },
 						);

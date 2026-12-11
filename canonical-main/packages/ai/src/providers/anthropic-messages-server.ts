@@ -630,7 +630,7 @@ function encodeUsage(message: AssistantMessage): Record<string, unknown> {
 export function encodeResponse(message: AssistantMessage, requestedModelId: string): Record<string, unknown> {
 	if (message.stopReason === "error" || message.stopReason === "aborted") {
 		throw new AIError.ProviderResponseError(
-			message.errorMessage ?? `anthropic-messages: upstream ${message.stopReason}`,
+			message.errorMessage ?? `anthropic-messages：上游 ${message.stopReason}`,
 			{
 				provider: "anthropic",
 				kind: "output",

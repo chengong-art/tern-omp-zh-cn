@@ -82,11 +82,11 @@ export async function resolveUnit(client: DaemonClient, name: string, target: Ps
 	if (byId) return byId;
 	const matches = units.filter(unit => unit.key === name || unitName(unit) === name);
 	if (matches.length === 1) return matches[0];
-	if (matches.length === 0) throw new Error(`No unit named ${name}. Run \`omp ps --all\` to list units.`);
+	if (matches.length === 0) throw new Error(`没有名为 ${name} 的单元。运行 \`omp ps --all\` 列出单元。`);
 	const projectDir = await targetProjectDir(target);
 	const preferred = matches.filter(unit => inView(unit, false, projectDir));
 	if (preferred.length === 1) return preferred[0];
 	throw new Error(
-		`${name} is ambiguous; use a unit id: ${matches.map(unit => `${unit.id} (${unit.kind}, ${unit.scope.kind})`).join(", ")}`,
+		`${name} 存在歧义；请使用单元 id：${matches.map(unit => `${unit.id} (${unit.kind}, ${unit.scope.kind})`).join(", ")}。`,
 	);
 }

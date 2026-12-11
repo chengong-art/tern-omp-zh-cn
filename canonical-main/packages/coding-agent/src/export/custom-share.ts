@@ -62,6 +62,6 @@ export async function loadCustomShare(): Promise<LoadedCustomShare | null> {
 		return { path: scriptPath, fn };
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
-		throw new Error(`Failed to load share script: ${message}`);
+		throw new Error(`加载分享脚本失败：${message}`);
 	}
 }

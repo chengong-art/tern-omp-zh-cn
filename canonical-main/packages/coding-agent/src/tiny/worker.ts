@@ -150,7 +150,7 @@ class OnnxModel {
 	): Promise<{ generator: TextGenerationPipeline; device: TinyOnnxDevice }> {
 		const devices = tinyModelDeviceLoadOrder(this.#devicePreference);
 		if (devices[0] !== this.#devicePreference.device) {
-			logger.warn("tiny-model: requested device is not an ONNX provider usable in the worker; using CPU", {
+			logger.warn("tiny-model：请求的设备不是工作器可用的 ONNX provider；改用 CPU", {
 				modelKey: this.#modelKey,
 				requestedDevice: this.#devicePreference.device,
 				device: devices[0],
@@ -180,7 +180,7 @@ class OnnxModel {
 					error: errorMessage(error),
 				};
 				if (deviceDiagnostics) meta.cudaDiagnostics = deviceDiagnostics;
-				logger.warn("tiny-model: accelerated device failed; falling back", meta);
+				logger.warn("tiny-model：加速设备失败；正在回退", meta);
 			}
 		}
 		throw new Error("未配置 tiny 模型设备");
@@ -190,7 +190,7 @@ class OnnxModel {
 	pipeline(reply: ReplyTransport, requestId: string): Promise<TextGenerationPipeline> {
 		if (this.#pipeline) return this.#pipeline;
 		if (this.#spec.onnxUnsupportedReason) {
-			return Promise.reject(new Error(`${this.#modelKey} is unavailable: ${this.#spec.onnxUnsupportedReason}`));
+			return Promise.reject(new Error(`${this.#modelKey} 不可用：${this.#spec.onnxUnsupportedReason}`));
 		}
 		const startedAt = performance.now();
 		const loaded = this.#loadRuntime(reply, requestId)

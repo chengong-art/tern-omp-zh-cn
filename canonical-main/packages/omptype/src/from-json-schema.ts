@@ -52,7 +52,7 @@ export function fromJsonSchema(schema: unknown, options?: FromJsonSchemaOptions)
 		base: { k: "unknown" },
 		check,
 		pred: value => check(value) || toErrors(validator.explain(value), value),
-		expected: "a value matching the JSON Schema",
+		expected: "符合该 JSON Schema 的值",
 		json: node ?? (schema === false ? { not: {} } : {}),
 	};
 	if (typeof node?.description === "string") refine.desc = node.description;
@@ -74,7 +74,7 @@ export function fromJsonSchema(schema: unknown, options?: FromJsonSchemaOptions)
 }
 
 function toErrors(issues: readonly Issue[], value: unknown): OmpErrors {
-	if (issues.length === 0) return new OmpErrors([], "a value matching the JSON Schema", value);
+	if (issues.length === 0) return new OmpErrors([], "符合该 JSON Schema 的值", value);
 	const errors = new OmpErrors(issues[0].path, issues[0].expected, issues[0].data);
 	for (let index = 1; index < issues.length; index++) {
 		const issue = issues[index];

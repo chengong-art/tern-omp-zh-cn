@@ -13,7 +13,7 @@ export async function resolveSessionFileArg(sessionArg: string | undefined, cwd:
 				await fs.access(resolved);
 				return resolved;
 			} catch (err) {
-				if (isEnoent(err)) throw new Error(`Session file not found: ${resolved}`);
+				if (isEnoent(err)) throw new Error(`未找到会话文件：${resolved}`);
 				throw err;
 			}
 		}

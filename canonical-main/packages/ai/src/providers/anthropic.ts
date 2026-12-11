@@ -1889,7 +1889,7 @@ const streamAnthropicOnce = (
 							? `上下文有 ${context.messages.length} 条输入消息；没有任何一条通过编码。`
 							: `上下文有 ${context.messages.length} 条输入消息；编码后产生 ${encodedMessageCount}，随后 onPayload 钩子返回了空列表。`;
 					throw new Error(
-						`anthropic: refusing to send a request with no messages for model ${model.id} (provider ${model.provider}). ${detail}`,
+						`anthropic：拒绝为模型 ${model.id} 发送无消息的请求（服务商 ${model.provider}）。${detail}`,
 					);
 				}
 				return nextParams;
@@ -1988,7 +1988,7 @@ const streamAnthropicOnce = (
 				"Anthropic 流等待首个事件时超时",
 			);
 			const idleTimeoutAbortError = new AIError.StreamTimeoutError(
-				"Anthropic stream stalled while waiting for the next event",
+				"Anthropic 流在等待下一个事件时停滞。",
 			);
 			const resetStreamOutputState = (mode: "full" | "transient" | "keepTransformations" = "full"): void => {
 				if (mode !== "transient") providerRetryAttempt = 0;

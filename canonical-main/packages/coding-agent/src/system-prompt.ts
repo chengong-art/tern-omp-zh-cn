@@ -133,10 +133,10 @@ async function loadPersonalityOverride(): Promise<string | null> {
 	try {
 		const content = (await Bun.file(filePath).text()).trim();
 		if (content) return content;
-		logger.warn("PERSONALITY.md is empty; using the configured personality preset", { path: filePath });
+		logger.warn("PERSONALITY.md 为空；使用配置的人格预设", { path: filePath });
 	} catch (error) {
 		if (!isEnoent(error)) {
-			logger.warn("Failed to read PERSONALITY.md; using the configured personality preset", {
+			logger.warn("读取 PERSONALITY.md 失败；使用配置的人格预设", {
 				path: filePath,
 				error: String(error),
 			});
@@ -285,7 +285,7 @@ export async function discoverSystemPromptOverride(cwd?: string): Promise<System
 		const template = result.items.find(item => item.level === level && (item.kind ?? "text") === "template");
 		if (template) {
 			if (!template.content.trim()) {
-				logger.warn("Ignoring empty system prompt template", { path: template.path });
+				logger.warn("忽略空的系统提示词模板", { path: template.path });
 				continue;
 			}
 			return { kind: "template", path: template.path, content: template.content };
@@ -298,7 +298,7 @@ export async function discoverSystemPromptOverride(cwd?: string): Promise<System
 export async function loadSystemPromptTemplateFile(filePath: string): Promise<string> {
 	const text = await Bun.file(filePath).text();
 	if (!text.trim()) {
-		throw new Error(`System prompt template must not be empty: ${filePath}`);
+		throw new Error(`系统提示词模板不能为空：${filePath}。`);
 	}
 	return text;
 }
@@ -325,7 +325,7 @@ export async function resolvePromptInput(
 		return options.expandAtImports ? await expandAtImports(text, input) : text;
 	} catch (error) {
 		if (!hasFsCode(error, "ENAMETOOLONG") && !isEnoent(error)) {
-			logger.warn(`Could not read ${description} file`, { path: input, error: String(error) });
+			logger.warn(`无法读取 ${description} 文件`, { path: input, error: String(error) });
 		}
 		return input;
 	}
@@ -806,7 +806,7 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 		resolvedSystemPromptTemplate !== undefined && options.systemPromptTemplate === undefined;
 	if (resolvedSystemPromptTemplate !== undefined && !resolvedSystemPromptTemplate.trim()) {
 		if (hasDiscoveredTemplate) {
-			logger.warn("Ignoring empty discovered system prompt template; using the bundled prompt");
+			logger.warn("忽略发现的空系统提示词模板；使用内置提示词");
 			resolvedSystemPromptTemplate = undefined;
 		} else {
 			throw new Error("系统提示词模板不能为空");
@@ -824,13 +824,13 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 			const content = await Bun.file(templateFile).text();
 			if (content.trim()) resolvedSystemPromptTemplate = content;
 			else
-				logger.warn("Ignoring empty systemPromptTemplates template; using the bundled prompt", {
+				logger.warn("忽略空的 systemPromptTemplates 模板；使用内置提示词", {
 					model,
 					path: templateFile,
 				});
 		} catch (error) {
 			if (!isEnoent(error)) throw error;
-			logger.warn("systemPromptTemplates template not found; using the bundled prompt", {
+			logger.warn("未找到 systemPromptTemplates 模板；使用内置提示词", {
 				model,
 				path: templateFile,
 			});
@@ -872,7 +872,7 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 			// Let the work continue in the background so its caches still warm; just log on completion.
 			void tagged.then(r => {
 				if (r.kind === "err") {
-					logger.warn("Background system prompt preparation step failed", { name, error: String(r.error) });
+					logger.warn("后台系统提示词准备步骤失败", { name, error: String(r.error) });
 				} else {
 					logger.debug("Background system prompt preparation step completed after timeout", { name });
 				}
@@ -988,7 +988,7 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 		: Array.from(new Set(workspaceTree.agentsMdFiles)).sort().slice(0, AGENTS_MD_LIMIT);
 
 	if (timedOut.length > 0) {
-		logger.warn("System prompt preparation steps timed out; using minimal fallback for those steps", {
+		logger.warn("系统提示词准备步骤超时；这些步骤改用最小回退", {
 			cwd: resolvedCwd,
 			timeoutMs: SYSTEM_PROMPT_PREP_TIMEOUT_MS,
 			steps: timedOut,
@@ -1004,7 +1004,7 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 	}
 	if (failed.length > 0) {
 		for (const { name, error } of failed) {
-			logger.warn("System prompt preparation step failed; using minimal fallback", {
+			logger.warn("系统提示词准备步骤失败；改用最小回退", {
 				cwd: resolvedCwd,
 				step: name,
 				error: String(error),
@@ -1189,9 +1189,9 @@ export async function buildSystemPrompt(options: BuildSystemPromptOptions = {}):
 	} catch (error) {
 		if (resolvedSystemPromptTemplate === undefined) throw error;
 		if (options.systemPromptTemplate !== undefined) {
-			throw new Error(`Invalid system prompt template: ${String(error)}`, { cause: error });
+			throw new Error(`无效的系统提示词模板：${String(error)}。`, { cause: error });
 		}
-		logger.warn("Ignoring invalid system prompt template file; using the bundled prompt", {
+		logger.warn("忽略无效的系统提示词模板文件；使用内置提示词", {
 			path: templateFile,
 			error: String(error),
 		});

@@ -177,7 +177,7 @@ export class ResponsesWebSocketConnection {
 			new ResponsesWebSocketTransportError(
 				"closed",
 				this.#rejectConnect ? "connect" : "stream",
-				`websocket closed (${reason})`,
+				`websocket 已关闭（${reason}）。`,
 			),
 			reason,
 		);
@@ -290,7 +290,7 @@ export class ResponsesWebSocketConnection {
 				const error = new ResponsesWebSocketTransportError(
 					"socket-error",
 					this.#rejectConnect ? "connect" : "stream",
-					`websocket error: ${detail}`,
+					`websocket 错误：${detail}。`,
 					{ cause: record.error ?? event },
 				);
 				if (this.#rejectConnect) this.#retire(error, "socket-error");
@@ -307,7 +307,7 @@ export class ResponsesWebSocketConnection {
 					new ResponsesWebSocketTransportError(
 						"closed",
 						connecting ? "connect" : "stream",
-						connecting ? `websocket 在打开前关闭（${event.code}）` : `websocket closed (${event.code})`,
+						connecting ? `websocket 在打开前关闭（${event.code}）` : `websocket 已关闭（${event.code}）。`,
 						{ cause: event },
 					),
 					"closed",
@@ -319,7 +319,7 @@ export class ResponsesWebSocketConnection {
 				new ResponsesWebSocketTransportError(
 					"socket-error",
 					"connect",
-					`websocket error: ${error instanceof Error ? error.message : String(error)}`,
+					`websocket 错误：${error instanceof Error ? error.message : String(error)}。`,
 					{ cause: error },
 				),
 				"socket-error",

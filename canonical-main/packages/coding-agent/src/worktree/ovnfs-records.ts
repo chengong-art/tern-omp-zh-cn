@@ -55,7 +55,7 @@ export async function readOvnfsRecords(): Promise<OvnfsRecord[]> {
 					!path.isAbsolute(value.root) ||
 					!path.isAbsolute(value.source)
 				)
-					throw new Error(`Invalid ovnfs worktree record: ${name}`);
+					throw new Error(`ovnfs 工作区记录无效：${name}。`);
 				const { command, checkout, created, root, source } = value;
 				return { command, checkout, created, root, source, removed: value.removed === true };
 			}),

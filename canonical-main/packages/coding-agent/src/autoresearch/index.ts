@@ -458,7 +458,7 @@ function removeLegacyArtifacts(workDir: string): void {
 		try {
 			fs.rmSync(target, { recursive: true, force: true });
 		} catch (err) {
-			logger.warn("Failed to remove legacy autoresearch artifact", {
+			logger.warn("移除旧版 autoresearch 产物失败。", {
 				path: target,
 				error: err instanceof Error ? err.message : String(err),
 			});

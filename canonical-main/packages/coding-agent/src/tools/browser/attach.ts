@@ -176,7 +176,7 @@ export async function waitForCdp(cdpUrl: string, timeoutMs: number, signal?: Abo
 	}
 	throwIfAborted(signal);
 	throw new ToolError(
-		`Timed out waiting for CDP endpoint ${cdpUrl}${lastStatus !== null ? `: HTTP ${lastStatus}` : ""}`,
+		`等待 CDP 端点 ${cdpUrl} 超时${lastStatus !== null ? `: HTTP ${lastStatus}` : ""}。`,
 	);
 }
 
@@ -466,7 +466,7 @@ export async function findReusableCdp(
 			if (missing.length > 0) {
 				const name = path.basename(exe);
 				throw new ToolError(
-					`${name} (pid ${process.pid}) is already running on this profile without the requested args ${missing.join(" ")}; Chromium cannot apply new args to a running process. Quit it and open again, or pass a different --user-data-dir.`,
+					`${name}（pid ${process.pid}）已在此配置文件上运行，但没有所需的参数 ${missing.join(" ")}；Chromium 无法向运行中的进程应用新参数。请退出后重新打开，或传入不同的 --user-data-dir。`,
 				);
 			}
 			return { cdpUrl: `http://127.0.0.1:${port}`, pid: process.pid };

@@ -76,8 +76,8 @@ const TARGET_ARCH: Partial<Record<string, string>> = { x64: "x86_64", arm64: "ar
 export function resolveBuildHost(platform: NodeJS.Platform, arch: string, musl: boolean): BuildHost {
 	const linux = musl ? "linux-musl" : "linux";
 	const hostOs = platform === "linux" ? [linux, linux] : HOST_OS[platform];
-	if (!hostOs) throw new Error(`Unsupported platform: ${platform}`);
-	if (!Object.hasOwn(TARGET_ARCH, arch)) throw new Error(`Unsupported architecture: ${arch}`);
+	if (!hostOs) throw new Error(`不支持的平台：${platform}`);
+	if (!Object.hasOwn(TARGET_ARCH, arch)) throw new Error(`不支持的架构：${arch}`);
 	const targetArch = TARGET_ARCH[arch];
 	return { target: `${hostOs[0]}-${targetArch}`, asset: `${hostOs[1]}-${arch}`, windows: platform === "win32" };
 }
@@ -321,7 +321,7 @@ export async function downloadBuildFile(options: BuildFileDownloadOptions): Prom
 	} catch (err) {
 		throw mapFetchError(err, timeoutMessage);
 	}
-	if (!response.ok || !response.body) throw new Error(`Download failed: ${response.status} ${response.statusText}`);
+	if (!response.ok || !response.body) throw new Error(`下载失败：${response.status} ${response.statusText}`);
 
 	const hash = new Bun.SHA256();
 	let size = 0;

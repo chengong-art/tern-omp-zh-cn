@@ -83,7 +83,7 @@ export function validatePageScreenshotOptions(
 		if (value === undefined || key === extraOption) continue;
 		if (!PAGE_SCREENSHOT_OPTION_KEYS.some(option => option === key)) {
 			throw new ToolError(
-				`page.screenshot() option ${JSON.stringify(key)} is not supported on the ${backend} backend`,
+				`page.screenshot() 的 ${JSON.stringify(key)} 选项在 ${backend} 后端上不受支持。`,
 			);
 		}
 	}
@@ -672,7 +672,7 @@ export async function decodePng(buffer: Uint8Array): Promise<RgbaPixels> {
 	if (!hasData) throw new ToolError("PNG 缺少必需的图像数据");
 	const input = samples?.subarray(0, written) ?? buffer;
 	const image = await readRgba(new Bun.Image(input)).catch((error: unknown) => {
-		throw new ToolError(`PNG comparison failed: ${error instanceof Error ? error.message : String(error)}`);
+		throw new ToolError(`PNG 比较失败：${error instanceof Error ? error.message : String(error)}`);
 	});
 	if (!image) throw new ToolError("PNG 扫描线数据大小异常");
 	return image;

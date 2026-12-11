@@ -33,7 +33,7 @@ export async function loginCloudflareAiGateway(options: OAuthController): Promis
 		placeholder: "default",
 	});
 	if (options.signal?.aborted) throw new AIError.LoginCancelledError();
-	if (!gatewayId.trim()) throw new AIError.ConfigurationError("Cloudflare AI Gateway ID is required");
+	if (!gatewayId.trim()) throw new AIError.ConfigurationError("Cloudflare AI Gateway ID 为必填项。");
 
 	return serializeCloudflareCredential({ token: apiKey, accountId, gatewayId });
 }

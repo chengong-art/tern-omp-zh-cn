@@ -103,23 +103,23 @@ export class Registry {
 			fragment = ref.slice(1);
 		} else {
 			const absolute = parseUri(ref, base);
-			if (absolute === undefined) throw new OmpTypeError(`invalid $ref: ${ref}`);
+			if (absolute === undefined) throw new OmpTypeError(`无效的 $ref：${ref}。`);
 			const hash = absolute.indexOf("#");
 			uri = hash < 0 ? absolute : absolute.slice(0, hash);
 			fragment = hash < 0 ? "" : absolute.slice(hash + 1);
 		}
 		const resource = this.#resource(uri);
-		if (resource === undefined) throw new OmpTypeError(`unresolved $ref: ${ref}`);
+		if (resource === undefined) throw new OmpTypeError(`无法解析的 $ref：${ref}。`);
 		if (fragment === "") return { schema: resource.root, location: this.#locations.get(resource.root)! };
 		if (fragment.charCodeAt(0) === 47) return this.#pointer(resource, fragment, ref);
 		let name: string;
 		try {
 			name = decodeURIComponent(fragment);
 		} catch {
-			throw new OmpTypeError(`invalid $ref: ${ref}`);
+			throw new OmpTypeError(`无效的 $ref：${ref}。`);
 		}
 		const anchor = this.#anchors.get(`${uri}#${name}`) ?? this.#anchorFromPending(`${uri}#${name}`);
-		if (anchor === undefined) throw new OmpTypeError(`unresolved $ref: ${ref}`);
+		if (anchor === undefined) throw new OmpTypeError(`无法解析的 $ref：${ref}。`);
 		return anchor;
 	}
 
@@ -131,19 +131,19 @@ export class Registry {
 
 	#pointer(resource: Resource, fragment: string, ref: string): Target {
 		const tokens = parseLocalRefPointer(`#${fragment}`);
-		if (tokens === undefined) throw new OmpTypeError(`invalid $ref: ${ref}`);
+		if (tokens === undefined) throw new OmpTypeError(`无效的 $ref：${ref}。`);
 		let node: unknown = resource.root;
 		let location = this.#locations.get(resource.root)!;
 		for (const token of tokens) {
 			if (Array.isArray(node)) {
 				if (!/^(?:0|[1-9]\d*)$/.test(token) || Number(token) >= node.length) {
-					throw new OmpTypeError(`unresolved $ref: ${ref}`);
+					throw new OmpTypeError(`无法解析的 $ref：${ref}。`);
 				}
 				node = node[Number(token)];
 			} else if (typeof node === "object" && node !== null && Object.hasOwn(node, token)) {
 				node = (node as Record<string, unknown>)[token];
 			} else {
-				throw new OmpTypeError(`unresolved $ref: ${ref}`);
+				throw new OmpTypeError(`无法解析的 $ref：${ref}。`);
 			}
 			if (typeof node === "object" && node !== null) location = this.#locations.get(node) ?? location;
 		}

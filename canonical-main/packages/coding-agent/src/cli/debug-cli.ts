@@ -40,7 +40,7 @@ export async function runDebugCommand(args: DebugCommandArgs): Promise<void> {
 			if (!result.ok) process.exitCode = 1;
 			return;
 		}
-		if (!result.ok) throw new Error(`omp debug ${result.action} failed in the target: ${result.error}`);
+		if (!result.ok) throw new Error(`omp debug ${result.action} 在目标进程中失败：${result.error}`);
 		process.stdout.write(`${chalk.green(`${result.action} saved:`)} ${result.path}\n`);
 		if (result.summary) process.stdout.write(`${result.summary}\n`);
 	} catch (error) {
@@ -55,13 +55,13 @@ export async function runDebugCommand(args: DebugCommandArgs): Promise<void> {
  */
 export async function requestDebugAction(args: DebugCommandArgs, dir?: string): Promise<DebugResult> {
 	const pid = Number(args.pid);
-	if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error(`pid must be a positive integer, got ${args.pid}`);
-	if (pid === process.pid) throw new Error("omp debug cannot target itself");
-	if (!isPidAlive(pid)) throw new Error(`No process with pid ${pid}`);
+	if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error(`pid 必须是正整数，实际为 ${args.pid}。`);
+	if (pid === process.pid) throw new Error("omp debug 不能以自身为目标。");
+	if (!isPidAlive(pid)) throw new Error(`没有 pid 为 ${pid} 的进程。`);
 	const seconds =
 		args.action === "profile" ? validateProfileSeconds(args.seconds ?? DEFAULT_PROFILE_SECONDS) : undefined;
 	const timeoutSeconds = args.timeoutSeconds ?? (seconds ?? 0) + DEFAULT_TIMEOUT_SECONDS;
-	if (!(timeoutSeconds > 0)) throw new Error(`--timeout must be positive, got ${timeoutSeconds}`);
+	if (!(timeoutSeconds > 0)) throw new Error(`--timeout 必须为正数，实际为 ${timeoutSeconds}。`);
 	const refusal = await checkDebugTarget(pid, dir);
 	if (refusal) throw new Error(refusal);
 
@@ -75,7 +75,7 @@ export async function requestDebugAction(args: DebugCommandArgs, dir?: string): 
 		process.kill(pid, "SIGUSR2");
 	} catch (error) {
 		await fs.rm(requestFile, { force: true });
-		throw new Error(`Cannot signal pid ${pid}: ${error instanceof Error ? error.message : String(error)}`);
+		throw new Error(`无法向 pid ${pid} 发送信号：${error instanceof Error ? error.message : String(error)}`);
 	}
 
 	const deadline = Date.now() + timeoutSeconds * 1000;
@@ -87,7 +87,7 @@ export async function requestDebugAction(args: DebugCommandArgs, dir?: string): 
 		}
 		if (!isPidAlive(pid)) {
 			await fs.rm(requestFile, { force: true });
-			throw new Error(`pid ${pid} exited before answering`);
+			throw new Error(`pid ${pid} 在应答前已退出。`);
 		}
 		await Bun.sleep(POLL_MS);
 	}
@@ -95,11 +95,11 @@ export async function requestDebugAction(args: DebugCommandArgs, dir?: string): 
 	if (await ownsRequest(requestFile, id)) {
 		await fs.rm(requestFile, { force: true });
 		throw new Error(
-			`pid ${pid} did not pick up the request within ${timeoutSeconds} s: another debug action is still running there, or its main thread is blocked`,
+			`pid ${pid} 未在 ${timeoutSeconds} 秒内接手请求：该进程还有另一个调试操作在运行，或其主线程被阻塞。`,
 		);
 	}
 	throw new Error(
-		`pid ${pid} took the request but did not finish within ${timeoutSeconds} s (its main thread may be blocked); raise --timeout`,
+		`pid ${pid} 接手了请求，但未在 ${timeoutSeconds} 秒内完成（其主线程可能被阻塞）；请调高 --timeout。`,
 	);
 }
 

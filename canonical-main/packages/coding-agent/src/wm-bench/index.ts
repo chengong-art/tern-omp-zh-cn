@@ -55,21 +55,21 @@ export async function runWmBenchCommand(
 	deps: WmBenchDependencies = {},
 ): Promise<WmBenchSummary> {
 	if (command.models.length === 0) {
-		throw new Error("Pass at least one model selector, e.g. `omp wm-bench opus:off sonnet:off`");
+		throw new Error("至少传入一个模型选择器，例如 `omp wm-bench opus:off sonnet:off`。");
 	}
 	const { flags } = command;
 	const start = normalizePositiveInteger("start", flags.start, DEFAULT_START);
 	const max = normalizePositiveInteger("max", flags.max, MAX_NAMES);
 	if (start < 2 || start > max || max > MAX_NAMES) {
-		throw new Error(`Expected 2 <= --start <= --max <= ${MAX_NAMES}, got ${start} and ${max}`);
+		throw new Error(`要求 2 <= --start <= --max <= ${MAX_NAMES}，实际为 ${start} 和 ${max}。`);
 	}
 	const refine = flags.refine ?? DEFAULT_REFINE;
 	if (!Number.isInteger(refine) || refine < 0 || refine > 10) {
-		throw new Error(`Expected --refine to be an integer from 0 to 10, got ${refine}`);
+		throw new Error(`要求 --refine 为 0 到 10 的整数，实际为 ${refine}。`);
 	}
 	const seed = flags.seed ?? DEFAULT_SEED;
 	if (!Number.isInteger(seed) || seed < 0 || seed > 0xffff_ffff) {
-		throw new Error(`Expected --seed to be an unsigned 32-bit integer, got ${seed}`);
+		throw new Error(`要求 --seed 为无符号 32 位整数，实际为 ${seed}。`);
 	}
 	const maxTokens = normalizePositiveInteger("max-tokens", flags.maxTokens, DEFAULT_MAX_TOKENS);
 	const par = normalizePositiveInteger("par", flags.par, DEFAULT_PAR);

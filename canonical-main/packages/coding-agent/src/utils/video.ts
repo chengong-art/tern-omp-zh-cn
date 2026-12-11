@@ -222,7 +222,7 @@ export async function probeVideo(absolutePath: string, signal?: AbortSignal): Pr
 	const [stdout, stderr, exitCode] = await waitForMediaProcess(child, signal);
 	if (exitCode !== 0) {
 		throw new VideoError(
-			`无法探测视频 '${path.basename(absolutePath)}': ${stderr.trim().slice(-300) || `ffprobe exited ${exitCode}`}`,
+			`无法探测视频 '${path.basename(absolutePath)}': ${stderr.trim().slice(-300) || `ffprobe 退出码 ${exitCode}`}`,
 		);
 	}
 	let parsed: { streams?: FfprobeStream[]; format?: FfprobeFormat };
@@ -339,7 +339,7 @@ export async function runFfmpeg(args: string[], signal?: AbortSignal): Promise<v
 		stderr: "pipe",
 	});
 	const [, stderr, exitCode] = await waitForMediaProcess(child, signal);
-	if (exitCode !== 0) throw new VideoError(`ffmpeg failed (exit ${exitCode}): ${stderr.trim().slice(-300)}`);
+	if (exitCode !== 0) throw new VideoError(`ffmpeg 失败（退出码 ${exitCode}）：${stderr.trim().slice(-300)}`);
 }
 
 /** The thumbnails that materialized (non-empty files); throws `VideoError(emptyMessage)` when none did. */

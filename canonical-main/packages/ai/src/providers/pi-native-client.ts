@@ -264,7 +264,7 @@ export function streamPiNative<TApi extends Api>(
 				} else {
 					stream.fail(
 						new AIError.ProviderResponseError(
-							"pi-native stream read error: stream closed before a terminal response event",
+							"pi-native 流读取错误：流在终止响应事件前已关闭",
 							{
 								provider: model.provider,
 								kind: "incomplete-stream",

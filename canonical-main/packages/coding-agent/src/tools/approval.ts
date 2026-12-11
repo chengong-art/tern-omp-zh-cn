@@ -650,7 +650,7 @@ export function sessionApprovalScope(
 export function denyError(resolved: ResolvedApproval, toolName: string): Error {
 	const { source, reason, policyKey } = resolved;
 	if (source === "tool") {
-		return new Error(`Tool "${toolName}" is blocked by tool policy.${reason ? `\nReason: ${reason}` : ""}`);
+		return new Error(`工具 "${toolName}" 被工具策略阻止。${reason ? `\nReason: ${reason}` : ""}`);
 	}
 	return new Error(
 		`工具 "${policyKey ?? toolName}" 被用户策略阻止。

@@ -65,7 +65,7 @@ async function removeAgentTombstone(ref: AgentRef, sessionFile: string): Promise
 		else await fs.rm(marker, { force: true });
 	} catch (error) {
 		if (isEnoent(error)) return;
-		logger.warn("AgentLifecycleManager: failed to remove kill tombstone of reopened agent", {
+		logger.warn("AgentLifecycleManager：移除已重开代理的终止墓碑记录失败", {
 			id: ref.id,
 			error: String(error),
 		});
@@ -131,7 +131,7 @@ function dropReviver(adopted: AdoptedAgent | undefined): void {
 	try {
 		hook();
 	} catch (error) {
-		logger.warn("AgentLifecycleManager: onReviverDropped hook failed", { error: String(error) });
+		logger.warn("AgentLifecycleManager：onReviverDropped 钩子失败", { error: String(error) });
 	}
 }
 
@@ -308,7 +308,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 		}
 		const ref = this.#registry.get(id);
 		if (!ref || (expected !== undefined && ref !== expected && ref.session !== expected)) {
-			logger.warn("AgentLifecycleManager.adopt: unknown or replaced agent id", { id });
+			logger.warn("AgentLifecycleManager.adopt：未知或已被替换的代理 id", { id });
 			opts.onReviverDropped?.();
 			return;
 		}
@@ -374,7 +374,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 			try {
 				if (typeof (await persistedFactory(ref)) === "function") return false;
 			} catch (error) {
-				logger.warn("AgentLifecycleManager.reclaimDeadCorpse: persisted reviver probe failed", {
+				logger.warn("AgentLifecycleManager.reclaimDeadCorpse：持久化的 reviver 探测失败", {
 					id,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -487,7 +487,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 				try {
 					await session.dispose();
 				} catch (error) {
-					logger.warn("AgentLifecycleManager.park: session dispose failed", { id, error: String(error) });
+					logger.warn("AgentLifecycleManager.park：会话释放失败", { id, error: String(error) });
 				}
 			} finally {
 				// Only clear if we are still the in-flight entry (a later park would
@@ -685,7 +685,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 		}
 		if (ref.status !== "parked" || !revive || !adoption) {
 			throw new Error(
-				`Agent "${id}" is ${ref.status} and cannot be revived${revive ? "" : "（未注册 reviver）"}. Its transcript remains readable at history://${id}.`,
+				`代理 "${id}" 处于 ${ref.status} 状态，无法恢复${revive ? "" : "（未注册 reviver）"}。其会话记录仍可在 history://${id} 读取。`,
 			);
 		}
 		try {
@@ -780,7 +780,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 			// Detach before publishing `aborted`: setStatus emits synchronously, so
 			// every subscriber must observe a terminal ref with session === null.
 			if (!this.#registry.detachSession(id, ref) || !this.#registry.setStatus(id, "aborted", ref)) {
-				logger.warn("AgentLifecycleManager.release: terminal transition rejected", { id });
+				logger.warn("AgentLifecycleManager.release：终态转换被拒绝", { id });
 			}
 		}
 		try {
@@ -792,13 +792,13 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 				try {
 					await live.dispose(options?.dispose);
 				} catch (error) {
-					logger.warn("AgentLifecycleManager.release: session dispose failed", { id, error: String(error) });
+					logger.warn("AgentLifecycleManager.release：会话释放失败", { id, error: String(error) });
 				}
 			}
 			try {
 				await onRelease?.();
 			} catch (error) {
-				logger.warn("AgentLifecycleManager.release: owned resource cleanup failed", {
+				logger.warn("AgentLifecycleManager.release：所属资源清理失败", {
 					id,
 					error: String(error),
 				});
@@ -827,7 +827,7 @@ export class AgentLifecycleManager implements AgentLifecycleApi {
 					if (Date.now() >= deadlineAt) {
 						trackLateCleanup(release, { id, resource: "adopted-agent" });
 					}
-					logger.warn("Agent cleanup exceeded its deadline", {
+					logger.warn("代理清理超出了截止时间", {
 						id,
 						error: error instanceof Error ? error.message : String(error),
 					});
@@ -973,7 +973,7 @@ export function releaseLaunchAfter(
 		return;
 	}
 	const timer = setTimeout(() => {
-		logger.warn("Released an agent id whose launch cleanup has not settled", { id });
+		logger.warn("释放了一个启动清理尚未完成的代理 id", { id });
 		registry.releaseLaunch(id, token);
 	}, LAUNCH_CLEANUP_DEADLINE_MS);
 	timer.unref?.();

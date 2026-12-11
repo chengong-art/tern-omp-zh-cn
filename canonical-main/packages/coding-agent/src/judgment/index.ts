@@ -694,7 +694,7 @@ export class ChainJudge implements Judge {
 					timedOutBefore = true;
 				}
 				lastFailure = error instanceof Error ? error.message : String(error);
-				logger.warn("judgment candidate failed", {
+				logger.warn("judgment 候选失败", {
 					candidate: identity,
 					status: AIError.status(error),
 					error: lastFailure,
@@ -718,7 +718,7 @@ export class ChainJudge implements Judge {
 			if (requiresImages) throw new Error("judgment：没有兼容的 judge 候选支持图片");
 			throw new Error("judgment：没有可用的 judge 模型");
 		}
-		throw new Error(`judgment: every judge candidate failed: ${lastFailure ?? lastUnavailable ?? "未知错误"}`);
+		throw new Error(`judgment：所有裁判候选都失败了：${lastFailure ?? lastUnavailable ?? "未知错误"}。`);
 	}
 
 	/** Attribute one attempt: the ledger unless answered wholly from cache, and one telemetry span. */
@@ -740,7 +740,7 @@ export class ChainJudge implements Judge {
 			startTime: startedAt,
 			questions,
 			cachedQuestions,
-		}).catch(error => logger.warn("judgment telemetry failed", { error: String(error) }));
+		}).catch(error => logger.warn("judgment 遥测失败", { error: String(error) }));
 	}
 
 	#rejections(): Map<string, CandidateRejection> {
@@ -754,7 +754,7 @@ export class ChainJudge implements Judge {
 			try {
 				listener();
 			} catch (error) {
-				logger.warn("judgment rejection listener failed", { error: String(error) });
+				logger.warn("judgment 拒绝监听器失败", { error: String(error) });
 			}
 		}
 	}
@@ -781,7 +781,7 @@ export class ChainJudge implements Judge {
 		const resolved = resolveModelRoleValue(selector, cached.pool, { settings });
 		if (!resolved.model && !this.#leadWarned) {
 			this.#leadWarned = true;
-			logger.warn("judgment lead model matched no judge candidate; using the judge role chain", {
+			logger.warn("judgment 的首选模型没有匹配任何裁判候选；改用裁判角色链", {
 				leadModel: selector,
 				purpose,
 				warning: resolved.warning,

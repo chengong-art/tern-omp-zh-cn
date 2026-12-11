@@ -236,7 +236,7 @@ END;
 			try {
 				this.#db.run("INSERT INTO history_fts(history_fts) VALUES('rebuild')");
 			} catch (error) {
-				logger.warn("HistoryStorage FTS rebuild failed", { error: String(error) });
+				logger.warn("HistoryStorage FTS 重建失败", { error: String(error) });
 			}
 		}
 		this.#assertRecentWindowReadable();
@@ -364,7 +364,7 @@ ON CONFLICT(prompt) DO UPDATE SET
 		if (!this.#connected || isSqliteCorruptionError(error))
 			error = this.#reopenRepaired() ?? this.#tryInsertBatch(rows);
 		if (error !== undefined) {
-			logger.error("HistoryStorage add failed", { error: String(error) });
+			logger.error("HistoryStorage 添加失败", { error: String(error) });
 			if (!this.#writeFailureReported) {
 				this.#writeFailureReported = true;
 				this.#errorListener?.(error);
@@ -516,7 +516,7 @@ ON CONFLICT(prompt) DO UPDATE SET
 			const rows = this.#stmts.recent.all(...historyFilterParams(filter), safeLimit + queued.length) as HistoryRow[];
 			return this.#withQueued(queued, rows, filter, safeLimit);
 		} catch (error) {
-			logger.error("HistoryStorage getRecent failed", { error: String(error) });
+			logger.error("HistoryStorage getRecent 失败", { error: String(error) });
 			return [];
 		}
 	}
@@ -545,7 +545,7 @@ ON CONFLICT(prompt) DO UPDATE SET
 		try {
 			subRows = this.#searchSubstring(terms, fetchLimit, filter);
 		} catch (error) {
-			logger.error("HistoryStorage substring search failed", { error: String(error) });
+			logger.error("HistoryStorage 子串搜索失败", { error: String(error) });
 		}
 
 		if (ftsRows.length === 0) {
@@ -775,7 +775,7 @@ ON CONFLICT(prompt) DO UPDATE SET
 				)
 				.all() as HistoryRow[];
 		} catch (error) {
-			logger.error("HistoryStorage rebuild dump failed", { error: String(error) });
+			logger.error("HistoryStorage 重建转储失败", { error: String(error) });
 			return false;
 		}
 		const winners = new Map<string, HistoryRow>();

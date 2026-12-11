@@ -57,7 +57,7 @@ function releaseConversation(owner: DsmReferenceOwner): Promise<void> {
 				try {
 					await entry.db.release(entry.reference.lease, { save: true });
 				} catch (error) {
-					logger.warn("dsm reference cleanup failed", { id: entry.db.id, error: String(error) });
+					logger.warn("dsm 引用清理失败", { id: entry.db.id, error: String(error) });
 				}
 			}),
 		);
@@ -187,7 +187,7 @@ export function createDsmPrelude(session: ToolSession): HostEvalPreludeDefinitio
 					if (dbs.length === 0) throw notOpen();
 					if (dbs.length > 1)
 						throw new ToolError(
-							`Multiple databases open (${dbs.map(db => db.id).join(", ")}); pass dsm.get(ref).`,
+							`打开了多个数据库（${dbs.map(db => db.id).join(", ")}）；请传入 dsm.get(ref)。`,
 						);
 					return remember(dbs[0]);
 				}
@@ -226,11 +226,11 @@ export function createDsmPrelude(session: ToolSession): HostEvalPreludeDefinitio
 				const databaseBackend = stat?.isFile() ? databaseOwner(absolutePath) : undefined;
 				if (databaseBackend && databaseBackend.id !== backend) {
 					throw new ToolError(
-						`${databaseBackend.label} database ${params.path} cannot be opened with the active ${DISASM_BACKENDS[backend].label} backend; set disassembler.backend to ${databaseBackend.id}.`,
+						`${databaseBackend.label} 数据库 ${params.path} 无法用当前活动的 ${DISASM_BACKENDS[backend].label} 后端打开；请把 disassembler.backend 设为 ${databaseBackend.id}。`,
 					);
 				}
 				if (!stat?.isFile() || (!databaseBackend && !(await isExecutableFile(absolutePath)))) {
-					throw new ToolError(`Not an executable or supported database: ${params.path}`);
+					throw new ToolError(`不是可执行文件或受支持的数据库：${params.path}`);
 				}
 				active(backend);
 				return remember(await acquireDatabase(session, backend, absolutePath, { arch, signal }));
@@ -292,7 +292,7 @@ export function createDsmPrelude(session: ToolSession): HostEvalPreludeDefinitio
 		},
 		invoke: async (parameters, context) => {
 			const parsed = paramsSchema(parameters);
-			if (parsed instanceof type.errors) throw new ToolError(`dsm received invalid arguments: ${parsed.summary}`);
+			if (parsed instanceof type.errors) throw new ToolError(`dsm 收到无效参数：${parsed.summary}`);
 			const pending = invoke(parsed, context.signal);
 			owner.pending.add(pending);
 			void pending.then(

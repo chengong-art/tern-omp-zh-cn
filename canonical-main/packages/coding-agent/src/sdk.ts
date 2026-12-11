@@ -659,7 +659,7 @@ function collectPendingMCPToolNames(explicitToolNames: readonly string[] | undef
 
 function logMCPLoadErrors(errors: MCPLoadResult["errors"]): void {
 	for (const [serverName, error] of errors) {
-		logger.error("MCP tool load failed", { path: `mcp:${serverName}`, error });
+		logger.error("MCP 工具加载失败", { path: `mcp:${serverName}`, error });
 	}
 }
 
@@ -1502,7 +1502,7 @@ async function cleanupSshResources(): Promise<void> {
 	try {
 		await closeAllConnections();
 	} catch (error) {
-		logger.warn("SSH cleanup failed", { error: String(error) });
+		logger.warn("SSH 清理失败", { error: String(error) });
 	}
 }
 
@@ -1598,7 +1598,7 @@ function createCustomToolsExtension(tools: CustomTool[], sourcePaths?: ReadonlyM
 				try {
 					await tool.onSession(event, createCustomToolContext(ctx));
 				} catch (err) {
-					logger.warn("Custom tool onSession error", { tool: tool.name, error: String(err) });
+					logger.warn("自定义工具的 onSession 出错", { tool: tool.name, error: String(err) });
 				}
 			}
 		};
@@ -3332,7 +3332,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 							if (liveSession.isDisposed) return;
 							await liveSession.refreshMCPTools(deferredMCPManager.getTools());
 						} catch (error) {
-							logger.error("MCP tool load failed", {
+							logger.error("MCP 工具加载失败", {
 								path: ".mcp.json",
 								error: error instanceof Error ? error.message : String(error),
 							});
@@ -3364,7 +3364,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 
 				// Log MCP errors
 				for (const { path, error } of mcpResult.errors) {
-					logger.error("MCP tool load failed", { path, error });
+					logger.error("MCP 工具加载失败", { path, error });
 				}
 
 				// MCP tools are LoadedCustomTool, extract the tool property while
@@ -3398,7 +3398,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 				loadCustomTools(customToolPaths, cwd, builtInToolNames, action => queueResolveHandler(toolSession, action)),
 			);
 			for (const { path, error } of customToolsLoadResult.errors) {
-				logger.error("Custom tool load failed", { path, error });
+				logger.error("自定义工具加载失败", { path, error });
 			}
 			customToolsFactory = createFileCustomToolsExtension(customToolsLoadResult.tools);
 
@@ -3572,7 +3572,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 		let runtimeDiscoveryPromise: Promise<void> | undefined;
 		const startRuntimeDiscovery = (): Promise<void> => {
 			runtimeDiscoveryPromise ??= modelRegistry.refreshRuntimeProviders().catch(error => {
-				logger.warn("runtime provider discovery failed", {
+				logger.warn("运行时服务商发现失败", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			});
@@ -4162,7 +4162,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 			prewalk = selection.prewalk;
 			deferredPrewalk = undefined;
 			for (const warning of selection.warnings) {
-				logger.warn("Prewalk startup warning", { warning });
+				logger.warn("Prewalk 启动警告", { warning });
 				options.onPrewalkWarning?.(warning);
 			}
 		}
@@ -5560,7 +5560,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 					try {
 						cb();
 					} catch (error) {
-						logger.warn("onFirstChatDispatch hook threw", {
+						logger.warn("onFirstChatDispatch 钩子抛出异常", {
 							error: error instanceof Error ? error.message : String(error),
 						});
 					}
@@ -6330,7 +6330,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 					queueResolveHandler(toolSession, action),
 				);
 				for (const { path: toolPath, error } of loaded.errors) {
-					logger.error("Custom tool load failed", { path: toolPath, error });
+					logger.error("自定义工具加载失败", { path: toolPath, error });
 				}
 				const factory = createFileCustomToolsExtension(loaded.tools);
 				const extension = factory
@@ -6516,7 +6516,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 					session.reloadMCPServers().then(
 						() => {},
 						error => {
-							logger.error("MCP reload after cwd change failed", {
+							logger.error("工作目录变更后重载 MCP 失败", {
 								error: error instanceof Error ? error.message : String(error),
 							});
 						},
@@ -6723,7 +6723,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 						if (!cfgStartupQuiet.get(settings)) eventBus.emit(LSP_STARTUP_EVENT_CHANNEL, event);
 					} catch (error) {
 						const errorMessage = error instanceof Error ? error.message : String(error);
-						logger.warn("LSP server warmup failed", { cwd, error: errorMessage });
+						logger.warn("LSP 服务器预热失败", { cwd, error: errorMessage });
 						for (const server of startupLspServers) {
 							server.status = "error";
 							server.error = errorMessage;
@@ -6891,7 +6891,7 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 				try {
 					await session.refreshMCPTools(tools);
 				} catch (error) {
-					logger.warn("MCP tool refresh failed", {
+					logger.warn("MCP 工具刷新失败", {
 						error: error instanceof Error ? error.message : String(error),
 					});
 				}

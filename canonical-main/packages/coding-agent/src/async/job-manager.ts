@@ -652,7 +652,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			try {
 				listener();
 			} catch (error) {
-				logger.warn("Async job delivery settle listener failed", {
+				logger.warn("异步任务投递结算监听器失败", {
 					error: error instanceof Error ? error.message : String(error),
 				});
 			}
@@ -676,7 +676,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			try {
 				listener(jobId);
 			} catch (error) {
-				logger.warn("Async job change listener failed", {
+				logger.warn("异步任务变更监听器失败", {
 					jobId,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -803,7 +803,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			try {
 				await options.onProgress(text, details);
 			} catch (error) {
-				logger.warn("Async job progress callback failed", {
+				logger.warn("异步任务进度回调失败", {
 					jobId: id,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -862,7 +862,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 				try {
 					listener();
 				} catch (error) {
-					logger.warn("Async job settle listener failed", {
+					logger.warn("异步任务结算监听器失败", {
 						jobId: id,
 						error: error instanceof Error ? error.message : String(error),
 					});
@@ -1532,7 +1532,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			)
 			.then(cleanup)
 			.catch(error => {
-				logger.warn("Async job retained artifacts cleanup failed", {
+				logger.warn("异步任务保留产物清理失败", {
 					jobId,
 					error: error instanceof Error ? error.message : String(error),
 				});
@@ -1559,7 +1559,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			]);
 			if (timedOutFirst) {
 				logger.warn(
-					"Async job delivery did not settle before the retained artifacts cleanup bound; running cleanup anyway",
+					"异步任务投递未在保留产物清理时限前结算；仍继续执行清理",
 					{
 						jobId,
 						maxWaitMs: this.#retainedArtifactsCleanupMaxWaitMs,
@@ -1630,10 +1630,10 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 				this.#retire.delete(jobId);
 				try {
 					void Promise.resolve(retire()).catch(error =>
-						logger.warn("Async job release failed", { jobId, error: String(error) }),
+						logger.warn("异步任务释放失败", { jobId, error: String(error) }),
 					);
 				} catch (error) {
-					logger.warn("Async job release failed", { jobId, error: String(error) });
+					logger.warn("异步任务释放失败", { jobId, error: String(error) });
 				}
 			}
 			this.#notifyJobsChanged(jobId);
@@ -1817,7 +1817,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 
 		this.#deliveryLoop = this.#runDeliveryLoop()
 			.catch(error => {
-				logger.error("Async job delivery loop crashed", { error: String(error) });
+				logger.error("异步任务投递循环崩溃", { error: String(error) });
 			})
 			.finally(() => {
 				this.#deliveryLoop = undefined;
@@ -1873,7 +1873,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 			// parked), or unowned delivery with no default sink. Drop it — the
 			// job row keeps its result/error text until retention eviction, so
 			// the outcome stays inspectable via job queries and agent:// reads.
-			logger.warn("Async job delivery dead-lettered: no delivery sink", {
+			logger.warn("异步任务投递进入死信：没有投递接收方", {
 				jobId: delivery.jobId,
 				ownerId: delivery.ownerId,
 			});
@@ -1915,7 +1915,7 @@ export class AsyncJobManager implements AsyncJobManagerApi {
 						error: delivery.lastError,
 					});
 				} else {
-					logger.warn("Async job completion delivery failed", {
+					logger.warn("异步任务完成投递失败", {
 						jobId: delivery.jobId,
 						attempt: delivery.attempt,
 						nextRetryAt: retrying ? delivery.nextAttemptAt : undefined,

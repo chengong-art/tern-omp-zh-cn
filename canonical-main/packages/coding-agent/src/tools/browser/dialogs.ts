@@ -31,7 +31,7 @@ export interface DialogState {
 export function dialogBlocksPageError(label: string, state: DialogState, when: "is open" | "opened"): ToolError {
 	const dialog = `${state.type ?? "JavaScript"}(${JSON.stringify(state.message?.slice(0, 80) ?? "")})`;
 	return new ToolError(
-		`${label}: a ${dialog} dialog ${when === "is open" ? "is open" : "在运行期间打开"} and blocks the page until it is answered; call tab.handleDialog({ accept: true }) or tab.handleDialog({ accept: false }), or tab.setDialogs("accept" | "dismiss") to answer every dialog`,
+		`${label}：${dialog} 对话框 ${when === "is open" ? "is open" : "在运行期间打开"} 并阻塞页面直到被应答；可调用 tab.handleDialog({ accept: true }) 或 tab.handleDialog({ accept: false })，或用 tab.setDialogs("accept" | "dismiss") 应答所有对话框`,
 	);
 }
 

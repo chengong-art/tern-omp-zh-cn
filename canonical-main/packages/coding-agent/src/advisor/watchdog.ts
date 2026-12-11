@@ -118,7 +118,7 @@ export async function collectConfigCandidates(
 			}
 		} catch (err) {
 			if (!isEnoent(err)) {
-				logger.warn("Failed to read config candidate", { path: candidate, error: String(err) });
+				logger.warn("读取候选配置失败", { path: candidate, error: String(err) });
 			}
 		}
 	}

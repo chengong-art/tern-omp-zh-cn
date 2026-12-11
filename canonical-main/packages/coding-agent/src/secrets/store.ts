@@ -119,7 +119,7 @@ export class UserSecretStore {
 	set(name: string, value: string): StoredSecretMeta {
 		const id = normalizeSecretId(name);
 		if (!id) throw new SecretStoreError("invalid_id");
-		if (value.length === 0) throw new Error("A secret value cannot be empty.");
+		if (value.length === 0) throw new Error("机密值不能为空。");
 		const sealed = this.#cipher?.seal(value);
 		const data = sealed ? sealed.data : value;
 		const salt = sealed ? sealed.salt : null;
@@ -157,13 +157,13 @@ export class UserSecretStore {
 	#openRow(row: SecretRow, id: string): string | undefined {
 		if (row.salt === null) return row.data;
 		if (!this.#cipher) {
-			logger.warn("Could not decrypt stored named secret (OS keychain unavailable)", { id });
+			logger.warn("无法解密已存储的命名机密（OS 钥匙串不可用）", { id });
 			return undefined;
 		}
 		try {
 			return this.#cipher.open({ data: row.data, salt: row.salt });
 		} catch {
-			logger.warn("Could not decrypt stored named secret", { id });
+			logger.warn("无法解密已存储的命名机密", { id });
 			return undefined;
 		}
 	}

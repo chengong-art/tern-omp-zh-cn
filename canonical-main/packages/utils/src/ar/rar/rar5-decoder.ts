@@ -348,5 +348,5 @@ function applyFilters(output: Uint8Array, filters: Filter[]): void {
 }
 
 function fail(reason: string): never {
-	throw new ArchiveError(`Invalid RAR5 archive: ${reason}`);
+	throw new ArchiveError(`无效的 RAR5 归档：${reason}`);
 }

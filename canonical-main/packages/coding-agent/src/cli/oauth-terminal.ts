@@ -112,7 +112,7 @@ export async function pickIndex(rl: readline.Interface, title: string, labels: r
 	const choice = await promptLine(rl, `Enter number (1-${labels.length}): `);
 	const index = Number.parseInt(choice, 10) - 1;
 	if (Number.isNaN(index) || index < 0 || index >= labels.length) {
-		throw new Error(`Invalid selection: ${choice}`);
+		throw new Error(`选择无效：${choice}。`);
 	}
 	return index;
 }
@@ -225,7 +225,7 @@ export function loginFollowUps(
 	if (identity.accessOff) {
 		lines.push({
 			tone: "warning",
-			text: `${connectedProviderName(providerId)} is off: the sign-in did not grant it. Run ${loginCommand} to turn it on.`,
+			text: `${connectedProviderName(providerId)} 处于关闭状态：本次登录未授予该权限。运行 ${loginCommand} 将其开启。`,
 		});
 	} else if (notice) {
 		// The terms a sign-in agrees to: shown once, so it must not read as boilerplate.

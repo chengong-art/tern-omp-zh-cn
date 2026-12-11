@@ -137,7 +137,7 @@ function readOctal(block: Uint8Array, offset: number, width: number, label: stri
 	}
 	text = text.trim();
 	if (text === "") return 0;
-	if (!/^[0-7]+$/.test(text)) throw new Error(`tar: invalid ${label} field ${JSON.stringify(text)}`);
+	if (!/^[0-7]+$/.test(text)) throw new Error(`tar：${label} 字段 ${JSON.stringify(text)} 无效。`);
 	return Number.parseInt(text, 8);
 }
 

@@ -2240,7 +2240,7 @@ function isGitLabDuoWorkflowStepLimitMessage(message: string): boolean {
 // stable middle clause case-insensitively (the surrounding text varies slightly
 // across server versions).
 function isGitLabDuoWorkflowGenericProcessingError(message: string): boolean {
-	return message.toLowerCase().includes("在 duo 代理平台处理你的请求时出错");
+	return message.toLowerCase().includes("error processing your request in the duo agent platform");
 }
 export function buildGitLabDuoWorkflowApprovalStartRequest(
 	startPayload: GitLabDuoWorkflowStartRequest,

@@ -65,7 +65,7 @@ export async function openCellTouchLog(
 		live = TouchSession.open(route.id, getFileChangePrivacy({ session }));
 	} catch (error) {
 		route.close();
-		logger.warn("Eval touch channel unavailable", { error: String(error) });
+		logger.warn("Eval touch 通道不可用", { error: String(error) });
 		return undefined;
 	}
 	// Syncs and the final record run one at a time, in call order.

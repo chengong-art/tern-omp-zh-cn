@@ -524,10 +524,10 @@ export class SecretObfuscator {
 	}
 
 	registerNamedSecret(id: string, value: string, options?: { ephemeral?: boolean; n?: number }): string {
-		if (!SECRET_ID_RE.test(id)) throw new Error("Invalid secret ID");
-		if (value.length === 0) throw new Error("A secret cannot be empty");
+		if (!SECRET_ID_RE.test(id)) throw new Error("密钥 ID 无效。");
+		if (value.length === 0) throw new Error("密钥不能为空。");
 		if (value === this.#getKey()) {
-			throw new Error("Encryption keys cannot be registered as named secrets");
+			throw new Error("加密密钥不能注册为具名密钥。");
 		}
 
 		const previous = this.#namedSecrets.get(id);

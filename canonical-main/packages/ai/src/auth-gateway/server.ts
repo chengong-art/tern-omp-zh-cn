@@ -380,7 +380,7 @@ async function runGatewayTurn(turn: GatewayTurn): Promise<Response> {
 	const { bootOpts, model, client, context, streamOpts, lease, controller, requestId, startedAt, peer, wire } = turn;
 	const aborted = (): Response => wire.errorResponse(499, "request_aborted", "客户端关闭了请求");
 
-	logger.info("auth-gateway request", {
+	logger.info("auth-gateway 请求", {
 		requestId,
 		format: wire.label,
 		model: turn.modelId,
@@ -400,7 +400,7 @@ async function runGatewayTurn(turn: GatewayTurn): Promise<Response> {
 				const errorMessage =
 					message.errorMessage ??
 					(message.stopReason === "aborted" ? "请求已中止" : "Upstream request failed");
-				logger.warn("auth-gateway non-streaming failed", {
+				logger.warn("auth-gateway 非流式请求失败", {
 					format: wire.label,
 					reason: message.stopReason,
 					error: errorMessage,
@@ -420,7 +420,7 @@ async function runGatewayTurn(turn: GatewayTurn): Promise<Response> {
 		} catch (error) {
 			if (controller.signal.aborted) return aborted();
 			const classified = classifyGatewayError(error);
-			logger.warn("auth-gateway non-streaming aborted", { format: wire.label, error: classified.message, peer });
+			logger.warn("auth-gateway 非流式请求已中止", { format: wire.label, error: classified.message, peer });
 			return wire.errorResponse(classified.status, classified.type, classified.message);
 		} finally {
 			// Every non-streaming outcome — answered, upstream error, thrown,
@@ -446,7 +446,7 @@ async function runGatewayTurn(turn: GatewayTurn): Promise<Response> {
 			events = streamSimple(model, context, streamOpts);
 		} catch (error) {
 			const classified = classifyGatewayError(error);
-			logger.warn("auth-gateway streamSimple threw", { format: wire.label, error: classified.message, peer });
+			logger.warn("auth-gateway streamSimple 抛出异常", { format: wire.label, error: classified.message, peer });
 			return wire.errorResponse(classified.status, classified.type, classified.message);
 		}
 		if (controller.signal.aborted) return aborted();
@@ -1033,7 +1033,7 @@ export function createAuthGatewayRouter(hostOpts: AuthGatewayRouteOptions): Auth
 			// plain JSON 404 rather than guessing at a protocol-specific envelope.
 			return json(404, { error: `No route: ${req.method} ${pathname}` });
 		} catch (error) {
-			logger.error("auth-gateway handler crashed", {
+			logger.error("auth-gateway 处理器崩溃", {
 				method: req.method,
 				path: loggablePath(pathname),
 				peer,
@@ -1077,7 +1077,7 @@ export function startAuthGateway(opts: AuthGatewayBootOptions): AuthGatewayServe
 				const bearer = readBearerToken(req);
 				client = bearer === undefined ? undefined : clients.authenticate(bearer);
 				if (bearer === undefined || client === undefined) {
-					logger.info("auth-gateway request unauthorized", {
+					logger.info("auth-gateway 请求未获授权", {
 						method: req.method,
 						path: loggablePath(pathname),
 						peer: socketPeer,

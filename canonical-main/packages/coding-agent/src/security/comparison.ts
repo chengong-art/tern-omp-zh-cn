@@ -215,7 +215,7 @@ export function compareSecurityLineage(
 	// claiming them "resolved" against a cancelled/partial/failed run would be a lie.
 	if (after.scan.status !== "completed") {
 		throw new Error(
-			`Security lineage comparison requires a completed after-scan; ${after.scan.id} is ${after.scan.status}`,
+			`安全谱系比较需要已完成的扫描后结果；${after.scan.id} 为 ${after.scan.status}`,
 		);
 	}
 	const differential = compareSecurityProducers(before, after);

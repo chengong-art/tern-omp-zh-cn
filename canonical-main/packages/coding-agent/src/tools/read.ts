@@ -2709,7 +2709,7 @@ export class ReadTool implements AgentTool<typeof readSchema, ReadToolDetails>, 
 									? ` or :${prefix.sel}-${localTarget.sel} for a range`
 									: "";
 							throw new ToolError(
-								`Invalid line selector ':${prefix.sel}:${localTarget.sel}'. Use :${prefix.sel} for a single line${range}.`,
+								`无效的行选择器「:${prefix.sel}:${localTarget.sel}」。单行请使用 :${prefix.sel}${range}。`,
 							);
 						}
 					}

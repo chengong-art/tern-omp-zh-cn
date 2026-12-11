@@ -159,7 +159,7 @@ export const mnemopiBackend: MemoryBackend = {
 			await Promise.all([loadMnemopi(), loadMnemopiCore()]);
 			await installMnemopiState(session, config, getMnemopiSessionStateFromParent(options));
 		} catch (error) {
-			logger.warn("Mnemopi: backend startup failed; memory backend inert.", { error: String(error) });
+			logger.warn("Mnemopi：后端启动失败；记忆后端已停用。", { error: String(error) });
 		}
 	},
 
@@ -207,7 +207,7 @@ export const mnemopiBackend: MemoryBackend = {
 			await Promise.all([loadMnemopi(), loadMnemopiCore()]);
 			await installMnemopiState(session, config);
 		} catch (error) {
-			logger.warn("Mnemopi: clear rehydrate failed; memory backend inert.", { error: String(error) });
+			logger.warn("Mnemopi：清除后重建失败；记忆后端已停用。", { error: String(error) });
 		}
 	},
 
@@ -228,7 +228,7 @@ export const mnemopiBackend: MemoryBackend = {
 			}
 			await state?.consolidate({ full: true, retain: true });
 		} catch (error) {
-			logger.warn("Mnemopi: enqueue failed.", { error: String(error) });
+			logger.warn("Mnemopi：入队失败。", { error: String(error) });
 		}
 	},
 
@@ -586,7 +586,7 @@ async function resolveMnemopiProviderOptions(
 		};
 		const primary = resolveCandidates()[0]?.model;
 		if (!primary) {
-			logger.warn("Mnemopi: llmMode=smol but no memory model resolved; continuing without LLM.");
+			logger.warn("Mnemopi：llmMode=smol 但未解析到记忆模型；将在无 LLM 的情况下继续。");
 			return base;
 		}
 
@@ -627,7 +627,7 @@ async function resolveMnemopiProviderOptions(
 							return result;
 						}
 						if (signal?.aborted) return null;
-						logger.warn("Mnemopi: local memory completion failed; trying the next configured fallback.", {
+						logger.warn("Mnemopi：本地记忆补全失败；尝试下一个已配置的回退。", {
 							provider: model.provider,
 							model: model.id,
 						});
@@ -637,7 +637,7 @@ async function resolveMnemopiProviderOptions(
 					const hasApiKey = await modelRegistry.getApiKey(model, sessionId);
 					if (cfgOffline.get(settings) && session.model?.provider !== model.provider) continue;
 					if (!hasApiKey) {
-						logger.warn("Mnemopi: memory completion model has no current API key; trying the next fallback.", {
+						logger.warn("Mnemopi：记忆补全模型没有可用的 API key；尝试下一个回退。", {
 							provider: model.provider,
 							model: model.id,
 						});
@@ -673,7 +673,7 @@ async function resolveMnemopiProviderOptions(
 					);
 					if (message.stopReason === "aborted" || signal?.aborted) return null;
 					if (message.stopReason === "error") {
-						logger.warn("Mnemopi: memory completion model failed; trying the next configured fallback.", {
+						logger.warn("Mnemopi：记忆补全模型执行失败；尝试下一个已配置的回退。", {
 							provider: model.provider,
 							model: model.id,
 							error: message.errorMessage,
@@ -690,7 +690,7 @@ async function resolveMnemopiProviderOptions(
 						.trim();
 				} catch (error) {
 					if (signal?.aborted) return null;
-					logger.warn("Mnemopi: memory completion model threw; trying the next configured fallback.", {
+					logger.warn("Mnemopi：记忆补全模型抛出异常；尝试下一个已配置的回退。", {
 						provider: model.provider,
 						model: model.id,
 						error: error instanceof Error ? error.message : String(error),
@@ -714,7 +714,7 @@ async function resolveMnemopiProviderOptions(
 					: complete,
 		};
 	} catch (error) {
-		logger.warn("Mnemopi: memory LLM resolution failed; continuing without LLM.", { error: String(error) });
+		logger.warn("Mnemopi：解析记忆 LLM 失败；将在无 LLM 的情况下继续。", { error: String(error) });
 		return base;
 	}
 }
@@ -741,7 +741,7 @@ async function removeDbFiles(dbPaths: readonly string[]): Promise<void> {
 				// the failure is diagnosable without blocking the clear flow.
 				const code = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
 				if (code !== "ENOENT") {
-					logger.warn("Mnemopi: failed to remove DB file after retries", { path: `${dbPath}${suffix}`, code });
+					logger.warn("Mnemopi：重试后仍无法删除 DB 文件", { path: `${dbPath}${suffix}`, code });
 				}
 			});
 		}

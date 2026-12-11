@@ -94,14 +94,14 @@ function parseServerArgs(argv: string[]): { port: number; jobsDir: string } {
 		if (argv[i] === "--port" && argv[i + 1]) port = Number(argv[++i]);
 		else if (argv[i] === "--jobs-dir" && argv[i + 1]) jobsDir = path.resolve(argv[++i]);
 	}
-	if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error("--port must be 1..65535");
+	if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error("--port 必须在 1..65535 之间");
 	return { port, jobsDir };
 }
 
 /** Job names are single path segments; anything else could escape the jobs dir. */
 function assertSafeJobName(jobName: string): void {
 	if (!jobName || jobName === "." || jobName === ".." || /[/\\]/.test(jobName)) {
-		throw new Error(`invalid job name: ${jobName}`);
+		throw new Error(`无效的任务名：${jobName}。`);
 	}
 }
 
@@ -125,10 +125,10 @@ function pidAlive(pid: number | null): boolean {
  * no runs to inherit from or the arm name is taken.
  */
 export function resolveArmLaunch(store: RunStore, experimentId: string, req: AddArmRequest): LaunchRequest {
-	if (!req.arm || /[^\w.-]/.test(req.arm)) throw new Error("arm must be a non-empty [A-Za-z0-9_.-] token");
-	if (!req.model) throw new Error("model is required");
+	if (!req.arm || /[^\w.-]/.test(req.arm)) throw new Error("arm 必须是非空的 [A-Za-z0-9_.-] 标识。");
+	if (!req.model) throw new Error("必须指定 model。");
 	const siblings = store.listRuns().filter(r => experimentOf(r.jobName) === experimentId);
-	if (siblings.length === 0) throw new Error(`experiment '${experimentId}' has no runs to inherit from`);
+	if (siblings.length === 0) throw new Error(`实验 '${experimentId}' 没有可继承的运行。`);
 	// Template = the sibling whose recorded `include` list is the longest (the
 	// fullest expression of the experiment's sample — partial re-run arms
 	// record subsets); among include-less siblings, the most observed trials.
@@ -169,7 +169,7 @@ export function resolveArmLaunch(store: RunStore, experimentId: string, req: Add
 		];
 	}
 	const jobName = `${experimentId}-${req.arm}`;
-	if (store.getRun(jobName)) throw new Error(`arm '${req.arm}' already exists in '${experimentId}'`);
+	if (store.getRun(jobName)) throw new Error(`arm '${req.arm}' 在 '${experimentId}' 中已存在。`);
 	const conditions = strings(cfg.conditions);
 	return {
 		benchmark: template.benchmark,
@@ -386,13 +386,13 @@ export class ManagerServer {
 
 	/** Launch any supported benchmark and register it in the uniform run store. */
 	launch(request: LaunchRequest): { jobName: string; pid: number } {
-		if (!request.model) throw new Error("model is required");
+		if (!request.model) throw new Error("必须指定 model。");
 		const benchmark = request.benchmark ?? "harbor";
-		if (!Object.hasOwn(DEFAULT_DATASET, benchmark)) throw new Error(`unsupported benchmark: ${benchmark}`);
+		if (!Object.hasOwn(DEFAULT_DATASET, benchmark)) throw new Error(`不受支持的基准测试：${benchmark}。`);
 		const dataset = request.dataset ?? DEFAULT_DATASET[benchmark];
 		const jobName = request.jobName ?? defaultJobName(request.model);
 		if (this.#children.has(jobName) || this.#store.getRun(jobName)?.status === "running") {
-			throw new Error(`run ${jobName} is already running`);
+			throw new Error(`运行 ${jobName} 已在运行。`);
 		}
 		const jobDir = path.join(this.jobsDir, jobName);
 		fs.mkdirSync(jobDir, { recursive: true });
@@ -456,19 +456,19 @@ export class ManagerServer {
 	 */
 	resume(jobName: string, opts: { filterErrorTypes?: string[] } = {}): { jobName: string; pid: number } {
 		const run = this.#store.getRun(jobName);
-		if (!run) throw new Error(`run ${jobName} not found`);
+		if (!run) throw new Error(`未找到运行 ${jobName}。`);
 		if (run.benchmark !== "harbor")
-			throw new Error(`resume supports only harbor runs (${jobName} is ${run.benchmark})`);
+			throw new Error(`resume 仅支持 harbor 运行（${jobName} 是 ${run.benchmark}）。`);
 		// Trust liveness, not the recorded status: a runner killed while a
 		// previous server instance owned it leaves a stale `running` row with a
 		// dead (or null) pid and nobody to fire markExit.
 		if (this.#runLive(run)) {
-			throw new Error(`run ${jobName} is already running`);
+			throw new Error(`运行 ${jobName} 已在运行。`);
 		}
 		if (run.status === "running") this.#store.markExit(jobName, null, true);
 		const jobDir = path.join(this.jobsDir, jobName);
 		if (!fs.existsSync(path.join(jobDir, "config.json"))) {
-			throw new Error(`${jobName} has no harbor config.json to resume from`);
+			throw new Error(`${jobName} 中没有可用于恢复的 harbor config.json。`);
 		}
 		const argv = ["bun", "src/runner.ts", "--resume", jobName, "--jobs-dir", this.jobsDir];
 		for (const t of opts.filterErrorTypes ?? erroredExceptionTypes(jobDir)) argv.push("--filter-error-type", t);
@@ -539,7 +539,7 @@ export class ManagerServer {
 		// Dashes are structurally impossible: `experimentOf` groups job names by
 		// the token before the first dash, so a dashed id could never own a run.
 		if (!/^[A-Za-z0-9_.]+$/.test(id)) {
-			throw new Error("experiment id must be a non-empty token of [A-Za-z0-9_.] (runs group as `<id>-<arm>`)");
+			throw new Error("实验 id 必须是符合规定字符集的非空标识（运行会按 `<id>-<arm>` 分组）。");
 		}
 		const goal = req.goal ?? this.#store.getExperimentMeta(id)?.goal ?? "";
 		this.#store.setExperimentGoal(id, goal);
@@ -570,7 +570,7 @@ export class ManagerServer {
 		const live = runs.filter(r => this.#runLive(r));
 		if (live.length > 0) {
 			throw new Error(
-				`experiment ${id} has running arms (${live.map(r => r.jobName).join(", ")}); cancel them first`,
+				`实验 ${id} 有正在运行的 arm（${live.map(r => r.jobName).join(", ")}）；请先取消它们。`,
 			);
 		}
 		for (const run of runs) this.#destroyRun(run.jobName);
@@ -588,7 +588,7 @@ export class ManagerServer {
 	deleteRun(jobName: string): boolean {
 		const run = this.#store.getRun(jobName);
 		if (!run) return false;
-		if (this.#runLive(run)) throw new Error(`run ${jobName} is running; cancel it first`);
+		if (this.#runLive(run)) throw new Error(`运行 ${jobName} 正在运行；请先取消它。`);
 		this.#destroyRun(jobName);
 		this.#tick();
 		return true;

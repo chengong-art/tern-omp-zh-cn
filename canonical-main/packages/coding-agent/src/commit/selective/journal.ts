@@ -293,7 +293,7 @@ export class ChangeJournal {
 
 	#enqueue(task: () => Promise<void>): void {
 		this.#queue = this.#queue.then(task).catch(error => {
-			logger.warn("Change journal append failed", { dir: this.dir, error: String(error) });
+			logger.warn("更改日志追加失败", { dir: this.dir, error: String(error) });
 		});
 	}
 

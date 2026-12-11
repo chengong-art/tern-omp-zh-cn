@@ -98,7 +98,7 @@ export default class Session extends Command {
 	async run(): Promise<void> {
 		const { args, flags, argv } = await this.parse(Session);
 		const action = args.action ?? "";
-		if (!isSessionAction(action)) throw new CliUsageError(`Unknown action: ${action}`);
+		if (!isSessionAction(action)) throw new CliUsageError(`未知操作：${action}。`);
 		const usage = USAGE[action];
 		if (action === "lease") {
 			if (flags.cwd !== undefined || flags.to !== undefined) {
@@ -116,7 +116,7 @@ export default class Session extends Command {
 		const source = args.source;
 		if (!source) {
 			const noun = action === "unpack" ? "archive" : action === "import-claude" ? "transcript" : "session";
-			throw new CliUsageError(`Missing ${noun}. Usage: ${usage}`);
+			throw new CliUsageError(`缺少 ${noun}。用法：${usage}`);
 		}
 		if (action !== "unpack" && action !== "import-claude" && flags.cwd !== undefined) {
 			throw new CliUsageError(`--cwd 仅适用于 unpack 和 import-claude。用法： ${usage}`);
@@ -139,19 +139,19 @@ export default class Session extends Command {
 					return;
 				}
 				case "unpack": {
-					if (!flags.cwd) throw new CliUsageError(`Missing --cwd <dir>. Usage: ${usage}`);
+					if (!flags.cwd) throw new CliUsageError(`缺少 --cwd <dir>。用法：${usage}`);
 					const result = await unpackSession(source, { cwd: flags.cwd });
 					process.stderr.write(`${chalk.dim(`${UNPACK_NOTE[result.mode]} (${result.id}).`)}\n`);
 					process.stdout.write(`${result.sessionFile}\n`);
 					return;
 				}
 				case "moved": {
-					if (flags.to === undefined) throw new CliUsageError(`Missing --to <label>. Usage: ${usage}`);
+					if (flags.to === undefined) throw new CliUsageError(`缺少 --to <label>。用法：${usage}`);
 					await markSessionMoved(await this.#resolveSession(source), flags.to);
 					return;
 				}
 				case "import-claude": {
-					if (!flags.cwd) throw new CliUsageError(`Missing --cwd <dir>. Usage: ${usage}`);
+					if (!flags.cwd) throw new CliUsageError(`缺少 --cwd <dir>。用法：${usage}`);
 					try {
 						const manager = await new ClaudeSessionStore().importTranscript(source, flags.cwd, {
 							suppressBreadcrumb: true,

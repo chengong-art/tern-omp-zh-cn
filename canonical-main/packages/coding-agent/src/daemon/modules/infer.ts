@@ -498,7 +498,7 @@ export class InferConnection<Req extends { id: string }, Res extends { type: str
 		tunnel.unref();
 		this.#tunnel = tunnel;
 		this.#unsubscribeReconnect = client.onReconnect(() =>
-			this.#end(new Error(`${INFER_CONNECTION_CLOSED}: daemon restarted`)),
+			this.#end(new Error(`${INFER_CONNECTION_CLOSED}：守护进程已重启。`)),
 		);
 		tunnel.start(
 			lineReader(line => {

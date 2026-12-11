@@ -32,7 +32,7 @@ async function ovnfsLocations(cwd: string, settings?: Settings): Promise<Worktre
 	try {
 		return await (await ovnfsBackend(settings)).locations(cwd);
 	} catch (error) {
-		logger.warn("ovnfs worktree lookup failed", { cwd, error });
+		logger.warn("ovnfs 工作区查找失败", { cwd, error });
 		return [];
 	}
 }

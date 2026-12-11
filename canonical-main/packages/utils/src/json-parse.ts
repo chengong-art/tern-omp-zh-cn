@@ -219,7 +219,7 @@ class RelaxedJson {
 			} else if (this.#partial) {
 				return out;
 			} else {
-				throw new SyntaxError("Expected ':' in object");
+				throw new SyntaxError("对象中应为 ':'。");
 			}
 			lex.ws();
 			if (lex.atEnd) {
@@ -247,7 +247,7 @@ class RelaxedJson {
 				return out;
 			}
 			if (this.#partial) return out;
-			throw new SyntaxError("Expected ',' or '}' in object");
+			throw new SyntaxError("对象中应为 ',' 或 '}'。");
 		}
 	}
 
@@ -284,7 +284,7 @@ class RelaxedJson {
 				return out;
 			}
 			if (this.#partial) return out;
-			throw new SyntaxError("Expected ',' or ']' in array");
+			throw new SyntaxError("数组中应为 ',' 或 ']'。");
 		}
 	}
 

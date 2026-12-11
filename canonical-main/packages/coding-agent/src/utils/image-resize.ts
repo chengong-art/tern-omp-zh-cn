@@ -188,7 +188,7 @@ export async function squareImagePng(input: Uint8Array, side: number): Promise<U
 	const scaledHeight = Math.max(1, Math.min(side, Math.round(height * scale)));
 	const premultiplied = mayHaveAlpha(input) ? await premultipliedPng(input) : undefined;
 	const resized = await readRgba(new Bun.Image(premultiplied ?? input).resize(scaledWidth, scaledHeight));
-	if (!resized) throw new Error("squareImagePng: the resized image did not read back as RGB(A)");
+	if (!resized) throw new Error("squareImagePng：调整尺寸后的图像读回时不是 RGB(A)。");
 	if (premultiplied) unpremultiply(resized.pixels);
 	const canvas = new Uint8Array(side * side * 4);
 	const left = (side - resized.width) >> 1;

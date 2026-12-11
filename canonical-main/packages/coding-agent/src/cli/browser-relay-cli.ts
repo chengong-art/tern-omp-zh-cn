@@ -104,7 +104,7 @@ async function runChill(): Promise<void> {
 	while (!browserRunsWith(browser, SILENT_DEBUGGER_SWITCH)) {
 		if (Date.now() >= deadline) {
 			console.error(
-				`${browser.name} launched, but ${SILENT_DEBUGGER_SWITCH} was not detected; check chrome://version.`,
+				`已启动 ${browser.name}，但未检测到 ${SILENT_DEBUGGER_SWITCH}；请检查 chrome://version。`,
 			);
 			process.exitCode = 1;
 			return;
@@ -153,7 +153,7 @@ async function runInstall(args: BrowserRelayCommandArgs): Promise<void> {
 					await Bun.sleep(250);
 				}
 				if (targetLabel && !profiles.some(profile => profile.loaded)) {
-					console.error(`Could not detect the extension in ${targetLabel} after registration.`);
+					console.error(`注册后无法在 ${targetLabel} 中检测到扩展。`);
 				}
 			} else if (targetLabel || preference !== "auto") {
 				console.error(
@@ -162,7 +162,7 @@ async function runInstall(args: BrowserRelayCommandArgs): Promise<void> {
 			}
 		} catch (error) {
 			console.error(
-				`Could not register the extension in ${targetLabel ?? browserName}: ${error instanceof Error ? error.message : String(error)}`,
+				`无法在 ${targetLabel ?? browserName} 中注册扩展：${error instanceof Error ? error.message : String(error)}`,
 			);
 		}
 	}
@@ -173,8 +173,8 @@ async function runInstall(args: BrowserRelayCommandArgs): Promise<void> {
 			requestedProfile !== undefined && profile !== requestedProfile ? `${profile}; ${requestedProfile}` : profile;
 		console.log(
 			enabled
-				? `${browser} (${name}) has it loaded and reloads into this build by itself once idle.`
-				: `${browser} (${name}) has it loaded but switched off; turn it on in chrome://extensions.`,
+				? `${browser}（${name}）已加载它，并会在空闲后自行重载进此构建。`
+				: `${browser}（${name}）已加载它但处于关闭状态；请在 chrome://extensions 中启用。`,
 		);
 	}
 	if (loaded.length > 0) {
@@ -188,11 +188,11 @@ async function runInstall(args: BrowserRelayCommandArgs): Promise<void> {
 	console.log("");
 	console.log(
 		targetLabel
-			? `To load the extension manually in ${targetLabel}:`
+			? `要在 ${targetLabel} 中手动加载扩展：`
 			: `No ${browserName} 配置尚未加载它。 ${browserName} 已为你保留一次：`,
 	);
 	console.log(
-		`  open chrome://extensions${developerMode ? "" : "，打开开发者模式"}, click "Load unpacked" and pick ${dir}`,
+		`  打开 chrome://extensions${developerMode ? "" : "，打开开发者模式"}，点击 "Load unpacked" 并选择 ${dir}`,
 	);
 	console.log(
 		"此后 omp 会自行更新并重载它。native host 提供 relay 时其工具栏徽标显示 'on'。",

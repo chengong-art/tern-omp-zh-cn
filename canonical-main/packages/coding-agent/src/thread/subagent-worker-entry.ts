@@ -52,12 +52,12 @@ function isFrame(value: unknown): value is RpcFrame {
 // Log, then let Bun's default handling end the worker; the main side observes
 // the exit, closes the link, and fails every agent homed here.
 globalThis.addEventListener("error", event => {
-	logger.error("Uncaught error in subagent worker", {
+	logger.error("子代理 worker 中出现未捕获错误。", {
 		err: event instanceof ErrorEvent ? (event.error ?? event.message) : event,
 	});
 });
 globalThis.addEventListener("unhandledrejection", event => {
-	logger.error("Unhandled rejection in subagent worker", { err: Reflect.get(event, "reason") });
+	logger.error("子代理 worker 中出现未处理的 rejection。", { err: Reflect.get(event, "reason") });
 });
 
 let frameHandler: ((frame: RpcFrame) => void) | undefined;
@@ -91,7 +91,7 @@ function start(init: SubagentWorkerInit): void {
 function dispatch(message: unknown): void {
 	if (!started) {
 		if (!isInit(message)) {
-			logger.warn("Subagent worker dropped a message received before init");
+			logger.warn("子代理 worker 丢弃了初始化前收到的消息。");
 			return;
 		}
 		started = true;
@@ -99,7 +99,7 @@ function dispatch(message: unknown): void {
 		return;
 	}
 	if (!isFrame(message)) {
-		logger.warn("Subagent worker dropped a non-RPC message");
+		logger.warn("子代理 worker 丢弃了一条非 RPC 消息。");
 		return;
 	}
 	if (frameHandler) frameHandler(message);

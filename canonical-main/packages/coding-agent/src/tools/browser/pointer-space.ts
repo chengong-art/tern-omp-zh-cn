@@ -79,7 +79,7 @@ export class PointerSpace {
 			(Math.abs(viewport.width - frame.viewport.width) > 1 || Math.abs(viewport.height - frame.viewport.height) > 1)
 		) {
 			throw new ToolError(
-				`The viewport is ${viewport.width}x${viewport.height} now, and the last screenshot shows it at ${frame.viewport.width}x${frame.viewport.height}: pointer positions are read on that image. ` +
+				`当前视口为 ${viewport.width}x${viewport.height}，而上一张截图显示为 ${frame.viewport.width}x${frame.viewport.height}：指针位置是按那张图读取的。` +
 					"重新截图，或传入 { css: true } 以提供视口 CSS 像素。",
 			);
 		}

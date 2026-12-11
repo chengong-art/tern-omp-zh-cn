@@ -1704,7 +1704,7 @@ async function dispatchRun(
 		} catch (error) {
 			if (error instanceof ToolError && error.message === hungReason) {
 				throw new ToolError(
-					`${hungReason}, so omp released tab ${JSON.stringify(name)} (closing its page if omp opened it); open it again with browser.open().${longerBudgetHint(opts.timeoutMs)}`,
+					`${hungReason}，因此 omp 释放了标签页 ${JSON.stringify(name)}（若页面由 omp 打开则一并关闭）；可用 browser.open() 重新打开它。${longerBudgetHint(opts.timeoutMs)}`,
 				);
 			}
 			if (error instanceof RendererCrashedError) {
@@ -1772,7 +1772,7 @@ async function dispatchRun(
 				if (remainingMs <= 0) {
 					const hidden = takeHiddenFramesNotice(tab);
 					throw new DebuggerReattachedError(
-						`${detached}. ${hidden ? `${hidden} ` : ""}omp reattached to the same tab on a new worker without reloading it, but that used up this call's ${opts.timeoutMs}ms budget, so the call was not run again; repeat it. ${WORKER_RESETS}.`,
+						`${detached}。${hidden ? `${hidden} ` : ""}omp 在新 worker 上重新附加到同一标签页且未重新加载它，但这耗尽了本次调用 ${opts.timeoutMs}ms 的预算，因此未再次运行该调用；请重复一次。${WORKER_RESETS}。`,
 						error.when,
 					);
 				}
@@ -3393,7 +3393,7 @@ async function boundInProcessRun(
 	let timer = setTimeout(() => {
 		expire(
 			new ToolError(
-				`Browser code execution did not stop at its ${timeoutMs}ms budget, so omp ended the call; tab ${JSON.stringify(name)} takes new calls, but what the call started in the page may still be running.${longerBudgetHint(timeoutMs)}`,
+				`浏览器代码执行未在其 ${timeoutMs}ms 预算内停止，因此 omp 结束了该调用；标签页 ${JSON.stringify(name)} 可接受新调用，但该调用在页面中启动的内容可能仍在运行。${longerBudgetHint(timeoutMs)}`,
 			),
 		);
 	}, timeoutMs + GRACE_MS);

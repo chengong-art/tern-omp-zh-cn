@@ -45,7 +45,7 @@ interface AsarDirectoryNode {
 type AsarNode = AsarFileNode | AsarDirectoryNode;
 
 function invalidAsar(message: string): ArchiveError {
-	return new ArchiveError(`Invalid ASAR archive: ${message}`);
+	return new ArchiveError(`无效的 ASAR 归档：${message}`);
 }
 
 function describeError(error: unknown): string {
@@ -119,7 +119,7 @@ class PackedAsarMemberSource implements MemberSource {
 		} catch (error) {
 			if (error instanceof ArchiveError) throw error;
 			throw new ArchiveError(
-				`Failed to read ASAR member '${formatArchivePathForError(memberPath)}': ${describeError(error)}`,
+				`读取 ASAR 成员 '${formatArchivePathForError(memberPath)}' 失败：${describeError(error)}`,
 			);
 		}
 		if (bytes.byteLength !== this.#size) {

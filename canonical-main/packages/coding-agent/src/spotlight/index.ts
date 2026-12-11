@@ -174,7 +174,7 @@ export async function shapeToolBlocks(
 	const failed = (caught: unknown) => {
 		const error = caught instanceof Error ? caught.message : String(caught);
 		errors.push(error);
-		logger.warn("spotlight: shaping failed; keeping the unshaped result", { tool: call.tool, error });
+		logger.warn("spotlight：整形失败；保留未整形结果", { tool: call.tool, error });
 	};
 	try {
 		const ctx =
@@ -455,7 +455,7 @@ async function plainResult<TDetails>(
 		return await plain();
 	} catch (error) {
 		// As with any shaping error, the model gets the unshaped result.
-		logger.warn("spotlight: plain result failed; sizing and showing the unshaped result", {
+		logger.warn("spotlight：纯文本结果失败；改为测量并显示未整形结果", {
 			tool,
 			error: String(error),
 		});
@@ -545,7 +545,7 @@ export async function shapeCalledTool(session: ToolSession, call: CalledToolResu
 		}
 		return { ...result, content: withText(result.content, shaped.text), details: cutDetails };
 	} catch (error) {
-		logger.warn("spotlight: shaping a tool result failed; keeping it unshaped", { tool, error: String(error) });
+		logger.warn("spotlight：整形工具结果失败；保留未整形结果", { tool, error: String(error) });
 		return result;
 	}
 }

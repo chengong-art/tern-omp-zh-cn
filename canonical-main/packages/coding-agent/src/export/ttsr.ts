@@ -618,7 +618,7 @@ export class TtsrManager {
 			try {
 				compiled.push(compileRuleCondition(pattern));
 			} catch (error) {
-				logger.warn("TTSR condition has invalid regex pattern, skipping condition", {
+				logger.warn("TTSR 条件的正则模式无效，跳过该条件", {
 					ruleName: rule.name,
 					pattern,
 					error: error instanceof Error ? error.message : String(error),
@@ -670,7 +670,7 @@ export class TtsrManager {
 
 			const toolScope = parseToolScopeToken(token);
 			if (!toolScope) {
-				logger.warn("TTSR scope token is invalid, skipping token", {
+				logger.warn("TTSR 作用域词元无效，跳过该词元", {
 					ruleName: rule.name,
 					token: rawToken,
 				});
@@ -762,7 +762,7 @@ export class TtsrManager {
 
 		const scope = this.#buildScope(rule);
 		if (!this.#hasReachableScope(scope)) {
-			logger.warn("TTSR scope excludes all streams, skipping rule", {
+			logger.warn("TTSR 作用域排除了所有流，跳过该规则", {
 				ruleName: rule.name,
 				scope: rule.scope,
 			});
@@ -966,7 +966,7 @@ export class TtsrManager {
 			});
 			return result.totalMatches > 0;
 		} catch (error) {
-			logger.warn("TTSR ast match failed, treating as no match", {
+			logger.warn("TTSR ast 匹配失败，按不匹配处理", {
 				patterns,
 				lang,
 				error: error instanceof Error ? error.message : String(error),

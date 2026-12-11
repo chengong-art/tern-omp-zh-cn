@@ -903,7 +903,7 @@ class LspServerUnit implements ModuleUnit {
 /** Reserve the first instance of `params`' server identity that no session is attached to. */
 async function acquire(context: ModuleContext, params: unknown, client: ModuleClient): Promise<LspAcquireResult> {
 	const server = ServerParams(params);
-	if (server instanceof type.errors) throw new Error(`invalid lsp acquire params: ${server.summary}`);
+	if (server instanceof type.errors) throw new Error(`无效的 lsp acquire 参数：${server.summary}。`);
 	const pending = { gone: false };
 	let connectionAcquires = pendingAcquires.get(client.connectionId);
 	if (!connectionAcquires) {
@@ -964,7 +964,7 @@ export const lspModule: DaemonModule = {
 	policy: () => ({ ...LSP_POLICY }),
 	open(context, request) {
 		const params = UnitParams(request.params);
-		if (params instanceof type.errors) throw new Error(`invalid lsp unit params: ${params.summary}`);
+		if (params instanceof type.errors) throw new Error(`无效的 lsp unit 参数：${params.summary}。`);
 		const child = context.spawn({
 			application: params.command,
 			args: params.args,
@@ -991,7 +991,7 @@ export const lspModule: DaemonModule = {
 		if (method === LSP_UNRESERVE_METHOD) {
 			const reservation = UnreserveParams(params);
 			if (reservation instanceof type.errors)
-				throw new Error(`invalid lsp unreserve params: ${reservation.summary}`);
+				throw new Error(`无效的 lsp unreserve 参数：${reservation.summary}。`);
 			releaseReservation(
 				slotKey(projectScope(reservation.scope.dir), reservation.key),
 				reservation.token,
@@ -999,7 +999,7 @@ export const lspModule: DaemonModule = {
 			);
 			return null;
 		}
-		throw new Error(`unknown lsp method: ${method}`);
+		throw new Error(`未知的 lsp 方法：${method}。`);
 	},
 	async restore(context, _request, state) {
 		const restored = state as LspUnitState;

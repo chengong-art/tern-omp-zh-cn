@@ -163,7 +163,7 @@ function createDevinHttpError(operation: string, response: Response, payload: Ui
 	const status = `${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
 	const detail = devinErrorDetail(response, payload);
 	return new AIError.DevinApiError(
-		`Devin ${operation} error ${status}${detail ? `: ${detail}` : ""}`,
+		`Devin ${operation} 错误 ${status}${detail ? `: ${detail}` : ""}`,
 		response.status,
 		{
 			headers: response.headers,

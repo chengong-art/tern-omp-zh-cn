@@ -69,12 +69,12 @@ export function daemonTcpAddress(): { host: string; port: number } | undefined {
 	const raw = process.env[DAEMON_TCP_ENV]?.trim();
 	if (!raw) return undefined;
 	const colon = raw.lastIndexOf(":");
-	if (colon <= 0) throw new Error(`${DAEMON_TCP_ENV} must be host:port, got ${raw}`);
+	if (colon <= 0) throw new Error(`${DAEMON_TCP_ENV} 必须是 host:port 形式，实际为 ${raw}。`);
 	let host = raw.slice(0, colon);
 	if (host.startsWith("[") && host.endsWith("]")) host = host.slice(1, -1);
 	const port = Number.parseInt(raw.slice(colon + 1), 10);
 	if (!Number.isInteger(port) || port < 0 || port > 65_535) {
-		throw new Error(`${DAEMON_TCP_ENV} has an invalid port: ${raw}`);
+		throw new Error(`${DAEMON_TCP_ENV} 的端口无效：${raw}`);
 	}
 	return { host, port };
 }

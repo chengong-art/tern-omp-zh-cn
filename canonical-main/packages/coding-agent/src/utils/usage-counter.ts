@@ -45,7 +45,7 @@ export class UsageCounter<Name extends string = string> {
 				this.#stats = persisted;
 				this.#storage = opened;
 			} catch (err) {
-				logger.warn("Failed to load usage counts", { kind: this.kind, error: String(err) });
+				logger.warn("加载用量计数失败", { kind: this.kind, error: String(err) });
 			}
 		})();
 		return this.#loadPromise;
