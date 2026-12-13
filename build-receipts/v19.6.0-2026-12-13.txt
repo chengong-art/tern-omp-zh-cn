@@ -1,0 +1,36 @@
+omp-zh-cn rebuild: upstream v19.5.0 -> v19.6.0 (tag v19.6.0, can1357/oh-my-pi)
+Built: 2026-12-13. Triggered by user running `omp update` (breaker refusal, by design).
+Binary: ~/.omp/omp-zh/19.6.0/omp-zh-darwin-arm64  sha256 f223e1cc0965881ebc35e94a097e1743b306b6e427a9dd9d8b528bf70fb3d19c  size 310,353,584
+Symlink: ~/.local/bin/omp -> ~/.omp/omp-zh/19.6.0/omp-zh-darwin-arm64 (atomic ln+mv -h)
+
+Pipeline (mirrors v19.5.0 receipt):
+1. Source: codeload tarball v19.6.0 (98,285,888 B). bun install (327 pkgs, cache hit).
+   pi-natives: npm pack @oh-my-pi/pi-natives-darwin-arm64@19.6.0 -> pi_natives.darwin-arm64.node (137,436,560 B) into packages/natives/native/.
+2. Extraction: extract-user.mjs = 7,034 entries / 1,215 files.
+   Coverage by TM (19.5.0 final-dict.json, 28,637 entries): file-hit 6,945, global-hit 1, delta 88 across 37 files.
+3. Translation: 83 of 88 (5 passthrough: usage syntax lines x2, http/protobuf, ui.loop-blocked, github URL).
+   zh-dict/v2-19.6.0-delta/dict.json. Validated: slot indices within range; settings-prefix entries given real CJK
+   (modelRoles.${} 无效 / systemPromptTemplates ${} 无效); pure-ASCII log prefixes intentionally pass through.
+4. text-as-signal gate: greped delta strings against predicate consumers. New aborts
+   (Audio/Video/Debug operation aborted) are NOT in GENERIC_ABORT_MESSAGES upstream either — exact-match sentinel
+   table only covers bare aborts — so translation is behavior-neutral, no patch needed.
+   Re-applied bilingual patches: premature-close RE, abort sentinels, codex-ws fatal patterns, auth-broker 404,
+   tts British, cmux, gl-search, column clause, write-tool truncation notices (zh-behavior-fixups.mjs + zh-corrective.mjs).
+   manual-fixups.mjs: 9 applied, 1 anchor-miss BENIGN (reserve-preflight string already fully zh via dict).
+5. OMP_ZH_ALLOW_UPDATE breaker re-injected into runUpdateCommand (inject-fuse.mjs) — v2 dict replacement NEVER carries it.
+6. apply-v2 convergence lesson: fragment literals inside outer-template expressions are swallowed by the outer
+   replacement on pass 1; re-running apply-v2 to fixed point lands them (pass1 21,027 + pass2 38, pass3 0). Run >=2 passes.
+7. bun run build. NOTE: pi-natives rustc build fails on this host (no rust toolchain) — non-fatal; prebuilt .node
+   from npm was already vendored; dist/omp built + re-signed regardless. Script exit code 1 is thus EXPECTED here.
+8. Verification: syntax-check 7,987 files 0 errors; extract-post residual 14/13 files, all legitimate passthrough
+   (19.5.0 baseline was 18). Binary probes (uppercase \uXXXX escape form): breaker env+zh, output-schema zh,
+   git-rev zh, video zh, sentinel zh, help 用法 — all PRESENT.
+
+Acceptance (all green):
+- omp --version = omp/19.6.0
+- omp --help CJK lines = 163 (baseline ~150-168)
+- omp update without env = Chinese refusal "这是 omp 简体中文自构建版本…"; binary sha unchanged
+- omp --smoke-test = ok (stats dashboard embedded)
+
+Build tree: ~/.omp/work/omp-zh-build-19.6.0/ (oh-my-pi patched tree, final-dict.json, translations-raw.json, coverage.json)
+Rollback: ~/.omp/omp-zh/19.5.0/ and 19.4.11/ intact.

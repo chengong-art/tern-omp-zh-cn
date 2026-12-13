@@ -1,0 +1,523 @@
+{
+ "packages/coding-agent/src/hindsight/state.ts": [
+  {
+   "en": "Hindsight: could not persist the last turns before retaining",
+   "zh": "Hindsight：无法在保留前持久化最后几轮",
+   "kind": "plain"
+  },
+  {
+   "en": "Hindsight: could not discard the outbox copy of a delivered transcript",
+   "zh": "Hindsight：无法丢弃已送达转录的 outbox 副本",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/hindsight/outbox.ts": [
+  {
+   "en": "Hindsight transcript retain requires a session and document id.",
+   "zh": "Hindsight 转录保留需要会话与文档 id。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/main.ts": [
+  {
+   "en": "--output-schema cannot open the session picker; ${}.",
+   "zh": "--output-schema 无法打开会话选择器；${}。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/modes/acp/acp-agent.ts": [
+  {
+   "en": "ACP could not find the pre-plan model of a reopened session",
+   "zh": "ACP 找不到已重开会话在制定计划前的模型",
+   "kind": "plain"
+  },
+  {
+   "en": "ACP could not restore the pre-plan model of a reopened session",
+   "zh": "ACP 无法恢复已重开会话在制定计划前的模型",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/config/settings.ts": [
+  {
+   "en": "modelRoles.${}",
+   "zh": "modelRoles.${} 无效",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/utils/video-read.ts": [
+  {
+   "en": "Video inspection is unavailable because ffprobe is not installed on the host.",
+   "zh": "视频检查不可用：主机未安装 ffprobe。",
+   "kind": "plain"
+  },
+  {
+   "en": "The video read was cancelled.",
+   "zh": "视频读取已取消。",
+   "kind": "plain"
+  },
+  {
+   "en": "The decoder could not inspect this video.",
+   "zh": "解码器无法检查该视频。",
+   "kind": "plain"
+  },
+  {
+   "en": "The decoder could not parse metadata for this video.",
+   "zh": "解码器无法解析该视频的元数据。",
+   "kind": "plain"
+  },
+  {
+   "en": "The file has no video stream.",
+   "zh": "该文件没有视频流。",
+   "kind": "plain"
+  },
+  {
+   "en": "The file needs a positive duration and measurable frame rate.",
+   "zh": "该文件需要正的时长与可测量的帧率。",
+   "kind": "plain"
+  },
+  {
+   "en": "The file has invalid video dimensions.",
+   "zh": "该文件的视频尺寸无效。",
+   "kind": "plain"
+  },
+  {
+   "en": "Only right-angle display rotations are supported.",
+   "zh": "仅支持直角显示旋转。",
+   "kind": "plain"
+  },
+  {
+   "en": "Choose a positive frame rate.",
+   "zh": "请选择正的帧率。",
+   "kind": "plain"
+  },
+  {
+   "en": "Choose a crop inside the display dimensions.",
+   "zh": "请选择位于显示尺寸内的裁剪区域。",
+   "kind": "plain"
+  },
+  {
+   "en": "Choose positive frame dimensions.",
+   "zh": "请选择正的帧尺寸。",
+   "kind": "plain"
+  },
+  {
+   "en": "The read exceeds 16,384 frames. Try a shorter interval or lower frame rate.",
+   "zh": "读取超过 16,384 帧。请缩短区间或降低帧率。",
+   "kind": "plain"
+  },
+  {
+   "en": "Video reading is unavailable because ffmpeg is not installed on the host.",
+   "zh": "视频读取不可用：主机未安装 ffmpeg。",
+   "kind": "plain"
+  },
+  {
+   "en": "The decoder could not read this interval.",
+   "zh": "解码器无法读取该区间。",
+   "kind": "plain"
+  },
+  {
+   "en": "No frame falls inside this interval. Try a wider interval.",
+   "zh": "该区间内没有任何帧。请放宽区间。",
+   "kind": "plain"
+  },
+  {
+   "en": "An image exceeds 50 MiB. Try smaller frames.",
+   "zh": "某帧图像超过 50 MiB。请减小帧尺寸。",
+   "kind": "plain"
+  },
+  {
+   "en": "Request at least 12.5 milliseconds of audio.",
+   "zh": "请至少请求 12.5 毫秒的音频。",
+   "kind": "plain"
+  },
+  {
+   "en": "The decoder could not read this audio interval.",
+   "zh": "解码器无法读取该音频区间。",
+   "kind": "plain"
+  },
+  {
+   "en": "The decoder produced no audio for this interval.",
+   "zh": "解码器在该区间未产出音频。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/utils/video.ts": [
+  {
+   "en": "Media operations require ${}, which was not found on PATH. Install it (e.g. `brew install ffmpeg`) and retry.",
+   "zh": "媒体操作需要 ${1}，但在 PATH 中未找到。请安装（例如 `brew install ffmpeg`）后重试。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/utils/audio.ts": [
+  {
+   "en": "Audio operation aborted.",
+   "zh": "音频操作已中止。",
+   "kind": "plain"
+  },
+  {
+   "en": "Could not probe audio '${}': ${}",
+   "zh": "无法探测音频 '${1}'：${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Audio '${}' is ${}, exceeding the ${} limit.",
+   "zh": "音频 '${1}' 为 ${2}，超出 ${3} 限制。",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Audio file '${}' is empty.",
+   "zh": "音频文件 '${}' 为空。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Audio format '${}' requires ffmpeg to transcode (install ffmpeg, or convert to .mp3, .wav, .m4a, or .ogg).",
+   "zh": "音频格式 '${}' 需要 ffmpeg 转码（请安装 ffmpeg，或转换为 .mp3、.wav、.m4a、.ogg）。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Audio '${}' (${}) exceeds the 50 MiB inline limit and ffmpeg is not installed to compress it.",
+   "zh": "音频 '${1}'（${2}）超出 50 MiB 内联限制，且未安装 ffmpeg 无法压缩。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Audio '${}' produced no decodable audio stream.",
+   "zh": "音频 '${}' 未产出可解码的音频流。",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Audio '${}' exceeds the 50 MiB inline limit even after transcoding.",
+   "zh": "音频 '${}' 即使转码后仍超出 50 MiB 内联限制。",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/utils/media-file.ts": [
+  {
+   "en": "Failed to persist session media file",
+   "zh": "无法持久化会话媒体文件",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/mcp/manager.ts": [
+  {
+   "en": "MCP OAuth login unusable; connecting without credentials",
+   "zh": "MCP OAuth 登录不可用；将在无凭据的情况下连接",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/cli/gc-cli.ts": [
+  {
+   "en": "stats cleanup scan: ${}",
+   "zh": "stats 清理扫描：${}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/cli/output-schema.ts": [
+  {
+   "en": "--output-schema requires a headless run (--print or --mode text|json).",
+   "zh": "--output-schema 需要无头运行（--print 或 --mode text|json）。",
+   "kind": "plain"
+  },
+  {
+   "en": "--output-schema: cannot read ${}: ${}",
+   "zh": "--output-schema：无法读取 ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "--output-schema: invalid JSON: ${}",
+   "zh": "--output-schema：无效的 JSON：${}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--output-schema: invalid output schema: ${}",
+   "zh": "--output-schema：无效的输出 schema：${}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "--output-schema: the schema does not constrain the result.",
+   "zh": "--output-schema：该 schema 未对结果施加约束。",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/predict/client.ts": [
+  {
+   "en": "text-predict ${}: ${}",
+   "zh": "text-predict ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/coding-agent/src/internal-urls/git-protocol.ts": [
+  {
+   "en": "Invalid git range '${}': expected <base>...<head>",
+   "zh": "无效的 git 范围 '${}'：应为 <base>...<head>",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Invalid git range '${}': expected <base>..<head>",
+   "zh": "无效的 git 范围 '${}'：应为 <base>..<head>",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Invalid ?stat=${}: expected 1, true, 0, or false",
+   "zh": "无效的 ?stat=${}：应为 1、true、0 或 false",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Invalid git:// URL: expected git://status",
+   "zh": "无效的 git:// URL：应为 git://status",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid git:// URL: expected git://show/<rev>:<path>",
+   "zh": "无效的 git:// URL：应为 git://show/<rev>:<path>",
+   "kind": "plain"
+  },
+  {
+   "en": "git://tree/ is not supported. Use git://show/<rev>:<path> instead.",
+   "zh": "不支持 git://tree/。请改用 git://show/<rev>:<path>。",
+   "kind": "plain"
+  },
+  {
+   "en": "Git commit '${}' could not be resolved: ${}.",
+   "zh": "无法解析 git 提交 '${1}'：${2}。",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Invalid git://diff/<base>..<head> range",
+   "zh": "无效的 git://diff/<base>..<head> 范围",
+   "kind": "plain"
+  },
+  {
+   "en": "Invalid git://diff/<base>...<head> range",
+   "zh": "无效的 git://diff/<base>...<head> 范围",
+   "kind": "plain"
+  },
+  {
+   "en": "git://diff/${}...${}: no merge base between '${}' and '${}'",
+   "zh": "git://diff/${1}...${2}：'${3}' 与 '${4}' 之间没有 merge base",
+   "kind": "template",
+   "slots": 4
+  },
+  {
+   "en": "Invalid ?untracked=${}: expected no, normal, or all",
+   "zh": "无效的 ?untracked=${}：应为 no、normal 或 all",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Invalid ?limit=${}: expected positive integer",
+   "zh": "无效的 ?limit=${}：应为正整数",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "git://log supports a single ?path=<p> filter",
+   "zh": "git://log 只支持单个 ?path=<p> 过滤器",
+   "kind": "plain"
+  },
+  {
+   "en": "git://log/${}: symmetric-difference '...' is not supported; use 'git://log/${}..${}' instead",
+   "zh": "git://log/${1}：不支持对称差 '...'，请改用 'git://log/${2}..${3}'",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Invalid git revision: ${}",
+   "zh": "无效的 git 修订版本：${}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Git revision not found: ${}",
+   "zh": "找不到 git 修订版本：${}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "Path not found at git revision ${}: ${}",
+   "zh": "在 git 修订版本 ${1} 中找不到路径：${2}",
+   "kind": "template",
+   "slots": 2
+  },
+  {
+   "en": "Symlink '${}' at git revision ${} has a ${} target, exceeding the ${} limit.",
+   "zh": "git 修订版本 ${2} 处的符号链接 '${1}' 指向 ${3}，超出 ${4} 限制。",
+   "kind": "template",
+   "slots": 4
+  },
+  {
+   "en": "File '${}' at git revision ${} is ${}, exceeding the ${} read limit.",
+   "zh": "git 修订版本 ${2} 处的文件 '${1}' 为 ${3}，超出 ${4} 读取限制。",
+   "kind": "template",
+   "slots": 4
+  }
+ ],
+ "packages/coding-agent/src/internal-urls/history-protocol.ts": [
+  {
+   "en": "history:// detail takes a level (${}) or kind:level pairs with kinds ${}, like user:full,call:brief; got \"${}\"",
+   "zh": "history:// 的 detail 接受一个级别（${1}）或 kind:level 对，kind 为 ${2}，如 user:full,call:brief；收到的是 \"${3}\"",
+   "kind": "template",
+   "slots": 3
+  },
+  {
+   "en": "Invalid history://current route; use history://current/full, optionally with ?detail=, ?budget= or ?turns= (selectors may follow it)",
+   "zh": "无效的 history://current 路由；请用 history://current/full，可附加 ?detail=、?budget= 或 ?turns=（选择器可跟在其后）",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/settings.ts": [
+  {
+   "en": "systemPromptTemplates ${}",
+   "zh": "systemPromptTemplates ${} 无效",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/coding-agent/src/session/turn-recovery.ts": [
+  {
+   "en": "Precise mode reached correction cap; letting turn settle",
+   "zh": "精确模式已达修正次数上限；让本轮自然收尾",
+   "kind": "plain"
+  }
+ ],
+ "packages/coding-agent/src/session/agent-session.ts": [
+  {
+   "en": "video_read tool reconcile after model change failed",
+   "zh": "video_read 工具在模型切换后的重核对失败",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/type-guards.ts": [
+  {
+   "en": "Non-error value thrown",
+   "zh": "抛出了非 Error 值",
+   "kind": "plain"
+  }
+ ],
+ "packages/utils/src/acp/transport.ts": [
+  {
+   "en": "\"Method not found\": ${}",
+   "zh": "\"Method not found\"：${}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/utils/src/runtime-install.ts": [
+  {
+   "en": "Timed out installing runtime at ${} with ${} install after ${}ms${}",
+   "zh": "在 ${1} 处以 ${2} 安装运行时超时（${3}ms${4}）",
+   "kind": "template",
+   "slots": 4
+  }
+ ],
+ "packages/omptype/src/type.ts": [
+  {
+   "en": "ParseError: ${} ${}",
+   "zh": "ParseError：${1} ${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/ai/src/auth/sqlite-credential-store.ts": [
+  {
+   "en": "sqlite3 '${}' '.recover'",
+   "zh": "sqlite3 '${}' '.recover'",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/ai/src/providers/openai-codex/request-transformer.ts": [
+  {
+   "en": "Missing persistent reasoning mapping for ${}/${}",
+   "zh": "缺少 ${1}/${2} 的持久推理映射",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/ai/src/providers/pi-native-client.ts": [
+  {
+   "en": "auth-gateway ${}",
+   "zh": "auth-gateway ${}",
+   "kind": "template",
+   "slots": 1
+  },
+  {
+   "en": "auth-gateway ${}: ${}",
+   "zh": "auth-gateway ${1}：${2}",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/ai/src/providers/openai-responses-server.ts": [
+  {
+   "en": "openai-responses: ${}",
+   "zh": "openai-responses：${}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/ai/src/providers/anthropic-messages-server.ts": [
+  {
+   "en": "anthropic-messages: ${}",
+   "zh": "anthropic-messages：${}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/ai/src/providers/openai-chat-server.ts": [
+  {
+   "en": "openai-chat: ${}",
+   "zh": "openai-chat：${}",
+   "kind": "template",
+   "slots": 1
+  }
+ ],
+ "packages/ai/src/providers/openai-shared.ts": [
+  {
+   "en": "Thinking effort persistent is not supported by ${}/${}",
+   "zh": "${1}/${2} 不支持持久推理强度",
+   "kind": "template",
+   "slots": 2
+  }
+ ],
+ "packages/ai/src/stream.ts": [
+  {
+   "en": "Persistent reasoning requires a supported Codex model",
+   "zh": "持久推理需要受支持的 Codex 模型",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/registry/oauth/alibaba-token-plan.ts": [
+  {
+   "en": "QwenCloud Token Plan",
+   "zh": "QwenCloud Token 套餐",
+   "kind": "plain"
+  }
+ ],
+ "packages/ai/src/registry/api-key-validation.ts": [
+  {
+   "en": "${} API key validation failed: models endpoint does not list required model \"${}\"; the key is not entitled to this login",
+   "zh": "${1} API key 校验失败：models 端点未列出所需模型 \"${2}\"；该 key 无权使用此登录",
+   "kind": "template",
+   "slots": 2
+  }
+ ]
+}
