@@ -7,7 +7,7 @@
 | 项 | 值 |
 | --- | --- |
 | 基线 | `@oh-my-pi/pi-coding-agent` **19.2.1**，commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac` |
-| 词表 | `zh-CN-src.json`，**24,262 条** `{en, zh}` 对照，覆盖 2,689 个文件；另有 19.4.9 全量主词表 `zh-CN-full-19.4.9.json`（25,864 条，见下表） |
+| 词表 | `zh-CN-src.json`，**24,262 条** `{en, zh}` 对照，覆盖 2,689 个文件；另有 19.4.9 全量主词表 `zh-CN-full-19.4.9.json`（25,780 条，见下表） |
 | 补丁 | `omp-zh-src.patch`，**2,697 个文件**改动，`git apply` 干净应用 |
 | 测试 | `bun test` 39,631 个测试：失败项经纯净基线对照核实全部为"断言英文原文"类或环境性(基线同样失败)；二进制 `--smoke-test` 通过 |
 
@@ -42,7 +42,8 @@ bun packages/coding-agent/src/cli.ts   # 中文界面
 | `regen-dict.mjs` | 反向重建词表：按 AST 对齐原版（`git show HEAD`）与补丁后源码树的字符串字面量，输出 `zh-CN-src.json.new` |
 | `apply-dict.mjs` | 词表回灌工具：`bun apply-dict.mjs <dict.json>`，早期（19.1.x 流程）遗留/兼容工具；增量更新请用 `apply-global.mjs` + `apply-delta.mjs` |
 | `validate.py` | 译文表与补丁静态校验，CI 自动运行 |
-| `zh-CN-full-19.4.9.json` | omp **19.4.9** 全量主词表，同 `{文件相对路径: [{en, zh}]}` 结构，**25,864 条**对照覆盖 2,028 个文件；面向新版本的回灌/翻译母本 |
+| `zh-CN-full-19.4.9.json` | omp **19.4.9** 全量主词表，同 `{文件相对路径: [{en, zh}]}` 结构，**25,780 条**对照覆盖 2,026 个文件；面向新版本的回灌/翻译母本 |
+| `zh-CN-full-19.4.10.json` | omp **19.4.10** 全量主词表，同 `{文件相对路径: [{en, zh}]}` 结构，**25,083 条**对照覆盖 1,955 个文件；更新的 19.4.x 主词表 |
 | `apply-whole.mjs` | 整模板替换回灌：`bun apply-whole.mjs <dict.json> [repo]`；针对以 `'${}'` 拼接出的整模板形态键，整体替换模板表达式，并把原表达式源码按位置拼回 zh 片段 |
 | `audit-remaining.mjs` | 漏译审计：扫描汉化后源码树中仍为英文且疑似用户可见的字面量（自然语言词组启发式过滤） |
 | `extract-newstrings.mjs` | 新串提取：`bun extract-newstrings.mjs <repo> <dict.json>`；AST 提取 19.4.9 生产文件中词表完全没有条目的字符串字面量 |
